@@ -6,7 +6,7 @@ export default function AudienceGrid() {
     { title: "Insurers", text: "A value-add solution for your policy holders.", link: "Learn more", active: true },
     { title: "Employers", text: "Offering a potentially life-saving benefit.", link: "Read more", active: true },
     { title: "Intermediaries", text: "Covering cancer care in your portfolio.", link: "Learn more", active: true },
-    { title: "Healthcare", text: "Solutions for private healthcare providers.", link: "Read more", active: false },
+    { title: "Healthcare", text: "Solutions for private healthcare providers.", link: "Read more", active: true },
   ];
 
   return (
@@ -39,13 +39,13 @@ export default function AudienceGrid() {
           ))}
         </div>
         
-        <div className="flex justify-end mt-12">
+        {/* <div className="flex justify-end mt-12">
             <button className="bg-slate-900 text-white px-6 py-3 rounded-full font-bold flex items-center shadow-lg hover:bg-slate-800 transition-colors">
                 <ChevronRight className="h-5 w-5 mr-2 rotate-180" />
                 talk to us
                 <ChevronRight className="h-5 w-5 ml-2" />
             </button>
-        </div>
+        </div> */}
       </div>
     </section>
   );

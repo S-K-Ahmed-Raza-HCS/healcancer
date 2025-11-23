@@ -40,21 +40,21 @@ function ServiceCard({ imageSrc, title, text, linkText, linkHref }: ServiceCardP
 export default function Services() {
   const services = [
     {
-      imageSrc: 'https://placehold.co/400x250?text=Nurse+Scanning',
+      imageSrc: '/images/service_1.webp',
       title: 'Cancer screening',
       text: 'Early detection saves lives. Flexible self-pay or employer-funded options.',
       linkText: 'Learn about our platform',
       linkHref: '#',
     },
     {
-      imageSrc: 'https://placehold.co/400x250?text=Navigation+Support',
+      imageSrc: '/images/service_1.webp',
       title: 'Cancer navigation & support',
       text: 'Expertly navigating NHS and private treatment for optimal patient outcomes.',
       linkText: 'Read more about our support',
       linkHref: '#',
     },
     {
-      imageSrc: 'https://placehold.co/400x250?text=Carer+Support',
+      imageSrc: '/images/service_1.webp',
       title: 'Care for carers',
       text: 'Specialised guidance to face the demanding responsibilities working carers face.',
       linkText: 'Find out about carer support',

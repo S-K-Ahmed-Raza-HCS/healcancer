@@ -5,11 +5,11 @@ export default function Hero() {
   return (
     <section id="hero" className="bg-brand-pink min-h-[calc(100vh-80px)] flex flex-col justify-center items-center relative overflow-hidden px-4 sm:px-6 lg:px-8 py-20">
       {/* Feedback Tab */}
-      <div className="fixed right-0 top-1/2 -translate-y-1/2 z-40 hidden md:flex">
+      {/* <div className="fixed right-0 top-1/2 -translate-y-1/2 z-40 hidden md:flex">
         <div className="bg-[#FF5A5F] text-white font-semibold py-3 px-1 rounded-l-md shadow-md writing-vertical-rl text-sm cursor-pointer hover:bg-[#E0484D] transition-colors">
            Feedback
         </div>
-      </div>
+      </div> */}
 
       {/* Content */}
       <div className="max-w-4xl mx-auto text-center z-10">

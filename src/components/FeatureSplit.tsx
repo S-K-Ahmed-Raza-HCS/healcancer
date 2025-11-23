@@ -16,7 +16,7 @@ export default function FeatureSplit() {
           {/* Image Side */}
           <div className="w-full md:w-1/2 relative h-[400px] lg:h-[500px] rounded-xl overflow-hidden shadow-lg">
             <Image
-              src="https://placehold.co/600x500?text=Nurse+Consultation"
+              src="/images/img_2.webp"
               alt="Nurse Consultation"
               fill
               className="object-cover"

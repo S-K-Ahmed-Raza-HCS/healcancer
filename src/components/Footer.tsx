@@ -11,9 +11,9 @@ export default function Footer() {
           <div>
             <Link href="/" className="text-3xl font-bold text-white flex items-center mb-6">
               <span className="text-brand-pink opacity-80 mr-1">&lt;</span>
-              reframe
+              heal cancer
               <span className="text-brand-pink opacity-80 ml-1">&gt;</span>
-              <span className="ml-2 text-sm font-normal uppercase tracking-wider mt-1">Cancer</span>
+              <span className="ml-2 text-sm font-normal uppercase tracking-wider mt-1">support</span>
             </Link>
             <p className="text-slate-300 mb-8 max-w-md text-lg">
               Cancer navigation and support specialists, assisting throughout the entire cancer pathway
@@ -70,8 +70,8 @@ export default function Footer() {
 
                 <h4 className="text-xl font-bold mb-6 text-white">Contact</h4>
                 <div className="text-slate-300 space-y-2">
-                    <p>Support team: <span className="font-bold text-white">0207 965 0309</span></p>
-                    <p>General enquiries: <span className="font-bold text-white">0207 965 0286</span></p>
+                    {/* <p>Support team: <span className="font-bold text-white">0207 965 0309</span></p> */}
+                    <p>General enquiries: <span className="font-bold text-white">(+91) 8826993748</span></p>
                     <p className="text-sm italic">Monday - Friday 9:00 - 17:30 (exc bank holidays)</p>
                 </div>
 

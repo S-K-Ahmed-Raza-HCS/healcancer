@@ -49,7 +49,7 @@ export default function Services() {
     {
       imageSrc: '/images/service_1.webp',
       title: 'Cancer navigation & support',
-      text: 'Expertly navigating NHS and private treatment for optimal patient outcomes.',
+      text: 'Expertly navigating Government and private treatment for optimal patient outcomes.',
       linkText: 'Read more about our support',
       linkHref: '#',
     },

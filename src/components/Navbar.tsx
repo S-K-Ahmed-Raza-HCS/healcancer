@@ -76,9 +76,9 @@ export default function Navbar() {
           <div className="flex-shrink-0 flex items-center z-50">
             <Link href="/" className={`text-2xl font-bold ${isMobileMenuOpen ? 'text-slate-900' : textColor} flex items-center transition-colors duration-300`}>
               <span className={`${isMobileMenuOpen ? 'text-brand-pink' : logoColor} opacity-80 mr-1 transition-colors duration-300`}>&lt;</span>
-              reframe
+              heal cancer
               <span className={`${isMobileMenuOpen ? 'text-brand-pink' : logoColor} opacity-80 ml-1 transition-colors duration-300`}>&gt;</span>
-              <span className="ml-2 text-sm font-normal uppercase tracking-wider mt-1">Cancer</span>
+              <span className="ml-2 text-sm font-normal uppercase tracking-wider mt-1">support</span>
             </Link>
           </div>
 

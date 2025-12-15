@@ -30,16 +30,16 @@ export default function FeatureSplit() {
               CQC regulated cancer experts
             </div>
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-8">
-              Nurse-led support, digitally enabled
+              ML Powered tech support system in which we help the patients to reduce 30-40%  the overall cost and better guidance with our clinical experts.
             </h2>
-            <ul className="space-y-4">
+            {/* <ul className="space-y-4">
               {features.map((feature, index) => (
                 <li key={index} className="flex items-start">
                   <CheckCircle className="h-6 w-6 text-teal-600 flex-shrink-0 mt-0.5 mr-3" />
                   <span className="text-gray-700 text-lg">{feature}</span>
                 </li>
               ))}
-            </ul>
+            </ul> */}
           </div>
         </div>
       </div>

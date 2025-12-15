@@ -41,7 +41,7 @@ export default function Footer() {
             </div>
             
             <div className="mt-12 text-slate-400 text-sm">
-              © 2025 Harley Street Concierge Ltd t/a Reframe Cancer
+              © 2025 Harley Street Concierge Ltd t/a Reframe Cancer 
             </div>
           </div>
 

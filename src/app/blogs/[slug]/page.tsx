@@ -105,7 +105,7 @@ export default async function PublicBlogPage({ params }: Props) {
                     So it works.
                 */}
                 <div className="mt-8">
-                    <RichTextEditor content={blog.content} onChange={() => {}} editable={false} />
+                    <RichTextEditor content={(blog.content as string) || ''} onChange={() => {}} editable={false} />
                 </div>
             </article>
         </div>

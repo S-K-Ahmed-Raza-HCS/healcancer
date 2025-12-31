@@ -10,6 +10,7 @@ interface Blog {
     title: string;
     featuredImage: string | null;
     status: 'PENDING_APPROVAL' | 'APPROVED' | 'PUBLISHED' | 'REJECTED' | 'DRAFT';
+    isFeatured: boolean;
     author: {
         firstName: string | null;
         lastName: string | null;
@@ -67,6 +68,28 @@ export default function BlogApprovalsPage() {
         }
     };
 
+    const toggleFeatured = async (id: string, currentStatus: boolean) => {
+        try {
+            // Optimistic update
+            setBlogs(blogs.map(b => b.id === id ? { ...b, isFeatured: !currentStatus } : b));
+
+            const res = await fetch(`/api/blogs/${id}/feature`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ isFeatured: !currentStatus })
+            });
+
+            if (!res.ok) {
+                // Revert on failure
+                setBlogs(blogs.map(b => b.id === id ? { ...b, isFeatured: currentStatus } : b));
+                alert('Failed to update featured status');
+            }
+        } catch (error) {
+            setBlogs(blogs.map(b => b.id === id ? { ...b, isFeatured: currentStatus } : b));
+            console.error('Failed to toggle featured', error);
+        }
+    };
+
     return (
         <div className="container mx-auto py-10 space-y-8">
             <div className="flex items-center justify-between">
@@ -113,6 +136,7 @@ export default function BlogApprovalsPage() {
                                     <th className="h-12 px-6 py-4 align-middle">Author</th>
                                     <th className="h-12 px-6 py-4 align-middle">Submitted</th>
                                     <th className="h-12 px-6 py-4 align-middle">Status</th>
+                                    {activeTab === 'approved' && <th className="h-12 px-6 py-4 align-middle text-center">Featured</th>}
                                     <th className="h-12 px-6 py-4 align-middle text-right">Actions</th>
                                 </tr>
                             </thead>
@@ -155,6 +179,22 @@ export default function BlogApprovalsPage() {
                                         <td className="p-6 align-middle">
                                             <BlogStatusBadge status={blog.status} />
                                         </td>
+                                        {activeTab === 'approved' && (
+                                            <td className="p-6 align-middle text-center">
+                                                <button
+                                                    onClick={() => toggleFeatured(blog.id, blog.isFeatured)}
+                                                    className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 ${
+                                                        blog.isFeatured ? 'bg-black' : 'bg-gray-200'
+                                                    }`}
+                                                >
+                                                    <span
+                                                        className={`${
+                                                            blog.isFeatured ? 'translate-x-6' : 'translate-x-1'
+                                                        } inline-block h-4 w-4 transform rounded-full bg-white transition-transform`}
+                                                    />
+                                                </button>
+                                            </td>
+                                        )}
                                         <td className="p-6 align-middle text-right">
                                             <div className="flex justify-end gap-2">
                                                 <Link href={`/dashboard/blogs/${blog.id}/preview`}>

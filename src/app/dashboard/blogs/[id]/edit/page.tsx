@@ -75,13 +75,13 @@ export default function EditBlogPage({ params }: { params: Promise<{ id: string 
     if (loading) return <div>Loading...</div>;
 
     return (
-        <div className="container mx-auto py-10 space-y-8 max-w-5xl">
+        <div className="container mx-auto py-6 md:py-10 space-y-8 max-w-5xl px-4 md:px-0">
             <div className="space-y-1">
-                <h2 className="text-3xl font-extrabold tracking-tight text-[#171717]">Edit Blog</h2>
-                <div className="flex items-center text-sm text-muted-foreground">
-                    <span className="hover:text-foreground cursor-pointer" onClick={() => router.push('/dashboard')}>Home</span>
+                <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">Edit Blog</h2>
+                <div className="flex items-center text-sm text-slate-500">
+                    <span className="hover:text-slate-900 cursor-pointer" onClick={() => router.push('/dashboard')}>Home</span>
                     <span className="mx-2">&gt;</span>
-                    <span className="text-foreground font-medium">Edit Blog</span>
+                    <span className="text-slate-900 font-medium">Edit Blog</span>
                 </div>
             </div>
 
@@ -93,29 +93,29 @@ export default function EditBlogPage({ params }: { params: Promise<{ id: string 
                 </Alert>
             )}
 
-            <Card className="border-gray-200 shadow-sm rounded-xl overflow-hidden bg-white">
+            <Card className="border-slate-200 shadow-sm rounded-xl overflow-hidden bg-white">
                 <CardContent className="p-8">
                     <form onSubmit={handleSubmit} className="space-y-8">
                         <div className="space-y-2">
-                             <Label className="text-base font-semibold text-[#171717]">Featured Image</Label>
+                             <Label className="text-base font-semibold text-slate-900">Featured Image</Label>
                              <CoverImageUpload value={coverImage} onChange={setCoverImage} />
                         </div>
 
                         <div className="space-y-2">
-                            <Label htmlFor="title" className="text-base font-semibold text-[#171717]">Title</Label>
+                            <Label htmlFor="title" className="text-base font-semibold text-slate-900">Title</Label>
                             <Input
                                 id="title"
                                 value={title}
                                 onChange={(e) => setTitle(e.target.value)}
                                 required
-                                className="h-12 text-lg border-gray-200 focus-visible:ring-blue-600"
+                                className="h-12 text-lg border-slate-200 focus-visible:ring-blue-600 text-slate-900 placeholder:text-slate-400"
                                 placeholder="Enter blog title"
                             />
                         </div>
 
                         <div className="space-y-2">
-                            <Label className="text-base font-semibold text-[#171717]">Content</Label>
-                            <div className="min-h-[400px] border rounded-md border-gray-200">
+                            <Label className="text-base font-semibold text-slate-900">Content</Label>
+                            <div className="min-h-[400px] border rounded-md border-slate-200">
                                 <RichTextEditor
                                     content={content}
                                     onChange={setContent}
@@ -123,19 +123,19 @@ export default function EditBlogPage({ params }: { params: Promise<{ id: string 
                             </div>
                         </div>
 
-                        <div className="flex justify-end gap-3 pt-4 border-t border-gray-100">
+                        <div className="flex justify-end gap-3 pt-4 border-t border-slate-100">
                             <Button 
                                 type="button" 
                                 variant="outline" 
                                 onClick={() => router.back()}
-                                className="h-10 px-6 border-gray-200 text-gray-700 hover:bg-gray-50"
+                                className="h-10 px-6 border-slate-200 text-slate-700 hover:bg-slate-50"
                             >
                                 Cancel
                             </Button>
                             <Button 
                                 type="submit" 
                                 disabled={saving}
-                                className="h-10 px-6 bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-medium"
+                                className="h-10 px-6 bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-sm transition-colors"
                             >
                                 {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                                 Save Changes

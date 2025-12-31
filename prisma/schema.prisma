@@ -36,6 +36,7 @@ model Blog {
   slug            String     @unique
   content         Json
   status          BlogStatus @default(DRAFT)
+  isFeatured      Boolean    @default(false)
   authorId        String
   author          User       @relation("UserBlogs", fields: [authorId], references: [clerkId])
   approvedBy      String?

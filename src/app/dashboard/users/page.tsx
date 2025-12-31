@@ -32,31 +32,31 @@ export default async function UsersPage() {
         <h1 className="text-2xl font-bold text-gray-800">User Management (Superadmin)</h1>
       </div>
 
-      <div className="bg-white shadow-sm rounded-lg overflow-hidden border border-gray-100">
-        <table className="min-w-full divide-y divide-gray-200">
-          <thead className="bg-gray-50">
+      <div className="bg-white shadow-sm rounded-lg overflow-hidden border border-slate-200 overflow-x-auto">
+        <table className="min-w-full divide-y divide-slate-200">
+          <thead className="bg-slate-50">
             <tr>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">User</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Current Role</th>
-              <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">User</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Current Role</th>
+              <th className="px-6 py-3 text-right text-xs font-medium text-slate-500 uppercase tracking-wider">Actions</th>
             </tr>
           </thead>
-          <tbody className="bg-white divide-y divide-gray-200">
+          <tbody className="bg-white divide-y divide-slate-200">
             {users.map((u) => (
               <tr key={u.id}>
                 <td className="px-6 py-4 whitespace-nowrap">
                     <div className="flex items-center">
                         <div>
-                            <div className="text-sm font-medium text-gray-900">{u.firstName} {u.lastName}</div>
-                            <div className="text-sm text-gray-500">{u.email}</div>
+                            <div className="text-sm font-medium text-slate-900">{u.firstName} {u.lastName}</div>
+                            <div className="text-sm text-slate-500">{u.email}</div>
                         </div>
                     </div>
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-500">
                   <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
                       u.role === 'superadmin' ? 'bg-purple-100 text-purple-800' : 
                       u.role === 'admin' ? 'bg-blue-100 text-blue-800' : 
-                      'bg-gray-100 text-gray-800'
+                      'bg-slate-100 text-slate-800'
                   }`}>
                     {u.role}
                   </span>

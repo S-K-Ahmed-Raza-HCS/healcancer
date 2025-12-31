@@ -129,8 +129,8 @@ export default function Navbar() {
                 </Link>
               </div>
             </div>
-            <Link href="#" className={`${textColor} ${hoverColor} font-bold`}>
-              Resources
+            <Link href="/blogs" className={`${textColor} ${hoverColor} font-bold`}>
+              Blogs
             </Link>
             <Link href="/about" className={`${textColor} ${hoverColor} font-bold`}>
               About
@@ -222,11 +222,11 @@ export default function Navbar() {
             </div>
 
             <Link 
-              href="#" 
+              href="/blogs" 
               className="text-2xl font-bold text-slate-900 hover:text-brand-pink transition-colors"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              Resources
+              Blogs
             </Link>
             <Link 
               href="/about" 

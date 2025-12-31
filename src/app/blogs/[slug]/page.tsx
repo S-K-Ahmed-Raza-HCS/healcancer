@@ -1,8 +1,14 @@
 import { notFound } from 'next/navigation';
+import Link from 'next/link';
+import Image from 'next/image';
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import prisma from '@/lib/prisma';
-import { RichTextEditor } from '@/components/RichTextEditor';
+// import { RichTextEditor } from '@/components/RichTextEditor'; // Removed, usage replaced
+import { BlogContentDisplay } from '@/components/blog/BlogContentDisplay';
 import { BlogStatus } from '@prisma/client';
 import { Metadata } from 'next';
+import { ArrowLeft, Calendar, Clock, ChevronRight } from 'lucide-react';
 
 interface Props {
     params: Promise<{ slug: string }>;
@@ -10,23 +16,11 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { slug } = await params;
-    
-    // To generate metadata, we need to fetch the blog. 
-    // Since this is a server component, we can do it directly.
-    // However, for optimization, we might want to cache? 
-    // Prisma requests are usually fast.
     const blog = await prisma.blog.findFirst({
-         where: { 
-             slug,
-             status: BlogStatus.PUBLISHED 
-         },
+        where: { slug, status: BlogStatus.PUBLISHED },
     });
 
-    if (!blog) {
-        return {
-            title: 'Blog Not Found',
-        };
-    }
+    if (!blog) return { title: 'Blog Not Found' };
 
     return {
         title: blog.title,
@@ -35,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
             title: blog.title,
             description: `Read ${blog.title} on our blog.`,
             type: 'article',
-            // images: blog.featuredImage ? [blog.featuredImage] : [],
+            images: blog.featuredImage ? [blog.featuredImage] : [],
         },
     };
 }
@@ -44,70 +38,205 @@ export default async function PublicBlogPage({ params }: Props) {
     const { slug } = await params;
 
     const blog = await prisma.blog.findFirst({
-        where: {
-            slug,
-            status: BlogStatus.PUBLISHED,
-        },
+        where: { slug, status: BlogStatus.PUBLISHED },
         include: {
             author: {
-                select: {
-                    firstName: true,
-                    lastName: true,
-                    imageUrl: true,
-                },
+                select: { firstName: true, lastName: true, imageUrl: true },
             },
         },
     });
 
-    if (!blog) {
-        notFound();
-    }
+    if (!blog) notFound();
+
+    // Fetch suggested blogs for sidebar (exclude current, take 3)
+    const suggestedBlogs = await prisma.blog.findMany({
+        where: {
+            id: { not: blog.id },
+            status: BlogStatus.PUBLISHED,
+        },
+        take: 3,
+        orderBy: { createdAt: 'desc' },
+    });
+
+    // Fetch latest blogs for bottom section (exclude current & suggested, take 3)
+    // For simplicity, just taking recent ones excluding current.
+    // If you want strict exclusion of sidebar items, we'd need to collect IDs.
+    // Given the likely small number of blogs, we allow overlap or just take next batch.
+    const moreBlogs = await prisma.blog.findMany({
+        where: {
+            id: { notIn: [blog.id, ...suggestedBlogs.map(b => b.id)] },
+            status: BlogStatus.PUBLISHED,
+        },
+        take: 3,
+        orderBy: { createdAt: 'desc' },
+    });
+
 
     return (
-        <div className="container mx-auto py-10 px-4 md:px-0 max-w-4xl">
-            <article className="prose lg:prose-xl mx-auto dark:prose-invert prose-headings:text-[#625f5f] prose-p:text-[#625f5f] prose-strong:text-[#625f5f] prose-li:text-[#625f5f] prose-a:text-[#625f5f] max-w-none">
-                <h1 className="mb-4 text-4xl font-extrabold tracking-tight lg:text-5xl text-[#625f5f]">{blog.title}</h1>
-                
-                <div className="flex items-center gap-4 mb-8 text-[#625f5f] not-prose">
-                    {blog.author.imageUrl && (
-                        <img 
-                            src={blog.author.imageUrl} 
-                            alt={`${blog.author.firstName} ${blog.author.lastName}`} 
-                            className="h-10 w-10 rounded-full"
-                        />
-                    )}
-                    <div>
-                        <p className="font-medium text-[#625f5f]">
-                            {blog.author.firstName} {blog.author.lastName}
-                        </p>
-                        <p className="text-sm text-[#625f5f]">
-                            {new Date(blog.createdAt).toLocaleDateString()}
-                        </p>
+        <main className="min-h-screen bg-white font-sans text-gray-900">
+            <Navbar />
+            
+            <div className="pt-28 pb-16 px-6 lg:px-8 max-w-[1280px] mx-auto">
+                {/* Breadcrumb / Back */}
+                <Link 
+                    href="/blogs" 
+                    className="inline-flex items-center text-sm font-medium text-gray-500 hover:text-black mb-8 transition-colors"
+                >
+                    <ArrowLeft className="w-4 h-4 mr-2" /> Back to all articles
+                </Link>
+
+                <div className="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-12 xl:gap-20">
+                    
+                    {/* LEFT COLUMN: Main Content */}
+                    <article className="w-full min-w-0">
+                        {/* Header Info */}
+                        <div className="mb-6 space-y-4">
+                            <span className="inline-block bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                                Blog
+                            </span>
+                            <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-gray-900 leading-[1.15]">
+                                {blog.title}
+                            </h1>
+                            
+                            <div className="flex items-center gap-4 pt-2 border-t border-gray-100 mt-6">
+                                {blog.author.imageUrl ? (
+                                    <img 
+                                        src={blog.author.imageUrl} 
+                                        alt={`${blog.author.firstName}`} 
+                                        className="h-10 w-10 rounded-full object-cover"
+                                    />
+                                ) : (
+                                    <div className="h-10 w-10 rounded-full bg-gray-200" />
+                                )}
+                                <div>
+                                    <p className="font-semibold text-sm text-gray-900">
+                                        {blog.author.firstName} {blog.author.lastName}
+                                    </p>
+                                    <div className="flex items-center text-xs text-gray-500 gap-3">
+                                        <span className="flex items-center">
+                                            <Calendar className="w-3 h-3 mr-1" />
+                                            {new Date(blog.createdAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+                                        </span>
+                                        <span className="flex items-center">
+                                            <Clock className="w-3 h-3 mr-1" />
+                                            5 min read
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Featured Image */}
+                        {blog.featuredImage && (
+                            <div className="relative aspect-video w-full overflow-hidden rounded-2xl mb-10 shadow-sm border border-gray-100">
+                                <Image 
+                                    src={blog.featuredImage} 
+                                    alt={blog.title} 
+                                    fill 
+                                    className="object-cover"
+                                    priority
+                                />
+                            </div>
+                        )}
+
+                        {/* Content */}
+                        <div className="prose prose-lg max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-a:text-blue-600 hover:prose-a:text-blue-700 prose-img:rounded-xl">
+                            <BlogContentDisplay content={(blog.content as string) || ''} />
+                        </div>
+                    </article>
+
+
+                    {/* RIGHT COLUMN: Sidebar */}
+                    <aside className="hidden lg:block space-y-10 sticky top-32 h-fit">
+                        {/* Search / Newsletter Box could go here */}
+                        
+                        {/* Suggested Blogs */}
+                        <div>
+                            <h3 className="text-xl font-bold text-gray-900 mb-6">Suggested for you</h3>
+                            <div className="flex flex-col gap-6">
+                                {suggestedBlogs.map(sidebarBlog => (
+                                    <Link key={sidebarBlog.id} href={`/blogs/${sidebarBlog.slug}`} className="group flex gap-4 items-start">
+                                        <div className="relative w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden bg-gray-100">
+                                            <Image 
+                                                src={sidebarBlog.featuredImage || '/placeholder-image.jpg'} 
+                                                alt={sidebarBlog.title} 
+                                                fill 
+                                                className="object-cover transition-transform duration-300 group-hover:scale-105"
+                                            />
+                                        </div>
+                                        <div className="flex-1">
+                                            <h4 className="text-sm font-semibold text-gray-900 leading-snug group-hover:text-blue-600 transition-colors line-clamp-2 mb-1">
+                                                {sidebarBlog.title}
+                                            </h4>
+                                            <span className="text-xs text-gray-500">
+                                                {new Date(sidebarBlog.createdAt).toLocaleDateString()}
+                                            </span>
+                                        </div>
+                                    </Link>
+                                ))}
+                                {suggestedBlogs.length === 0 && (
+                                    <p className="text-sm text-gray-500">No other blogs available yet.</p>
+                                )}
+                            </div>
+                        </div>
+
+                        {/* Banner / Ad / CTA */}
+                        <div className="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+                            <h4 className="font-bold text-gray-900 mb-2">Need a better solution?</h4>
+                            <p className="text-sm text-gray-600 mb-4">
+                                Discover how our platform can help you manage your workflow efficiently.
+                            </p>
+                            <Link href="/contact" className="block w-full text-center bg-black text-white py-2.5 rounded-lg text-sm font-medium hover:bg-gray-800 transition-colors">
+                                Get Started
+                            </Link>
+                        </div>
+                    </aside>
+
+                </div>
+
+                {/* BOTTOM SECTION: Stay tuned / More */}
+                <div className="mt-20 pt-16 border-t border-gray-100">
+                    <div className="flex justify-between items-end mb-10">
+                        <div>
+                            <h2 className="text-3xl font-bold text-gray-900 mb-2">Stay tuned</h2>
+                            <p className="text-gray-600">Explore more articles from our team.</p>
+                        </div>
+                        <Link href="/blogs" className="hidden md:flex items-center text-sm font-semibold text-blue-600 hover:text-blue-700">
+                            View all articles <ChevronRight className="w-4 h-4 ml-1" />
+                        </Link>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        {moreBlogs.map(bottomBlog => (
+                            <Link key={bottomBlog.id} href={`/blogs/${bottomBlog.slug}`} className="group block">
+                                <div className="relative aspect-[3/2] w-full overflow-hidden rounded-xl bg-gray-100 mb-4">
+                                    <Image 
+                                        src={bottomBlog.featuredImage || '/placeholder-image.jpg'} 
+                                        alt={bottomBlog.title} 
+                                        fill 
+                                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                    />
+                                </div>
+                                <span className="inline-block text-xs font-semibold text-blue-600 mb-2">
+                                    Article
+                                </span>
+                                <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors line-clamp-2">
+                                    {bottomBlog.title}
+                                </h3>
+                                <p className="text-sm text-gray-600 line-clamp-2">
+                                    Read more about this topic in our detailed guide...
+                                </p>
+                            </Link>
+                        ))}
+                         {moreBlogs.length === 0 && (
+                            <p className="text-sm text-gray-500 col-span-3">More articles coming soon!</p>
+                        )}
                     </div>
                 </div>
 
-                {blog.featuredImage && (
-                    <div className="mb-8 overflow-hidden rounded-lg">
-                        <img 
-                            src={blog.featuredImage} 
-                            alt={blog.title} 
-                            className="w-full h-auto object-cover max-h-[500px]"
-                        />
-                    </div>
-                )}
-                
-                {/* 
-                    We use RichTextEditor in read-only mode, OR we could just render the HTML string directly 
-                    if we trust it (sanitized) and used `editor.getHTML()`. 
-                    Using the component ensures consistent rendering with the editor.
-                    However, passing `editable={false}` to generic client component in server component is fine, 
-                    but `RichTextEditor` is a client component ('use client').
-                    So it works.
-                */}
-                <div className="mt-8">
-                    <RichTextEditor content={(blog.content as string) || ''} onChange={() => {}} editable={false} />
-                </div>
-            </article>
-        </div>
+            </div>
+            
+            <Footer />
+        </main>
     );
 }

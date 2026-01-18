@@ -6,11 +6,18 @@ import ws from 'ws';
 neonConfig.webSocketConstructor = ws;
 
 const prismaClientSingleton = () => {
-    const connectionString = process.env.DATABASE_URL;
+    let connectionString = process.env.DATABASE_URL;
 
     if (!connectionString) {
         throw new Error("DATABASE_URL is not defined in environment variables");
     }
+
+    // Fix for potential quotes in environment variable
+    if (connectionString.startsWith('"') && connectionString.endsWith('"')) {
+        connectionString = connectionString.slice(1, -1);
+    }
+
+    console.log("Initializing Neon Pool with:", connectionString.replace(/:[^:]*@/, ':****@')); // Log masked URL
 
     const pool = new Pool({ connectionString });
     const adapter = new PrismaNeon(pool);

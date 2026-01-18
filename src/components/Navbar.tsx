@@ -97,7 +97,7 @@ export default function Navbar() {
                 <Link href="#" className="block px-8 py-3 text-sm font-bold text-slate-900 hover:bg-brand-pink hover:text-slate-900 transition-colors">
                   Cancer screening
                 </Link>
-                <Link href="#" className="block px-8 py-3 text-sm font-bold text-slate-900 hover:bg-brand-pink hover:text-slate-900 transition-colors">
+                <Link href="/services/cancer-navigation" className="block px-8 py-3 text-sm font-bold text-slate-900 hover:bg-brand-pink hover:text-slate-900 transition-colors">
                   Cancer navigation
                 </Link>
                 <Link href="#" className="block px-8 py-3 text-sm font-bold text-slate-900 hover:bg-brand-pink hover:text-slate-900 transition-colors">
@@ -190,7 +190,7 @@ export default function Navbar() {
                 <Link href="#" className="text-lg font-medium text-slate-900 hover:text-brand-pink" onClick={() => setIsMobileMenuOpen(false)}>
                   Cancer screening
                 </Link>
-                <Link href="#" className="text-lg font-medium text-slate-900 hover:text-brand-pink" onClick={() => setIsMobileMenuOpen(false)}>
+                <Link href="/services/cancer-navigation" className="text-lg font-medium text-slate-900 hover:text-brand-pink" onClick={() => setIsMobileMenuOpen(false)}>
                   Cancer navigation
                 </Link>
                 <Link href="#" className="text-lg font-medium text-slate-900 hover:text-brand-pink" onClick={() => setIsMobileMenuOpen(false)}>

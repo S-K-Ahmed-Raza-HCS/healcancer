@@ -8,6 +8,7 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+
 model User {
   id        String   @id @default(cuid())
   clerkId   String   @unique
@@ -20,6 +21,45 @@ model User {
   updatedAt DateTime @updatedAt
   blogs     Blog[]   @relation("UserBlogs")
   reviewedBlogs Blog[] @relation("SuperAdminReviews")
+}
+
+model Patient {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  phone     String?
+  password  String
+  relation  String?  // "patient", "relative"
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  history   PatientHistory?
+}
+
+enum SubmissionType {
+  diagnosed
+  prescription_upload
+  consultation
+}
+
+enum HistoryStatus {
+  pending
+  in_review
+  contacted
+}
+
+model PatientHistory {
+  id                  String         @id @default(uuid())
+  patientId           String         @unique
+  patient             Patient        @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  submissionType      SubmissionType
+  isAlreadyDiagnosed  Boolean?
+  cancerStage         String?
+  prescriptionFiles   Json?
+  cloudinaryUrls      Json?
+  consultationRequested Boolean?
+  status              HistoryStatus  @default(pending)
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
 }
 
 enum BlogStatus {

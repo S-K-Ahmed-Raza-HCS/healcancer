@@ -1,0 +1,53 @@
+
+"use server";
+
+import { PrismaClient } from "@prisma/client";
+import bcrypt from "bcryptjs";
+import { signIn } from "@/auth";
+
+const prisma = new PrismaClient();
+
+export async function registerUser(formData: FormData) {
+    const name = formData.get("name") as string;
+    const email = formData.get("email") as string;
+    const phone = formData.get("phone") as string;
+    const relation = formData.get("relation") as string;
+    const password = formData.get("password") as string;
+
+    if (!email || !password || !name) {
+        return { error: "Missing required fields" };
+    }
+
+    // Check if user exists
+    const existingUser = await prisma.patient.findUnique({
+        where: { email },
+    });
+
+    if (existingUser) {
+        return { error: "User already exists" };
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    try {
+        const user = await prisma.patient.create({
+            data: {
+                name,
+                email,
+                phone,
+                relation,
+                password: hashedPassword,
+            },
+        });
+
+        // Attempt to sign in automatically? 
+        // Usually we might redirect to sign in or just return success.
+        // NextAuth `signIn` is server-side, can we use it here?
+        // Yes, but `redirect` only works if `redirect: true`.
+
+        return { success: true };
+    } catch (error) {
+        console.error("Registration error:", error);
+        return { error: "Failed to create user" };
+    }
+}

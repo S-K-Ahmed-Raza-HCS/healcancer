@@ -38,7 +38,7 @@ export default function Testimonials() {
                 ))}
              </div>
              <blockquote className="text-lg md:text-xl text-gray-700 leading-relaxed text-center mb-6">
-               "Reframe is, without question, one of the most profoundly supportive services I've ever encountered—and for anyone navigating cancer or any similarly brutal road, I could not recommend them more highly. For two years, Margarida walked beside me, not just offering knowledge and medical insight—though hers was encyclopaedic—but offering true human care. She made my life better in countless, immeasurable ways, through knowing what I needed before I could even articulate it."
+               "Heal Cancer is, without question, one of the most profoundly supportive services I've ever encountered—and for anyone navigating cancer or any similarly brutal road, I could not recommend them more highly. For two years, Margarida walked beside me, not just offering knowledge and medical insight—though hers was encyclopaedic—but offering true human care. She made my life better in countless, immeasurable ways, through knowing what I needed before I could even articulate it."
              </blockquote>
              <div className="text-center text-slate-900 font-bold text-sm">
                21st June 2025

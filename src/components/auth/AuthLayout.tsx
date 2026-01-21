@@ -93,7 +93,7 @@ export default function AuthLayout({ children, title, subtitle }: AuthLayoutProp
                     <div className="h-12 w-12 bg-white/20 rounded-xl flex items-center justify-center mb-4 backdrop-blur-sm">
                         <HeartPulse size={32} className="text-white" />
                     </div>
-                    <h1 className="text-4xl font-bold mb-2 tracking-tight">Reframe Cancer</h1>
+                    <h1 className="text-4xl font-bold mb-2 tracking-tight">Heal Cancer</h1>
                     <p className="text-teal-100 text-lg">Comprehensive Cancer Support</p>
                 </div>
                 

@@ -26,7 +26,7 @@ export default function OtherWaysToContact() {
                 Call 0207 965 0288
               </button>
               <button className="bg-[#333333] text-white font-bold py-3 px-6 rounded hover:bg-black transition-colors">
-                Email support@reframe.co.uk
+                Email support@healcancer.com
               </button>
               <button className="bg-[#333333] text-white font-bold py-3 px-6 rounded hover:bg-black transition-colors">
                 Login to our Patient Portal
@@ -50,7 +50,7 @@ export default function OtherWaysToContact() {
                 Call 0207 965 0299
               </button>
               <button className="bg-[#333333] text-white font-bold py-3 px-6 rounded hover:bg-black transition-colors">
-                Email enquiries@reframe.co.uk
+                Email enquiries@healcancer.com
               </button>
             </div>
           </div>

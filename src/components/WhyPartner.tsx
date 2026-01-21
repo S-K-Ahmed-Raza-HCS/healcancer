@@ -47,11 +47,11 @@ export default function WhyPartner() {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-5xl font-black text-slate-900 mb-6 tracking-tight">
-            Why partner with Reframe?
+            Why partner with Heal Cancer?
           </h2>
           <div className="max-w-3xl mx-auto space-y-4 text-slate-800 text-lg font-medium leading-relaxed">
             <p>
-              Reframe Cancer is a trusted partner for healthcare providers seeking to enhance their cancer care offering.
+              Heal Cancer is a trusted partner for healthcare providers seeking to enhance their cancer care offering.
             </p>
             <p>
               As a CQC regulated organisation, we provide integrated, evidence-based solutions that complement clinical treatment - improving patient outcomes and delivering measurable business value.

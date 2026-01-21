@@ -197,10 +197,10 @@ export default function CancerNavigationPage() {
                </p>
                <div className="flex items-center">
                  <div className="w-10 h-10 bg-teal-400 rounded-full flex items-center justify-center text-teal-900 font-bold">
-                   RC
+                   HC
                  </div>
                  <div className="ml-3">
-                   <p className="font-semibold text-white">Reframe Cancer Team</p>
+                   <p className="font-semibold text-white">Heal Cancer Team</p>
                    <p className="text-sm text-teal-300">Your Support Partner</p>
                  </div>
                </div>

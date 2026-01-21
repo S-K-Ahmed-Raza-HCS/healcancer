@@ -4,7 +4,7 @@ import AuthLayout from '@/components/auth/AuthLayout'
 export default function Page() {
   return (
     <AuthLayout 
-      title="Join Reframe Cancer" 
+      title="Join Heal Cancer" 
       subtitle="Create an account to start your journey towards better health management."
     >
       <SignUp 

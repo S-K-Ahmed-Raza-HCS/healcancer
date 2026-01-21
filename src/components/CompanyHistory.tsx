@@ -5,17 +5,17 @@ import React, { useEffect, useRef } from 'react';
 const historyItems = [
   {
     year: "2012",
-    title: "Reframe Cancer founded",
+    title: "Heal Cancer founded",
     content: [
-      "Reframe was founded to serve a gap in support around cancer treatment. We saw opportunity to provide much needed continuous, holistic support.",
-      "Reframe Cancer (then known as Harley Street Concierge) initially helped people using private healthcare for their cancer treatment. Their dedicated Reframe Cancer Nurse Specialist was there every step and provided comprehensive support and information on alternate treatment paths, using our relationship with oncologists to arrange second opinions."
+      "Heal Cancer was founded to serve a gap in support around cancer treatment. We saw opportunity to provide much needed continuous, holistic support.",
+      "Heal Cancer (then known as Harley Street Concierge) initially helped people using private healthcare for their cancer treatment. Their dedicated Heal Cancer Nurse Specialist was there every step and provided comprehensive support and information on alternate treatment paths, using our relationship with oncologists to arrange second opinions."
     ]
   },
   {
     year: "2016",
     title: "Cancer support for employers",
     content: [
-      "Our heritage allowed us to expand and offer cancer support services to employers looking to better support their people through cancer. The programmes support both people living with cancer, and their loved ones. Today Reframe Cancer works with insurance, technology and software organisations covering over 1.1 million lives."
+      "Our heritage allowed us to expand and offer cancer support services to employers looking to better support their people through cancer. The programmes support both people living with cancer, and their loved ones. Today Heal Cancer works with insurance, technology and software organisations covering over 1.1 million lives."
     ]
   },
   {
@@ -96,7 +96,7 @@ export default function CompanyHistory() {
                   {item.content.map((paragraph, pIndex) => (
                     <p key={pIndex} dangerouslySetInnerHTML={{ 
                       __html: paragraph.replace(
-                        /(Reframe Cancer Nurse Specialist|Reframe Cancer|cancer support services to employers|private support for individuals)/g, 
+                        /(Heal Cancer Nurse Specialist|Heal Cancer|cancer support services to employers|private support for individuals)/g, 
                         '<strong>$1</strong>'
                       ) 
                     }} />
@@ -121,7 +121,7 @@ export default function CompanyHistory() {
                   {item.content.map((paragraph, pIndex) => (
                     <p key={pIndex} dangerouslySetInnerHTML={{ 
                       __html: paragraph.replace(
-                        /(Reframe Cancer Nurse Specialist|Reframe Cancer|cancer support services to employers|private support for individuals)/g, 
+                        /(Heal Cancer Nurse Specialist|Heal Cancer|cancer support services to employers|private support for individuals)/g, 
                         '<strong>$1</strong>'
                       ) 
                     }} />

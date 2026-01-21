@@ -17,7 +17,7 @@ export default function CaseStudy() {
             
             <blockquote className="space-y-6">
               <p className="text-lg md:text-xl text-slate-700 leading-relaxed">
-                "Our partnership with Reframe and Amethyst has been invaluable, enabling us to manage caseloads efficiently while ensuring that every patient receives the highest quality, focused treatment they deserve."
+                "Our partnership with Heal Cancer and Amethyst has been invaluable, enabling us to manage caseloads efficiently while ensuring that every patient receives the highest quality, focused treatment they deserve."
               </p>
               
               <footer>

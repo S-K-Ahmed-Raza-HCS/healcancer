@@ -7,8 +7,8 @@ import FeedbackButton from "@/components/FeedbackButton";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Reframe Cancer | Comprehensive Cancer Support",
-  description: "Driving better outcomes at every step of the cancer pathway.",
+  title: "Heal Cancer | Comprehensive Cancer Support",
+  description: "Driving better outcomes at every step of the healing cancer pathway.",
 };
 
 export default function RootLayout({

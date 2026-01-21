@@ -12,13 +12,13 @@ export default function FeedbackInfo() {
             </h2>
             <div className="space-y-4 text-slate-700 text-sm font-medium leading-relaxed">
               <p>
-                Reframe is committed to delivering a high-quality service to our customers and clients and quality assurance is a key part of our delivery. We are continually striving to improve the quality of the service we deliver and appreciate your feedback to help us to achieve this. Should we not meet your expectations we are committed to resolving these issues to mutual satisfaction.
+                Heal Cancer is committed to delivering a high-quality service to our customers and clients and quality assurance is a key part of our delivery. We are continually striving to improve the quality of the service we deliver and appreciate your feedback to help us to achieve this. Should we not meet your expectations we are committed to resolving these issues to mutual satisfaction.
               </p>
               <p className="pt-4">
                 Call : <span className="font-bold text-slate-900">0207 965 0286</span>
               </p>
               <p>
-                Email: <a href="mailto:enquiries@reframe.co.uk" className="text-blue-600 hover:underline">enquiries@reframe.co.uk</a>
+                Email: <a href="mailto:enquiries@healcancer.com" className="text-blue-600 hover:underline">enquiries@healcancer.com</a>
               </p>
             </div>
           </div>

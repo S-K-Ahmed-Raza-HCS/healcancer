@@ -149,7 +149,7 @@ export default function ContactForm() {
 
           {/* Disclaimer */}
           <p className="text-xs text-slate-600 leading-relaxed">
-            Reframe needs the contact information you provide to us to contact you about our products and services. Reframe uses pixel and link tracking in our email communications. We use email tracking in order to understand engagement with our services and to improve and customise the services we provide you. You may unsubscribe from these communications at any time. For more information on how to unsubscribe, as well as our privacy practices and commitment to protecting your privacy, please review our <a href="#" className="text-blue-600 hover:underline">Privacy Policy</a>.
+            Heal Cancer needs the contact information you provide to us to contact you about our products and services. Heal Cancer uses pixel and link tracking in our email communications. We use email tracking in order to understand engagement with our services and to improve and customise the services we provide you. You may unsubscribe from these communications at any time. For more information on how to unsubscribe, as well as our privacy practices and commitment to protecting your privacy, please review our <a href="#" className="text-blue-600 hover:underline">Privacy Policy</a>.
           </p>
 
           {/* reCAPTCHA Placeholder */}

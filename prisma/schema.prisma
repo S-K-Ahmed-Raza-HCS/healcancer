@@ -60,6 +60,18 @@ model PatientHistory {
   status              HistoryStatus  @default(pending)
   createdAt           DateTime       @default(now())
   updatedAt           DateTime       @updatedAt
+  details             PatientHistoryDetails?
+}
+
+model PatientHistoryDetails {
+  id              String         @id @default(uuid())
+  historyId       String         @unique
+  history         PatientHistory @relation(fields: [historyId], references: [id], onDelete: Cascade)
+  drugExtracts    Json?          // Array of drugs/chemo
+  diagnosticProcedures Json?     // Array of diagnostic procedures
+  surgicalRadiation  Json?       // Array of radiation/surgical
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
 }
 
 enum BlogStatus {

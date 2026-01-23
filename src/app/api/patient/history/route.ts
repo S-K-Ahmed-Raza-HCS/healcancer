@@ -89,6 +89,63 @@ export async function POST(req: Request) {
             },
         });
 
+        // Check if analysis details were provided from frontend
+        const { analysisDetails } = body;
+
+        if (analysisDetails) {
+            try {
+                await prisma.patientHistoryDetails.create({
+                    data: {
+                        historyId: history.id,
+                        drugExtracts: analysisDetails.drugExtracts || [],
+                        diagnosticProcedures: analysisDetails.diagnosticProcedures || [],
+                        surgicalRadiation: analysisDetails.surgicalRadiation || [],
+                    }
+                });
+            } catch (saveError) {
+                console.error("Failed to save provided analysis details:", saveError);
+            }
+        }
+        // Trigger Gemini Analysis if there are files (cloudinaryUrls) AND no details provided
+        else if (cloudinaryUrls) {
+            // Normalize input to an array of URL strings
+            let urlsToAnalyze: string[] = [];
+
+            if (Array.isArray(cloudinaryUrls)) {
+                // Handle array of strings or objects
+                urlsToAnalyze = cloudinaryUrls.map((item: any) => {
+                    if (typeof item === 'string') return item;
+                    if (typeof item === 'object' && item?.secure_url) return item.secure_url;
+                    return null;
+                }).filter(Boolean);
+            } else if (typeof cloudinaryUrls === 'string') {
+                urlsToAnalyze = [cloudinaryUrls];
+            } else if (typeof cloudinaryUrls === 'object' && cloudinaryUrls !== null) {
+                // Handle single Cloudinary result object
+                if (cloudinaryUrls.secure_url) {
+                    urlsToAnalyze = [cloudinaryUrls.secure_url];
+                }
+            }
+
+            if (urlsToAnalyze.length > 0) {
+                try {
+                    const { analyzeMedicalDocuments } = await import("@/lib/gemini");
+                    const analysisResult = await analyzeMedicalDocuments(urlsToAnalyze);
+
+                    await prisma.patientHistoryDetails.create({
+                        data: {
+                            historyId: history.id,
+                            drugExtracts: analysisResult.drugExtracts,
+                            diagnosticProcedures: analysisResult.diagnosticProcedures,
+                            surgicalRadiation: analysisResult.surgicalRadiation,
+                        }
+                    });
+                } catch (analysisError) {
+                    console.error("Failed to analyze documents:", analysisError);
+                }
+            }
+        }
+
         return NextResponse.json({ success: true, history }, { status: 201 });
     } catch (error) {
         console.error("Error submitting patient history:", error);

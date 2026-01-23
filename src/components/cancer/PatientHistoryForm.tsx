@@ -17,6 +17,7 @@ interface FormState {
   prescriptionFiles: any;
   cloudinaryUrls: any;
   consultationRequested: boolean;
+  analysisData?: any; // Add analysis data to state
 }
 
 export function PatientHistoryForm() {
@@ -33,6 +34,7 @@ export function PatientHistoryForm() {
     prescriptionFiles: null,
     cloudinaryUrls: null,
     consultationRequested: false,
+    analysisData: null,
   });
 
   const toggleSection = (sectionId: string) => {
@@ -59,6 +61,23 @@ export function PatientHistoryForm() {
 
       const result = await res.json();
       
+      // If we got a result, trigger analysis
+      let analysisResult = null;
+      if (result?.secure_url) {
+        try {
+            const analyzeRes = await fetch("/api/patient/analyze", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ url: result.secure_url }),
+            });
+            if (analyzeRes.ok) {
+                analysisResult = await analyzeRes.json();
+            }
+        } catch (analyzeErr) {
+            console.error("Analysis preview failed:", analyzeErr);
+        }
+      }
+
       setFormData((prev) => ({
         ...prev,
         prescriptionFiles: {
@@ -67,6 +86,7 @@ export function PatientHistoryForm() {
             type: file.type
         },
         cloudinaryUrls: result,
+        analysisData: analysisResult,
       }));
     } catch (err) {
       setError("Failed to upload file. Please try again.");
@@ -99,6 +119,10 @@ export function PatientHistoryForm() {
       }
       payload.prescriptionFiles = formData.prescriptionFiles;
       payload.cloudinaryUrls = formData.cloudinaryUrls;
+      // Pass the already analyzed data if available
+      if (formData.analysisData) {
+        payload.analysisDetails = formData.analysisData;
+      }
     } else if (type === "consultation") {
       payload.consultationRequested = true;
     }
@@ -222,53 +246,126 @@ export function PatientHistoryForm() {
             </div>
         </button>
 
-         <AnimatePresence>
-            {activeSection === "prescription-upload" && (
-                <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    className="overflow-hidden"
-                >
-                    <div className="p-6 pt-0 space-y-6">
-                        <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center bg-gray-50 hover:bg-gray-100 transition-colors relative">
-                             <input
-                                type="file"
-                                accept="image/*,application/pdf"
-                                onChange={handleUpload}
-                                disabled={uploading}
-                                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer disabled:cursor-not-allowed"
-                             />
-                             {uploading ? (
-                                 <div className="flex flex-col items-center">
-                                     <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-600 mb-2"></div>
-                                     <p className="text-sm text-gray-500">Uploading...</p>
-                                 </div>
-                             ) : formData.prescriptionFiles ? (
-                                 <div className="flex flex-col items-center">
-                                     <CheckCircle className="w-8 h-8 text-green-500 mb-2" />
-                                     <p className="text-sm font-medium text-gray-900">{formData.prescriptionFiles.name}</p>
-                                     <p className="text-xs text-gray-500">Click to replace</p>
-                                 </div>
-                             ) : (
-                                 <div className="flex flex-col items-center">
-                                     <UploadCloud className="w-8 h-8 text-gray-400 mb-2" />
-                                     <p className="text-sm font-medium text-gray-900">Click or drag file to upload</p>
-                                     <p className="text-xs text-gray-500">PDF or Images (Max 10MB)</p>
-                                 </div>
-                             )}
+        <AnimatePresence>
+          {activeSection === "prescription-upload" && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              className="overflow-hidden"
+            >
+              <div className="p-6 pt-0 space-y-6">
+                
+                {/* File Upload Area */}
+                {!formData.cloudinaryUrls ? (
+                    <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center bg-gray-50 hover:bg-gray-100 transition-colors relative">
+                        <input
+                            type="file"
+                            accept="image/*,application/pdf"
+                            onChange={handleUpload}
+                            disabled={uploading}
+                            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer disabled:cursor-not-allowed"
+                        />
+                        {uploading ? (
+                            <div className="flex flex-col items-center">
+                                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-600 mb-2"></div>
+                                <p className="text-sm text-gray-500">Processing & Analyzing...</p>
+                            </div>
+                        ) : (
+                            <div className="flex flex-col items-center">
+                                <UploadCloud className="w-8 h-8 text-gray-400 mb-2" />
+                                <p className="text-sm font-medium text-gray-900">Click or drag file to upload</p>
+                                <p className="text-xs text-gray-500">PDF or Images (Max 10MB)</p>
+                            </div>
+                        )}
+                    </div>
+                ) : (
+                    <div className="space-y-4">
+                         <div className="flex items-center justify-between p-4 bg-green-50 border border-green-200 rounded-lg">
+                            <div className="flex items-center gap-3">
+                                <CheckCircle className="w-6 h-6 text-green-500" />
+                                <div>
+                                    <p className="font-medium text-gray-900">File Uploaded & Analyzed</p>
+                                    <p className="text-xs text-gray-500">{formData.prescriptionFiles?.name}</p>
+                                </div>
+                            </div>
+                            <button
+                                onClick={() => setFormData(prev => ({ ...prev, prescriptionFiles: null, cloudinaryUrls: null, analysisData: null }))}
+                                className="text-xs text-red-600 hover:underline"
+                            >
+                                Remove
+                            </button>
                         </div>
 
-                         <button
-                            onClick={() => handleSubmit("prescription_upload")}
-                            disabled={isSubmitting || !formData.cloudinaryUrls}
-                            className="w-full bg-purple-600 hover:bg-purple-700 text-white font-medium py-2.5 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                        >
-                            {isSubmitting ? "Submitting..." : "Submit Prescription"}
-                        </button>
+                         {/* Analysis Preview */}
+                         {formData.analysisData && (
+                            <div className="bg-gray-50 rounded-lg border border-gray-200 p-4 space-y-3">
+                                <h4 className="font-medium text-gray-900 flex items-center gap-2">
+                                    <Stethoscope size={16} />
+                                    AI Analysis Results
+                                </h4>
+                                
+                                <div className="grid gap-3 text-sm">
+                                    {/* Drugs */}
+                                    <div className="bg-white p-3 rounded border border-gray-100">
+                                        <p className="font-medium text-purple-700 mb-1">Medications Found</p>
+                                        {formData.analysisData.drugExtracts?.length > 0 ? (
+                                            <ul className="list-disc pl-4 text-gray-600 space-y-1">
+                                                {formData.analysisData.drugExtracts.map((drug: string, i: number) => (
+                                                    <li key={i}>{drug}</li>
+                                                ))}
+                                            </ul>
+                                        ) : (
+                                            <p className="text-gray-400 italic">No medications detected</p>
+                                        )}
+                                    </div>
+
+                                    {/* Procedures */}
+                                    <div className="bg-white p-3 rounded border border-gray-100">
+                                        <p className="font-medium text-blue-700 mb-1">Diagnostic Procedures</p>
+                                        {formData.analysisData.diagnosticProcedures?.length > 0 ? (
+                                             <ul className="list-disc pl-4 text-gray-600 space-y-1">
+                                                {formData.analysisData.diagnosticProcedures.map((proc: string, i: number) => (
+                                                    <li key={i}>{proc}</li>
+                                                ))}
+                                            </ul>
+                                        ) : (
+                                            <p className="text-gray-400 italic">No procedures detected</p>
+                                        )}
+                                    </div>
+
+                                    {/* Surgical/Radiation */}
+                                    <div className="bg-white p-3 rounded border border-gray-100">
+                                        <p className="font-medium text-orange-700 mb-1">Surgical / Radiation</p>
+                                        {formData.analysisData.surgicalRadiation?.length > 0 ? (
+                                             <ul className="list-disc pl-4 text-gray-600 space-y-1">
+                                                {formData.analysisData.surgicalRadiation.map((item: string, i: number) => (
+                                                    <li key={i}>{item}</li>
+                                                ))}
+                                            </ul>
+                                        ) : (
+                                            <p className="text-gray-400 italic">No records detected</p>
+                                        )}
+                                    </div>
+                                </div>
+                                <p className="text-xs text-gray-500 mt-2">
+                                    * These results are AI-generated. A medical professional will review the original documents.
+                                </p>
+                            </div>
+                         )}
                     </div>
-                </motion.div>
-            )}
+                )}
+
+                <button
+                    onClick={() => handleSubmit("prescription_upload")}
+                    disabled={isSubmitting || !formData.cloudinaryUrls}
+                    className="w-full bg-purple-600 hover:bg-purple-700 text-white font-medium py-2.5 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                    {isSubmitting ? "Submitting..." : "Submit Prescription"}
+                </button>
+              </div>
+            </motion.div>
+          )}
         </AnimatePresence>
       </div>
 

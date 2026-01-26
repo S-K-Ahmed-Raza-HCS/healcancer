@@ -72,7 +72,7 @@ export default function Services() {
     <section id="services" className="bg-white">
       <Timeline 
         data={timelineData} 
-        title="Our services for businesses"
+        title="Our services"
         description="Meaningful outcomes for patients. Reducing costs for our partners."
       />
     </section>

@@ -95,7 +95,7 @@ export default function RootLayout({
           <div className="fixed bottom-8 right-8 z-40">
             <button className="bg-slate-900 text-white px-6 py-3 rounded-full font-bold flex items-center shadow-lg hover:bg-slate-800 transition-colors">
               <ChevronRight className="h-5 w-5 mr-2 rotate-180" />
-              talk to us
+              Request a call back
               <ChevronRight className="h-5 w-5 ml-2" />
             </button>
           </div>

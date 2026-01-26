@@ -38,9 +38,9 @@ export default function Navbar() {
       switch (currentSectionId) {
         case 'timeline':
         case 'footer':
+        case 'about-hero':
           setBgColor('bg-slate-900');
           break;
-        case 'about-hero':
         case 'contact-hero':
           setBgColor('bg-[#f9a8d4]');
           break;

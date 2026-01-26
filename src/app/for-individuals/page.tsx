@@ -1,6 +1,4 @@
-import Navbar from "@/components/Navbar";
 import IndividualsHero from "@/components/IndividualsHero";
-import Footer from "@/components/Footer";
 import Image from "next/image";
 import DedicatedSupport from "@/components/DedicatedSupport";
 import AboutNurses from "@/components/AboutNurses";
@@ -10,7 +8,6 @@ import HowWeCanHelp from "@/components/HowWeCanHelp";
 export default function ForIndividuals() {
   return (
     <main className="min-h-screen bg-white">
-      <Navbar />
       <IndividualsHero />
 
       {/* Full Width Image */}
@@ -26,7 +23,6 @@ export default function ForIndividuals() {
       <AboutNurses />
       <Testimonials />
       <HowWeCanHelp />
-      <Footer />
     </main>
   );
 }

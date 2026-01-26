@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Facebook, Linkedin, X } from 'lucide-react';
+import { Facebook, Instagram, Linkedin, X } from 'lucide-react';
 import Image from 'next/image';
 
 export default function Footer() {
@@ -19,7 +19,7 @@ export default function Footer() {
               Cancer navigation and support specialists, assisting throughout the entire cancer pathway
             </p>
 
-            <div className="flex flex-wrap gap-4 items-center">
+            {/* <div className="flex flex-wrap gap-4 items-center">
                <div className="bg-white p-2 rounded-md">
                    <Image src="https://placehold.co/120x60?text=CQC" alt="CQC" width={120} height={60} unoptimized />
                </div>
@@ -38,7 +38,7 @@ export default function Footer() {
                <div className="bg-white p-2 rounded-md">
                    <Image src="https://placehold.co/60x60?text=Cert" alt="Cert" width={60} height={60} unoptimized />
                </div>
-            </div>
+            </div> */}
             
             <div className="mt-12 text-slate-400 text-sm">
               © 2025 Harley Street Concierge Ltd t/a Heal Cancer 
@@ -72,13 +72,14 @@ export default function Footer() {
                 <div className="text-slate-300 space-y-2">
                     {/* <p>Support team: <span className="font-bold text-white">0207 965 0309</span></p> */}
                     <p>General enquiries: <span className="font-bold text-white">(+91) 8826993748</span></p>
-                    <p className="text-sm italic">Monday - Friday 9:00 - 17:30 (exc bank holidays)</p>
+                    {/* <p className="text-sm italic">Monday - Friday 9:00 - 17:30 (exc bank holidays)</p> */}
                 </div>
 
                 <div className="flex space-x-4 mt-8">
-                    <Link href="#" className="bg-white text-slate-900 p-2 rounded-sm hover:bg-brand-pink transition-colors"><Facebook size={20} /></Link>
-                    <Link href="#" className="bg-white text-slate-900 p-2 rounded-sm hover:bg-brand-pink transition-colors"><Linkedin size={20} /></Link>
-                    <Link href="#" className="bg-white text-slate-900 p-2 rounded-sm hover:bg-brand-pink transition-colors"><X size={20} /></Link>
+                    <Link href="#" className="bg-white text-slate-900 p-2 rounded-sm hover:bg-brand-pink transition-colors" target="_blank"><Facebook size={20} /></Link>
+                    <Link href="https://www.linkedin.com/company/105932412/admin/dashboard/" className="bg-white text-slate-900 p-2 rounded-sm hover:bg-brand-pink transition-colors" target="_blank"><Linkedin size={20} /></Link>
+                    <Link href="#" className="bg-white text-slate-900 p-2 rounded-sm hover:bg-brand-pink transition-colors" target="_blank"><X size={20} /></Link>
+                    <Link href="#" className="bg-white text-slate-900 p-2 rounded-sm hover:bg-brand-pink transition-colors" target="_blank"><Instagram size={20} /></Link>
                 </div>
              </div>
           </div>

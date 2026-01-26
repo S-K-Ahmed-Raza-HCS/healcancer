@@ -1,11 +1,15 @@
 
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import { GoogleGenAI } from "@google/genai";
 
 if (!process.env.GEMINI_API_KEY) {
     throw new Error("Missing GEMINI_API_KEY environment variable");
 }
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+const genAI = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY!,
+  apiVersion: "v1",
+});
+
 
 interface AnalysisResult {
     drugExtracts: string[];
@@ -15,19 +19,11 @@ interface AnalysisResult {
 
 export async function analyzeMedicalDocuments(fileUrls: string[]): Promise<AnalysisResult> {
     try {
-        const modelName = "gemini-1.5-flash-001";
+        const modelName = "gemini-1.0-pro-vision";
         console.log("DEBUG [analyzeMedicalDocuments]: Using model:", modelName);
-        const model = genAI.getGenerativeModel({ model: modelName });
 
         // Fetch images/files content
-        // Note: Gemini 1.5 Flash supports image inputs directly if we pass the bytes or proper parts
-        // For simplicity, if these are images, we might need to fetch them.
-        // However, specifically for cloudinary URLs, fetching server-side and passing base64 is safer.
-
-        // For this specific iteration, assuming the URLs point to images (jpg, png, etc.)
-        // We will attempt to fetch the image data.
-
-        const imageParts = await Promise.all(
+        const imageParts: any[] = await Promise.all(
             fileUrls.map(async (url) => {
                 console.log("DEBUG [analyzeMedicalDocuments]: Fetching URL:", url);
                 try {
@@ -50,7 +46,7 @@ export async function analyzeMedicalDocuments(fileUrls: string[]): Promise<Analy
                         inlineData: {
                             data: base64Data,
                             mimeType,
-                        },
+                        }
                     };
                 } catch (fetchError) {
                     console.error("DEBUG [analyzeMedicalDocuments]: Error fetching image:", fetchError);
@@ -78,20 +74,30 @@ export async function analyzeMedicalDocuments(fileUrls: string[]): Promise<Analy
     `;
 
         console.log("DEBUG [analyzeMedicalDocuments]: Sending request to Gemini...");
-        const result = await model.generateContent([prompt, ...imageParts]);
-        const response = await result.response;
-        const text = response.text();
+
+        const response = await genAI.models.generateContent({
+            model: modelName,
+            contents: [
+                {
+                    role: "user",
+                    parts: [
+                        { text: prompt },
+                        ...imageParts
+                    ]
+                }
+            ]
+        });
+
+        const text = response.text || "";
         console.log("DEBUG [analyzeMedicalDocuments]: Raw Gemini response:", text);
 
         // Clean up markdown code blocks if Gemini includes them
-        const cleanedText = text.replace(/```json/g, "").replace(/```/g, "").trim();
+        const cleanedText = text?.replace(/```json/g, "").replace(/```/g, "").trim() || "{}";
 
         return JSON.parse(cleanedText) as AnalysisResult;
 
     } catch (error) {
         console.error("Gemini Analysis Error:", error);
-        // Return empty structure on failure to avoid breaking the flow completely, or throw?
-        // Let's return empty to be safe but log error
         return {
             drugExtracts: [],
             diagnosticProcedures: [],

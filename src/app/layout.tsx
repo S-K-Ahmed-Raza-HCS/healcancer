@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import "./globals.css";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import FeedbackButton from "@/components/FeedbackButton";
+import { ChevronRight } from "lucide-react";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -60,7 +63,7 @@ export default function RootLayout({
         "sameAs": [
           "https://twitter.com/healcancer",
           "https://facebook.com/healcancer",
-           "https://linkedin.com/company/healcancer"
+           "https://www.linkedin.com/company/healcancersupport/?viewAsMember=true"
         ]
       },
       {
@@ -86,7 +89,17 @@ export default function RootLayout({
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
           />
+          <Navbar />
           {children}
+          {/* Bottom Right Widget */}
+          <div className="fixed bottom-8 right-8 z-40">
+            <button className="bg-slate-900 text-white px-6 py-3 rounded-full font-bold flex items-center shadow-lg hover:bg-slate-800 transition-colors">
+              <ChevronRight className="h-5 w-5 mr-2 rotate-180" />
+              talk to us
+              <ChevronRight className="h-5 w-5 ml-2" />
+            </button>
+          </div>
+          <Footer />
           <FeedbackButton />
         </body>
       </html>

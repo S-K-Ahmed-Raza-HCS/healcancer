@@ -1,19 +1,20 @@
-import Navbar from "@/components/Navbar";
 import AboutHero from "@/components/AboutHero";
-import Footer from "@/components/Footer";
 import OurValues from "@/components/OurValues";
 import WhatMakesUsDifferent from "@/components/WhatMakesUsDifferent";
+import OurCommitment from "@/components/OurCommitment";
+import JoinUs from "@/components/JoinUs";
 import WhoWeHelp from "@/components/WhoWeHelp";
-import CompanyHistory from "@/components/CompanyHistory";
+// import CompanyHistory from "@/components/CompanyHistory";
 import Image from "next/image";
 
 export default function About() {
   return (
     <main className="min-h-screen bg-white">
-      <Navbar />
       <AboutHero />
-      <OurValues />
+      {/* <OurValues /> */}
       <WhatMakesUsDifferent />
+      <OurCommitment />
+      <JoinUs />
       <WhoWeHelp />
       {/* Full Width Image */}
                   <div className="w-full h-[600px] relative">
@@ -24,8 +25,7 @@ export default function About() {
                       className="object-cover"
                     />
                   </div>
-      <CompanyHistory />
-      <Footer />
+      {/* <CompanyHistory /> */}
     </main>
   );
 }

@@ -1,5 +1,3 @@
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import { FeaturedBlogSection, Blog } from '@/components/blog/FeaturedBlogSection';
 import prisma from '@/lib/prisma';
 
@@ -39,7 +37,6 @@ export default async function BlogsPage() {
 
     return (
         <main className="min-h-screen bg-white">
-            <Navbar />
             <div className=""> {/* Add padding top to account for fixed navbar if needed, or just spacing */}
                 {blogs.length > 0 ? (
                     <FeaturedBlogSection blogs={blogs} />
@@ -49,7 +46,6 @@ export default async function BlogsPage() {
                     </div>
                 )}
             </div>
-            <Footer />
         </main>
     );
 }

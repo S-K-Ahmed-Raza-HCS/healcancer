@@ -1,13 +1,10 @@
 import Link from 'next/link';
 import { ArrowRight, Check, Heart, Shield, Navigation, PlayCircle } from 'lucide-react';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
 
 export default function CancerNavigationPage() {
   return (
     <main className="min-h-screen bg-slate-50 font-sans selection:bg-teal-100 selection:text-teal-900">
-      <Navbar />
-
+      
       {/* Hero Section */}
       <section id="hero" className="relative pt-20 pb-32 overflow-hidden bg-gradient-to-br from-teal-50 via-white to-pink-50">
         <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-teal-100/30 to-transparent pointer-events-none" />
@@ -225,7 +222,7 @@ export default function CancerNavigationPage() {
         </div>
       </section>
 
-      <Footer />
+
     </main>
   );
 }

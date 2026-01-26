@@ -11,6 +11,8 @@
 !.yarn/versions
 /.agent
 
+/.gemini
+
 # testing
 /coverage
 /.vscode

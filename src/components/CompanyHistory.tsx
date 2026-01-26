@@ -72,7 +72,7 @@ export default function CompanyHistory() {
   }, []);
 
   return (
-    <section className="bg-[#f3efe5] py-20 px-4 sm:px-6 lg:px-8">
+    <section id="company-history" className="bg-[#f3efe5] py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16 max-w-4xl mx-auto">
           <h2 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight">

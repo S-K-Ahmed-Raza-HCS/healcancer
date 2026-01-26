@@ -1,7 +1,5 @@
-import Navbar from "@/components/Navbar";
 import HealthcareHero from "@/components/HealthcareHero";
 import WhyPartner from "@/components/WhyPartner";
-import Footer from "@/components/Footer";
 import Services from "@/components/Services";
 import CaseStudy from "@/components/CaseStudy";
 import Testimonials from "@/components/Testimonials";
@@ -11,7 +9,6 @@ import Image from "next/image";
 export default function HealthcareProviders() {
   return (
     <main className="min-h-screen bg-white">
-      <Navbar />
       <HealthcareHero />
       <WhyPartner />
       <Services />
@@ -29,7 +26,6 @@ export default function HealthcareProviders() {
       <CaseStudy />
       <Testimonials />
       <HealthcareCTA />
-      <Footer />
     </main>
   );
 }

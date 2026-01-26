@@ -3,7 +3,7 @@ import { UserRound, Building2 } from 'lucide-react';
 
 export default function OtherWaysToContact() {
   return (
-    <section className="bg-[#9cdad6] py-20 px-4 sm:px-6 lg:px-8">
+    <section id="other-ways" className="bg-[#9cdad6] py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         <h2 className="text-3xl md:text-4xl font-black text-slate-900 text-center mb-16 tracking-tight">
           Other ways to get in touch

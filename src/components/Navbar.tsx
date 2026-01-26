@@ -12,7 +12,12 @@ export default function Navbar() {
     const handleScroll = () => {
       const scrollPosition = window.scrollY + 100; // Offset for navbar height
 
-      const sections = ['hero', 'healthcare-hero', 'individuals-hero', 'about-hero', 'services', 'testimonials', 'feature-split', 'timeline', 'partners', 'audience-grid', 'footer'];
+      const sections = [
+        'hero', 'healthcare-hero', 'individuals-hero', 'about-hero', 'contact-hero',
+        'our-values', 'what-makes-us-different', 'our-commitment', 'join-us', 'who-we-help', 'company-history',
+        'contact-form', 'other-ways', 'feedback',
+        'services', 'testimonials', 'feature-split', 'timeline', 'partners', 'audience-grid', 'footer'
+      ];
       
       let currentSectionId = '';
 
@@ -35,6 +40,40 @@ export default function Navbar() {
         case 'footer':
           setBgColor('bg-slate-900');
           break;
+        case 'about-hero':
+        case 'contact-hero':
+          setBgColor('bg-[#f9a8d4]');
+          break;
+        case 'our-values':
+        case 'other-ways':
+          setBgColor('bg-[#9cdad6]');
+          break;
+        case 'what-makes-us-different':
+          setBgColor('bg-[#ff8577]');
+          break;
+        case 'our-commitment':
+          setBgColor('bg-[#bae6fd]');
+          break;
+        case 'join-us':
+          setBgColor('bg-[#e9d5ff]');
+          break;
+        case 'who-we-help':
+          setBgColor('bg-[#dbe88d]');
+          break;
+        case 'company-history':
+        case 'testimonials':
+        case 'partners':
+        case 'contact-form':
+        case 'feedback':
+          setBgColor('bg-[#f3efe5]');
+          break;
+        case 'audience-grid':
+          setBgColor('bg-[#e6f088]');
+          break;
+        case 'services':
+        case 'feature-split':
+          setBgColor('bg-white');
+          break;
         default:
            // Fallback logic: check if we are on the healthcare page by looking for the element
            if (document.getElementById('healthcare-hero')) {
@@ -42,7 +81,7 @@ export default function Navbar() {
            } else if (document.getElementById('individuals-hero')) {
               setBgColor('bg-[#9cdad6]');
            } else {
-              setBgColor('bg-brand-pink');
+              setBgColor('bg-brand-pink'); // Default for Home/Hero
            }
       }
     };
@@ -65,11 +104,22 @@ export default function Navbar() {
   const isDarkBg = bgColor === 'bg-slate-900';
   const textColor = isDarkBg ? 'text-white' : 'text-slate-900';
   const hoverColor = isDarkBg ? 'hover:text-teal-400' : 'hover:text-teal-700';
-  const logoColor = (bgColor === 'bg-brand-pink' || bgColor === 'bg-brand-purple' || bgColor === 'bg-[#9cdad6]') ? 'text-white' : 'text-brand-pink';
+  
+  // Colors that should have white logo accents (< >)
+  const useWhiteLogo = ['bg-brand-pink', 'bg-brand-purple', 'bg-[#9cdad6]', 'bg-[#f9a8d4]', 'bg-[#ff8577]'].includes(bgColor);
+  const logoColor = useWhiteLogo ? 'text-white' : 'text-brand-pink';
+  
   const hamburgerColor = isDarkBg ? 'text-white' : 'text-slate-900';
 
+  // Sections where we want a seamless look (no shadow)
+  const isSeamless = [
+    'bg-brand-pink', 'bg-brand-purple', 'bg-[#9cdad6]', 
+    'bg-[#f9a8d4]', 'bg-[#ff8577]', 'bg-[#bae6fd]', 
+    'bg-[#e9d5ff]', 'bg-[#dbe88d]', 'bg-[#f3efe5]', 'bg-[#e6f088]'
+  ].includes(bgColor);
+
   return (
-    <nav className={`sticky top-0 z-50 transition-colors duration-300 ${bgColor} ${(bgColor === 'bg-brand-pink' || bgColor === 'bg-brand-purple' || bgColor === 'bg-[#9cdad6]') ? '' : 'shadow-sm'}`}>
+    <nav className={`sticky top-0 z-50 transition-colors duration-300 ${bgColor} ${isSeamless ? '' : 'shadow-sm'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           {/* Logo */}

@@ -27,7 +27,7 @@ export default function FeatureSplit() {
           {/* Content Side */}
           <div className="w-full md:w-1/2">
             <div className="inline-block bg-teal-50 text-teal-700 px-4 py-1.5 rounded-full text-sm font-semibold mb-6">
-              CQC regulated cancer experts
+              With Regulated Cancer Experts
             </div>
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-8">
               ML Powered tech support system in which we help the patients to reduce 30-40%  the overall cost and better guidance with our clinical experts.

@@ -1,8 +1,6 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import prisma from '@/lib/prisma';
 // import { RichTextEditor } from '@/components/RichTextEditor'; // Removed, usage replaced
 import { BlogContentDisplay } from '@/components/blog/BlogContentDisplay';
@@ -74,7 +72,6 @@ export default async function PublicBlogPage({ params }: Props) {
 
     return (
         <main className="min-h-screen bg-white font-sans text-gray-900">
-            <Navbar />
             
             <div className="pt-28 pb-16 px-6 lg:px-8 max-w-[1280px] mx-auto">
                 {/* Breadcrumb / Back */}
@@ -236,7 +233,6 @@ export default async function PublicBlogPage({ params }: Props) {
 
             </div>
             
-            <Footer />
         </main>
     );
 }

@@ -36,7 +36,7 @@ export default function Hero() {
           pauseDuration={1500}
           showCursor={true}
           cursorCharacter="_"
-          loop={false}
+          loop={true}
           cursorBlinkDuration={0.5}
         />
         

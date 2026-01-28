@@ -61,7 +61,7 @@ export default function NotFoundClient({ frames }: NotFoundClientProps) {
       {/* Styled Call to Action Button */}
       <Link 
         href="/"
-        className="absolute top-[60%] left-[15%] md:left-[20%] z-50 rounded-full border border-border bg-background/80 backdrop-blur-md shadow-xl px-10 py-4 text-sm font-bold tracking-widest uppercase text-foreground transition-all hover:scale-105 hover:bg-primary hover:text-primary-foreground hover:shadow-2xl hover:border-transparent"
+        className="absolute top-[60%] left-[15%] md:left-[20%] z-49 rounded-full border border-border bg-background/80 backdrop-blur-md shadow-xl px-10 py-4 text-sm font-bold tracking-widest uppercase text-foreground transition-all hover:scale-105 hover:bg-primary hover:text-primary-foreground hover:shadow-2xl hover:border-transparent"
       >
         Take me to homepage
       </Link>

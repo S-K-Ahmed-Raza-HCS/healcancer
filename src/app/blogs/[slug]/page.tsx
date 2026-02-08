@@ -4,6 +4,7 @@ import Image from 'next/image';
 import prisma from '@/lib/prisma';
 // import { RichTextEditor } from '@/components/RichTextEditor'; // Removed, usage replaced
 import { BlogContentDisplay } from '@/components/blog/BlogContentDisplay';
+import { BlogAuthorFooter } from '@/components/blog/BlogAuthorFooter';
 import { BlogStatus } from '@prisma/client';
 import { Metadata } from 'next';
 import { ArrowLeft, Calendar, Clock, ChevronRight } from 'lucide-react';
@@ -139,6 +140,18 @@ export default async function PublicBlogPage({ params }: Props) {
                         {/* Content */}
                         <div className="prose prose-lg max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-a:text-blue-600 hover:prose-a:text-blue-700 prose-img:rounded-xl">
                             <BlogContentDisplay content={(blog.content as string) || ''} />
+                        </div>
+
+                        {/* Author Footer */}
+                        <div className="mt-8">
+                             <BlogAuthorFooter 
+                                author={{
+                                    firstName: blog.author.firstName,
+                                    lastName: blog.author.lastName,
+                                    imageUrl: blog.author.imageUrl
+                                }}
+                                publishedAt={blog.createdAt}
+                             />
                         </div>
                     </article>
 

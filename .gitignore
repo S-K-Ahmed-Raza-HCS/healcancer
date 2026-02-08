@@ -9,9 +9,9 @@
 !.yarn/plugins
 !.yarn/releases
 !.yarn/versions
-/.agent
+# /.agent
 
-/.gemini
+# /.gemini
 
 # testing
 /coverage

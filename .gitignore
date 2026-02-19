@@ -12,6 +12,7 @@
 # /.agent
 
 # /.gemini
+/healcancersupport-ed4315d7d095.json
 
 # testing
 /coverage
@@ -27,6 +28,7 @@
 # misc
 .DS_Store
 *.pem
+vision-key.json
 
 # debug
 npm-debug.log*

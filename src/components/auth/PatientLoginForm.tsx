@@ -29,7 +29,7 @@ export function PatientLoginForm() {
       setError("Invalid email or password");
       setIsLoading(false);
     } else {
-      router.push("/services/cancer/cancer-analysis");
+      router.push("/patient/registration");
       router.refresh();
     }
   };

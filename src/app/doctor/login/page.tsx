@@ -1,0 +1,107 @@
+'use client';
+
+import { useState, Suspense } from 'react';
+import { signIn } from 'next-auth/react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { Loader2, LogIn, Stethoscope, CheckCircle } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+
+function LoginForm() {
+    const router = useRouter();
+    const searchParams = useSearchParams();
+    const passwordUpdated = searchParams.get('passwordUpdated');
+
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        setLoading(true);
+        setError(null);
+
+        const formData = new FormData(e.currentTarget);
+        const email = formData.get('email') as string;
+        const password = formData.get('password') as string;
+
+        try {
+            const res = await signIn('credentials', {
+                email,
+                password,
+                redirect: false,
+            });
+
+            if (res?.error) {
+                setError("Invalid email or password");
+                setLoading(false);
+            } else {
+                router.push('/doctor/dashboard'); 
+                router.refresh();
+            }
+        } catch (err) {
+            setError("Something went wrong");
+            setLoading(false);
+        }
+    };
+
+    return (
+        <Card className="w-full max-w-md shadow-xl border-t-4 border-t-primary">
+            <CardHeader className="space-y-1 text-center">
+                <div className="mx-auto bg-primary/10 p-3 rounded-full w-fit mb-2">
+                    <Stethoscope className="w-8 h-8 text-primary" />
+                </div>
+                <CardTitle className="text-2xl font-bold">Doctor Portal</CardTitle>
+                <CardDescription>
+                    Enter your credentials to access your dashboard
+                </CardDescription>
+            </CardHeader>
+            <form onSubmit={handleSubmit}>
+                <CardContent className="space-y-4">
+                    {passwordUpdated && (
+                        <Alert className="bg-green-50 text-green-700 border-green-200">
+                            <CheckCircle className="h-4 w-4" />
+                            <AlertDescription>
+                                Password updated successfully. Please log in with your new password.
+                            </AlertDescription>
+                        </Alert>
+                    )}
+                    {error && (
+                        <Alert variant="destructive">
+                            <AlertDescription>{error}</AlertDescription>
+                        </Alert>
+                    )}
+                    <div className="space-y-2">
+                        <Label htmlFor="email">Email</Label>
+                        <Input id="email" name="email" type="email" placeholder="name@hospital.com" required />
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="password">Password</Label>
+                        <Input id="password" name="password" type="password" required />
+                    </div>
+                </CardContent>
+                <CardFooter>
+                    <Button className="w-full" type="submit" disabled={loading}>
+                        {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                        {loading ? "Signing in..." : "Sign In"}
+                    </Button>
+                </CardFooter>
+            </form>
+            <div className="bg-slate-50 p-4 text-center text-xs text-muted-foreground rounded-b-lg border-t">
+                Doctor Portal • Hospital Management System
+            </div>
+        </Card>
+    );
+}
+
+export default function DoctorLoginPage() {
+    return (
+        <div className="min-h-screen flex items-center justify-center bg-slate-50 p-4">
+            <Suspense fallback={<div className="text-center">Loading...</div>}>
+                <LoginForm />
+            </Suspense>
+        </div>
+    );
+}

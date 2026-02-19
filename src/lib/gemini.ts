@@ -6,8 +6,8 @@ if (!process.env.GEMINI_API_KEY) {
 }
 
 const genAI = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY!,
-  apiVersion: "v1",
+    apiKey: process.env.GEMINI_API_KEY!,
+    apiVersion: "v1beta",
 });
 
 
@@ -19,7 +19,7 @@ interface AnalysisResult {
 
 export async function analyzeMedicalDocuments(fileUrls: string[]): Promise<AnalysisResult> {
     try {
-        const modelName = "gemini-1.0-pro-vision";
+        const modelName = "gemini-2.0-flash";
         console.log("DEBUG [analyzeMedicalDocuments]: Using model:", modelName);
 
         // Fetch images/files content

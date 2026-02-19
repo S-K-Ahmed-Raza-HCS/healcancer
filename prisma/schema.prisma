@@ -57,10 +57,24 @@ model PatientHistory {
   prescriptionFiles   Json?
   cloudinaryUrls      Json?
   consultationRequested Boolean?
+  
+  // New Common Fields
+  patientName         String         @default("Unknown Patient")
+  age                 Int            @default(0)
+  gender              String         @default("Unknown")
+  weight              Float?
+  knownDiseases       String?
+  additionalNotes     String?
+  
+  // New Section Specific Fields
+  prescriptionImageUrl String?
+  ocrRawExtractedText String?
+
   status              HistoryStatus  @default(pending)
   createdAt           DateTime       @default(now())
   updatedAt           DateTime       @updatedAt
   details             PatientHistoryDetails?
+  treatmentPlan       TreatmentPlan[]
 }
 
 model PatientHistoryDetails {
@@ -70,9 +84,11 @@ model PatientHistoryDetails {
   drugExtracts    Json?          // Array of drugs/chemo
   diagnosticProcedures Json?     // Array of diagnostic procedures
   surgicalRadiation  Json?       // Array of radiation/surgical
+  summary            String?     // AI-generated clinical summary
   createdAt       DateTime       @default(now())
   updatedAt       DateTime       @updatedAt
 }
+
 
 enum BlogStatus {
   DRAFT
@@ -106,4 +122,36 @@ model DataRecord {
   status      String   @default("pending") // "active", "pending", "archived"
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+}
+
+model Doctor {
+  id               String   @id @default(uuid())
+  name             String
+  email            String   @unique
+  qualification    String
+  experience       Int
+  password         String
+  mustChangePassword Boolean @default(true)
+  role             String   @default("DOCTOR")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  treatmentPlans   TreatmentPlan[]
+}
+
+model TreatmentPlan {
+  id             String   @id @default(uuid())
+  doctorId       String
+  doctor         Doctor   @relation(fields: [doctorId], references: [id])
+  
+  // Link to the specific history record that sparked this treatment
+  patientHistoryId String
+  patientHistory   PatientHistory @relation(fields: [patientHistoryId], references: [id])
+
+  diagnosis      String
+  medications    Json     // Array of { name, dosage, frequency, duration }
+  notes          String?
+  followUpDate   DateTime?
+  
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 }

@@ -1,6 +1,9 @@
 import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server'
 import { NextResponse } from 'next/server'
-import { auth } from './auth'
+import NextAuth from 'next-auth'
+import { authConfig } from './auth.config'
+
+const { auth } = NextAuth(authConfig)
 
 const isProtectedRoute = createRouteMatcher(['/dashboard(.*)'])
 const isDoctorRoute = createRouteMatcher(['/doctor(.*)'])

@@ -1,13 +1,6 @@
-import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server'
+import { clerkMiddleware } from "@clerk/nextjs/server";
 
-const isProtectedRoute = createRouteMatcher(['/dashboard(.*)'])
-
-export default clerkMiddleware(async (authObj, request) => {
-    // 1. Protect Admin Dashboard with Clerk
-    if (isProtectedRoute(request)) {
-        await authObj.protect()
-    }
-})
+export default clerkMiddleware();
 
 export const config = {
     matcher: [
@@ -16,4 +9,4 @@ export const config = {
         // Always run for API routes
         '/(api|trpc)(.*)',
     ],
-}
+};

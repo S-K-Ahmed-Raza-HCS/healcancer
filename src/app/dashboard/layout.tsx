@@ -1,6 +1,7 @@
 import { UserButton } from "@clerk/nextjs";
 import { Lock } from "lucide-react";
-import { currentUser } from "@clerk/nextjs/server";
+import { currentUser, auth } from "@clerk/nextjs/server";
+import { redirect } from "next/navigation";
 import prisma from "@/lib/prisma";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 
@@ -9,6 +10,12 @@ export default async function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const session = await auth();
+
+  if (!session.userId) {
+    redirect('/sign-in');
+  }
+
   const user = await currentUser();
   const dbUser = await prisma.user.findUnique({ where: { clerkId: user?.id } });
   

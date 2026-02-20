@@ -42,7 +42,7 @@ export default function Hero() {
         
         <div className="flex justify-center">
           <Link
-            href="#"
+            href="/auth/cancer-access"
             className="bg-slate-900 text-white px-8 py-4 rounded-md font-bold text-lg hover:bg-slate-800 transition-colors shadow-lg"
           >
             Free Risk Analysis

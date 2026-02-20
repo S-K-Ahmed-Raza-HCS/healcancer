@@ -2,13 +2,13 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { signOut } from 'next-auth/react';
-import { Lock, Save, LogOut } from 'lucide-react';
+import { Lock, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Alert, AlertDescription } from '@/components/ui/alert';
+import { logout } from '@/actions/auth';
 
 export default function ChangePasswordPage() {
     const router = useRouter();
@@ -38,8 +38,7 @@ export default function ChangePasswordPage() {
             });
 
             if (res.ok) {
-                 await signOut({ redirect: false });
-                 router.push('/doctor/login?passwordUpdated=true');
+                 await logout('/doctor/login?passwordUpdated=true');
             } else {
                 const data = await res.json();
                 setError(data.error || "Failed to update password");
@@ -81,7 +80,7 @@ export default function ChangePasswordPage() {
                         </div>
                     </CardContent>
                     <CardFooter className="flex justify-between border-t bg-slate-50/50 p-6">
-                         <Button variant="ghost" type="button" onClick={() => signOut()}>
+                         <Button variant="ghost" type="button" onClick={() => logout()}>
                             <LogOut className="mr-2 h-4 w-4" /> Sign Out
                         </Button>
                         <Button type="submit" disabled={loading}>

@@ -155,3 +155,18 @@ model TreatmentPlan {
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 }
+
+model RiskAssessment {
+  id                String   @id @default(cuid())
+  name              String
+  age               Int
+  phone             String
+  gender            String   // "MEN" | "WOMEN"
+  answers           Json     // Record<string, boolean>
+  bucket            String   // RiskBucket
+  score             Int?
+  reasons           Json     // string[]
+  recommendedAction String
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}

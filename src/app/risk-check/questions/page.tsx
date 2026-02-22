@@ -1,0 +1,156 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useRouter } from "next/navigation";
+import { useRiskStore } from "@/lib/store/useRiskStore";
+import { menQuestions } from "@/lib/risk/menQuestions";
+import { womenQuestions } from "@/lib/risk/womenQuestions";
+import { Button } from "@/components/ui/button";
+import { ArrowRight, ArrowLeft, Check, X, Loader2 } from "lucide-react";
+
+export default function QuestionsPage() {
+  const router = useRouter();
+  const { gender, profile, answers, setAnswer, setResult, currentStep, setCurrentStep } = useRiskStore();
+  const [loading, setLoading] = useState(false);
+
+  // Redirect if profile is missing
+  useEffect(() => {
+    if (!profile) {
+      router.push("/risk-check/profile");
+    }
+  }, [profile, router]);
+
+  const questions = gender === "MEN" ? menQuestions : womenQuestions;
+  const apiRoute = gender === "MEN" ? "/api/risk-men" : "/api/risk-women";
+
+  const totalQuestions = questions.length;
+  const progress = ((currentStep + 1) / totalQuestions) * 100;
+  const currentQuestion = questions[currentStep];
+
+  const handleAnswer = async (answer: boolean) => {
+    if (!currentQuestion) return;
+    
+    setAnswer(currentQuestion.id, answer);
+
+    if (currentStep < totalQuestions - 1) {
+      setCurrentStep(currentStep + 1);
+    } else {
+      // Final question answered, calculate results
+      // Merge the final answer manually for the API call to avoid race conditions
+      const finalAnswers = { ...answers, [currentQuestion.id]: answer };
+      calculateResults(finalAnswers);
+    }
+  };
+
+  const calculateResults = async (finalAnswers: Record<string, boolean>) => {
+    setLoading(true);
+    try {
+      const response = await fetch(apiRoute, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...profile,
+          answers: finalAnswers,
+        }),
+      });
+
+      if (!response.ok) throw new Error("Failed to calculate risk");
+
+      const resultData = await response.json();
+      setResult(resultData);
+      router.push("/risk-check/result");
+    } catch (error) {
+      console.error("Error:", error);
+      alert("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (!currentQuestion) return null;
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex flex-col items-center justify-center p-4">
+      <div className="max-w-2xl w-full">
+        {/* Progress Bar */}
+        <div className="mb-8 px-4">
+          <div className="flex justify-between text-xs font-semibold text-blue-600 mb-2 uppercase tracking-wider">
+            <span>Question {currentStep + 1} of {totalQuestions}</span>
+            <span>{Math.round(progress)}% Complete</span>
+          </div>
+          <div className="h-2 w-full bg-white/50 backdrop-blur-sm rounded-full overflow-hidden border border-white/20">
+            <motion.div
+              initial={{ width: 0 }}
+              animate={{ width: `${progress}%` }}
+              className="h-full bg-blue-600 rounded-full"
+            />
+          </div>
+        </div>
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentStep}
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -20 }}
+            transition={{ duration: 0.3 }}
+            className="bg-white/80 backdrop-blur-xl border border-white/40 rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden"
+          >
+            {/* Background Accent */}
+            <div className="absolute top-0 right-0 -tr-1/4 w-32 h-32 bg-blue-600/5 rounded-full blur-3xl" />
+
+            <div className="relative">
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 leading-tight mb-12 min-h-[100px] flex items-center justify-center text-center">
+                {currentQuestion.text}
+              </h2>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <Button
+                  size="lg"
+                  className="h-20 text-xl font-bold rounded-2xl bg-blue-600 hover:bg-blue-700 shadow-lg hover:shadow-blue-200/50 transition-all border-none"
+                  onClick={() => handleAnswer(true)}
+                  disabled={loading}
+                >
+                  <Check className="mr-3" size={28} />
+                  YES
+                </Button>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="h-20 text-xl font-bold rounded-2xl border-2 border-gray-200 hover:bg-gray-50 text-gray-600 hover:text-gray-900 transition-all"
+                  onClick={() => handleAnswer(false)}
+                  disabled={loading}
+                >
+                  <X className="mr-3 text-red-500" size={28} />
+                  NO
+                </Button>
+              </div>
+
+              <div className="mt-12 flex justify-between items-center bg-gray-50/50 rounded-2xl p-4">
+                <Button
+                  variant="ghost"
+                  className="text-gray-500 hover:text-gray-900"
+                  disabled={currentStep === 0 || loading}
+                  onClick={() => setCurrentStep(currentStep - 1)}
+                >
+                  <ArrowLeft className="mr-2" size={18} />
+                  Previous
+                </Button>
+                <span className="text-xs text-gray-400 font-medium">Answer accurately for the best clinical guidance</span>
+              </div>
+            </div>
+
+            {loading && (
+              <div className="absolute inset-0 bg-white/90 backdrop-blur-sm flex flex-col items-center justify-center z-10 rounded-3xl">
+                <Loader2 className="animate-spin text-blue-600 mb-4" size={48} />
+                <p className="text-lg font-bold text-gray-900">Calculating your risk...</p>
+                <p className="text-sm text-gray-500">Processing medical data</p>
+              </div>
+            )}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}

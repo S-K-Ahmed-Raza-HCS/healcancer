@@ -17,7 +17,7 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
             where: { clerkId: userId },
         });
 
-        if (dbUser?.role !== 'superadmin') {
+        if (dbUser?.role !== 'SUPERADMIN') {
             return new NextResponse('Forbidden', { status: 403 });
         }
 

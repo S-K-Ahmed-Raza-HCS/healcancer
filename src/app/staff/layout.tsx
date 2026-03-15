@@ -1,0 +1,18 @@
+import { SessionProvider } from "next-auth/react"
+import { auth } from "@/auth"
+
+export default async function StaffLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  const session = await auth()
+  
+  return (
+    <SessionProvider session={session}>
+        <div className="min-h-screen bg-slate-50">
+            {children}
+        </div>
+    </SessionProvider>
+  )
+}

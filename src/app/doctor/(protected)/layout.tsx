@@ -10,7 +10,7 @@ export default async function ProtectedDoctorLayout({
 
   // 1. Check Session
   if (!session) {
-    redirect("/doctor/login")
+    redirect("/staff/login")
   }
 
   // 2. Role Check
@@ -19,5 +19,12 @@ export default async function ProtectedDoctorLayout({
       redirect("/")
   }
 
+  // 3. Force password change if required
+  // @ts-ignore
+  if (session?.user?.mustChangePassword) {
+      redirect("/auth/change-password")
+  }
+
   return <>{children}</>
+
 }

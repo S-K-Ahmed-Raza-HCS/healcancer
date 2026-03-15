@@ -123,18 +123,21 @@ export default function ResultPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12 text-center">
             <Button
               className="h-14 rounded-2xl bg-blue-600 hover:bg-blue-700 text-lg font-bold shadow-xl shadow-blue-200"
-              onClick={() => alert("Consultation booking system integration coming soon.")}
+              onClick={() => {
+                const level = result.bucket.toLowerCase();
+                router.push(`/risk-check/disclaimer?riskLevel=${level}`);
+              }}
             >
-              <Calendar className="mr-2" size={20} />
-              Book Consultation
+              <ArrowRight className="mr-2" size={20} />
+              Continue to Guidance
             </Button>
             <Button
               variant="outline"
               className="h-14 rounded-2xl border-2 border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-lg font-bold"
-              onClick={() => alert("Report generation coming soon.")}
+              onClick={() => alert("Consultation booking system integration coming soon.")}
             >
-              <Download className="mr-2" size={20} />
-              Download Full Report
+              <Calendar className="mr-2" size={20} />
+              Book Consultation
             </Button>
         </div>
 

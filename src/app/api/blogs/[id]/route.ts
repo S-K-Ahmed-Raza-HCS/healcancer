@@ -57,7 +57,7 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
         const dbUser = await prisma.user.findUnique({
             where: { clerkId: userId },
         });
-        const isSuperAdmin = dbUser?.role === 'superadmin';
+        const isSuperAdmin = dbUser?.role === 'SUPERADMIN';
 
         if (blog.authorId !== userId && !isSuperAdmin) {
             return new NextResponse('Forbidden', { status: 403 });
@@ -127,7 +127,7 @@ export async function DELETE(req: Request, { params }: { params: Promise<{ id: s
         const dbUser = await prisma.user.findUnique({
             where: { clerkId: userId },
         });
-        const isSuperAdmin = dbUser?.role === 'superadmin';
+        const isSuperAdmin = dbUser?.role === 'SUPERADMIN';
 
         if (blog.authorId !== userId && !isSuperAdmin) {
             return new NextResponse('Forbidden', { status: 403 });

@@ -18,7 +18,7 @@ export async function GET(req: Request) {
             where: { clerkId: userId },
         });
 
-        if (dbUser?.role !== 'superadmin') {
+        if (dbUser?.role !== 'SUPERADMIN') {
             return new NextResponse('Forbidden', { status: 403 });
         }
 

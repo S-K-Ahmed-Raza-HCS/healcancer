@@ -20,7 +20,7 @@ export async function POST(req: Request) {
             where: { clerkId: userId },
         });
 
-        if (!dbUser || (dbUser.role !== 'admin' && dbUser.role !== 'superadmin')) {
+        if (!dbUser || (dbUser.role !== 'ADMIN' && dbUser.role !== 'SUPERADMIN')) {
             return new NextResponse('Forbidden', { status: 403 });
         }
 

@@ -7,7 +7,7 @@ async function checkPermission() {
     const user = await currentUser();
     if (!user) return false;
     const dbUser = await prisma.user.findUnique({ where: { clerkId: user.id } });
-    return dbUser?.role === "superadmin" || dbUser?.role === "admin";
+    return dbUser?.role === "SUPERADMIN" || dbUser?.role === "ADMIN";
 }
 
 export async function POST(req: NextRequest) {
@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
         const tempPassword = Math.random().toString(36).slice(-8);
         const hashedPassword = await argon2.hash(tempPassword);
 
-        await prisma.doctor.update({
+        await prisma.user.update({
             where: { id: doctorId },
             data: {
                 password: hashedPassword,

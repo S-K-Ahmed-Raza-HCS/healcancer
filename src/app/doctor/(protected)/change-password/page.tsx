@@ -38,7 +38,7 @@ export default function ChangePasswordPage() {
             });
 
             if (res.ok) {
-                 await logout('/doctor/login?passwordUpdated=true');
+                 await logout('/staff/login?passwordUpdated=true');
             } else {
                 const data = await res.json();
                 setError(data.error || "Failed to update password");

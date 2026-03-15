@@ -16,19 +16,19 @@ export async function getRole() {
             where: { clerkId: userId },
             select: { role: true },
         });
-        return user?.role || "pending";
+        return user?.role || "PENDING";
     } catch (e) {
         // If DB fails, fallback to safe default
-        return "pending";
+        return "PENDING";
     }
 }
 
 export async function isSuperAdmin() {
     const role = await getRole();
-    return role === "superadmin";
+    return role === "SUPERADMIN";
 }
 
 export async function isAdmin() {
     const role = await getRole();
-    return role === "admin" || role === "superadmin";
+    return role === "ADMIN" || role === "SUPERADMIN";
 }

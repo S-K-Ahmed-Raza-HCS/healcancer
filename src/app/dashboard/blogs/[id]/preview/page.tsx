@@ -172,7 +172,7 @@ export default function PreviewBlogPage({ params }: { params: Promise<{ id: stri
                         <div className="space-y-3">
                             {blog.status === 'PENDING_APPROVAL' ? (
                                 <>
-                                    {userRole === 'superadmin' ? (
+                                    {userRole === 'SUPERADMIN' ? (
                                         <>
                                             <Button 
                                                 onClick={handleApprove} 

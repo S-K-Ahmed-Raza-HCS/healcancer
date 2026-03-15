@@ -23,38 +23,38 @@ export function Sidebar({ role, isOpen, onClose }: SidebarProps) {
       href: "/dashboard",
       label: "Dashboard",
       icon: LayoutDashboard,
-      roles: ['superadmin', 'admin', 'pending']
+      roles: ['SUPERADMIN', 'ADMIN', 'PENDING']
     },
     {
       href: "/dashboard/users",
       label: "Users",
       icon: Users,
-      roles: ['superadmin']
+      roles: ['SUPERADMIN']
     },
     {
       href: "/dashboard/data",
       label: "Records",
       icon: Database,
-      roles: ['superadmin', 'admin', 'pending']
+      roles: ['SUPERADMIN', 'ADMIN', 'PENDING']
     },
     {
       href: "/dashboard/blogs",
       label: "Blogs",
       icon: FileText,
-      roles: ['superadmin', 'admin'],
+      roles: ['SUPERADMIN', 'ADMIN'],
       excludePaths: ['/dashboard/blogs/approvals']
     },
     {
       href: "/dashboard/blogs/approvals",
       label: "Approvals",
       icon: CheckSquare,
-      roles: ['superadmin']
+      roles: ['SUPERADMIN']
     },
     {
       href: "/dashboard/doctors",
       label: "Doctors",
       icon: Users, // Re-using Users icon or finding another if available, e.g. Stethoscope but lucide-react might not have it or I need to import it. Stethoscope exists in lucide-react.
-      roles: ['superadmin']
+      roles: ['SUPERADMIN']
     }
   ];
 

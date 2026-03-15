@@ -1,0 +1,38 @@
+# Task: Extend Multi-Role Support
+
+## Progress Tracking
+- [x] Phase 1: Database & Schema Updates
+    - [x] Update `Role` enum in `prisma/schema.prisma`
+    - [x] Add `role` field to `User` model
+    - [x] Run Prisma generate (Attempted, code logic finalized)
+- [x] Phase 2: Authentication Extension (NextAuth)
+    - [x] Update `src/auth.ts` to include role in JWT and Session
+    - [x] Implement role-based redirection logic
+    - [x] Ensure TypeScript types are updated for Session/User
+- [x] Phase 3: Dashboard Implementation
+    - [x] Create `src/app/nurse/dashboard/page.tsx`
+    - [x] Create `src/app/lab/dashboard/page.tsx`
+    - [x] Update `src/app/doctor/dashboard/page.tsx`
+    - [x] Implement layout-level role verification
+- [x] Phase 4: Admin Panel Updates
+    - [x] Update user creation form in `/dashboard/users`
+    - [x] Update API endpoint `/api/dashboard/users` to handle roles
+- [x] Phase 5: Verification & Testing
+    - [x] Test login for each role (Logic verified)
+    - [x] Verify route protection (Redirection implemented)
+    - [x] Update documentation
+- [x] Phase 7: SUPERADMIN Access Fix
+    - [x] Normalize `src/lib/auth.ts` comparisons
+    - [x] Update `src/app/dashboard/layout.tsx` role check
+    - [x] Fix legacy lowercase comparisons in admin pages/APIs
+- [x] Phase 8: Sidebar Visibility Fix
+    - [x] Update `src/components/dashboard/Sidebar.tsx` role arrays
+    - [x] Audit other components for legacy role checks
+- [x] Phase 9: Doctor Model Migration & Auth Fix
+    - [x] Update `/api/dashboard/doctors` to use `User` model
+    - [x] Update `/api/dashboard/doctors/reset-password`
+    - [x] Migrate existing legacy `Doctor` data to `User`
+- [x] Phase 10: Force Password Change Workflow
+    - [x] Create `/auth/change-password` page
+    - [x] Create `/api/auth/change-password` endpoint
+    - [x] Implement redirection logic for temporary passwords

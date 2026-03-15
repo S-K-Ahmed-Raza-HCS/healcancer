@@ -22,7 +22,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                 const email = credentials.email as string
                 const password = credentials.password as string
 
-                // 1. Check Patient
+                // 1. Check Patient (Separate model for now as per specific earlier flow)
                 const patient = await prisma.patient.findUnique({
                     where: { email },
                 })
@@ -34,34 +34,35 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                             id: patient.id,
                             email: patient.email,
                             name: patient.name,
-                            role: "PATIENT", // explicit role
+                            role: "PATIENT", 
                         }
                     }
                 }
 
-                // 2. Check Doctor
-                const doctor = await prisma.doctor.findUnique({
+                // 2. Check User Model (Unified Role-based Medical Staff & Admins)
+                const user = await prisma.user.findUnique({
                     where: { email },
                 })
 
-                if (doctor && doctor.password) {
-                    // verify with argon2
+                if (user && user.password) {
                     const argon2 = await import("argon2");
                     try {
-                        const isValid = await argon2.verify(doctor.password, password);
+                        const isValid = await argon2.verify(user.password, password);
                         if (isValid) {
                             return {
-                                id: doctor.id,
-                                email: doctor.email,
-                                name: doctor.name,
-                                role: doctor.role, // "DOCTOR"
-                                mustChangePassword: doctor.mustChangePassword
+                                id: user.id,
+                                email: user.email,
+                                name: `${user.firstName} ${user.lastName}`,
+                                role: user.role,
+                                mustChangePassword: user.mustChangePassword
                             }
                         }
                     } catch (e) {
                         console.error("Argon2 verify error:", e);
                     }
                 }
+
+                return null
 
                 return null
             },

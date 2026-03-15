@@ -7,8 +7,9 @@ export default async function DoctorLayout({
   children: React.ReactNode
 }) {
   const session = await auth()
-
+  
   return (
+
     <SessionProvider session={session}>
         <div className="min-h-screen bg-slate-50">
             {children}

@@ -10,7 +10,7 @@ async function checkPermission() {
 
     // Check DB role or metadata
     const dbUser = await prisma.user.findUnique({ where: { clerkId: user.id } });
-    return dbUser?.role === "superadmin" || dbUser?.role === "admin";
+    return dbUser?.role === "SUPERADMIN" || dbUser?.role === "ADMIN";
 }
 
 // GET: List all doctors
@@ -20,21 +20,31 @@ export async function GET(req: NextRequest) {
     }
 
     try {
-        const doctors = await prisma.doctor.findMany({
+        const doctors = await prisma.user.findMany({
+            where: {
+                role: "DOCTOR"
+            },
             select: {
                 id: true,
-                name: true,
+                firstName: true,
+                lastName: true,
                 email: true,
                 qualification: true,
                 experience: true,
                 role: true,
                 createdAt: true,
                 mustChangePassword: true,
-                // Do not select password
             },
             orderBy: { createdAt: 'desc' }
         });
-        return NextResponse.json(doctors);
+        
+        // Map to expected frontend format (name = firstName + lastName)
+        const mappedDoctors = doctors.map(d => ({
+            ...d,
+            name: `${d.firstName || ''} ${d.lastName || ''}`.trim()
+        }));
+
+        return NextResponse.json(mappedDoctors);
     } catch (e) {
         return NextResponse.json({ error: "Failed to fetch doctors" }, { status: 500 });
     }
@@ -59,9 +69,15 @@ export async function POST(req: NextRequest) {
         const tempPassword = Math.random().toString(36).slice(-8);
         const hashedPassword = await argon2.hash(tempPassword);
 
-        const newDoctor = await prisma.doctor.create({
+        // Split name into firstName and lastName
+        const nameParts = name.split(' ');
+        const firstName = nameParts[0];
+        const lastName = nameParts.slice(1).join(' ');
+
+        const newDoctor = await prisma.user.create({
             data: {
-                name,
+                firstName,
+                lastName,
                 email,
                 qualification,
                 experience: Number(experience),

@@ -20,7 +20,7 @@ export default async function TreatmentConsolePage({ params }: { params: Promise
 
     // @ts-ignore
     if (!session || session.user.role !== 'DOCTOR') {
-        redirect("/doctor/login");
+        redirect("/staff/login");
     }
 
     const { id: historyId } = await params;

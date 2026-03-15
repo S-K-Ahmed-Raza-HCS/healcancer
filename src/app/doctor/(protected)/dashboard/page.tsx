@@ -6,19 +6,20 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import Link from "next/link";
 import { SignOutButton } from "./SignOutButton";
+import { RiskAssessmentList } from "@/components/doctor/RiskAssessmentList";
 
 export default async function DoctorDashboard() {
     const session = await auth();
 
     if (!session || !session.user) {
-        redirect("/doctor/login");
+        redirect("/staff/login");
     }
 
     // @ts-ignore
-    const doctorId = session.user.id;
+    const userId = session.user.id;
 
-    const doctor = await prisma.doctor.findUnique({
-        where: { id: doctorId }
+    const user = await prisma.user.findUnique({
+        where: { id: userId }
     });
 
     const patientHistory = await prisma.patientHistory.findMany({
@@ -26,9 +27,20 @@ export default async function DoctorDashboard() {
         take: 10
     });
 
-    if (!doctor) {
-        return <div className="p-8 text-center text-red-500">Doctor profile not found.</div>;
+    const riskAssessments = await prisma.riskAssessment.findMany({
+        where: {
+            status: { in: [1, 2] }
+        },
+        orderBy: {
+            createdAt: 'desc'
+        }
+    });
+
+    if (!user || user.role !== "DOCTOR") {
+        return <div className="p-8 text-center text-red-500">Doctor profile not found or unauthorized.</div>;
     }
+
+    const doctorName = `${user.firstName} ${user.lastName}`;
 
     return (
         <div className="min-h-screen flex flex-col bg-slate-50">
@@ -40,7 +52,7 @@ export default async function DoctorDashboard() {
                     <div className="flex items-center gap-4">
                         <div className="flex items-center gap-2 text-sm text-muted-foreground bg-slate-100 py-1.5 px-3 rounded-full">
                             <User className="w-4 h-4" />
-                            <span className="font-medium">{doctor.name}</span>
+                            <span className="font-medium">{doctorName}</span>
                         </div>
                         <SignOutButton />
                     </div>
@@ -53,7 +65,7 @@ export default async function DoctorDashboard() {
                     <div className="space-y-2">
                         <h2 className="text-3xl font-bold tracking-tight text-gray-900">Dashboard</h2>
                         <p className="text-muted-foreground">
-                            Welcome back, Dr. {doctor.name.split(' ')[0]}. Here is your profile overview.
+                            Welcome back, {user.firstName}. Here is your profile overview.
                         </p>
                     </div>
 
@@ -71,7 +83,7 @@ export default async function DoctorDashboard() {
                                     </div>
                                     <div>
                                         <p className="text-sm font-medium text-muted-foreground">Full Name</p>
-                                        <p className="text-lg font-semibold text-gray-900">{doctor.name}</p>
+                                        <p className="text-lg font-semibold text-gray-900">{doctorName}</p>
                                     </div>
                                 </div>
 
@@ -81,7 +93,7 @@ export default async function DoctorDashboard() {
                                     </div>
                                     <div>
                                         <p className="text-sm font-medium text-muted-foreground">Email Address</p>
-                                        <p className="text-lg font-semibold text-gray-900">{doctor.email}</p>
+                                        <p className="text-lg font-semibold text-gray-900">{user.email}</p>
                                     </div>
                                 </div>
 
@@ -91,7 +103,7 @@ export default async function DoctorDashboard() {
                                     </div>
                                     <div>
                                         <p className="text-sm font-medium text-muted-foreground">Qualification</p>
-                                        <p className="text-lg font-semibold text-gray-900">{doctor.qualification}</p>
+                                        <p className="text-lg font-semibold text-gray-900">{user.qualification}</p>
                                     </div>
                                 </div>
 
@@ -101,7 +113,7 @@ export default async function DoctorDashboard() {
                                     </div>
                                     <div>
                                         <p className="text-sm font-medium text-muted-foreground">Experience</p>
-                                        <p className="text-lg font-semibold text-gray-900">{doctor.experience} Years</p>
+                                        <p className="text-lg font-semibold text-gray-900">{user.experience} Years</p>
                                     </div>
                                 </div>
                                 <div className="flex items-start gap-4 p-4 rounded-lg bg-slate-50 border border-slate-100 sm:col-span-2">
@@ -111,7 +123,7 @@ export default async function DoctorDashboard() {
                                     <div>
                                         <p className="text-sm font-medium text-muted-foreground">Joined On</p>
                                         <p className="text-lg font-semibold text-gray-900">
-                                            {new Date(doctor.createdAt).toLocaleDateString('en-US', {
+                                            {new Date(user.createdAt).toLocaleDateString('en-US', {
                                                 year: 'numeric',
                                                 month: 'long',
                                                 day: 'numeric'
@@ -122,6 +134,11 @@ export default async function DoctorDashboard() {
 
                             </CardContent>
                         </Card>
+                    </div>
+
+                    {/* Risk Assessment Section */}
+                    <div className="pt-4">
+                        <RiskAssessmentList assessments={riskAssessments} />
                     </div>
 
                     {/* Patient History Section */}

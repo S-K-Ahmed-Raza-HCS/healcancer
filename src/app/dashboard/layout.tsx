@@ -29,7 +29,7 @@ export default async function DashboardLayout({
                 firstName: user.firstName,
                 lastName: user.lastName,
                 imageUrl: user.imageUrl,
-                role: "pending"
+                role: "PENDING"
             }
         });
     } catch(e) {
@@ -37,8 +37,8 @@ export default async function DashboardLayout({
     }
   }
 
-  const role = dbUser?.role || "pending";
-  const isApproved = role === "admin" || role === "superadmin";
+  const role = dbUser?.role || "PENDING";
+  const isApproved = role === "ADMIN" || role === "SUPERADMIN";
 
   if (!isApproved) {
     return (

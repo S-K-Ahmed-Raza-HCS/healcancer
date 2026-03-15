@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Alert, AlertDescription } from '@/components/ui/alert';
+import { getUserRole } from '@/actions/auth';
 
 function LoginForm() {
     const router = useRouter();
@@ -38,8 +39,22 @@ function LoginForm() {
                 setError("Invalid email or password");
                 setLoading(false);
             } else {
-                router.push('/doctor/dashboard'); 
-                router.refresh();
+                try {
+                    const role = await getUserRole(email);
+                    
+                    let dashboardPath = '/';
+                    if (role === 'DOCTOR') dashboardPath = '/doctor/dashboard';
+                    else if (role === 'NURSE') dashboardPath = '/nurse/dashboard';
+                    else if (role === 'LAB_OWNER') dashboardPath = '/lab/dashboard';
+
+                    // Use window.location.href for a more reliable redirect that refreshes the session/middleware
+                    setLoading(false); // Stop loading before the browser starts navigating
+                    window.location.href = dashboardPath;
+                } catch (roleError) {
+                    console.error("Role lookup failed:", roleError);
+                    // Fallback to home if role lookup fails but sign-in succeeded
+                    window.location.href = '/';
+                }
             }
         } catch (err) {
             setError("Something went wrong");
@@ -47,16 +62,18 @@ function LoginForm() {
         }
     };
 
+
     return (
         <Card className="w-full max-w-md shadow-xl border-t-4 border-t-primary">
             <CardHeader className="space-y-1 text-center">
                 <div className="mx-auto bg-primary/10 p-3 rounded-full w-fit mb-2">
-                    <Stethoscope className="w-8 h-8 text-primary" />
+                    <LogIn className="w-8 h-8 text-primary" />
                 </div>
-                <CardTitle className="text-2xl font-bold">Doctor Portal</CardTitle>
+                <CardTitle className="text-2xl font-bold">Staff Portal</CardTitle>
                 <CardDescription>
                     Enter your credentials to access your dashboard
                 </CardDescription>
+
             </CardHeader>
             <form onSubmit={handleSubmit}>
                 <CardContent className="space-y-4">

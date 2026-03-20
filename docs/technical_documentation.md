@@ -56,7 +56,7 @@
 - **ORM**: Prisma provides type-safe queries.
 - **Models**:
     - `User`: Unified medical role model. Supports role-based access for `ADMIN`, `DOCTOR`, `NURSE`, `LAB_OWNER`.
-    - `Patient`: Stores user credentials and profile.
+    - `Patient`: Stores user credentials and profile. includes unique human-readable `patientId` (Format: `HCS-XXXX-YY`).
     - `PatientHistory`: Central hub for uploaded medical docs and OCR results.
     - `Blog`: Content management for the platform.
     - `TreatmentPlan`: Connects Doctors to Patient History.

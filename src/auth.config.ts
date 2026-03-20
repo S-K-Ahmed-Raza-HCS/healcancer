@@ -13,6 +13,8 @@ export const authConfig = {
                 token.role = user.role
                 // @ts-ignore
                 token.mustChangePassword = user.mustChangePassword
+                // @ts-ignore
+                token.patientId = user.patientId
             }
             
             if (trigger === "update" && updateSession?.user) {
@@ -32,6 +34,8 @@ export const authConfig = {
                 session.user.role = token.role as string
                 // @ts-ignore
                 session.user.mustChangePassword = token.mustChangePassword as boolean
+                // @ts-ignore
+                session.user.patientId = token.patientId as string
             }
             return session
         },

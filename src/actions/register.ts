@@ -28,11 +28,14 @@ export async function registerUser(formData: FormData) {
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
+    const { generatePatientId } = await import("@/lib/patient");
+    const patientId = await generatePatientId();
 
     try {
         const user = await prisma.patient.create({
             data: {
                 name,
+                patientId,
                 email,
                 phone,
                 relation,

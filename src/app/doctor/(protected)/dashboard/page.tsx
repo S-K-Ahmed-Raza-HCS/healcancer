@@ -23,6 +23,7 @@ export default async function DoctorDashboard() {
     });
 
     const patientHistory = await prisma.patientHistory.findMany({
+        include: { patient: true },
         orderBy: { createdAt: 'desc' },
         take: 10
     });
@@ -149,6 +150,7 @@ export default async function DoctorDashboard() {
                                 <table className="w-full text-sm text-left">
                                     <thead className="bg-slate-50 border-b">
                                         <tr>
+                                            <th className="px-6 py-4 font-semibold text-gray-900">ID</th>
                                             <th className="px-6 py-4 font-semibold text-gray-900">Patient Name</th>
                                             <th className="px-6 py-4 font-semibold text-gray-900">Age / Gender</th>
                                             <th className="px-6 py-4 font-semibold text-gray-900">Submission Type</th>
@@ -167,6 +169,9 @@ export default async function DoctorDashboard() {
                                         ) : (
                                             patientHistory.map((record) => (
                                                 <tr key={record.id} className="hover:bg-slate-50/50">
+                                                    <td className="px-6 py-4 font-medium text-primary">
+                                                        {record.patient?.patientId || "N/A"}
+                                                    </td>
                                                     <td className="px-6 py-4 font-medium text-gray-900">
                                                         {record.patientName || "Unknown"}
                                                     </td>

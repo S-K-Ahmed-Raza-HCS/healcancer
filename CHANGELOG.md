@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.0] - 2026-03-20
+### Added
+- **Human-Readable Patient ID**: Introduced `patientId` field to the `Patient` model with a custom format (`HCS-XXXX-YY`).
+- **Automated ID Generation**: Dedicated utility for generating sequential patient IDs during registration.
+- **Data Backfill Migration**: Script for retroactively assigning IDs to existing patient records.
+- **Doctor Dashboard Visibility**: Patient ID is now displayed in the medical records table for easier identification.
+- **System-Wide Type Safety**: Propagated `patientId` through NextAuth sessions and TypeScript definitions.
+
 ## [1.4.0] - 2026-03-15
 ### Added
 - **Prescription PDF Generation**: Server-side conversion of digital prescriptions to formal A4 PDF documents using Puppeteer.

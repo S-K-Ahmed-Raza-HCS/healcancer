@@ -37,12 +37,12 @@ This document outlines the available API routes and their functionalities within
 ## Patient APIs
 
 ### 1. Registration
-- **Endpoint**: `POST /api/patient/registration` (Inferred from folder)
-- **Description**: Handles new patient registration and initial history submission.
+- **Endpoint**: `POST /api/patient/registration` (via Server Action `registerUser`)
+- **Description**: Handles new patient registration, generates a unique `patientId` (e.g., `HCS-0001-01`), and initial history submission.
 
 ### 2. Data Retrieval
-- **Endpoint**: `GET /api/patient/history` (Inferred)
-- **Description**: Retrieves history for the logged-in patient.
+- **Endpoint**: `GET /api/patient/history`
+- **Description**: Retrieves history for the logged-in patient, including the human-readable `patientId`.
 
 ---
 

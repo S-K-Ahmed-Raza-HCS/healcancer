@@ -29,6 +29,20 @@ The `RiskAssessment` model is central to the pre-screening workflow.
 | `notes` | `String?` | | Clinical notes. |
 | `createdAt` | `DateTime` | `@default(now())` | Creation date. |
 
+
+## Patient Model
+
+| Field | Type | Attributes | Description |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id @default(cuid())` | Unique internal identifier. |
+| `patientId` | `String?` | `@unique` | Human-readable ID (Format: `HCS-XXXX-YY`). |
+| `name` | `String` | | Patient full name. |
+| `email` | `String` | `@unique` | Patient email. |
+| `phone` | `String?` | | Patient phone number. |
+| `relation` | `String?` | | Relationship to the patient (patient/relative). |
+| `createdAt` | `DateTime` | `@default(now())` | Registration timestamp. |
+| `updatedAt` | `DateTime` | `@updatedAt` | Last modification timestamp. |
+
 ## Role Enum
 The `Role` enum defines all user types in the system:
 ```prisma

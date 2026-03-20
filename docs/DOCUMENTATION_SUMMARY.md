@@ -27,6 +27,7 @@ Key models and fields include:
     - `1`: Contacted (Archived)
     - `2`: Escalated (Priority)
 - **Prescription**: Detailed clinical records with diagnostic tests and audio instructions.
+- **Patient**: Stores user credentials and profile with a unique human-readable `patientId` (Format: `HCS-XXXX-YY`).
 - **PatientHistory**: Stores AI-categorized medical data (Drugs, Procedures, etc).
 
 ## Dashboards

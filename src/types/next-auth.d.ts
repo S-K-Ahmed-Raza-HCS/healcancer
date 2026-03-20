@@ -9,11 +9,13 @@ declare module "next-auth" {
             /** The user's role. */
             role: string
             id: string
+            patientId?: string
         } & DefaultSession["user"]
     }
 
     interface User {
         role: string
+        patientId?: string
         mustChangePassword?: boolean
     }
 }
@@ -21,5 +23,6 @@ declare module "next-auth" {
 declare module "next-auth/jwt" {
     interface JWT {
         role: string
+        patientId?: string
     }
 }

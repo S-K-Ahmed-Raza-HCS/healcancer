@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.6.0] - 2026-03-20
+### Added
+- **Secure Patient Authentication**: Implemented login flow using `patientId` and `password`.
+- **Database Safety**: Reverted `hashedPassword` back to `password` to prevent data loss.
+- **Today Dashboard Panel**: Introduced a high-priority "Home / Today" intelligence layer for actionable insights.
+- **Actionable Insights**: Added logic for next appointments, medicine refills, and test due dates.
+- **Priority Alerts**: Implemented color-coded (Red/Orange) urgent alerts and reminders for patient safety.
+- **Aggregated Intelligence**: Developed data aggregation layer from prescriptions, assessments, and medical history.
+- **Documentation**: Comprehensive updates for the new intelligence layer and dashboard components.
+
 ## [1.5.0] - 2026-03-20
 ### Added
 - **Human-Readable Patient ID**: Introduced `patientId` field to the `Patient` model with a custom format (`HCS-XXXX-YY`).

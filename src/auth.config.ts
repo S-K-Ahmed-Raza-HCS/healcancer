@@ -51,7 +51,7 @@ export const authConfig = {
                     case "DOCTOR": return Response.redirect(new URL("/doctor/dashboard", nextUrl));
                     case "NURSE": return Response.redirect(new URL("/nurse/dashboard", nextUrl));
                     case "LAB_OWNER": return Response.redirect(new URL("/lab/dashboard", nextUrl));
-                    case "PATIENT": return Response.redirect(new URL("/", nextUrl)); // Or patient dashboard
+                    case "PATIENT": return Response.redirect(new URL("/patient/dashboard", nextUrl));
                 }
             }
             return true;

@@ -32,7 +32,7 @@ export async function registerUser(formData: FormData) {
     const patientId = await generatePatientId();
 
     try {
-        const user = await prisma.patient.create({
+        const user = await (prisma.patient as any).create({
             data: {
                 name,
                 patientId,
@@ -40,7 +40,7 @@ export async function registerUser(formData: FormData) {
                 phone,
                 relation,
                 password: hashedPassword,
-            },
+            } as any,
         });
 
         // Attempt to sign in automatically? 

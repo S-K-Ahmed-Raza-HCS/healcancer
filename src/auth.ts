@@ -15,16 +15,15 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                 password: {},
             },
             authorize: async (credentials) => {
-                if (!credentials?.email || !credentials?.password) {
-                    return null
-                }
+                const credentialsData = credentials as Record<string, string>;
+                const loginId = credentialsData.patientId || credentialsData.email;
+                const password = credentialsData.password;
 
-                const email = credentials.email as string
-                const password = credentials.password as string
+                if (!loginId || !password) return null;
 
-                // 1. Check Patient (Separate model for now as per specific earlier flow)
-                const patient = await prisma.patient.findUnique({
-                    where: { email },
+                // 1. Check Patient
+                const patient = await (prisma.patient as any).findFirst({
+                    where: loginId.includes('@') ? { email: loginId } : { patientId: loginId },
                 })
 
                 if (patient && patient.password) {
@@ -35,35 +34,35 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                             email: patient.email,
                             name: patient.name,
                             role: "PATIENT",
-                            patientId: patient.patientId,
+                            patientId: (patient as any).patientId,
                         }
                     }
                 }
 
-                // 2. Check User Model (Unified Role-based Medical Staff & Admins)
-                const user = await prisma.user.findUnique({
-                    where: { email },
-                })
+                // 2. Check User Model (Staff/Admins) - Login only by Email
+                if (loginId.includes('@')) {
+                    const user = await prisma.user.findUnique({
+                        where: { email: loginId },
+                    })
 
-                if (user && user.password) {
-                    const argon2 = await import("argon2");
-                    try {
-                        const isValid = await argon2.verify(user.password, password);
-                        if (isValid) {
-                            return {
-                                id: user.id,
-                                email: user.email,
-                                name: `${user.firstName} ${user.lastName}`,
-                                role: user.role,
-                                mustChangePassword: user.mustChangePassword
+                    if (user && user.password) {
+                        const argon2 = await import("argon2");
+                        try {
+                            const isValid = await argon2.verify(user.password, password);
+                            if (isValid) {
+                                return {
+                                    id: user.id,
+                                    email: user.email,
+                                    name: `${user.firstName} ${user.lastName}`,
+                                    role: user.role,
+                                    mustChangePassword: user.mustChangePassword
+                                }
                             }
+                        } catch (e) {
+                            console.error("Argon2 verify error:", e);
                         }
-                    } catch (e) {
-                        console.error("Argon2 verify error:", e);
                     }
                 }
-
-                return null
 
                 return null
             },

@@ -20,6 +20,14 @@ We use a hybrid authentication strategy:
     - **LAB_OWNER**: Diagnostic report management.
     - **PATIENT**: Personal health tracking.
 
+## Patient Authentication System
+The system uses a human-readable `patientId` (e.g., `HCS-0001-01`) and a `password` for secure access.
+- **Dashboard**: `/patient/dashboard` with high-priority "Today" intelligence panel.
+- **UI Components**: Specialized `Sidebar`, `Topbar`, `TodayCard`, and `DashboardCards`.
+- **Intelligence Layer**: Actionable insights for appointments, refills, tests, and urgent alerts.
+- **Journey**: Timeline-based clinical event tracking.
+- **Logic**: Handled by Auth.js using a Credentials provider.
+
 ## Database Models
 Key models and fields include:
 - **RiskAssessment**: Tracks patient pre-screening with an integer `status` field:

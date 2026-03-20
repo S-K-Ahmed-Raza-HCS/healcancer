@@ -4,69 +4,86 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { Loader2 } from "lucide-react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
+
+const loginSchema = z.object({
+  patientId: z.string().min(1, "Patient ID is required"),
+  password: z.string().min(1, "Password is required"),
+});
+
+type LoginValues = z.infer<typeof loginSchema>;
 
 export function PatientLoginForm() {
   const router = useRouter();
-  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
+  
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<LoginValues>({
+    resolver: zodResolver(loginSchema),
+  });
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setIsLoading(true);
+  const onSubmit = async (data: LoginValues) => {
     setError("");
 
-    const formData = new FormData(e.currentTarget);
-    const email = formData.get("email");
-    const password = formData.get("password");
-
     const result = await signIn("credentials", {
-      email,
-      password,
+      patientId: data.patientId,
+      password: data.password,
       redirect: false,
     });
 
     if (result?.error) {
-      setError("Invalid email or password");
-      setIsLoading(false);
+      setError("Invalid Patient ID or password");
     } else {
-      router.push("/patient/registration");
+      router.push("/patient/dashboard");
       router.refresh();
     }
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 text-left">
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 text-left">
       {error && (
         <div className="bg-red-50 text-red-600 p-3 rounded-md text-sm text-center border border-red-200">
           {error}
         </div>
       )}
+      
       <div>
-        <label className="block text-xs font-medium text-[#374151] mb-1">Email Address</label>
+        <label className="block text-xs font-medium text-[#374151] mb-1">Patient ID</label>
         <input 
-          name="email"
-          type="email" 
-          required 
+          {...register("patientId")}
+          type="text" 
           className="w-full px-3 py-2 text-sm rounded-lg border border-[#D1D5DB] focus:ring-1 focus:ring-[#2563EB] focus:border-[#2563EB] outline-none text-[#111827] placeholder-[#6B7280] transition-colors"
-          placeholder="you@example.com"
+          placeholder="HCS-0001-01"
         />
+        {errors.patientId && (
+          <p className="text-red-500 text-xs mt-1">{errors.patientId.message}</p>
+        )}
       </div>
+
       <div>
         <label className="block text-xs font-medium text-[#374151] mb-1">Password</label>
         <input 
-          name="password"
+          {...register("password")}
           type="password" 
-          required 
           className="w-full px-3 py-2 text-sm rounded-lg border border-[#D1D5DB] focus:ring-1 focus:ring-[#2563EB] focus:border-[#2563EB] outline-none text-[#111827] placeholder-[#6B7280] transition-colors"
           placeholder="••••••••"
         />
+        {errors.password && (
+          <p className="text-red-500 text-xs mt-1">{errors.password.message}</p>
+        )}
       </div>
+
       <button 
         type="submit" 
-        disabled={isLoading}
+        disabled={isSubmitting}
         className="w-full bg-[#111827] text-white font-bold py-3 rounded-lg hover:bg-gray-800 transition-colors shadow-lg disabled:opacity-70 flex justify-center items-center"
       >
-        {isLoading ? <Loader2 className="animate-spin w-5 h-5" /> : "Sign In"}
+        {isSubmitting ? <Loader2 className="animate-spin w-5 h-5" /> : "Sign In"}
       </button>
     </form>
   );

@@ -39,6 +39,7 @@ The `RiskAssessment` model is central to the pre-screening workflow.
 | `name` | `String` | | Patient full name. |
 | `email` | `String` | `@unique` | Patient email. |
 | `phone` | `String?` | | Patient phone number. |
+| `password` | `String` | | Hashed password for authentication. |
 | `relation` | `String?` | | Relationship to the patient (patient/relative). |
 | `createdAt` | `DateTime` | `@default(now())` | Registration timestamp. |
 | `updatedAt` | `DateTime` | `@updatedAt` | Last modification timestamp. |

@@ -193,10 +193,16 @@ export default function Navbar() {
           {/* Right Side Actions (Desktop) */}
           <div className="hidden md:flex items-center space-x-6">
             <Link
-              href="#"
+              href="/staff/login"
+              className={`${textColor} ${hoverColor} font-bold mr-2`}
+            >
+              Staff portal
+            </Link>
+            <Link
+              href="/patient/login"
               className="bg-slate-800 text-white px-6 py-2 rounded-md font-bold hover:bg-slate-700 transition-colors"
             >
-              Login
+              Patient login
             </Link>
           </div>
 
@@ -295,11 +301,18 @@ export default function Navbar() {
 
             <div className="pt-6 mt-6 border-t border-slate-100">
               <Link
-                href="#"
-                className="block w-full text-center bg-slate-900 text-white px-6 py-4 rounded-md font-bold text-lg hover:bg-slate-800 transition-colors"
+                href="/patient/login"
+                className="block w-full text-center bg-slate-900 text-white px-6 py-4 rounded-md font-bold text-lg hover:bg-slate-800 transition-colors mb-3"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
-                Login
+                Patient Login
+              </Link>
+              <Link
+                href="/staff/login"
+                className="block w-full text-center border-2 border-slate-900 text-slate-900 px-6 py-4 rounded-md font-bold text-lg hover:bg-slate-50 transition-colors"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Staff Portal
               </Link>
             </div>
           </div>

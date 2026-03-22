@@ -52,6 +52,34 @@ model Patient {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   history   PatientHistory?
+
+  // Extended Profile Fields
+  profileImageUrl    String?
+  phoneNumber        String?
+  gender            String?
+  dateOfBirth       DateTime?
+  bloodGroup        String?
+  address           Json?
+  existingConditions Json?
+  allergies         Json?
+  familyHistory     Json?
+  currentMedications Json?
+  pastSurgeries     Json?
+  lifestyle         Json?
+  emergencyContact  Json?
+  reportAnalysis    ReportAnalysis?
+}
+
+model ReportAnalysis {
+  id              String   @id @default(cuid())
+  patientId       String   @unique
+  patient         Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  lastAnalyzedAt  DateTime @default(now())
+  reportIds       Json     // Array of processed report/history IDs
+  analysis        Json     // The stored Gemini analysis results
+  version         Int      @default(1)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
 }
 
 enum SubmissionType {

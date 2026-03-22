@@ -15,6 +15,8 @@ export const authConfig = {
                 token.mustChangePassword = user.mustChangePassword
                 // @ts-ignore
                 token.patientId = user.patientId
+                // @ts-ignore
+                token.image = user.image
             }
             
             if (trigger === "update" && updateSession?.user) {
@@ -22,6 +24,11 @@ export const authConfig = {
                 if (updateSession.user.mustChangePassword !== undefined) {
                     // @ts-ignore
                     token.mustChangePassword = updateSession.user.mustChangePassword;
+                }
+                // @ts-ignore
+                if (updateSession.user.image !== undefined) {
+                    // @ts-ignore
+                    token.image = updateSession.user.image;
                 }
             }
 
@@ -36,6 +43,8 @@ export const authConfig = {
                 session.user.mustChangePassword = token.mustChangePassword as boolean
                 // @ts-ignore
                 session.user.patientId = token.patientId as string
+                // @ts-ignore
+                session.user.image = token.image as string
             }
             return session
         },

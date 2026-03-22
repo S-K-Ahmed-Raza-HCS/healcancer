@@ -1,5 +1,64 @@
 # Changelog
 
+## [2.2.0] - 2026-03-22
+### Added
+- **Layout Consolidation**: Moved dashboard, profile, and reports to an `(authenticated)` route group to eliminate redundant Sidebars/Topbars.
+- **Dynamic Profile Progress**: Real-time completion percentage tracking for 22 profile fields in `ProfileForm.tsx`.
+- **Assessment-First AI Trigger**: Health intelligence now activates even if only a Risk Assessment is present (zero clinical reports case).
+- **Stabilized AI Trends**: Enforced ISO 8601 date formatting in Gemini output to ensure stable chart rendering.
+- **Fallback Intelligence**: Added robust error handling and fallback states for failed AI generations.
+
+### Fixed
+- **Build Restoration**: Corrected invalid `NextResponse` import in `reports/route.ts`.
+- **Prisma Type Safety**: Resolved JSON type mismatch in `reports-with-analysis/route.ts` for production build stability.
+- **UI UX**: Fixed excessive left/top wide spacing on Dashboard and Profile pages.
+
+## [2.1.0] - 2026-03-22
+### Added
+- **AI Analysis Caching**: Specialized `ReportAnalysis` model for storing Gemini results to reduce API costs.
+- **Incremental Analysis**: Smart logic to only analyze new reports and merge findings with existing history.
+- **Unified Dashboard Layout**: Integrated Reports page with persistent Sidebar and Topbar navigation.
+- **Enhanced Reports UI**: Card-based interface, sticky headers, and tabbed visualizations (Overview, Trends, Improvements).
+- **Streaming & Skeletons**: Improved loading experience with dedicated skeleton states for AI sections.
+- **Status Indicators**: New `CloudCheck` indicator for identifying cached medical insights.
+
+## [2.0.0] - 2026-03-22
+### Added
+- **Patient Reports Page**: New feature-rich reports experience at `/patient/reports`.
+- **Medical Calendar**: Interactive visual timeline tracking reports, assessments, and critical alerts.
+- **AI Health Intelligence**: Gemini 2.0 Flash-powered analysis providing explanations, risk assessments, and next steps.
+- **Health Stability Trends**: Visualized health score trajectory using Recharts.
+- **Recent Reports Preview**: Quick access to the latest medical documents.
+- **Enhanced Documentation**: Updated API references, component guides, and architectural workflows for AI-driven health tracking.
+
+## [1.9.0] - 2026-03-22
+### Changed
+- **Minimal Patient Dashboard**: Redesigned the main dashboard (`/patient/dashboard`) with an action-driven, "Less is More" UI.
+- **Dashboard Summary API**: Implemented a dedicated `/api/patient/dashboard` endpoint for consolidated summary data.
+- **Streaming UI**: Integrated `Suspense` and server components for high-performance dashboard streaming.
+- **New Components**: Introduced `PatientSummaryCard`, `PrimaryActionsGrid`, and `InsightsStrip` for improved clarity and calming UX.
+- **Performance**: Reduced dashboard complexity, removed heavy analytics from the main view, and added skeleton loading states.
+
+## [1.8.0] - 2026-03-22
+### Added
+- **Patient Profile Page**: Complete profile management system at `/patient/profile`.
+- **Extended Medical Records**: Added fields for blood group, allergies, existing conditions, medications, surgeries, and family history.
+- **Lifestyle Insights**: Track smoking status, alcohol consumption, diet, and physical activity.
+- **Dynamic Address Management**: New address fields for better local health service integration.
+- **Avatar System**: Integrated Cloudinary-backed custom image upload and a pre-built avatar gallery.
+- **Emergency Contact**: Dedicated section for emergency information.
+- **Progress Tracking**: Added profile completeness visualization.
+- **Dashboard Priority**: Added "Dashboard" as the primary sidebar item and the default landing page.
+- **Authentication Improvements**: Consolidated patient layouts, unified session handling, and updated all redirects to point to `/patient/dashboard`.
+
+## [1.7.0] - 2026-03-22
+### Changed
+- **Patient Sidebar Update**: Reconfigured sidebar menu to align with new design (6 items).
+- **Reports-First Entry**: "Reports" is now the primary entry point for patients.
+- **Removed Deprecated Menus**: Removed Dashboard, My Journey, Medicines, and Costs from sidebar.
+- **Authentication Redirects**: Updated post-login and authorized redirects to land patients on `/patient/reports`.
+- **Navigation Docs**: Created new documentation for Sidebar component and Patient Navigation architecture.
+
 ## [1.6.0] - 2026-03-20
 ### Added
 - **Secure Patient Authentication**: Implemented login flow using `patientId` and `password`.

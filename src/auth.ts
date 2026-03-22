@@ -35,6 +35,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                             name: patient.name,
                             role: "PATIENT",
                             patientId: (patient as any).patientId,
+                            image: (patient as any).profileImageUrl || null,
                         }
                     }
                 }
@@ -55,7 +56,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                                     email: user.email,
                                     name: `${user.firstName} ${user.lastName}`,
                                     role: user.role,
-                                    mustChangePassword: user.mustChangePassword
+                                    mustChangePassword: user.mustChangePassword,
+                                    image: user.imageUrl || null,
                                 }
                             }
                         } catch (e) {

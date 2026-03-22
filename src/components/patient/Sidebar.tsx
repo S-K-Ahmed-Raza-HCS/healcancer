@@ -4,30 +4,25 @@ import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { 
-  LayoutDashboard, 
-  Milestone, 
+  LayoutDashboard,
   FileText, 
-  Pill, 
-  CircleDollarSign, 
   Hospital, 
-  MessageSquare, 
-  ShieldCheck, 
-  GraduationCap, 
-  UserCircle 
+  HelpingHand, 
+  LifeBuoy, 
+  BookOpen, 
+  User,
+  ShieldCheck 
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const menuItems = [
   { label: 'Dashboard', icon: LayoutDashboard, href: '/patient/dashboard' },
-  { label: 'My Journey', icon: Milestone, href: '/patient/journey' },
   { label: 'Reports', icon: FileText, href: '/patient/reports' },
-  { label: 'Medicines', icon: Pill, href: '/patient/medicines' },
-  { label: 'Costs', icon: CircleDollarSign, href: '/patient/costs' },
-  { label: 'Hospitals & Labs', icon: Hospital, href: '/patient/facilities' },
-  { label: 'Support', icon: MessageSquare, href: '/patient/support' },
-  { label: 'Scheme Help', icon: ShieldCheck, href: '/patient/schemes' },
-  { label: 'Learn', icon: GraduationCap, href: '/patient/learn' },
-  { label: 'Profile', icon: UserCircle, href: '/patient/profile' },
+  { label: 'Hospitals & Labs', icon: Hospital, href: '/patient/providers' },
+  { label: 'Support Scheme', icon: HelpingHand, href: '/patient/schemes' },
+  { label: 'Help', icon: LifeBuoy, href: '/patient/support' },
+  { label: 'Learn', icon: BookOpen, href: '/patient/learn' },
+  { label: 'Profile', icon: User, href: '/patient/profile' },
 ];
 
 export function Sidebar() {

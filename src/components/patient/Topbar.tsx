@@ -2,9 +2,12 @@
 
 import React from 'react';
 import { Search, Plus, Pill, MessageSquare, AlertTriangle, Bell, User } from 'lucide-react';
-import Link from 'next/link';
+import { useSession } from "next-auth/react";
 
 export function Topbar() {
+  const { data: session } = useSession();
+  const user = session?.user;
+
   return (
     <header className="fixed top-0 right-0 left-64 bg-white/80 backdrop-blur-md border-b border-gray-100 z-50 px-8 py-4 flex items-center justify-between gap-6 transition-all duration-300 shadow-sm">
       <div className="flex-1 max-w-xl">
@@ -46,11 +49,19 @@ export function Topbar() {
 
         <div className="flex items-center gap-3 ml-2 border-l border-gray-100 pl-4">
           <div className="text-right hidden sm:block">
-            <p className="text-xs font-bold text-gray-900 leading-tight">Patient User</p>
-            <p className="text-[10px] text-gray-500 font-medium">HCS-0001-01</p>
+            <p className="text-xs font-bold text-gray-900 leading-tight truncate max-w-[120px]">
+              {user?.name || "Patient User"}
+            </p>
+            <p className="text-[10px] text-gray-500 font-medium">
+              {(user as any)?.patientId || "HCS-0001-01"}
+            </p>
           </div>
-          <div className="h-10 w-10 bg-gradient-to-br from-teal-500 to-blue-500 rounded-xl flex items-center justify-center text-white shadow-md">
-            <User size={20} />
+          <div className="h-10 w-10 bg-gradient-to-br from-teal-500 to-blue-500 rounded-xl flex items-center justify-center text-white shadow-md overflow-hidden">
+            {(user as any)?.image ? (
+              <img src={(user as any).image} alt="Profile" className="h-full w-full object-cover" />
+            ) : (
+              <User size={20} />
+            )}
           </div>
         </div>
       </div>

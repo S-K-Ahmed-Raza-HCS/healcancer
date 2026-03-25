@@ -192,17 +192,17 @@ export default function Navbar() {
 
           {/* Right Side Actions (Desktop) */}
           <div className="hidden md:flex items-center space-x-6">
-            <Link
+            {/* <Link
               href="/staff/login"
               className={`${textColor} ${hoverColor} font-bold mr-2`}
             >
               Staff portal
-            </Link>
+            </Link> */}
             <Link
               href="/patient/login"
               className="bg-slate-800 text-white px-6 py-2 rounded-md font-bold hover:bg-slate-700 transition-colors"
             >
-              Patient login
+              Login
             </Link>
           </div>
 

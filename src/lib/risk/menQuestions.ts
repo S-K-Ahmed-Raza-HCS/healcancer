@@ -16,8 +16,8 @@ export const menQuestions: Question[] = [
     { id: "q10", text: "Ever had prostate check or PSA test?" },
     { id: "q11", text: "Family history of cancer?" },
     { id: "q12", text: "Smoking / heavy alcohol / carcinogen exposure?" },
-    { id: "q13", text: "Breathing / chest / bone pain?" },
-    { id: "q14", text: "Past cancer history?" },
-    { id: "q15", text: "Facial swelling?" },
-    { id: "q16", text: "Yellow discoloration?" },
+    { id: "q13", text: "Any difficulty in breathing, chest pain, or bone pain?" },
+    { id: "q14", text: "Any personal history of cancer treatment in childhood or adulthood?" },
+    { id: "q15", text: "Any new onset facial swelling?" },
+    { id: "q16", text: "Any recent change with yellowish discolouration of skin/urine/eyes?" },
 ];

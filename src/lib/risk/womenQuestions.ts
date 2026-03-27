@@ -13,4 +13,8 @@ export const womenQuestions: Question[] = [
     { id: "q10", text: "Last mammogram done?" },
     { id: "q11", text: "Family history of cancer?" },
     { id: "q12", text: "Smoking or heavy alcohol use?" },
+    { id: "q13", text: "Breathing / chest / bone pain?" },
+    { id: "q14", text: "Past cancer history?" },
+    { id: "q15", text: "Facial swelling?" },
+    { id: "q16", text: "Yellow discoloration?" },
 ];

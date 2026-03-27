@@ -14,8 +14,8 @@ export const riskConfig: RiskConfig = {
     },
     recommendedActions: {
         URGENT: "Same day doctor consultation",
-        HIGH: "Doctor review within 48-72 hours",
-        MEDIUM: "Doctor visit within 7 days",
-        LOW: "Lifestyle advice and routine screening",
+        HIGH: "Immediate medical evaluation is strongly advised. Early diagnosis can significantly improve outcomes.",
+        MEDIUM: "Some symptoms need evaluation. A doctor consultation is recommended.",
+        LOW: "Currently low cancer risk indicators. Maintain routine screening.",
     },
 };

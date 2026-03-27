@@ -44,6 +44,24 @@ export function computeRiskWomen(input: ScoringInput): ScoringResult {
         reasons.push("New or changing skin mole detected.");
     }
 
+    // New risk factors
+    if (answers["q13"]) {
+        score += 3;
+        reasons.push("Could indicate serious involvement.");
+    }
+    if (answers["q14"]) {
+        score += 5;
+        reasons.push("Highest recurrence risk.");
+    }
+    if (answers["q15"]) {
+        score += 2;
+        reasons.push("Moderate suspicion.");
+    }
+    if (answers["q16"]) {
+        score += 4;
+        reasons.push("Strong red flag.");
+    }
+
     // Extra Risk Rules
     if (age >= 50) {
         score += 1;
@@ -75,7 +93,7 @@ export function computeRiskWomen(input: ScoringInput): ScoringResult {
     }
 
     // Determine bucket
-    if (score >= 6) bucket = "HIGH";
+    if (score >= 6 || answers["q14"]) bucket = "HIGH";
     else if (score >= 3) bucket = "MEDIUM";
     else bucket = "LOW";
 

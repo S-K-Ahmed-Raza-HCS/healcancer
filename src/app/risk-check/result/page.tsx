@@ -24,6 +24,7 @@ const bucketConfig = {
     border: "border-emerald-100",
     icon: <CheckCircle2 size={48} className="text-emerald-500" />,
     label: "Low Risk",
+    description: "Likely no immediate cancer concern. Could be general health issue.",
   },
   MEDIUM: {
     color: "text-amber-600",
@@ -31,6 +32,7 @@ const bucketConfig = {
     border: "border-amber-100",
     icon: <AlertCircle size={48} className="text-amber-500" />,
     label: "Medium Risk",
+    description: "Some warning signs present. Needs basic diagnostic check.",
   },
   HIGH: {
     color: "text-orange-600",
@@ -38,6 +40,7 @@ const bucketConfig = {
     border: "border-orange-100",
     icon: <Activity size={48} className="text-orange-500" />,
     label: "High Risk",
+    description: "Strong suspicion or recurrence risk. Needs urgent clinical evaluation.",
   },
   URGENT: {
     color: "text-red-600",
@@ -45,6 +48,7 @@ const bucketConfig = {
     border: "border-red-100",
     icon: <AlertTriangle size={48} className="text-red-500" />,
     label: "Urgent Attention Required",
+    description: "Critical symptoms detected. Immediate medical intervention is vital.",
   },
 };
 
@@ -82,6 +86,9 @@ export default function ResultPage() {
             <div>
               <p className="text-sm font-bold text-slate-400 uppercase tracking-widest mb-1">Assessment for {profile?.name}</p>
               <h1 className={`text-3xl md:text-4xl font-black ${config.color}`}>{config.label}</h1>
+              {config.description && (
+                <p className={`text-sm mt-2 font-medium ${config.color} opacity-80 leading-snug`}>{config.description}</p>
+              )}
               {result.score !== null && (
                 <p className="text-slate-500 mt-2 font-medium">
                   Risk Score: <span className="text-slate-900 font-bold">{result.score}/25</span>

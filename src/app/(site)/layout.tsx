@@ -2,14 +2,18 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FeedbackButton from "@/components/FeedbackButton";
 import { ChevronRight } from "lucide-react";
+import { SessionProvider } from "next-auth/react";
+import { auth } from "@/auth";
 
-export default function SiteLayout({
+export default async function SiteLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const session = await auth();
+
   return (
-    <>
+    <SessionProvider session={session}>
       <Navbar />
       {children}
       {/* Bottom Right Widget */}
@@ -22,6 +26,6 @@ export default function SiteLayout({
       </div>
       <Footer />
       <FeedbackButton />
-    </>
+    </SessionProvider>
   );
 }

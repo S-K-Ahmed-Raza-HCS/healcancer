@@ -30,8 +30,37 @@ This document provides a comprehensive overview of the available API routes, ser
 ## 2. Patient APIs
 
 ### Registration & History
-- **Registration**: `POST /api/patient/registration` (Server Action `registerUser`)
-  - Generates unique `patientId` (e.g., `HCS-0001-01`) and saves initial history.
+- **Registration**: `POST /api/patient/registration`
+  - Registers a new patient account.
+  - **Payload** (validated by `patientRegisterSchema`):
+    ```json
+    {
+      "fullName": "John Doe",
+      "email": "john@example.com",
+      "phone": "1234567890",
+      "password": "secure123"
+    }
+    ```
+  - **Response**: `{ message, patientId }` with HTTP 201
+  - Generates unique `patientId` in format `HCS-XXXX-YY` (e.g., `HCS-1234-25`).
+  - Hashes password with bcrypt (12 rounds) and prevents duplicate emails.
+- **ID Recovery**: `POST /api/patient/recover-id`
+  - Allows patients to recover their forgotten Patient ID via email or phone number.
+  - **Payload** (validated by `forgotPatientIdSchema`):
+    ```json
+    {
+      "emailOrPhone": "john@example.com"
+    }
+    ```
+  - **Response**:
+    ```json
+    {
+      "message": "Your Patient ID has been sent to your email/phone",
+      "maskedId": "HCS-1***-25",
+      "fullId": "HCS-1234-25"
+    }
+    ```
+  - Note: In production, the full ID should be sent via email/SMS; currently returned for demo.
 - **History Retrieval**: `GET /api/patient/history`
   - Fetches history for the logged-in patient.
 - **Profile Management**: `GET /api/patient/profile` & `POST /api/patient/profile`
@@ -50,6 +79,41 @@ This document provides a comprehensive overview of the available API routes, ser
   - **Use Case**: Powers the minimal, action-driven patient dashboard.
 - **Journey Timeline**: `GET /api/patient/journey`
   - Returns clinical events (prescriptions, assessments, reports) in chronological order.
+  - Retrieves and synthesizes a chronological timeline of patient-related interactions into unified `JourneyEvent` data structures.
+  - **Authentication**: Required `Session` with role `PATIENT` only. Rejects with `401 Unauthorized` if conditions are unmet.
+  - **Synthesis Mechanism**: Due to the architectural gap of an explicit `JourneyEvent` table in Prisma, this endpoint synthesizes events from the following existing models:
+    1. `PatientHistory` -> mapped as `"report"`
+    2. `PrescriptionRecord` -> mapped as `"consultation"`
+    3. `RiskAssessment` -> mapped as `"assessment"`
+    4. `ReportAnalysis` -> dynamically calculates the current algorithmic baseline for `"healthScore"` metrics.
+  - **Next.js Caching**: Tagged internally with `patient-journey`. You can trigger a revalidation upon history creation using `revalidateTag("patient-journey")`.
+  - **Schema Map**:
+    ```json
+    {
+      "events": [
+        {
+           "id": "assess-cuid...",
+           "date": "2026-03-29T10:00:00Z",
+           "type": "assessment",
+           "title": "Risk Assessment Complete",
+           "description": "Recommended Action...",
+           "status": "completed",
+           "healthScore": 75,
+           "sourceRefId": "cuid..."
+        }
+      ],
+      "milestones": [
+        {
+           "id": "monitoring",
+           "title": "Monitoring",
+           "description": "AI tracking",
+           "percentage": 85,
+           "status": "active",
+           "color": "text-rose-500"
+        }
+      ]
+    }
+    ```
 - **Support**: `POST /api/patient/contact`
   - Routes queries to the assigned nurse or doctor.
 

@@ -66,7 +66,12 @@ export function PatientLoginForm() {
       </div>
 
       <div>
-        <label className="block text-xs font-medium text-[#374151] mb-1">Password</label>
+        <div className="flex justify-between items-center mb-1">
+          <label className="block text-xs font-medium text-[#374151]">Password</label>
+          <a href="/patient/forgot-id" className="text-[11px] font-bold text-pink-600 hover:text-pink-700 hover:underline">
+            Forgot your Patient ID?
+          </a>
+        </div>
         <input 
           {...register("password")}
           type="password" 

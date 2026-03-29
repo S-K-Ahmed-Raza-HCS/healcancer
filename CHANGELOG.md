@@ -13,7 +13,55 @@
 - **Prisma Type Safety**: Resolved JSON type mismatch in `reports-with-analysis/route.ts` for production build stability.
 - **UI UX**: Fixed excessive left/top wide spacing on Dashboard and Profile pages.
 
-## [2.1.0] - 2026-03-22
+## [3.0.0] - 2026-03-29
+### Added
+- **E-Commerce Pharmacy Module**: Complete medicines shopping experience
+  - Public pharmacy portal at `/medicines` with category browsing, product search with debounced lookup, and health checkup packages
+  - Category listing pages (`/medicines/[category]`) with product grids and breadcrumb navigation
+  - Detailed product pages (`/medicines/[category]/[id]`) featuring image galleries, product specifications, dosage information, safety warnings, ingredients, ratings, and sticky purchase cards
+  - Shopping cart system at `/cart` with persistent Zustand state, quantity management (max 5), coupon section, address card, and checkout summary
+  - 11 new health category images (diabetes, heart care, stomach care, liver care, bone/joint, kidney, derma, respiratory, eye) plus protein powder product images
+  - 15 new medicine components: `MedicineCard`, `ProductCard`, `MedicineSearchBar`, `HealthCategoryCard`, `BrandCard`, `ProductDetails`, `ProductInfo`, `PurchaseCard`, `ImageGallery`, `IngredientCard`, `RatingsSection`, `MedicineSidebarExtras`, `ScrollableSection`, `CartButton`, `ProfileDropdown`
+  - 6 new cart components: `CartContainer`, `CartItemCard`, `CheckoutCard`, `CouponSection`, `UpsellCard`, `AddressCard`
+  - Mock product data for fitness/health supplements to showcase Phase 1 of e-commerce
+
+- **Enhanced Patient Journey Timeline**: Interactive 6-stage treatment progress tracker
+  - Visual progress indicator with animated stages: Assessment → Consultation → Treatment → Reports → Monitoring → Recovery
+  - Interactive monthly calendar (`JourneyCalendar`) with color-coded event markers (report/medicine/consultation/test/assessment)
+  - Recharts-powered health score trends graph (`ProgressGraph`) with time-based filtering
+  - Chronological event timeline (`TreatmentTimeline`) with staggered animations and health score badges
+  - New `JourneyDashboardClient` component managing filter state and lazy-loading heavy charts
+  - Enhanced `/api/patient/journey` endpoint implementing 6-stage milestone calculation algorithm using data from PatientHistory, RiskAssessment, PrescriptionRecord, and ReportAnalysis
+  - Support for dynamic time filters (24h, 7d, 30d, 3mo, 6mo, 1yr) and date-specific filtering from calendar
+
+- **Enhanced Authentication & Patient Onboarding**:
+  - Patient self-registration at `/patient/register` with auto-generated unique Patient ID in format `HCS-XXXX-YY` (4 random digits + 2 random digits)
+  - New `PatientRegisterForm` component with validation (Zod), copy-to-clipboard functionality, and success animation
+  - Patient ID recovery at `/patient/forgot-id` via email or phone using `ForgotPatientIdForm`
+  - Recovery endpoint `/api/patient/recover-id` with masked ID display for security
+  - Post-login cart merge workflow (`PostLoginHandler`) preserving pending cart items across authentication via sessionStorage
+  - New Zod validation schemas in `src/lib/validations/patientAuth.ts` for login, registration, and ID recovery
+
+- **State Management & Utilities**:
+  - Zustand cart store (`src/store/cartStore.ts`) with localStorage persistence (key: `heal-cancer-cart`)
+  - Journey event and milestone schemas (`src/lib/schemas/journey.ts`) for type-safe data structures
+  - `useFrameAnimation` hook (`src/hooks/useFrameAnimation.ts`) for frame-by-frame sprite animations with preloading and RAF-based timing
+
+- **Component Library Expansion**:
+  - Total of 30+ new components across medicine (15), cart (6), journey (6), and authentication (3) domains
+  - All components follow existing design system (Tailwind, shadcn/ui patterns, Framer Motion animations)
+  - Responsive designs with mobile-first approach and desktop enhancements (sticky elements, hover states)
+
+### Changed
+- **Patient Registration**: Migrated from server action to dedicated API route `/api/patient/registration` for better separation of concerns
+- **Journey Page Architecture**: Refactored to use server-side data fetching in page component with client-side `JourneyDashboardClient` managing interactive state
+- **Authentication Flow**: Unified patient auth with NextAuth, now supports login by Patient ID or email (existing `auth.ts` logic enhanced)
+- **Navigation**: Added medicines portal link to patient sidebar and main site navigation
+
+### Fixed
+- None (new feature release)
+
+All notable changes to the Heal Cancer project will be documented in this file.
 ### Added
 - **AI Analysis Caching**: Specialized `ReportAnalysis` model for storing Gemini results to reduce API costs.
 - **Incremental Analysis**: Smart logic to only analyze new reports and merge findings with existing history.

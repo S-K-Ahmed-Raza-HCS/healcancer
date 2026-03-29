@@ -3,8 +3,13 @@
 import Link from 'next/link';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
+import { useSession } from "next-auth/react";
+import PostLoginHandler from "./auth/PostLoginHandler";
+import { CartButton } from "./medicine/CartButton";
+import { ProfileDropdown } from "./medicine/ProfileDropdown";
 
 export default function Navbar() {
+  const { status } = useSession();
   const [bgColor, setBgColor] = useState('bg-brand-pink');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -179,6 +184,9 @@ export default function Navbar() {
                 </Link>
               </div>
             </div>
+            <Link href="/medicines" className={`${textColor} ${hoverColor} font-bold`}>
+              Medicines
+            </Link>
             <Link href="/blogs" className={`${textColor} ${hoverColor} font-bold`}>
               Blogs
             </Link>
@@ -192,18 +200,20 @@ export default function Navbar() {
 
           {/* Right Side Actions (Desktop) */}
           <div className="hidden md:flex items-center space-x-6">
-            {/* <Link
-              href="/staff/login"
-              className={`${textColor} ${hoverColor} font-bold mr-2`}
-            >
-              Staff portal
-            </Link> */}
-            <Link
-              href="/patient/login"
-              className="bg-slate-800 text-white px-6 py-2 rounded-md font-bold hover:bg-slate-700 transition-colors"
-            >
-              Login
-            </Link>
+            {status === "authenticated" ? (
+               <div className="flex items-center gap-4">
+                 <CartButton textColor={textColor} />
+                 <ProfileDropdown textColor={textColor} />
+               </div>
+            ) : (
+               <Link
+                 href="/patient/login"
+                 className="bg-slate-800 text-white px-6 py-2 rounded-md font-bold hover:bg-slate-700 transition-colors"
+               >
+                 Login
+               </Link>
+            )}
+            <PostLoginHandler />
           </div>
 
           {/* Mobile Menu Button */}
@@ -278,6 +288,13 @@ export default function Navbar() {
             </div>
 
             <Link 
+              href="/medicines" 
+              className="text-2xl font-bold text-slate-900 hover:text-brand-pink transition-colors"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              Medicines
+            </Link>
+            <Link 
               href="/blogs" 
               className="text-2xl font-bold text-slate-900 hover:text-brand-pink transition-colors"
               onClick={() => setIsMobileMenuOpen(false)}
@@ -300,20 +317,35 @@ export default function Navbar() {
             </Link>
 
             <div className="pt-6 mt-6 border-t border-slate-100">
-              <Link
-                href="/patient/login"
-                className="block w-full text-center bg-slate-900 text-white px-6 py-4 rounded-md font-bold text-lg hover:bg-slate-800 transition-colors mb-3"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                Patient Login
-              </Link>
-              <Link
-                href="/staff/login"
-                className="block w-full text-center border-2 border-slate-900 text-slate-900 px-6 py-4 rounded-md font-bold text-lg hover:bg-slate-50 transition-colors"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                Staff Portal
-              </Link>
+              {status === "authenticated" ? (
+                <div className="flex justify-around mb-4 mt-2 p-4 bg-slate-50 rounded-xl border border-slate-100">
+                  <div className="flex flex-col items-center">
+                    <CartButton textColor="text-slate-900" />
+                    <span className="text-xs font-bold mt-1 text-slate-500 uppercase tracking-widest">Cart</span>
+                  </div>
+                  <div className="flex flex-col items-center">
+                    <ProfileDropdown textColor="text-slate-900" />
+                    <span className="text-xs font-bold mt-1 text-slate-500 uppercase tracking-widest">Profile</span>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <Link
+                    href="/patient/login"
+                    className="block w-full text-center bg-slate-900 text-white px-6 py-4 rounded-md font-bold text-lg hover:bg-slate-800 transition-colors mb-3 shadow-md"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    Patient Login
+                  </Link>
+                  <Link
+                    href="/staff/login"
+                    className="block w-full text-center border-2 border-slate-900 text-slate-900 px-6 py-4 rounded-md font-bold text-lg hover:bg-slate-50 transition-colors"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    Staff Portal
+                  </Link>
+                </>
+              )}
             </div>
           </div>
         </div>

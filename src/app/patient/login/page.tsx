@@ -16,10 +16,10 @@ export default function PatientLoginPage() {
         
         <PatientLoginForm />
 
-        <div className="text-center text-sm text-gray-600 mt-6">
-          <p>Don&apos;t have an account or lost your ID?</p>
-          <Link href="/contact" className="text-teal-600 font-semibold hover:underline">
-            Contact your care team
+        <div className="text-center text-sm text-gray-600 flex flex-col items-center pt-2">
+          <span className="mb-2 font-medium">Don't have an account?</span>
+          <Link href="/patient/register" className="text-pink-600 font-extrabold hover:text-pink-700 hover:underline px-6 py-2 rounded-lg bg-pink-50 border border-pink-100 w-full transition-colors inline-block">
+            Create new account
           </Link>
         </div>
       </div>

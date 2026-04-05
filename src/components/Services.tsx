@@ -10,7 +10,7 @@ export default function Services() {
       subtitle: 'A specialist’s quick second look',
       text: 'Early detection saves lives. Flexible self-pay or employer-funded options.',
       linkText: 'Learn about our platform',
-      linkHref: '#',
+      linkHref: '/oncoclarity-lite',
     },
     {
       imageSrc: '/images/dna HCS.jpg',

@@ -1,6 +1,12 @@
+export interface QuestionOption {
+    label: string;
+    value: string;
+}
+
 export interface Question {
     id: string;
     text: string;
+    options?: QuestionOption[];
 }
 
 export const menQuestions: Question[] = [
@@ -16,8 +22,40 @@ export const menQuestions: Question[] = [
     { id: "q10", text: "Ever had prostate check or PSA test?" },
     { id: "q11", text: "Family history of cancer?" },
     { id: "q12", text: "Smoking / heavy alcohol / carcinogen exposure?" },
-    { id: "q13", text: "Any difficulty in breathing, chest pain, or bone pain?" },
-    { id: "q14", text: "Any personal history of cancer treatment in childhood or adulthood?" },
-    { id: "q15", text: "Any new onset facial swelling?" },
-    { id: "q16", text: "Any recent change with yellowish discolouration of skin/urine/eyes?" },
+    {
+        id: "q13",
+        text: "Have you experienced unexplained weight loss (more than 5 kg in the last 2–3 months)?",
+        options: [
+            { label: "Significant weight loss (>5kg)", value: "significant_loss" },
+            { label: "Mild weight loss", value: "mild_loss" },
+            { label: "No weight loss", value: "no" }
+        ]
+    },
+    {
+        id: "q14",
+        text: "Do you have persistent fatigue or weakness that is not improving with rest?",
+        options: [
+            { label: "Severe & Persistent", value: "severe_persistent" },
+            { label: "Moderate", value: "moderate" },
+            { label: "No fatigue", value: "no" }
+        ]
+    },
+    {
+        id: "q15",
+        text: "Have you noticed any unusual bleeding (coughing blood, blood in stool, urine, or abnormal vaginal bleeding)?",
+        options: [
+            { label: "Visible & repeated bleeding", value: "visible_repeated" },
+            { label: "Occasional bleeding", value: "occasional" },
+            { label: "No bleeding", value: "no" }
+        ]
+    },
+    {
+        id: "q16",
+        text: "Do you have a persistent lump, mass, or thickening anywhere in your body?",
+        options: [
+            { label: "Hard or growing lump", value: "hard_growing" },
+            { label: "Small & stable lump", value: "small_stable" },
+            { label: "No lump", value: "no" }
+        ]
+    }
 ];

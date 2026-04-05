@@ -8,6 +8,7 @@ import { menQuestions } from "@/lib/risk/menQuestions";
 import { womenQuestions } from "@/lib/risk/womenQuestions";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ArrowLeft, Check, X, Loader2 } from "lucide-react";
+import NavigationGuard from "@/components/guards/NavigationGuard";
 
 export default function QuestionsPage() {
   const router = useRouter();
@@ -28,7 +29,7 @@ export default function QuestionsPage() {
   const progress = ((currentStep + 1) / totalQuestions) * 100;
   const currentQuestion = questions[currentStep];
 
-  const handleAnswer = async (answer: boolean) => {
+  const handleAnswer = async (answer: any) => {
     if (!currentQuestion) return;
     
     setAnswer(currentQuestion.id, answer);
@@ -37,13 +38,12 @@ export default function QuestionsPage() {
       setCurrentStep(currentStep + 1);
     } else {
       // Final question answered, calculate results
-      // Merge the final answer manually for the API call to avoid race conditions
       const finalAnswers = { ...answers, [currentQuestion.id]: answer };
       calculateResults(finalAnswers);
     }
   };
 
-  const calculateResults = async (finalAnswers: Record<string, boolean>) => {
+  const calculateResults = async (finalAnswers: Record<string, any>) => {
     setLoading(true);
     try {
       const response = await fetch(apiRoute, {
@@ -72,6 +72,7 @@ export default function QuestionsPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex flex-col items-center justify-center p-4">
+      <NavigationGuard />
       <div className="max-w-2xl w-full">
         {/* Progress Bar */}
         <div className="mb-8 px-4">
@@ -105,26 +106,43 @@ export default function QuestionsPage() {
                 {currentQuestion.text}
               </h2>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <Button
-                  size="lg"
-                  className="h-20 text-xl font-bold rounded-2xl bg-blue-600 hover:bg-blue-700 shadow-lg hover:shadow-blue-200/50 transition-all border-none"
-                  onClick={() => handleAnswer(true)}
-                  disabled={loading}
-                >
-                  <Check className="mr-3" size={28} />
-                  YES
-                </Button>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="h-20 text-xl font-bold rounded-2xl border-2 border-gray-200 hover:bg-gray-50 text-gray-600 hover:text-gray-900 transition-all"
-                  onClick={() => handleAnswer(false)}
-                  disabled={loading}
-                >
-                  <X className="mr-3 text-red-500" size={28} />
-                  NO
-                </Button>
+              <div className={currentQuestion.options ? "flex flex-col gap-4" : "grid grid-cols-1 md:grid-cols-2 gap-4"}>
+                {currentQuestion.options ? (
+                  currentQuestion.options.map((option: any) => (
+                    <Button
+                      key={option.value}
+                      size="lg"
+                      className="h-16 text-lg font-semibold rounded-2xl bg-white hover:bg-blue-50 text-gray-900 border-2 border-gray-100 hover:border-blue-200 shadow-sm hover:shadow-md transition-all flex items-center justify-between px-6 group"
+                      onClick={() => handleAnswer(option.value)}
+                      disabled={loading}
+                    >
+                      <span className="flex-1 text-center">{option.label}</span>
+                      <ArrowRight className="opacity-0 group-hover:opacity-100 transition-opacity ml-2" size={20} />
+                    </Button>
+                  ))
+                ) : (
+                  <>
+                    <Button
+                      size="lg"
+                      className="h-20 text-xl font-bold rounded-2xl bg-blue-600 hover:bg-blue-700 shadow-lg hover:shadow-blue-200/50 transition-all border-none"
+                      onClick={() => handleAnswer(true)}
+                      disabled={loading}
+                    >
+                      <Check className="mr-3" size={28} />
+                      YES
+                    </Button>
+                    <Button
+                      size="lg"
+                      variant="outline"
+                      className="h-20 text-xl font-bold rounded-2xl border-2 border-gray-200 hover:bg-gray-50 text-gray-600 hover:text-gray-900 transition-all"
+                      onClick={() => handleAnswer(false)}
+                      disabled={loading}
+                    >
+                      <X className="mr-3 text-red-500" size={28} />
+                      NO
+                    </Button>
+                  </>
+                )}
               </div>
 
               <div className="mt-12 flex justify-between items-center bg-gray-50/50 rounded-2xl p-4">

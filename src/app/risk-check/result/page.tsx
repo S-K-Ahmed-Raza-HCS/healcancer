@@ -16,6 +16,7 @@ import {
   Info
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import NavigationGuard from "@/components/guards/NavigationGuard";
 
 const bucketConfig = {
   LOW: {
@@ -70,6 +71,7 @@ export default function ResultPage() {
 
   return (
     <div className="min-h-screen bg-slate-50 py-12 px-4 flex flex-col items-center">
+      <NavigationGuard />
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}

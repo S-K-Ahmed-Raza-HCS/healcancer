@@ -18,14 +18,14 @@ export interface RiskResult {
 interface RiskState {
     gender: "MEN" | "WOMEN" | null;
     profile: UserProfile | null;
-    answers: Record<string, boolean>;
+    answers: Record<string, any>;
     result: RiskResult | null;
     currentStep: number;
 
     // Actions
     setGender: (gender: "MEN" | "WOMEN") => void;
     setProfile: (profile: UserProfile) => void;
-    setAnswer: (questionId: string, answer: boolean) => void;
+    setAnswer: (questionId: string, answer: any) => void;
     setResult: (result: RiskResult) => void;
     setCurrentStep: (step: number) => void;
     reset: () => void;

@@ -1,7 +1,6 @@
 import { auth } from "@/auth";
 import { redirect } from "next/navigation";
-import { Sidebar } from "@/components/patient/Sidebar";
-import { Topbar } from "@/components/patient/Topbar";
+import { PatientLayoutWrapper } from "@/components/patient/PatientLayoutWrapper";
 
 export default async function PatientAuthenticatedLayout({
   children,
@@ -15,14 +14,8 @@ export default async function PatientAuthenticatedLayout({
   }
 
   return (
-    <div className="min-h-screen bg-gray-50/50">
-      <Sidebar />
-      <div className="pl-64">
-        <Topbar />
-        <main className="pt-20">
-          {children}
-        </main>
-      </div>
-    </div>
+    <PatientLayoutWrapper>
+      {children}
+    </PatientLayoutWrapper>
   );
 }

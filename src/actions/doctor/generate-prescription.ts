@@ -14,7 +14,7 @@ const PrescriptionRecordSchema = z.object({
     name: z.string(),
     category: z.string(),
     description: z.string()
-  })),
+  })).min(1, "At least one diagnostic test is required to finalize the prescription."),
   notes: z.string().optional(),
   audioBase64: z.string().optional(), // Audio data as base64 string
 });
@@ -46,8 +46,9 @@ export async function generatePrescription(data: z.infer<typeof PrescriptionReco
       patientName: assessment.name,
       age: assessment.age,
       gender: assessment.gender,
-      phone: assessment.phone,
       bucket: assessment.bucket,
+      score: assessment.score || 0,
+      reasons: assessment.reasons as string[] || [],
       tests: tests,
       notes: notes
     });

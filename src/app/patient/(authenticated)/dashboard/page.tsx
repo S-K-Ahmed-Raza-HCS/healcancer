@@ -12,7 +12,7 @@ export default async function PatientDashboardPage() {
   }
 
   return (
-    <div className="p-8 max-w-[1600px] mx-auto w-full animate-in fade-in duration-1000">
+    <div className="p-4 sm:p-8 max-w-[1600px] mx-auto w-full animate-in fade-in duration-1000">
       <Suspense fallback={<DashboardSkeleton />}>
         <DashboardContent />
       </Suspense>

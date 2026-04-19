@@ -19,9 +19,10 @@ const TEST_LIBRARY: TestCardData[] = [
 
 interface DragDropTestBoardProps {
   onDragStart: (e: React.DragEvent, test: TestCardData) => void;
+  onSelect?: (test: TestCardData) => void;
 }
 
-export function DragDropTestBoard({ onDragStart }: DragDropTestBoardProps) {
+export function DragDropTestBoard({ onDragStart, onSelect }: DragDropTestBoardProps) {
   const [search, setSearch] = useState("");
   const [activeTab, setActiveTab] = useState("all");
 
@@ -50,8 +51,8 @@ export function DragDropTestBoard({ onDragStart }: DragDropTestBoardProps) {
         </div>
       </div>
 
-      <div className="flex-1 overflow-hidden flex flex-col">
-        <Tabs defaultValue="all" className="flex-1 flex flex-col" onValueChange={setActiveTab}>
+      <div className="flex-1 overflow-hidden flex flex-col min-h-0">
+        <Tabs defaultValue="all" className="flex-1 flex flex-col min-h-0" onValueChange={setActiveTab}>
            <div className="px-6 py-2 bg-slate-50/50 border-b border-slate-100">
              <TabsList className="bg-white border border-slate-200 p-1 rounded-xl h-auto flex flex-wrap gap-1">
                 <TabsTrigger value="all" className="rounded-lg text-[10px] px-2 py-1 font-bold">All</TabsTrigger>
@@ -62,11 +63,34 @@ export function DragDropTestBoard({ onDragStart }: DragDropTestBoardProps) {
              </TabsList>
            </div>
 
-           <TabsContent value={activeTab} className="flex-1 overflow-y-auto p-6 mt-0">
+           <TabsContent 
+             value={activeTab} 
+             className="flex-1 overflow-y-auto p-6 mt-0 custom-scrollbar"
+             style={{
+               scrollbarWidth: 'thin',
+               scrollbarColor: '#cbd5e1 transparent'
+             }}
+           >
+             <style jsx>{`
+               .custom-scrollbar::-webkit-scrollbar {
+                 width: 6px;
+               }
+               .custom-scrollbar::-webkit-scrollbar-track {
+                 background: transparent;
+               }
+               .custom-scrollbar::-webkit-scrollbar-thumb {
+                 background-color: #cbd5e1;
+                 border-radius: 20px;
+                 border: 2px solid transparent;
+               }
+               .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+                 background-color: #94a3b8;
+               }
+             `}</style>
              <div className="grid grid-cols-1 gap-4">
                 {filteredTests.length > 0 ? (
                   filteredTests.map((test) => (
-                    <CancerTestCard key={test.id} test={test} onDragStart={onDragStart} />
+                    <CancerTestCard key={test.id} test={test} onDragStart={onDragStart} onSelect={onSelect} />
                   ))
                 ) : (
                   <div className="text-center py-10 opacity-30 grayscale">

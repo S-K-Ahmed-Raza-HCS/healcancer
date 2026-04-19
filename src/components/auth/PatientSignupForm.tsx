@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { Loader2, Check, Search, ChevronDown } from "lucide-react";
+import { Loader2, Check, Search, ChevronDown, Eye, EyeOff } from "lucide-react";
 import { registerUser } from "@/actions/register";
 import { countries } from "@/data/countries";
 
@@ -9,6 +9,7 @@ export function PatientSignupForm() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   
   // Phone state
   const [selectedCountry, setSelectedCountry] = useState(countries.find(c => c.country === "India") || countries[0]);
@@ -225,13 +226,22 @@ export function PatientSignupForm() {
 
       <div>
         <label className="block text-xs font-medium text-[#374151] mb-1">Password</label>
+        <div className="relative">
          <input 
             name="password" 
-            type="password" 
+            type={showPassword ? "text" : "password"} 
             required 
-            className="w-full px-3 py-2 text-sm rounded-lg border border-[#D1D5DB] focus:ring-1 focus:ring-[#2563EB] focus:border-[#2563EB] outline-none text-[#111827] placeholder-[#6B7280] transition-colors" 
+            className="w-full pl-3 pr-10 py-2 text-sm rounded-lg border border-[#D1D5DB] focus:ring-1 focus:ring-[#2563EB] focus:border-[#2563EB] outline-none text-[#111827] placeholder-[#6B7280] transition-colors" 
             placeholder="••••••••" 
-        />
+          />
+          <button
+            type="button"
+            className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-gray-700"
+            onClick={() => setShowPassword(!showPassword)}
+          >
+            {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+          </button>
+        </div>
       </div>
 
       <button 

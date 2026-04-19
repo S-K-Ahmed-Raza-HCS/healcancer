@@ -219,31 +219,113 @@ export default function NurseDashboard() {
         </div>
     );
 
+    const renderMobileCards = (assessments: RiskAssessment[]) => (
+        <div className="flex flex-col gap-4">
+            {assessments.length === 0 ? (
+                <div className="p-8 bg-white rounded-xl border border-slate-200 text-center text-slate-400 font-medium">
+                    No assessments found in this category.
+                </div>
+            ) : (
+                assessments.map((item) => {
+                    const config = riskConfig[item.bucket] || riskConfig.LOW;
+                    const Icon = config.icon;
+                    return (
+                        <div key={item.id} className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                            <div className="flex justify-between items-start">
+                                <div>
+                                    <h4 className="font-black text-slate-900">{item.name}</h4>
+                                    <p className="text-xs font-bold text-slate-500 mt-0.5">{format(new Date(item.createdAt), "MMM d, h:mm a")}</p>
+                                </div>
+                                <div className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[10px] font-black uppercase tracking-wider ${config.bgColor} ${config.color}`}>
+                                    <Icon size={12} />
+                                    {config.label}
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-2 gap-4 pb-4 border-b border-slate-100">
+                                <div>
+                                    <p className="text-[10px] font-bold text-slate-400 uppercase">Risk Score</p>
+                                    <p className="font-bold text-slate-700">{item.score || 0}/25</p>
+                                </div>
+                                <div>
+                                    <p className="text-[10px] font-bold text-slate-400 uppercase">Status</p>
+                                    {item.status === 0 && <span className="text-xs font-bold text-blue-600">Pending</span>}
+                                    {item.status === 1 && <span className="text-xs font-bold text-slate-500">Contacted</span>}
+                                    {item.status === 2 && <span className="text-xs font-bold text-orange-600">Escalated</span>}
+                                </div>
+                            </div>
+
+                            <div className="flex items-center gap-2">
+                                <a href={`tel:${item.phone}`} className="flex-1">
+                                    <Button variant="outline" className="w-full h-11 font-bold border-slate-200 text-slate-700">
+                                        <Phone size={16} className="mr-2" />
+                                        Call
+                                    </Button>
+                                </a>
+                                {item.status === 0 && (
+                                    <Button 
+                                        className="flex-[1.5] h-11 font-bold bg-blue-600 hover:bg-blue-700"
+                                        onClick={() => handleUpdateStatus(item.id, 1)}
+                                        disabled={updatingId === item.id}
+                                    >
+                                        {updatingId === item.id ? <RefreshCw size={16} className="animate-spin mr-2" /> : <CheckCircle2 size={16} className="mr-2" />}
+                                        Mark Done
+                                    </Button>
+                                )}
+                                {item.status === 1 && (
+                                    <Button 
+                                        className="flex-[1.5] h-11 font-bold bg-orange-600 hover:bg-orange-700"
+                                        onClick={() => handleUpdateStatus(item.id, 2)}
+                                        disabled={updatingId === item.id}
+                                    >
+                                        <ArrowUpCircle size={16} className="mr-2" />
+                                        Escalate
+                                    </Button>
+                                )}
+                            </div>
+                        </div>
+                    );
+                })
+            )}
+        </div>
+    );
+
+    const renderAssessments = (assessments: RiskAssessment[]) => (
+        <>
+            <div className="hidden lg:block">
+                {renderTable(assessments)}
+            </div>
+            <div className="lg:hidden">
+                {renderMobileCards(assessments)}
+            </div>
+        </>
+    );
+
     return (
         <div className="min-h-screen bg-[#f8fafc] pb-20">
             {/* Header */}
             <header className="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
-                <div className="container mx-auto px-6 h-20 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                        <div className="bg-blue-600 p-2 rounded-xl text-white shadow-lg shadow-blue-200">
-                            <Heart size={24} />
+                <div className="container mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+                    <div className="flex items-center gap-2 sm:gap-3">
+                        <div className="bg-blue-600 p-1.5 sm:p-2 rounded-lg sm:rounded-xl text-white shadow-lg shadow-blue-200">
+                            <Heart size={20} className="sm:w-6 sm:h-6" />
                         </div>
-                        <h1 className="text-xl font-black text-slate-900 tracking-tight">
+                        <h1 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight">
                             Nurse <span className="text-blue-600">Dashboard</span>
                         </h1>
                     </div>
-                    <div className="flex items-center gap-4">
-                        <Button variant="ghost" className="text-slate-500 font-bold" onClick={fetchData}>
+                    <div className="flex items-center gap-2 sm:gap-4">
+                        <Button variant="ghost" size="sm" className="text-slate-500 font-bold h-9 w-9 sm:h-10 sm:w-10 p-0 sm:p-2" onClick={fetchData}>
                             <RefreshCw size={18} className={loading ? "animate-spin" : ""} />
                         </Button>
-                        <div className="h-10 w-10 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500">
-                            <User size={20} />
+                        <div className="h-8 w-8 sm:h-10 sm:w-10 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500">
+                            <User size={18} className="sm:w-5 sm:h-5" />
                         </div>
                     </div>
                 </div>
             </header>
 
-            <main className="container mx-auto px-6 py-10 max-w-6xl">
+            <main className="container mx-auto px-4 sm:px-6 py-6 sm:py-10 max-w-6xl">
                 {/* Stats Summary */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
                     <Card className="border-none shadow-sm bg-red-50/50 border-l-4 border-l-red-500">
@@ -275,59 +357,61 @@ export default function NurseDashboard() {
                     </Card>
                 </div>
 
-                <div className="mb-6 flex items-center justify-between">
+                <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
-                        <h2 className="text-2xl font-black text-slate-900">Risk Assessment Submissions</h2>
-                        <p className="text-slate-500 font-medium">Categorized by urgency level for efficient triage.</p>
+                        <h2 className="text-xl sm:text-2xl font-black text-slate-900">Risk Assessment Submissions</h2>
+                        <p className="text-sm text-slate-500 font-medium">Categorized by urgency level for efficient triage.</p>
                     </div>
-                    <div className="relative group">
+                    <div className="relative group w-full sm:w-64">
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-blue-500 transition-colors" size={18} />
                         <input 
                             type="text" 
                             placeholder="Search patients..." 
-                            className="h-11 pl-10 pr-4 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all w-64 font-medium"
+                            className="h-11 w-full pl-10 pr-4 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium"
                         />
                     </div>
                 </div>
 
                 <Tabs defaultValue="urgent" className="space-y-6">
-                    <TabsList className="bg-slate-100/80 p-1.5 h-12 rounded-xl gap-2">
-                        <TabsTrigger value="urgent" className="rounded-lg font-bold data-[state=active]:bg-white data-[state=active]:text-red-600 data-[state=active]:shadow-sm px-6">
-                            Urgent Cases
-                            <Badge className="ml-2 bg-red-100 text-red-700 border-none">{urgentCases.length}</Badge>
-                        </TabsTrigger>
-                        <TabsTrigger value="medium" className="rounded-lg font-bold data-[state=active]:bg-white data-[state=active]:text-amber-600 data-[state=active]:shadow-sm px-6">
-                            Medium Priority
-                            <Badge className="ml-2 bg-amber-100 text-amber-700 border-none">{mediumCases.length}</Badge>
-                        </TabsTrigger>
-                        <TabsTrigger value="low" className="rounded-lg font-bold data-[state=active]:bg-white data-[state=active]:text-emerald-600 data-[state=active]:shadow-sm px-6">
-                            Low Priority
-                            <Badge className="ml-2 bg-emerald-100 text-emerald-700 border-none">{lowCases.length}</Badge>
-                        </TabsTrigger>
-                        <TabsTrigger value="history" className="rounded-lg font-bold data-[state=active]:bg-white data-[state=active]:text-slate-600 data-[state=active]:shadow-sm px-6">
-                            Contacted History
-                            <Badge className="ml-2 bg-slate-200 text-slate-700 border-none">{contactedHistory.length}</Badge>
-                        </TabsTrigger>
-                        <TabsTrigger value="escalated" className="rounded-lg font-bold data-[state=active]:bg-white data-[state=active]:text-orange-600 data-[state=active]:shadow-sm px-6">
-                            Escalated
-                            <Badge className="ml-2 bg-orange-100 text-orange-700 border-none">{escalatedCases.length}</Badge>
-                        </TabsTrigger>
-                    </TabsList>
+                    <div className="overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 scrollbar-hide">
+                        <TabsList className="bg-slate-100/80 p-1.5 h-12 rounded-xl gap-2 flex w-max">
+                            <TabsTrigger value="urgent" className="rounded-lg font-bold whitespace-nowrap data-[state=active]:bg-white data-[state=active]:text-red-600 data-[state=active]:shadow-sm px-6">
+                                Urgent Cases
+                                <Badge className="ml-2 bg-red-100 text-red-700 border-none">{urgentCases.length}</Badge>
+                            </TabsTrigger>
+                            <TabsTrigger value="medium" className="rounded-lg font-bold whitespace-nowrap data-[state=active]:bg-white data-[state=active]:text-amber-600 data-[state=active]:shadow-sm px-6">
+                                Medium Priority
+                                <Badge className="ml-2 bg-amber-100 text-amber-700 border-none">{mediumCases.length}</Badge>
+                            </TabsTrigger>
+                            <TabsTrigger value="low" className="rounded-lg font-bold whitespace-nowrap data-[state=active]:bg-white data-[state=active]:text-emerald-600 data-[state=active]:shadow-sm px-6">
+                                Low Priority
+                                <Badge className="ml-2 bg-emerald-100 text-emerald-700 border-none">{lowCases.length}</Badge>
+                            </TabsTrigger>
+                            <TabsTrigger value="history" className="rounded-lg font-bold whitespace-nowrap data-[state=active]:bg-white data-[state=active]:text-slate-600 data-[state=active]:shadow-sm px-6">
+                                History
+                                <Badge className="ml-2 bg-slate-200 text-slate-700 border-none">{contactedHistory.length}</Badge>
+                            </TabsTrigger>
+                            <TabsTrigger value="escalated" className="rounded-lg font-bold whitespace-nowrap data-[state=active]:bg-white data-[state=active]:text-orange-600 data-[state=active]:shadow-sm px-6">
+                                Escalated
+                                <Badge className="ml-2 bg-orange-100 text-orange-700 border-none">{escalatedCases.length}</Badge>
+                            </TabsTrigger>
+                        </TabsList>
+                    </div>
 
                     <TabsContent value="urgent">
-                        {renderTable(urgentCases)}
+                        {renderAssessments(urgentCases)}
                     </TabsContent>
                     <TabsContent value="medium">
-                        {renderTable(mediumCases)}
+                        {renderAssessments(mediumCases)}
                     </TabsContent>
                     <TabsContent value="low">
-                        {renderTable(lowCases)}
+                        {renderAssessments(lowCases)}
                     </TabsContent>
                     <TabsContent value="history">
-                        {renderTable(contactedHistory)}
+                        {renderAssessments(contactedHistory)}
                     </TabsContent>
                     <TabsContent value="escalated">
-                        {renderTable(escalatedCases)}
+                        {renderAssessments(escalatedCases)}
                     </TabsContent>
                 </Tabs>
             </main>

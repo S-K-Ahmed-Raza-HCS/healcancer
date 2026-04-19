@@ -11,9 +11,15 @@ import {
   LifeBuoy, 
   BookOpen, 
   User,
-  ShieldCheck 
+  ShieldCheck,
+  X 
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+
+interface SidebarProps {
+  isOpen?: boolean;
+  onClose?: () => void;
+}
 
 const menuItems = [
   { label: 'Dashboard', icon: LayoutDashboard, href: '/patient/dashboard' },
@@ -25,18 +31,38 @@ const menuItems = [
   { label: 'Profile', icon: User, href: '/patient/profile' },
 ];
 
-export function Sidebar() {
+export function Sidebar({ isOpen, onClose }: SidebarProps) {
   const pathname = usePathname();
 
   return (
-    <aside className="fixed left-0 top-0 h-full w-64 bg-white border-r border-gray-100 flex flex-col z-40 overflow-y-auto">
+    <>
+      {/* Overlay for mobile */}
+      {isOpen && (
+        <div 
+          className="fixed inset-0 bg-gray-900/50 backdrop-blur-sm z-40 lg:hidden transition-opacity duration-300"
+          onClick={onClose}
+        />
+      )}
+
+      <aside className={cn(
+        "fixed left-0 top-0 h-full w-64 bg-white border-r border-gray-100 flex flex-col z-50 transition-transform duration-300 lg:translate-x-0 overflow-y-auto",
+        isOpen ? "translate-x-0" : "-translate-x-full"
+      )}>
       <div className="p-6">
-        <Link href="/" className="flex items-center gap-2">
-          <div className="h-8 w-8 bg-teal-600 rounded-lg flex items-center justify-center">
-            <ShieldCheck className="text-white" size={20} />
-          </div>
-          <span className="font-bold text-xl text-gray-900">Heal Cancer</span>
-        </Link>
+        <div className="flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-2">
+            <div className="h-8 w-8 bg-teal-600 rounded-lg flex items-center justify-center">
+              <ShieldCheck className="text-white" size={20} />
+            </div>
+            <span className="font-bold text-xl text-gray-900">Heal Cancer</span>
+          </Link>
+          <button 
+            onClick={onClose}
+            className="lg:hidden p-2 text-gray-500 hover:bg-gray-50 rounded-lg"
+          >
+            <X size={20} />
+          </button>
+        </div>
       </div>
 
       <nav className="flex-1 px-4 space-y-1">
@@ -73,5 +99,6 @@ export function Sidebar() {
         </div>
       </div>
     </aside>
+    </>
   );
 }

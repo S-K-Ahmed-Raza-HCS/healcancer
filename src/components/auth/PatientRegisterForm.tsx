@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Loader2, CheckCircle2, ChevronRight, Copy } from "lucide-react";
+import { Loader2, CheckCircle2, ChevronRight, Copy, Eye, EyeOff } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -15,6 +15,8 @@ export function PatientRegisterForm() {
   const router = useRouter();
   const [error, setError] = useState("");
   const [successId, setSuccessId] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   
   const {
     register,
@@ -125,23 +127,41 @@ export function PatientRegisterForm() {
       <div className="grid grid-cols-2 gap-3">
         <div>
           <label className="block text-xs font-medium text-[#374151] mb-1">Password</label>
-          <input 
-            {...register("password")}
-            type="password" 
-            className="w-full px-3 py-2.5 text-sm rounded-lg border border-[#D1D5DB] focus:ring-1 focus:ring-pink-500 focus:border-pink-500 outline-none text-[#111827] placeholder-[#9CA3AF] transition-colors"
-            placeholder="••••••••"
-          />
+          <div className="relative">
+            <input 
+              {...register("password")}
+              type={showPassword ? "text" : "password"} 
+              className="w-full pl-3 pr-10 py-2.5 text-sm rounded-lg border border-[#D1D5DB] focus:ring-1 focus:ring-pink-500 focus:border-pink-500 outline-none text-[#111827] placeholder-[#9CA3AF] transition-colors"
+              placeholder="••••••••"
+            />
+            <button
+              type="button"
+              className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-gray-700"
+              onClick={() => setShowPassword(!showPassword)}
+            >
+              {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+            </button>
+          </div>
           {errors.password && <p className="text-red-500 text-xs mt-1">{errors.password.message}</p>}
         </div>
 
         <div>
            <label className="block text-xs font-medium text-[#374151] mb-1">Confirm</label>
-          <input 
-            {...register("confirmPassword")}
-            type="password" 
-            className="w-full px-3 py-2.5 text-sm rounded-lg border border-[#D1D5DB] focus:ring-1 focus:ring-pink-500 focus:border-pink-500 outline-none text-[#111827] placeholder-[#9CA3AF] transition-colors"
-            placeholder="••••••••"
-          />
+           <div className="relative">
+            <input 
+              {...register("confirmPassword")}
+              type={showConfirmPassword ? "text" : "password"} 
+              className="w-full pl-3 pr-10 py-2.5 text-sm rounded-lg border border-[#D1D5DB] focus:ring-1 focus:ring-pink-500 focus:border-pink-500 outline-none text-[#111827] placeholder-[#9CA3AF] transition-colors"
+              placeholder="••••••••"
+            />
+            <button
+              type="button"
+              className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-gray-700"
+              onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+            >
+              {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+            </button>
+          </div>
           {errors.confirmPassword && <p className="text-red-500 text-xs mt-1">{errors.confirmPassword.message}</p>}
         </div>
       </div>

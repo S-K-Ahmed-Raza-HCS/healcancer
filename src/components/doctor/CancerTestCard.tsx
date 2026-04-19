@@ -16,9 +16,10 @@ export interface TestCardData {
 interface CancerTestCardProps {
   test: TestCardData;
   onDragStart: (e: React.DragEvent, test: TestCardData) => void;
+  onSelect?: (test: TestCardData) => void;
 }
 
-export function CancerTestCard({ test, onDragStart }: CancerTestCardProps) {
+export function CancerTestCard({ test, onDragStart, onSelect }: CancerTestCardProps) {
   const getCategoryIcon = (category: string) => {
     switch (category) {
       case "Imaging": return <ScanLine className="h-4 w-4" />;
@@ -43,9 +44,10 @@ export function CancerTestCard({ test, onDragStart }: CancerTestCardProps) {
     <div
       draggable
       onDragStart={(e) => onDragStart(e, test)}
-      className="cursor-move group"
+      onClick={() => onSelect?.(test)}
+      className="cursor-pointer lg:cursor-move group"
     >
-      <Card className="p-4 border-slate-200 hover:border-blue-300 hover:shadow-md transition-all duration-200 bg-white rounded-xl relative overflow-hidden active:scale-95 active:rotate-1">
+      <Card className="p-4 border-slate-200 hover:border-blue-300 hover:shadow-md transition-all duration-200 bg-white rounded-xl relative overflow-hidden active:scale-95 active:rotate-1 sm:active:rotate-0">
         <div className={`absolute top-0 right-0 p-1.5 rounded-bl-xl ${getCategoryColor(test.category)}`}>
            {getCategoryIcon(test.category)}
         </div>

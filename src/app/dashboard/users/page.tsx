@@ -2,6 +2,7 @@ import prisma from "@/lib/prisma";
 import { currentUser } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
+import { PasswordInput } from "@/components/ui/PasswordInput";
 
 export default async function UsersPage() {
   const user = await currentUser();
@@ -64,7 +65,7 @@ export default async function UsersPage() {
           <input name="firstName" placeholder="First Name" className="p-2 border rounded" required />
           <input name="lastName" placeholder="Last Name" className="p-2 border rounded" required />
           <input name="email" type="email" placeholder="Email" className="p-2 border rounded" required />
-          <input name="password" type="password" placeholder="Temp Password" className="p-2 border rounded" required />
+          <PasswordInput name="password" placeholder="Temp Password" className="p-2 border rounded w-full" required />
           <select name="role" className="p-2 border rounded" required>
             <option value="DOCTOR">Doctor</option>
             <option value="NURSE">Nurse</option>

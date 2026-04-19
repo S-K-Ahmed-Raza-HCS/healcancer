@@ -46,6 +46,7 @@ export async function generatePrescription(data: z.infer<typeof PrescriptionReco
       patientName: assessment.name,
       age: assessment.age,
       gender: assessment.gender,
+      phone: assessment.phone,
       bucket: assessment.bucket,
       score: assessment.score || 0,
       reasons: assessment.reasons as string[] || [],

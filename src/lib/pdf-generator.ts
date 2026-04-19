@@ -28,6 +28,7 @@ export function getPrescriptionHTML(data: {
   patientName: string;
   age: number;
   gender: string;
+  phone?: string;
   bucket: string;
   score?: number;
   reasons?: string[];
@@ -136,7 +137,7 @@ export function getPrescriptionHTML(data: {
           <div class="clinical-badge">Clinical Summary</div>
           <div>
             <div class="label">Patient</div>
-            <div class="value">${data.patientName}</div>
+            <div class="value">${data.patientName} ${data.phone ? `<span style="font-size: 9px; color: #64748b; font-weight: normal; margin-left: 5px;">(${data.phone})</span>` : ""}</div>
             <div class="label">Age / Gender</div>
             <div class="value">${data.age} / ${data.gender}</div>
           </div>

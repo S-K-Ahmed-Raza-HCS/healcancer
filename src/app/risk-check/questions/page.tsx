@@ -14,6 +14,7 @@ export default function QuestionsPage() {
   const router = useRouter();
   const { gender, profile, answers, setAnswer, setResult, currentStep, setCurrentStep } = useRiskStore();
   const [loading, setLoading] = useState(false);
+  const [currentSubStep, setCurrentSubStep] = useState<number>(-1);
 
   // Redirect if profile is missing
   useEffect(() => {
@@ -26,20 +27,35 @@ export default function QuestionsPage() {
   const apiRoute = gender === "MEN" ? "/api/risk-men" : "/api/risk-women";
 
   const totalQuestions = questions.length;
-  const progress = ((currentStep + 1) / totalQuestions) * 100;
   const currentQuestion = questions[currentStep];
+  const questionToShow = (currentSubStep !== -1 && currentQuestion?.subQuestions) 
+    ? currentQuestion.subQuestions[currentSubStep] 
+    : currentQuestion;
+
+  const progress = ((currentStep + (currentSubStep !== -1 ? (currentSubStep + 1) / (currentQuestion.subQuestions?.length || 1) * 0.5 : 0)) / totalQuestions) * 100;
 
   const handleAnswer = async (answer: any) => {
-    if (!currentQuestion) return;
+    if (!currentQuestion || !questionToShow) return;
     
-    setAnswer(currentQuestion.id, answer);
+    // Save the answer
+    setAnswer(questionToShow.id, answer);
 
-    if (currentStep < totalQuestions - 1) {
-      setCurrentStep(currentStep + 1);
+    if (currentSubStep === -1 && currentQuestion.subQuestions && answer === true) {
+      // Start sub-question flow
+      setCurrentSubStep(0);
+    } else if (currentSubStep !== -1 && currentQuestion.subQuestions && currentSubStep < currentQuestion.subQuestions.length - 1) {
+      // Advance to next sub-question
+      setCurrentSubStep(currentSubStep + 1);
     } else {
-      // Final question answered, calculate results
-      const finalAnswers = { ...answers, [currentQuestion.id]: answer };
-      calculateResults(finalAnswers);
+      // Finish current question flow and move to next main question
+      if (currentStep < totalQuestions - 1) {
+        setCurrentSubStep(-1);
+        setCurrentStep(currentStep + 1);
+      } else {
+        // Final question answered, calculate results
+        const finalAnswers = { ...answers, [questionToShow.id]: answer };
+        calculateResults(finalAnswers);
+      }
     }
   };
 
@@ -91,7 +107,7 @@ export default function QuestionsPage() {
 
         <AnimatePresence mode="wait">
           <motion.div
-            key={currentStep}
+            key={`${currentStep}-${currentSubStep}`}
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
@@ -103,12 +119,12 @@ export default function QuestionsPage() {
 
             <div className="relative">
               <h2 className="text-2xl md:text-3xl font-bold text-gray-900 leading-tight mb-12 min-h-[100px] flex items-center justify-center text-center">
-                {currentQuestion.text}
+                {questionToShow.text}
               </h2>
 
-              <div className={currentQuestion.options ? "flex flex-col gap-4" : "grid grid-cols-1 md:grid-cols-2 gap-4"}>
-                {currentQuestion.options ? (
-                  currentQuestion.options.map((option: any) => (
+              <div className={questionToShow.options ? "flex flex-col gap-4" : "grid grid-cols-1 md:grid-cols-2 gap-4"}>
+                {questionToShow.options ? (
+                  questionToShow.options.map((option: any) => (
                     <Button
                       key={option.value}
                       size="lg"
@@ -149,8 +165,18 @@ export default function QuestionsPage() {
                 <Button
                   variant="ghost"
                   className="text-gray-500 hover:text-gray-900"
-                  disabled={currentStep === 0 || loading}
-                  onClick={() => setCurrentStep(currentStep - 1)}
+                  disabled={(currentStep === 0 && currentSubStep === -1) || loading}
+                  onClick={() => {
+                    if (currentSubStep > 0) {
+                      setCurrentSubStep(currentSubStep - 1);
+                    } else if (currentSubStep === 0) {
+                      setCurrentSubStep(-1);
+                    } else {
+                      setCurrentStep(currentStep - 1);
+                      // If the previous question had sub-questions and was answered YES, we should ideally go to the last sub-question.
+                      // But for simplicity, we'll just go back to the main question.
+                    }
+                  }}
                 >
                   <ArrowLeft className="mr-2" size={18} />
                   Previous

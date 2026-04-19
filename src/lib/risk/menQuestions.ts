@@ -7,6 +7,7 @@ export interface Question {
     id: string;
     text: string;
     options?: QuestionOption[];
+    subQuestions?: Question[];
 }
 
 export const menQuestions: Question[] = [

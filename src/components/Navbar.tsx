@@ -187,9 +187,9 @@ export default function Navbar() {
                 </Link>
               </div>
             </div>
-            <Link href="/medicines" className={`${textColor} ${hoverColor} font-bold`}>
+            {/* <Link href="/medicines" className={`${textColor} ${hoverColor} font-bold`}>
               Medicines
-            </Link>
+            </Link> */}
             <Link href="/blogs" className={`${textColor} ${hoverColor} font-bold`}>
               Blogs
             </Link>

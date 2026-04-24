@@ -6,20 +6,20 @@ export default function Services() {
   const services = [
     {
       imageSrc: '/images/cancer pat.jpg',
-      title: 'OncoClarity Lite',
+      title: 'Onco-Second Opinion Engine',
       subtitle: 'A specialist’s quick second look',
       text: 'Early detection saves lives. Flexible self-pay or employer-funded options.',
       linkText: 'Learn about our platform',
       linkHref: '/oncoclarity-lite',
     },
-    {
-      imageSrc: '/images/dna HCS.jpg',
-      title: 'Onco-Second Opinion Engine',
-      subtitle: 'Oncologist specialist tumor board',
-      text: 'Specialised guidance to face the demanding responsibilities working carers face.',
-      linkText: 'Find out about carer support',
-      linkHref: '#',
-    },
+    // {
+    //   imageSrc: '/images/dna HCS.jpg',
+    //   title: 'Onco-Second Opinion Engine',
+    //   subtitle: 'Oncologist specialist tumor board',
+    //   text: 'Specialised guidance to face the demanding responsibilities working carers face.',
+    //   linkText: 'Find out about carer support',
+    //   linkHref: '#',
+    // },
     {
       imageSrc: '/images/cancer pateints.webp',
       title: 'Continuum Care',

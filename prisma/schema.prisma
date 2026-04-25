@@ -210,6 +210,7 @@ model RiskAssessment {
   phone             String
   gender            String   // "MEN" | "WOMEN"
   answers           Json     // Record<string, boolean>
+  triggerQuestionIds Json?   // string[] question ids that pushed severity to HIGH
   bucket            String   // RiskBucket
   score             Int?
   reasons           Json     // string[]

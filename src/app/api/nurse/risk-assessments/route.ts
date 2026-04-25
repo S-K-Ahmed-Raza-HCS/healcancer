@@ -16,12 +16,13 @@ export async function GET() {
       },
     });
 
-    // Urgency Priority Mapping
+    // Priority Mapping (legacy buckets are normalized to HIGH priority)
     const priorityMap: Record<string, number> = {
+      HIGH: 1,
       URGENT: 1,
-      DANGEROUS: 2,
-      MEDIUM: 3,
-      LOW: 4,
+      DANGEROUS: 1,
+      MEDIUM: 2,
+      LOW: 3,
     };
 
     // Group and sort

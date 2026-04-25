@@ -16,7 +16,8 @@ import {
   Search,
   RefreshCw,
   Eye,
-  ArrowUpCircle
+  ArrowUpCircle,
+  X
 } from "lucide-react";
 import { 
   Card, 
@@ -43,6 +44,8 @@ import {
 } from "@/components/ui/tabs";
 import { updateRiskAssessmentStatus } from "@/actions/risk-actions";
 import { format } from "date-fns";
+import { menQuestions } from "@/lib/risk/menQuestions";
+import { womenQuestions } from "@/lib/risk/womenQuestions";
 
 
 interface RiskAssessment {
@@ -56,19 +59,162 @@ interface RiskAssessment {
     status: number;
     email: string | null;
     createdAt: string;
+    answers?: Record<string, string | boolean | number | null>;
+    triggerQuestionIds?: string[];
+}
+
+interface QuestionOption {
+    label: string;
+    value: string;
+}
+
+interface QuestionNode {
+    id: string;
+    text: string;
+    options?: QuestionOption[];
+    subQuestions?: QuestionNode[];
 }
 
 const riskConfig: Record<string, { label: string; color: string; bgColor: string; icon: any }> = {
-    URGENT: { label: "Urgent", color: "text-red-700", bgColor: "bg-red-50 border-red-200", icon: AlertTriangle },
-    DANGEROUS: { label: "High Risk", color: "text-orange-700", bgColor: "bg-orange-50 border-orange-200", icon: ShieldAlert },
+    HIGH: { label: "High", color: "text-red-700", bgColor: "bg-red-50 border-red-200", icon: AlertTriangle },
     MEDIUM: { label: "Medium", color: "text-amber-700", bgColor: "bg-amber-50 border-amber-200", icon: Activity },
     LOW: { label: "Low", color: "text-emerald-700", bgColor: "bg-emerald-50 border-emerald-200", icon: CheckCircle2 },
+};
+
+const flattenQuestions = (questions: QuestionNode[]) => {
+    const questionMap = new Map<string, { text: string; options: Record<string, string> }>();
+
+    const traverse = (items: QuestionNode[]) => {
+        items.forEach((item) => {
+            questionMap.set(item.id, {
+                text: item.text,
+                options: Object.fromEntries((item.options || []).map((opt) => [opt.value, opt.label])),
+            });
+            if (item.subQuestions?.length) {
+                traverse(item.subQuestions);
+            }
+        });
+    };
+
+    traverse(questions);
+    return questionMap;
+};
+
+const menQuestionMap = flattenQuestions(menQuestions as QuestionNode[]);
+const womenQuestionMap = flattenQuestions(womenQuestions as QuestionNode[]);
+
+const formatAnswerValue = (value: string | boolean | number | null | undefined, optionMap: Record<string, string>) => {
+    if (typeof value === "boolean") {
+        return value ? "Yes" : "No";
+    }
+    if (typeof value === "number") {
+        return value.toString();
+    }
+    if (typeof value === "string") {
+        return optionMap[value] ?? value.replace(/_/g, " ");
+    }
+    return "Not answered";
+};
+
+const getQuestionMapByGender = (gender: string) => (gender === "MEN" ? menQuestionMap : womenQuestionMap);
+const normalizeBucket = (bucket: string) => (bucket === "URGENT" || bucket === "DANGEROUS" ? "HIGH" : bucket);
+
+const hasAnySymptom = (answers: Record<string, string | boolean | number | null>) => {
+    const symptomKeys = ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8"];
+    return symptomKeys.some((key) => answers[key] === true);
+};
+
+const getHighTriggerQuestionIdsFallback = (assessment: RiskAssessment) => {
+    const answers = assessment.answers || {};
+    const highIds = new Set<string>();
+
+    if (assessment.gender === "MEN") {
+        ["q1", "q2", "q4", "q5"].forEach((id) => {
+            if (answers[id] === true) highIds.add(id);
+        });
+        if (answers["q13"] === "significant_loss") highIds.add("q13");
+        if (answers["q15"] === "visible_repeated") highIds.add("q15");
+        if (answers["q16"] === "hard_growing") highIds.add("q16");
+        return highIds;
+    }
+
+    // WOMEN high-trigger fallback rules mirrored from scoring logic.
+    if (answers["q5"] === true) highIds.add("q5");
+    if (answers["q2_postmeno"] === true) {
+        highIds.add("q2");
+        highIds.add("q2_postmeno");
+    }
+    if (answers["q13"] === "significant_loss") highIds.add("q13");
+    if (answers["q15"] === "visible_repeated") highIds.add("q15");
+    if (answers["q16"] === "hard_growing") highIds.add("q16");
+
+    const q1Score =
+        (answers["q1_lump"] ? 3 : 0) +
+        (answers["q1_duration"] ? 2 : 0) +
+        (answers["q1_painless"] ? 2 : 0) +
+        (answers["q1_skin"] ? 2 : 0) +
+        (answers["q1_discharge"] ? 3 : 0);
+    if (answers["q1"] === true && q1Score >= 7) {
+        highIds.add("q1");
+        ["q1_lump", "q1_duration", "q1_painless", "q1_skin", "q1_discharge"].forEach((id) => {
+            if (answers[id] === true) highIds.add(id);
+        });
+    }
+
+    const q3Locations = ["q3_cough", "q3_stool", "q3_urine"].filter((id) => answers[id] === true);
+    const q3Score =
+        (q3Locations.length > 1 ? 5 : 0) +
+        (answers["q3_duration"] ? 2 : 0) +
+        (answers["q3_breathing"] ? 2 : 0) +
+        (answers["q3_pain_uri"] ? 1 : 0);
+    if (answers["q3"] === true && (q3Locations.length > 1 || q3Score >= 5)) {
+        highIds.add("q3");
+        q3Locations.forEach((id) => highIds.add(id));
+        ["q3_duration", "q3_breathing", "q3_pain_uri"].forEach((id) => {
+            if (answers[id] === true) highIds.add(id);
+        });
+    }
+
+    const q6Core = ["q6_bloating", "q6_pain", "q6_fullness"].every((id) => answers[id] === true);
+    if (answers["q6"] === true && q6Core) {
+        highIds.add("q6");
+        ["q6_bloating", "q6_pain", "q6_fullness"].forEach((id) => highIds.add(id));
+    }
+
+    if (answers["q7_swallowing"] === true && (answers["q7_duration"] === true || answers["q7_associated"] === true)) {
+        highIds.add("q7");
+        highIds.add("q7_swallowing");
+        if (answers["q7_duration"] === true) highIds.add("q7_duration");
+        if (answers["q7_associated"] === true) highIds.add("q7_associated");
+    }
+
+    if (answers["q8"] === true && (answers["q8_abc"] === true || answers["q8_warning"] === true || answers["q8_rapid"] === true)) {
+        highIds.add("q8");
+        ["q8_abc", "q8_warning", "q8_rapid"].forEach((id) => {
+            if (answers[id] === true) highIds.add(id);
+        });
+    }
+
+    if (answers["q11"] === "young_age_hereditary" || answers["q11"] === "inherited_syndrome_brca") {
+        highIds.add("q11");
+    }
+    if (answers["q12_smoking"] === true && answers["q12_alcohol"] === true) {
+        highIds.add("q12");
+        highIds.add("q12_smoking");
+        highIds.add("q12_alcohol");
+    }
+    if (answers["q9"] === "never" && hasAnySymptom(answers)) {
+        highIds.add("q9");
+    }
+
+    return highIds;
 };
 
 export default function NurseDashboard() {
     const [data, setData] = useState<RiskAssessment[]>([]);
     const [loading, setLoading] = useState(true);
     const [updatingId, setUpdatingId] = useState<string | null>(null);
+    const [selectedAssessment, setSelectedAssessment] = useState<RiskAssessment | null>(null);
 
     const fetchData = async () => {
         setLoading(true);
@@ -99,12 +245,33 @@ export default function NurseDashboard() {
     };
 
     const activeCases = data.filter(r => r.status === 0);
-    const urgentCases = activeCases.filter(r => r.bucket === 'URGENT' || r.bucket === 'DANGEROUS');
+    const highCases = activeCases.filter(r => normalizeBucket(r.bucket) === "HIGH");
     const mediumCases = activeCases.filter(r => r.bucket === 'MEDIUM');
     const lowCases = activeCases.filter(r => r.bucket === 'LOW');
     
     const contactedHistory = data.filter(r => r.status === 1);
     const escalatedCases = data.filter(r => r.status === 2);
+
+    const highTriggerIds = selectedAssessment
+        ? new Set(
+              selectedAssessment.triggerQuestionIds?.length
+                  ? selectedAssessment.triggerQuestionIds
+                  : Array.from(getHighTriggerQuestionIdsFallback(selectedAssessment))
+          )
+        : new Set<string>();
+
+    const selectedQuestionAnswerRows = selectedAssessment
+        ? Object.entries(selectedAssessment.answers || {}).map(([questionId, answer]) => {
+              const questionMap = getQuestionMapByGender(selectedAssessment.gender);
+              const meta = questionMap.get(questionId);
+              return {
+                  questionId,
+                  question: meta?.text || questionId,
+                  answer: formatAnswerValue(answer, meta?.options || {}),
+                  isHighTrigger: highTriggerIds.has(questionId),
+              };
+          })
+        : [];
 
     const renderTable = (assessments: RiskAssessment[]) => (
         <div className="rounded-xl border border-slate-200 bg-white overflow-hidden shadow-sm">
@@ -128,7 +295,8 @@ export default function NurseDashboard() {
                         </TableRow>
                     ) : (
                         assessments.map((item) => {
-                            const config = riskConfig[item.bucket] || riskConfig.LOW;
+                            const normalizedBucket = normalizeBucket(item.bucket);
+                            const config = riskConfig[normalizedBucket] || riskConfig.LOW;
                             const Icon = config.icon;
                             return (
                                 <TableRow key={item.id} className="hover:bg-slate-50/50 transition-colors">
@@ -205,6 +373,15 @@ export default function NurseDashboard() {
                                                     Escalate
                                                 </Button>
                                             )}
+                                            <Button
+                                                size="sm"
+                                                variant="outline"
+                                                className="h-8 font-bold border-slate-200 text-slate-700 hover:bg-slate-50"
+                                                onClick={() => setSelectedAssessment(item)}
+                                            >
+                                                <Eye size={14} className="mr-1.5" />
+                                                Info
+                                            </Button>
                                             <Button size="icon" variant="ghost" className="h-8 w-8 text-slate-300">
                                                 <ChevronRight size={18} />
                                             </Button>
@@ -227,7 +404,8 @@ export default function NurseDashboard() {
                 </div>
             ) : (
                 assessments.map((item) => {
-                    const config = riskConfig[item.bucket] || riskConfig.LOW;
+                    const normalizedBucket = normalizeBucket(item.bucket);
+                    const config = riskConfig[normalizedBucket] || riskConfig.LOW;
                     const Icon = config.icon;
                     return (
                         <div key={item.id} className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
@@ -282,6 +460,14 @@ export default function NurseDashboard() {
                                         Escalate
                                     </Button>
                                 )}
+                                <Button
+                                    variant="outline"
+                                    className="h-11 font-bold border-slate-200 text-slate-700"
+                                    onClick={() => setSelectedAssessment(item)}
+                                >
+                                    <Eye size={16} className="mr-2" />
+                                    Info
+                                </Button>
                             </div>
                         </div>
                     );
@@ -333,7 +519,7 @@ export default function NurseDashboard() {
                             <CardTitle className="text-sm font-bold text-red-600 uppercase tracking-wider">Urgent Action</CardTitle>
                         </CardHeader>
                         <CardContent>
-                            <div className="text-3xl font-black text-slate-900">{urgentCases.filter(c => c.status === 0).length}</div>
+                            <div className="text-3xl font-black text-slate-900">{highCases.filter(c => c.status === 0).length}</div>
                             <p className="text-xs font-semibold text-slate-500 mt-1">Pending high-priority cases</p>
                         </CardContent>
                     </Card>
@@ -372,12 +558,12 @@ export default function NurseDashboard() {
                     </div>
                 </div>
 
-                <Tabs defaultValue="urgent" className="space-y-6">
+                <Tabs defaultValue="high" className="space-y-6">
                     <div className="overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 scrollbar-hide">
                         <TabsList className="bg-slate-100/80 p-1.5 h-12 rounded-xl gap-2 flex w-max">
-                            <TabsTrigger value="urgent" className="rounded-lg font-bold whitespace-nowrap data-[state=active]:bg-white data-[state=active]:text-red-600 data-[state=active]:shadow-sm px-6">
-                                Urgent Cases
-                                <Badge className="ml-2 bg-red-100 text-red-700 border-none">{urgentCases.length}</Badge>
+                            <TabsTrigger value="high" className="rounded-lg font-bold whitespace-nowrap data-[state=active]:bg-white data-[state=active]:text-red-600 data-[state=active]:shadow-sm px-6">
+                                High Priority
+                                <Badge className="ml-2 bg-red-100 text-red-700 border-none">{highCases.length}</Badge>
                             </TabsTrigger>
                             <TabsTrigger value="medium" className="rounded-lg font-bold whitespace-nowrap data-[state=active]:bg-white data-[state=active]:text-amber-600 data-[state=active]:shadow-sm px-6">
                                 Medium Priority
@@ -398,8 +584,8 @@ export default function NurseDashboard() {
                         </TabsList>
                     </div>
 
-                    <TabsContent value="urgent">
-                        {renderAssessments(urgentCases)}
+                    <TabsContent value="high">
+                        {renderAssessments(highCases)}
                     </TabsContent>
                     <TabsContent value="medium">
                         {renderAssessments(mediumCases)}
@@ -415,6 +601,62 @@ export default function NurseDashboard() {
                     </TabsContent>
                 </Tabs>
             </main>
+
+            {selectedAssessment && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 px-4 py-6">
+                    <div className="w-full max-w-3xl rounded-2xl bg-white shadow-xl border border-slate-200 max-h-[90vh] overflow-hidden">
+                        <div className="flex items-start justify-between p-5 border-b border-slate-200">
+                            <div>
+                                <h3 className="text-lg sm:text-xl font-black text-slate-900">Patient Question Responses</h3>
+                                <p className="text-sm text-slate-500 font-medium mt-1">
+                                    {selectedAssessment.name} · {selectedAssessment.phone} · {format(new Date(selectedAssessment.createdAt), "MMM d, h:mm a")}
+                                </p>
+                            </div>
+                            <Button
+                                size="icon"
+                                variant="ghost"
+                                className="h-9 w-9 text-slate-500"
+                                onClick={() => setSelectedAssessment(null)}
+                            >
+                                <X size={18} />
+                            </Button>
+                        </div>
+
+                        <div className="p-5 overflow-y-auto max-h-[70vh] space-y-3">
+                            {normalizeBucket(selectedAssessment.bucket) === "HIGH" && highTriggerIds.size > 0 && (
+                                <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-xs sm:text-sm text-red-700 font-semibold">
+                                    Highlighted rows below are likely responsible for this patient being flagged as high risk.
+                                </div>
+                            )}
+                            {normalizeBucket(selectedAssessment.bucket) === "HIGH" && highTriggerIds.size === 0 && (
+                                <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs sm:text-sm text-amber-800 font-semibold">
+                                    This patient is HIGH due to cumulative score, not a single trigger question.
+                                </div>
+                            )}
+                            {selectedQuestionAnswerRows.length === 0 ? (
+                                <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-500 font-medium">
+                                    No question responses available for this patient.
+                                </div>
+                            ) : (
+                                selectedQuestionAnswerRows.map((row) => (
+                                    <div
+                                        key={row.questionId}
+                                        className={`rounded-xl border p-4 ${row.isHighTrigger ? "border-red-200 bg-red-50/70" : "border-slate-200 bg-slate-50/50"}`}
+                                    >
+                                        <div className="flex items-start justify-between gap-3">
+                                            <p className={`text-sm font-bold ${row.isHighTrigger ? "text-red-800" : "text-slate-900"}`}>{row.question}</p>
+                                            {row.isHighTrigger && (
+                                                <Badge className="bg-red-100 text-red-700 border-none">High Trigger</Badge>
+                                            )}
+                                        </div>
+                                        <p className={`text-sm mt-1 ${row.isHighTrigger ? "text-red-700" : "text-slate-600"}`}>{row.answer}</p>
+                                    </div>
+                                ))
+                            )}
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }

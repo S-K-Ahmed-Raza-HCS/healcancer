@@ -10,10 +10,13 @@ interface PatientRiskSummaryProps {
 }
 
 export function PatientRiskSummary({ assessment }: PatientRiskSummaryProps) {
+  const normalizedBucket = ["URGENT", "DANGEROUS"].includes(assessment.bucket?.toUpperCase())
+    ? "HIGH"
+    : assessment.bucket;
+
   const getRiskColor = (bucket: string) => {
     switch (bucket?.toUpperCase()) {
-      case "URGENT": return "bg-red-100 text-red-700 border-red-200";
-      case "DANGEROUS": return "bg-orange-100 text-orange-700 border-orange-200";
+      case "HIGH": return "bg-red-100 text-red-700 border-red-200";
       case "MEDIUM": return "bg-yellow-100 text-yellow-700 border-yellow-200";
       case "LOW": return "bg-emerald-100 text-emerald-700 border-emerald-200";
       default: return "bg-slate-100 text-slate-700 border-slate-200";
@@ -37,8 +40,8 @@ export function PatientRiskSummary({ assessment }: PatientRiskSummaryProps) {
               <span className="flex items-center gap-1"><Phone className="h-3 w-3" /> {assessment.phone}</span>
             </div>
           </div>
-          <Badge className={`${getRiskColor(assessment.bucket)} px-3 py-1 rounded-full font-bold uppercase tracking-tight`}>
-            {assessment.bucket}
+          <Badge className={`${getRiskColor(normalizedBucket)} px-3 py-1 rounded-full font-bold uppercase tracking-tight`}>
+            {normalizedBucket}
           </Badge>
         </div>
 

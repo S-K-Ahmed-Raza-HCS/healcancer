@@ -6,10 +6,16 @@ export const metadata = {
 export default function OncoClarityLitePage() {
   return (
     <main className="bg-slate-50 py-8 text-slate-800 md:py-12">
-      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+      <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-6">
+        <img 
+          src="/images/cancer-ribon.png" 
+          alt="Cancer Ribbon" 
+          className="absolute -right-2 -top-12 md:-top-15 z-20 w-40 opacity-50 -rotate-[15deg] pointer-events-none select-none md:w-56"
+        />
         <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-900 p-6 text-white shadow-xl md:p-10">
           <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-emerald-300/10 blur-2xl" />
           <div className="absolute -bottom-20 left-1/3 h-44 w-44 rounded-full bg-sky-300/10 blur-2xl" />
+
           <div className="relative z-10 max-w-3xl">
             <span className="inline-flex rounded-full border border-emerald-200/30 bg-emerald-400/20 px-3 py-1 text-xs font-medium uppercase tracking-wider text-emerald-200">
               Second Opinion Program
@@ -37,15 +43,15 @@ export default function OncoClarityLitePage() {
         <section className="mt-6 grid gap-4 md:mt-8 md:grid-cols-3">
           <div className="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm">
             <span className="block text-3xl font-semibold text-emerald-600">30%</span>
-            <span className="mt-1 block text-xs leading-5 text-slate-500">of cancer diagnoses change after a specialist second opinion</span>
+            <span className="mt-1 block text-xs leading-5 text-slate-500">Cancer diagnoses change after a specialist second opinion</span>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm">
             <span className="block text-3xl font-semibold text-emerald-600">₹2L+</span>
-            <span className="mt-1 block text-xs leading-5 text-slate-500">average savings by avoiding unnecessary procedures</span>
+            <span className="mt-1 block text-xs leading-5 text-slate-500">Average savings by avoiding unnecessary procedures</span>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm">
-            <span className="block text-3xl font-semibold text-emerald-600">72 hrs</span>
-            <span className="mt-1 block text-xs leading-5 text-slate-500">typical turnaround for your personalised report</span>
+            <span className="block text-3xl font-semibold text-emerald-600">Within 4 Days</span>
+            <span className="mt-1 block text-xs leading-5 text-slate-500">Typical turnaround for your personalised report</span>
           </div>
         </section>
 
@@ -117,7 +123,7 @@ export default function OncoClarityLitePage() {
           <div className="mt-6 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white shadow-sm">
             <article className="flex gap-4 p-5"><div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-900 text-xs font-semibold text-emerald-200">1</div><div><h3 className="text-sm font-semibold text-slate-900">Share your records</h3><p className="mt-1 text-xs leading-6 text-slate-600">Upload your pathology reports, scans, discharge summaries, or prescriptions — whatever you have. Our team handles the rest.</p></div></article>
             <article className="flex gap-4 p-5"><div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-900 text-xs font-semibold text-emerald-200">2</div><div><h3 className="text-sm font-semibold text-slate-900">Our tumor board reviews your case</h3><p className="mt-1 text-xs leading-6 text-slate-600">A senior multidisciplinary oncology team reviews your full case together — not a single doctor working alone, but a collaborative expert board.</p></div></article>
-            <article className="flex gap-4 p-5"><div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-900 text-xs font-semibold text-emerald-200">3</div><div><h3 className="text-sm font-semibold text-slate-900">Receive your personalised report</h3><p className="mt-1 text-xs leading-6 text-slate-600">Within 72 hours, you receive a comprehensive second opinion report in plain language, with specific recommendations for your situation.</p></div></article>
+            <article className="flex gap-4 p-5"><div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-900 text-xs font-semibold text-emerald-200">3</div><div><h3 className="text-sm font-semibold text-slate-900">Receive your personalised report</h3><p className="mt-1 text-xs leading-6 text-slate-600">Within 4 days, you receive a comprehensive second opinion report in plain language, with specific recommendations for your situation.</p></div></article>
             <article className="flex gap-4 p-5"><div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-900 text-xs font-semibold text-emerald-200">4</div><div><h3 className="text-sm font-semibold text-slate-900">Talk to us directly</h3><p className="mt-1 text-xs leading-6 text-slate-600">A consultation call with our care navigator to walk you through the report, answer your questions, and help you decide on the right next step.</p></div></article>
           </div>
         </section>
@@ -137,7 +143,7 @@ export default function OncoClarityLitePage() {
         <section className="mt-10 rounded-3xl bg-slate-900 px-6 py-10 text-center text-white shadow-xl md:px-10">
           <h2 className="text-2xl font-semibold">Get your second opinion today</h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-slate-300">
-            For domestic and international patients. Reports delivered in 72 hours. Available in multiple Indian languages.
+            For domestic and international patients. Reports delivered within 4 days. Available in multiple Indian languages.
           </p>
           <a
             className="mt-6 inline-flex rounded-lg bg-emerald-600 px-6 py-3 text-sm font-medium text-white transition hover:bg-emerald-500"

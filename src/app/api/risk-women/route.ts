@@ -15,7 +15,7 @@ export async function POST(req: NextRequest) {
             );
         }
 
-        const { score, bucket, reasons } = computeRiskWomen({ age, answers });
+        const { score, bucket, reasons, triggerQuestionIds } = computeRiskWomen({ age, answers });
         const recommendedAction = riskConfig.recommendedActions[bucket];
 
         // Save to database
@@ -29,6 +29,7 @@ export async function POST(req: NextRequest) {
                 bucket,
                 score,
                 reasons,
+                triggerQuestionIds,
                 recommendedAction,
             },
         });
@@ -37,6 +38,7 @@ export async function POST(req: NextRequest) {
             bucket,
             score,
             reasons,
+            triggerQuestionIds,
             recommendedAction,
         });
     } catch (error) {

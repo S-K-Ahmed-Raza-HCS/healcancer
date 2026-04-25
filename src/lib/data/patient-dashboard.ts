@@ -22,11 +22,11 @@ export async function getPatientDashboardData(userId: string) {
   // Get the latest treatment plan
   const latestPlan = patient.history?.treatmentPlan?.[0];
 
-  // Get any urgent alerts from RiskAssessment
+  // Get any high-risk alerts from RiskAssessment
   const latestAlert = await prisma.riskAssessment.findFirst({
     where: { 
       name: patient.name,
-      bucket: "URGENT"
+      bucket: { in: ["HIGH", "URGENT", "DANGEROUS"] }
     },
     orderBy: { createdAt: "desc" }
   });

@@ -205,7 +205,7 @@ export default function Navbar() {
           <div className="hidden lg:flex items-center space-x-3 xl:space-x-6">
             {status === "authenticated" ? (
                <div className="flex items-center gap-4">
-                 <CartButton textColor={textColor} />
+                 {/* <CartButton textColor={textColor} /> */}
                  <ProfileDropdown textColor={textColor} />
                </div>
             ) : (
@@ -335,10 +335,10 @@ export default function Navbar() {
             <div className="pt-8 mt-2 pb-12">
               {status === "authenticated" ? (
                 <div className="flex justify-around mb-4 mt-2 p-5 bg-white shadow-md shadow-brand-pink/10 rounded-2xl border border-brand-pink/20">
-                  <div className="flex flex-col items-center">
+                  {/* <div className="flex flex-col items-center">
                     <CartButton textColor="text-slate-900" />
                     <span className="text-xs font-bold mt-2 text-slate-500 uppercase tracking-widest">Cart</span>
-                  </div>
+                  </div> */}
                   <div className="flex flex-col items-center">
                     <ProfileDropdown textColor="text-slate-900" />
                     <span className="text-xs font-bold mt-2 text-slate-500 uppercase tracking-widest">Profile</span>

@@ -5,16 +5,16 @@ export function computeRiskWomen(input: ScoringInput): ScoringResult {
     const { age, answers } = input;
     let score = 0;
     let reasons: string[] = [];
-    let bucket: RiskBucket = "LOW";
+    const triggerQuestionIds = new Set<string>();
+    let isHighTrigger = false;
 
-    // Urgent symptoms (Legacy boolean questions q2-q5, q1 handled separately)
-    // Urgent symptoms (Legacy boolean questions q3-q5, q1 and q2 handled separately)
-    // Urgent symptoms (Legacy boolean questions q5, q1-q4 handled separately)
+    // Legacy high-trigger boolean symptom: q5. q1-q4 are handled with dedicated subgroup logic below.
     const urgentQuestions = ["q5"];
     
     urgentQuestions.forEach((id) => {
         if (answers[id] === true) {
-            bucket = "URGENT";
+            isHighTrigger = true;
+            triggerQuestionIds.add(id);
             if (id === "q5") reasons.push("Unexplained weight loss or severe fatigue.");
         }
     });
@@ -45,7 +45,11 @@ export function computeRiskWomen(input: ScoringInput): ScoringResult {
 
         score += q1Score;
         if (q1Score >= 7) {
-            bucket = "URGENT";
+            isHighTrigger = true;
+            triggerQuestionIds.add("q1");
+            ["q1_lump", "q1_duration", "q1_painless", "q1_skin", "q1_discharge"].forEach((id) => {
+                if (answers[id] === true) triggerQuestionIds.add(id);
+            });
         }
     }
 
@@ -62,7 +66,9 @@ export function computeRiskWomen(input: ScoringInput): ScoringResult {
         if (answers["q2_postmeno"]) {
             q2Score += 4;
             reasons.push("Post-menopausal bleeding detected (significant indicator) (+4).");
-            bucket = "URGENT"; 
+            isHighTrigger = true;
+            triggerQuestionIds.add("q2");
+            triggerQuestionIds.add("q2_postmeno");
         }
 
         if (answers["q2_duration"]) {
@@ -85,7 +91,11 @@ export function computeRiskWomen(input: ScoringInput): ScoringResult {
         if (locations > 1) {
             q3Score += 5;
             reasons.push(`Blood detected in multiple locations (${locations}) (+5).`);
-            bucket = "URGENT";
+            isHighTrigger = true;
+            triggerQuestionIds.add("q3");
+            ["q3_cough", "q3_stool", "q3_urine"].forEach((id) => {
+                if (answers[id] === true) triggerQuestionIds.add(id);
+            });
         } else {
             if (answers["q3_cough"]) reasons.push("Blood detected in cough.");
             if (answers["q3_stool"]) reasons.push("Blood detected in stool.");
@@ -107,7 +117,14 @@ export function computeRiskWomen(input: ScoringInput): ScoringResult {
 
         score += q3Score;
         if (q3Score >= 5) {
-            bucket = "URGENT";
+            isHighTrigger = true;
+            triggerQuestionIds.add("q3");
+            ["q3_cough", "q3_stool", "q3_urine"].forEach((id) => {
+                if (answers[id] === true) triggerQuestionIds.add(id);
+            });
+            ["q3_duration", "q3_breathing", "q3_pain_uri"].forEach((id) => {
+                if (answers[id] === true) triggerQuestionIds.add(id);
+            });
         }
     }
 
@@ -129,8 +146,7 @@ export function computeRiskWomen(input: ScoringInput): ScoringResult {
         score += q4Score;
     }
 
-    // Note: If any urgent symptoms detected above, bucket is already set.
-    // We continue scoring to show the total risk level.
+    // Continue scoring to preserve total symptom burden even when high-trigger criteria are met.
 
     // Point System for Symptoms
     if (answers["q6"] === true) {
@@ -158,8 +174,12 @@ export function computeRiskWomen(input: ScoringInput): ScoringResult {
         }
 
         if (symptomsCount === 3) {
-            bucket = "URGENT";
-            reasons.push("Concurrent bloating, pelvic pain, and early fullness (URGENT).");
+            isHighTrigger = true;
+            triggerQuestionIds.add("q6");
+            ["q6_bloating", "q6_pain", "q6_fullness"].forEach((id) => {
+                if (answers[id] === true) triggerQuestionIds.add(id);
+            });
+            reasons.push("Concurrent bloating, pelvic pain, and early fullness (HIGH RISK).");
         }
         
         score += q6Score;
@@ -192,8 +212,12 @@ export function computeRiskWomen(input: ScoringInput): ScoringResult {
 
         // Urgent flag: persistent swallowing trouble or swallowing trouble with complications
         if (answers["q7_swallowing"] && (answers["q7_duration"] || answers["q7_associated"])) {
-            bucket = "URGENT";
-            reasons.push("Persistent or complicated trouble swallowing detected (URGENT).");
+            isHighTrigger = true;
+            triggerQuestionIds.add("q7");
+            triggerQuestionIds.add("q7_swallowing");
+            if (answers["q7_duration"]) triggerQuestionIds.add("q7_duration");
+            if (answers["q7_associated"]) triggerQuestionIds.add("q7_associated");
+            reasons.push("Persistent or complicated trouble swallowing detected (HIGH RISK).");
         }
         
         score += q7Score;
@@ -221,8 +245,12 @@ export function computeRiskWomen(input: ScoringInput): ScoringResult {
         }
 
         if (clearChange) {
-            bucket = "URGENT";
-            reasons.push("Clear ABCDE-type warning signs in skin mole (URGENT).");
+            isHighTrigger = true;
+            triggerQuestionIds.add("q8");
+            ["q8_abc", "q8_warning", "q8_rapid"].forEach((id) => {
+                if (answers[id] === true) triggerQuestionIds.add(id);
+            });
+            reasons.push("Clear ABCDE-type warning signs in skin mole (HIGH RISK).");
         }
         
         score += q8Score;
@@ -233,7 +261,8 @@ export function computeRiskWomen(input: ScoringInput): ScoringResult {
     if (answers["q13"] === "significant_loss") {
         score += 4;
         reasons.push("Significant unexplained weight loss (>5kg).");
-        bucket = "URGENT"; // Override
+        isHighTrigger = true;
+        triggerQuestionIds.add("q13");
     } else if (answers["q13"] === "mild_loss") {
         score += 2;
         reasons.push("Mild unexplained weight loss.");
@@ -252,7 +281,8 @@ export function computeRiskWomen(input: ScoringInput): ScoringResult {
     if (answers["q15"] === "visible_repeated") {
         score += 4;
         reasons.push("Visible or repeated unusual bleeding.");
-        bucket = "URGENT"; // Override
+        isHighTrigger = true;
+        triggerQuestionIds.add("q15");
     } else if (answers["q15"] === "occasional") {
         score += 2;
         reasons.push("Occasional unusual bleeding.");
@@ -262,14 +292,14 @@ export function computeRiskWomen(input: ScoringInput): ScoringResult {
     if (answers["q16"] === "hard_growing") {
         score += 4;
         reasons.push("Hard or growing persistent lump.");
-        bucket = "URGENT"; // Override
+        isHighTrigger = true;
+        triggerQuestionIds.add("q16");
     } else if (answers["q16"] === "small_stable") {
         score += 2;
         reasons.push("Small stable persistent lump.");
     }
 
-    // Removed early return for URGENT to allow score accumulation as requested.
-    // If bucket is URGENT, it will stay URGENT unless we want a specific override.
+    // Removed early return to allow score accumulation while still preserving high-trigger conditions.
 
     // Extra Risk Rules
     if (age >= 50) {
@@ -294,19 +324,20 @@ export function computeRiskWomen(input: ScoringInput): ScoringResult {
                 reasons.push("Never screened for Pap/HPV (+2).");
             }
 
-            // Urgent flag: never screened and also has symptoms
+            // High-trigger rule: never screened and also has symptoms
             const hasSymptom = [
                 answers["q1"], answers["q2"], answers["q3"], answers["q4"],
                 answers["q6"], answers["q7"], answers["q8"],
-                answers["q13"] && answers["q13"] !== "none",
-                answers["q14"] && answers["q14"] !== "none",
-                answers["q15"] && answers["q15"] !== "none",
-                answers["q16"] && answers["q16"] !== "none"
-            ].some(val => val === true || (typeof val === 'string' && val !== 'none'));
+                answers["q13"] && answers["q13"] !== "no" && answers["q13"] !== "none",
+                answers["q14"] && answers["q14"] !== "no" && answers["q14"] !== "none",
+                answers["q15"] && answers["q15"] !== "no" && answers["q15"] !== "none",
+                answers["q16"] && answers["q16"] !== "no" && answers["q16"] !== "none"
+            ].some(val => val === true || (typeof val === 'string' && val !== 'no' && val !== 'none'));
 
             if (hasSymptom) {
-                bucket = "URGENT";
-                reasons.push("No screening history while experiencing existing symptoms (URGENT).");
+                isHighTrigger = true;
+                triggerQuestionIds.add("q9");
+                reasons.push("No screening history while experiencing existing symptoms (HIGH RISK).");
             }
         }
         score += q9Score;
@@ -333,11 +364,13 @@ export function computeRiskWomen(input: ScoringInput): ScoringResult {
         } else if (q11Val === "young_age_hereditary") {
             q11Score = 3;
             reasons.push("History of early-age cancer or hereditary patterns in the family (+3).");
-            bucket = "URGENT";
+            isHighTrigger = true;
+            triggerQuestionIds.add("q11");
         } else if (q11Val === "inherited_syndrome_brca") {
             q11Score = 4;
             reasons.push("Known inherited cancer syndrome or BRCA history in the family (+4).");
-            bucket = "URGENT";
+            isHighTrigger = true;
+            triggerQuestionIds.add("q11");
         }
         score += q11Score;
     }
@@ -351,7 +384,10 @@ export function computeRiskWomen(input: ScoringInput): ScoringResult {
         if (smoke && alcohol) {
             q12Score = 4;
             reasons.push("Synergistic risk from both tobacco and heavy alcohol use (+4).");
-            bucket = "URGENT";
+            isHighTrigger = true;
+            triggerQuestionIds.add("q12");
+            triggerQuestionIds.add("q12_smoking");
+            triggerQuestionIds.add("q12_alcohol");
         } else if (smoke) {
             q12Score = 2;
             reasons.push("Tobacco smoking detected (+2).");
@@ -368,16 +404,17 @@ export function computeRiskWomen(input: ScoringInput): ScoringResult {
         score += q12Score;
     }
 
-    // Determine bucket if not already URGENT
-    if (bucket !== "URGENT") {
-        if (score >= 6) bucket = "HIGH";
-        else if (score >= 3) bucket = "MEDIUM";
-        else bucket = "LOW";
+    let bucket: RiskBucket = "LOW";
+    if (isHighTrigger || score >= 6) bucket = "HIGH";
+    else if (score >= 3) bucket = "MEDIUM";
+    if (bucket === "HIGH" && !isHighTrigger) {
+        reasons.push("High cumulative symptom score (>=6) without a single high-trigger response.");
     }
 
     return {
         score,
         bucket,
         reasons,
+        triggerQuestionIds: Array.from(triggerQuestionIds),
     };
 }

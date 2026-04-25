@@ -5,7 +5,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { useRiskStore } from "@/lib/store/useRiskStore";
 import { 
-  AlertTriangle, 
   CheckCircle2, 
   AlertCircle, 
   Activity, 
@@ -17,6 +16,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import NavigationGuard from "@/components/guards/NavigationGuard";
+
+const normalizeBucket = (bucket: string) => (bucket === "URGENT" || bucket === "DANGEROUS" ? "HIGH" : bucket);
 
 const bucketConfig = {
   LOW: {
@@ -41,15 +42,7 @@ const bucketConfig = {
     border: "border-orange-100",
     icon: <Activity size={48} className="text-orange-500" />,
     label: "High Risk",
-    description: "Strong suspicion or recurrence risk. Needs urgent clinical evaluation.",
-  },
-  URGENT: {
-    color: "text-red-600",
-    bg: "bg-red-50",
-    border: "border-red-100",
-    icon: <AlertTriangle size={48} className="text-red-500" />,
-    label: "Urgent Attention Required",
-    description: "Critical symptoms detected. Immediate medical intervention is vital.",
+    description: "Strong suspicion or recurrence risk. Needs clinical evaluation soon.",
   },
 };
 
@@ -67,7 +60,8 @@ export default function ResultPage() {
 
   if (!mounted || !result) return null;
 
-  const config = bucketConfig[result.bucket];
+  const normalizedBucket = normalizeBucket(result.bucket);
+  const config = bucketConfig[normalizedBucket as keyof typeof bucketConfig];
 
   return (
     <div className="min-h-screen bg-slate-50 py-12 px-4 flex flex-col items-center">
@@ -133,7 +127,7 @@ export default function ResultPage() {
             <Button
               className="h-14 rounded-2xl bg-blue-600 hover:bg-blue-700 text-lg font-bold shadow-xl shadow-blue-200"
               onClick={() => {
-                const level = result.bucket.toLowerCase();
+                const level = normalizedBucket.toLowerCase();
                 router.push(`/risk-check/disclaimer?riskLevel=${level}`);
               }}
             >

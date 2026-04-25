@@ -9,22 +9,25 @@ export interface ScoringResult {
     score: number;
     bucket: RiskBucket;
     reasons: string[];
+    triggerQuestionIds: string[];
 }
 
 export function calculateMenRisk(input: ScoringInput): ScoringResult {
     const { age, answers } = input;
     let score = 0;
     let reasons: string[] = [];
-    let bucket: RiskBucket = "LOW";
+    const triggerQuestionIds = new Set<string>();
+    let isHighTrigger = false;
 
     // Urgent symptoms (Legacy boolean questions)
     const urgentQuestions = ["q1", "q2", "q4", "q5"];
     const hasUrgentSymptom = urgentQuestions.some((id) => answers[id] === true);
 
     if (hasUrgentSymptom) {
-        bucket = "URGENT";
+        isHighTrigger = true;
         urgentQuestions.forEach((id) => {
             if (answers[id] === true) {
+                triggerQuestionIds.add(id);
                 if (id === "q1") reasons.push("New lump or swelling in testicle/groin/scrotum detected.");
                 if (id === "q2") reasons.push("Unexplained blood in cough, stool, urine, or semen.");
                 if (id === "q4") reasons.push("Mouth ulcer not healed for more than 3 weeks.");
@@ -60,7 +63,8 @@ export function calculateMenRisk(input: ScoringInput): ScoringResult {
     if (answers["q13"] === "significant_loss") {
         score += 4;
         reasons.push("Significant unexplained weight loss (>5kg).");
-        bucket = "URGENT"; // Override
+        isHighTrigger = true;
+        triggerQuestionIds.add("q13");
     } else if (answers["q13"] === "mild_loss") {
         score += 2;
         reasons.push("Mild unexplained weight loss.");
@@ -79,7 +83,8 @@ export function calculateMenRisk(input: ScoringInput): ScoringResult {
     if (answers["q15"] === "visible_repeated") {
         score += 4;
         reasons.push("Visible or repeated unusual bleeding.");
-        bucket = "URGENT"; // Override
+        isHighTrigger = true;
+        triggerQuestionIds.add("q15");
     } else if (answers["q15"] === "occasional") {
         score += 2;
         reasons.push("Occasional unusual bleeding.");
@@ -89,7 +94,8 @@ export function calculateMenRisk(input: ScoringInput): ScoringResult {
     if (answers["q16"] === "hard_growing") {
         score += 4;
         reasons.push("Hard or growing persistent lump.");
-        bucket = "URGENT"; // Override
+        isHighTrigger = true;
+        triggerQuestionIds.add("q16");
     } else if (answers["q16"] === "small_stable") {
         score += 2;
         reasons.push("Small stable persistent lump.");
@@ -121,16 +127,17 @@ export function calculateMenRisk(input: ScoringInput): ScoringResult {
         reasons.push("Exposure to smoking, heavy alcohol, or carcinogens.");
     }
 
-    // Determine bucket if not already URGENT
-    if (bucket !== "URGENT") {
-        if (score >= 6) bucket = "HIGH";
-        else if (score >= 3) bucket = "MEDIUM";
-        else bucket = "LOW";
+    let bucket: RiskBucket = "LOW";
+    if (isHighTrigger || score >= 6) bucket = "HIGH";
+    else if (score >= 3) bucket = "MEDIUM";
+    if (bucket === "HIGH" && !isHighTrigger) {
+        reasons.push("High cumulative symptom score (>=6) without a single high-trigger response.");
     }
 
     return {
         score,
         bucket,
         reasons,
+        triggerQuestionIds: Array.from(triggerQuestionIds),
     };
 }

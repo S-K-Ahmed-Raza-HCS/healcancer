@@ -17,10 +17,13 @@ interface PatientAssessmentSidebarProps {
 }
 
 export function PatientAssessmentSidebar({ assessment }: PatientAssessmentSidebarProps) {
+  const normalizedBucket = ["URGENT", "DANGEROUS"].includes(assessment.bucket?.toUpperCase())
+    ? "HIGH"
+    : assessment.bucket;
+
   const getRiskColor = (bucket: string) => {
     switch (bucket?.toUpperCase()) {
-      case "URGENT": return "bg-red-50 text-red-700 border-red-100";
-      case "HIGH": return "bg-orange-50 text-orange-700 border-orange-100";
+      case "HIGH": return "bg-red-50 text-red-700 border-red-100";
       case "MEDIUM": return "bg-yellow-50 text-yellow-700 border-yellow-100";
       case "LOW": return "bg-emerald-50 text-emerald-700 border-emerald-100";
       default: return "bg-slate-50 text-slate-700 border-slate-100";
@@ -29,8 +32,7 @@ export function PatientAssessmentSidebar({ assessment }: PatientAssessmentSideba
 
   const getRiskIcon = (bucket: string) => {
     switch (bucket?.toUpperCase()) {
-      case "URGENT": return <AlertTriangle className="h-5 w-5 text-red-500" />;
-      case "HIGH": return <Activity className="h-5 w-5 text-orange-500" />;
+      case "HIGH": return <AlertTriangle className="h-5 w-5 text-red-500" />;
       case "MEDIUM": return <Scale className="h-5 w-5 text-yellow-500" />;
       default: return <ClipboardCheck className="h-5 w-5 text-emerald-500" />;
     }
@@ -50,12 +52,12 @@ export function PatientAssessmentSidebar({ assessment }: PatientAssessmentSideba
           </div>
         </div>
 
-        <div className={`p-4 rounded-2xl border ${getRiskColor(assessment.bucket)} flex items-center justify-between`}>
+        <div className={`p-4 rounded-2xl border ${getRiskColor(normalizedBucket)} flex items-center justify-between`}>
           <div className="flex items-center gap-3">
-            {getRiskIcon(assessment.bucket)}
+            {getRiskIcon(normalizedBucket)}
             <div>
               <p className="text-[10px] font-black uppercase tracking-wider opacity-60">Risk Bucket</p>
-              <p className="text-sm font-black">{assessment.bucket}</p>
+              <p className="text-sm font-black">{normalizedBucket}</p>
             </div>
           </div>
           <div className="text-right">

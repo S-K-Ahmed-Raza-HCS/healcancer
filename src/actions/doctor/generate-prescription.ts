@@ -74,7 +74,6 @@ export async function generatePrescription(data: z.infer<typeof PrescriptionReco
     const pdfDownloadUrl = cloudinary.utils.private_download_url(pdfUpload.public_id, "pdf", {
       resource_type: "raw",
       type: "upload",
-      secure: true,
     });
 
     // 4. Upload Audio to Cloudinary if provided

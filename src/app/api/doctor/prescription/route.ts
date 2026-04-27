@@ -63,7 +63,6 @@ export async function POST(req: NextRequest) {
     const pdfDownloadUrl = cloudinary.utils.private_download_url(pdfUpload.public_id, "pdf", {
       resource_type: "raw",
       type: "upload",
-      secure: true,
     });
 
     let audioUrl = "";

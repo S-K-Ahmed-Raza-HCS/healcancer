@@ -4,8 +4,8 @@ import prisma from "@/lib/prisma";
 import { auth } from "@/auth";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
-import { generatePrescriptionPDFBuffer, getPrescriptionHTML } from "@/lib/pdf-generator";
-import { uploadToCloudinary } from "@/lib/cloudinary";
+import { generatePrescriptionPDFBuffer, getPrescriptionHTML, getPublicAssetDataUri } from "@/lib/pdf-generator";
+import cloudinary, { uploadToCloudinary } from "@/lib/cloudinary";
 
 const PrescriptionRecordSchema = z.object({
   riskAssessmentId: z.string().min(1),
@@ -38,11 +38,14 @@ export async function generatePrescription(data: z.infer<typeof PrescriptionReco
     const doctor = await prisma.user.findUnique({
        where: { id: session.user.id }
     });
+    if (!doctor) throw new Error("Doctor account not found");
+
+    const logoDataUri = await getPublicAssetDataUri("images/Heal_Cancer_Support_logo-removebg-preview.png");
 
     // 2. Generate PDF Buffer
     const html = getPrescriptionHTML({
-      doctorName: `${doctor?.firstName} ${doctor?.lastName}`,
-      qualification: doctor?.qualification || "Oncologist",
+      doctorName: `${doctor.firstName} ${doctor.lastName}`,
+      qualification: doctor.qualification || "Oncologist",
       patientName: assessment.name,
       age: assessment.age,
       gender: assessment.gender,
@@ -51,15 +54,28 @@ export async function generatePrescription(data: z.infer<typeof PrescriptionReco
       score: assessment.score || 0,
       reasons: assessment.reasons as string[] || [],
       tests: tests,
-      notes: notes
+      notes: notes,
+      logoUrl: logoDataUri,
     });
 
     const pdfBuffer = await generatePrescriptionPDFBuffer(html);
+    if (!pdfBuffer || pdfBuffer.length < 500) {
+      throw new Error("PDF generation produced an empty document");
+    }
 
     // 3. Upload PDF to Cloudinary
     const timestamp = Date.now();
     const pdfName = `prescription-${riskAssessmentId}-${timestamp}.pdf`;
     const pdfUpload = await uploadToCloudinary(pdfBuffer, "prescriptions/pdf", pdfName, "raw");
+    if (!pdfUpload?.url) {
+      throw new Error("PDF upload failed (missing URL)");
+    }
+    // Signed download URL (works even if raw delivery is restricted)
+    const pdfDownloadUrl = cloudinary.utils.private_download_url(pdfUpload.public_id, "pdf", {
+      resource_type: "raw",
+      type: "upload",
+      secure: true,
+    });
 
     // 4. Upload Audio to Cloudinary if provided
     let audioUrl = "";
@@ -90,7 +106,7 @@ export async function generatePrescription(data: z.infer<typeof PrescriptionReco
     revalidatePath("/doctor/dashboard");
     return { 
       success: true, 
-      pdfUrl: pdfUpload.url, 
+      pdfUrl: pdfDownloadUrl || pdfUpload.url,
       audioUrl,
       recordId: record.id 
     };

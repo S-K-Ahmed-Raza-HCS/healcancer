@@ -1,25 +1,127 @@
 import puppeteer from "puppeteer";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+
+export async function getPublicAssetDataUri(publicRelativePath: string): Promise<string> {
+  const diskPath = path.join(process.cwd(), "public", publicRelativePath.replace(/^\/+/, ""));
+  const body = await readFile(diskPath);
+  const ext = path.extname(diskPath).toLowerCase();
+  const mime =
+    ext === ".png"
+      ? "image/png"
+      : ext === ".jpg" || ext === ".jpeg"
+        ? "image/jpeg"
+        : ext === ".svg"
+          ? "image/svg+xml"
+          : "application/octet-stream";
+  return `data:${mime};base64,${body.toString("base64")}`;
+}
 
 export async function generatePrescriptionPDFBuffer(html: string): Promise<Buffer> {
-  const browser = await puppeteer.launch({
-    headless: true,
-  });
-  const page = await browser.newPage();
-  await page.setDefaultNavigationTimeout(30000); // 30s timeout
-  await page.setContent(html, { waitUntil: "networkidle0" });
-  
-  const pdfBuffer = await page.pdf({
-    format: "A4",
-    printBackground: true,
-    margin: {
-      top: "10mm",
-      bottom: "10mm",
-      left: "10mm",
-      right: "10mm",
-    },
-  });
-  await browser.close();
-  return Buffer.from(pdfBuffer);
+  let browser: Awaited<ReturnType<typeof puppeteer.launch>> | null = null;
+  try {
+    browser = await puppeteer.launch({
+      headless: true,
+      // Safer defaults across dev/prod environments (incl. Windows/CI/containers).
+      args: [
+        "--no-sandbox",
+        "--disable-setuid-sandbox",
+        "--disable-dev-shm-usage",
+        "--disable-gpu",
+      ],
+    });
+
+    const page = await browser.newPage();
+    page.setDefaultNavigationTimeout(30_000);
+    page.setDefaultTimeout(30_000);
+
+    // Ensure local assets like `/images/...` resolve in `page.setContent()` rendering.
+    await page.setRequestInterception(true);
+    page.on("request", async (req) => {
+      try {
+        const url = req.url();
+        if (url.startsWith("file://") || url.startsWith("data:")) {
+          return req.continue();
+        }
+        // Handle root-relative local asset requests from the HTML (e.g. /images/logo.png)
+        if (url.startsWith("http://localhost/") || url.startsWith("https://localhost/")) {
+          const assetPath = new URL(url).pathname;
+          const diskPath = path.join(process.cwd(), "public", assetPath.replace(/^\/+/, ""));
+          const body = await readFile(diskPath);
+          const ext = path.extname(diskPath).toLowerCase();
+          const contentType =
+            ext === ".png"
+              ? "image/png"
+              : ext === ".jpg" || ext === ".jpeg"
+                ? "image/jpeg"
+                : ext === ".svg"
+                  ? "image/svg+xml"
+                  : "application/octet-stream";
+          return req.respond({ status: 200, contentType, body });
+        }
+        return req.continue();
+      } catch {
+        return req.abort();
+      }
+    });
+
+    // Avoid brittle `networkidle0` which can hang on remote assets (e.g. logo).
+    // Provide a dummy base URL so root-relative paths become absolute requests.
+    await page.setContent(html, {
+      waitUntil: "domcontentloaded",
+      timeout: 30_000,
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-ignore - Puppeteer supports `url` option though types may vary.
+      url: "http://localhost/",
+    });
+
+    // Best-effort settle: don't fail the whole PDF just because some asset stalls.
+    try {
+      // Not available on very old Puppeteer, but is in modern versions.
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-ignore
+      await page.waitForNetworkIdle({ idleTime: 500, timeout: 5_000 });
+    } catch {
+      // ignore
+    }
+
+    // Ensure fonts are ready when supported.
+    try {
+      await page.evaluate(async () => {
+        // @ts-ignore
+        if (document?.fonts?.ready) {
+          // @ts-ignore
+          await document.fonts.ready;
+        }
+      });
+    } catch {
+      // ignore
+    }
+
+    const pdfBuffer = await page.pdf({
+      format: "A4",
+      printBackground: true,
+      margin: {
+        top: "10mm",
+        bottom: "10mm",
+        left: "10mm",
+        right: "10mm",
+      },
+    });
+
+    return Buffer.from(pdfBuffer);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Unknown error";
+    throw new Error(`Failed to render prescription PDF: ${message}`);
+  } finally {
+    if (browser) {
+      try {
+        await browser.close();
+      } catch {
+        // ignore
+      }
+    }
+  }
 }
 
 export function getPrescriptionHTML(data: {
@@ -121,7 +223,7 @@ export function getPrescriptionHTML(data: {
       <div class="page">
         <div class="header">
           <div class="logo-section">
-            <img src="${data.logoUrl || "https://res.cloudinary.com/sksarfaraz/image/upload/v1/images/Heal_Cancer_Support_logo"}" class="logo" />
+            <img src="${data.logoUrl || ""}" class="logo" />
             <div>
               <h1 class="hospital-name">HEAL CANCER</h1>
               <p class="hospital-sub">ADVANCED ONCOLOGY CENTER</p>

@@ -24,6 +24,7 @@ export function PrescriptionBuilderClient({ assessment, doctor }: PrescriptionBu
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [audioBlob, setAudioBlob] = useState<Blob | null>(null);
   const [successData, setSuccessData] = useState<{ pdfUrl: string, audioUrl: string } | null>(null);
+  const [finalizeError, setFinalizeError] = useState<string>("");
   const [isLibraryOpen, setIsLibraryOpen] = useState(false);
   const [isAssessmentOpen, setIsAssessmentOpen] = useState(false);
 
@@ -71,6 +72,7 @@ export function PrescriptionBuilderClient({ assessment, doctor }: PrescriptionBu
     }
 
     setIsSubmitting(true);
+    setFinalizeError("");
     try {
       let audioBase64 = "";
       if (audioBlob) {
@@ -90,16 +92,18 @@ export function PrescriptionBuilderClient({ assessment, doctor }: PrescriptionBu
       });
 
       if (result.success) {
-        setSuccessData({
-          pdfUrl: result.pdfUrl || "",
-          audioUrl: result.audioUrl || ""
-        });
+        const pdfUrl = result.pdfUrl || "";
+        if (!pdfUrl) {
+          setFinalizeError("PDF generation succeeded but no PDF URL was returned. Please try again.");
+          return;
+        }
+        setSuccessData({ pdfUrl, audioUrl: result.audioUrl || "" });
       } else {
-        alert(result.error || "Failed to finalize prescription.");
+        setFinalizeError(result.error || "Failed to finalize prescription.");
       }
     } catch (error) {
       console.error("Submission error:", error);
-      alert("An unexpected error occurred.");
+      setFinalizeError("An unexpected error occurred while finalizing the prescription.");
     } finally {
       setIsSubmitting(false);
     }
@@ -120,16 +124,16 @@ export function PrescriptionBuilderClient({ assessment, doctor }: PrescriptionBu
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-8 mt-12">
             <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col items-center gap-4">
                <div className="bg-blue-50 p-3 sm:p-4 rounded-xl text-blue-600">
-                  <Download className="h-6 w-6 sm:h-8 sm:h-8" />
+                  <Download className="h-6 w-6 sm:h-8 sm:w-8" />
                </div>
                <div className="text-center">
                   <h3 className="font-bold text-slate-900 text-sm sm:text-base">PDF Prescription</h3>
                   <p className="text-[10px] sm:text-xs text-slate-400 mt-1">Ready for patient sharing</p>
                </div>
                <a href={successData.pdfUrl} target="_blank" rel="noopener noreferrer" className="w-full">
-                  <Button className="w-full bg-slate-900 hover:bg-black text-white py-5 sm:py-6 rounded-xl font-bold text-sm">
-                    View & Download PDF
-                  </Button>
+                 <Button className="w-full bg-slate-900 hover:bg-black text-white py-5 sm:py-6 rounded-xl font-bold text-sm">
+                   View & Download PDF
+                 </Button>
                </a>
             </div>
 
@@ -263,6 +267,12 @@ export function PrescriptionBuilderClient({ assessment, doctor }: PrescriptionBu
              </Button>
           </div>
         </header>
+
+        {finalizeError ? (
+          <div className="mx-4 sm:mx-8 mt-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 font-semibold">
+            {finalizeError}
+          </div>
+        ) : null}
 
         {/* Scrollable Area */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-8 lg:p-12 bg-slate-100 scrollbar-thin scrollbar-thumb-slate-300 scrollbar-track-transparent">

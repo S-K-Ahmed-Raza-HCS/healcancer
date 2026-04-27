@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { computeRiskWomen } from "@/lib/risk/womenScoring";
+import { calculateUnifiedRisk } from "@/lib/risk/unifiedScoring";
+import { mapAnswersToPoints } from "@/lib/risk/scoringMapper";
 import { riskConfig } from "@/lib/risk/riskConfig";
 import prisma from "@/lib/prisma";
 
@@ -15,7 +16,9 @@ export async function POST(req: NextRequest) {
             );
         }
 
-        const { score, bucket, reasons, triggerQuestionIds } = computeRiskWomen({ age, answers });
+        const points = mapAnswersToPoints(answers);
+        const { score, bucket, reasons } = calculateUnifiedRisk({ gender: "WOMEN", age, points });
+        const triggerQuestionIds = Object.keys(points).filter(id => points[id] >= 4); // Example threshold for triggers
         const recommendedAction = riskConfig.recommendedActions[bucket];
 
         // Save to database

@@ -132,6 +132,7 @@ export function computeRiskWomen(input: ScoringInput): ScoringResult {
     if (answers["q4"] === true) {
         let q4Score = 0;
         if (answers["q4_swallowing"]) {
+            isHighTrigger = true;
             q4Score += 2;
             reasons.push("Pain or trouble swallowing with mouth ulcer (+2).");
         }

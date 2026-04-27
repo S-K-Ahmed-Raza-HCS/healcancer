@@ -16,6 +16,46 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import NavigationGuard from "@/components/guards/NavigationGuard";
+import { mapAnswersToPoints } from "@/lib/risk/scoringMapper";
+import { menQuestions } from "@/lib/risk/menQuestions";
+import { womenQuestions } from "@/lib/risk/womenQuestions";
+
+interface QuestionNode {
+    id: string;
+    text: string;
+    options?: any[];
+    subQuestions?: QuestionNode[];
+    set?: string;
+}
+
+const flattenQuestions = (questions: QuestionNode[]) => {
+    const questionMap = new Map<string, { text: string; options: Record<string, string> }>();
+    const traverse = (items: QuestionNode[]) => {
+        items.forEach((item) => {
+            questionMap.set(item.id, {
+                text: item.text,
+                options: Object.fromEntries((item.options || []).map((opt) => [opt.value, opt.label]))
+            });
+            if (item.subQuestions?.length) {
+                traverse(item.subQuestions);
+            }
+        });
+    };
+    traverse(questions);
+    return questionMap;
+};
+
+const formatAnswerValue = (value: string | boolean | number | null | undefined, optionMap: Record<string, string>) => {
+    if (typeof value === "boolean") return value ? "Yes" : "No";
+    if (value !== null && value !== undefined) {
+        const strValue = value.toString();
+        return optionMap[strValue] ?? (typeof value === "string" ? strValue.replace(/_/g, " ") : strValue);
+    }
+    return "Not answered";
+};
+
+const menQuestionMap = flattenQuestions(menQuestions as QuestionNode[]);
+const womenQuestionMap = flattenQuestions(womenQuestions as QuestionNode[]);
 
 const normalizeBucket = (bucket: string) => (bucket === "URGENT" || bucket === "DANGEROUS" ? "HIGH" : bucket);
 
@@ -48,7 +88,7 @@ const bucketConfig = {
 
 export default function ResultPage() {
   const router = useRouter();
-  const { profile, result, reset } = useRiskStore();
+  const { profile, result, answers, gender, reset } = useRiskStore();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -62,6 +102,20 @@ export default function ResultPage() {
 
   const normalizedBucket = normalizeBucket(result.bucket);
   const config = bucketConfig[normalizedBucket as keyof typeof bucketConfig];
+
+  const questionMap = gender === "MEN" ? menQuestionMap : womenQuestionMap;
+  const points = mapAnswersToPoints(answers || {});
+  
+  const contributingQuestions = Object.entries(points)
+      .filter(([id, score]) => score > 0 && questionMap.has(id))
+      .map(([id, score]) => {
+          const meta = questionMap.get(id);
+          const answerVal = answers?.[id];
+          const answerLabel = formatAnswerValue(answerVal, meta?.options || {});
+          return `${meta?.text} — ${answerLabel} (+${score} points)`;
+      });
+      
+  const allFindings = Array.from(new Set([...result.reasons, ...contributingQuestions]));
 
   return (
     <div className="min-h-screen bg-slate-50 py-12 px-4 flex flex-col items-center">
@@ -100,18 +154,24 @@ export default function ResultPage() {
               Key Findings
             </h3>
             <div className="grid gap-3">
-              {result.reasons.map((reason, index) => (
-                <motion.div
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.1 }}
-                  key={index}
-                  className="flex items-start gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-100"
-                >
-                  <div className="mt-1.5 h-1.5 w-1.5 rounded-full bg-slate-400 shrink-0" />
-                  <p className="text-sm text-slate-700 leading-relaxed font-medium">{reason}</p>
-                </motion.div>
-              ))}
+              {allFindings.length === 0 ? (
+                <div className="text-sm text-slate-500 bg-slate-50 p-4 rounded-xl border border-slate-100 font-medium">
+                  No major risk factors triggered.
+                </div>
+              ) : (
+                allFindings.map((reason, index) => (
+                  <motion.div
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: index * 0.1 }}
+                    key={index}
+                    className="flex items-start gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-100"
+                  >
+                    <div className="mt-1.5 h-1.5 w-1.5 rounded-full bg-slate-400 shrink-0" />
+                    <p className="text-sm text-slate-700 leading-relaxed font-medium">{reason}</p>
+                  </motion.div>
+                ))
+              )}
             </div>
           </div>
 

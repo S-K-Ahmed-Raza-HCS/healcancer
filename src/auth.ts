@@ -13,6 +13,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             credentials: {
                 email: {},
                 password: {},
+                patientId: {}
             },
             authorize: async (credentials) => {
                 const credentialsData = credentials as Record<string, string>;

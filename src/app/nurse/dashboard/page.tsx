@@ -8,7 +8,7 @@ import {
   Mail, 
   CheckCircle2, 
   AlertTriangle, 
-  Clock, 
+  Clock,
   MoreVertical,
   ChevronRight,
   User,
@@ -46,6 +46,7 @@ import { updateRiskAssessmentStatus } from "@/actions/risk-actions";
 import { format } from "date-fns";
 import { menQuestions } from "@/lib/risk/menQuestions";
 import { womenQuestions } from "@/lib/risk/womenQuestions";
+import { mapAnswersToPoints } from "@/lib/risk/scoringMapper";
 
 
 interface RiskAssessment {
@@ -73,6 +74,7 @@ interface QuestionNode {
     text: string;
     options?: QuestionOption[];
     subQuestions?: QuestionNode[];
+    set?: string;
 }
 
 const riskConfig: Record<string, { label: string; color: string; bgColor: string; icon: any }> = {
@@ -82,13 +84,14 @@ const riskConfig: Record<string, { label: string; color: string; bgColor: string
 };
 
 const flattenQuestions = (questions: QuestionNode[]) => {
-    const questionMap = new Map<string, { text: string; options: Record<string, string> }>();
+    const questionMap = new Map<string, { text: string; options: Record<string, string>; set?: string }>();
 
     const traverse = (items: QuestionNode[]) => {
         items.forEach((item) => {
             questionMap.set(item.id, {
                 text: item.text,
                 options: Object.fromEntries((item.options || []).map((opt) => [opt.value, opt.label])),
+                set: item.set,
             });
             if (item.subQuestions?.length) {
                 traverse(item.subQuestions);
@@ -107,11 +110,9 @@ const formatAnswerValue = (value: string | boolean | number | null | undefined, 
     if (typeof value === "boolean") {
         return value ? "Yes" : "No";
     }
-    if (typeof value === "number") {
-        return value.toString();
-    }
-    if (typeof value === "string") {
-        return optionMap[value] ?? value.replace(/_/g, " ");
+    if (value !== null && value !== undefined) {
+        const strValue = value.toString();
+        return optionMap[strValue] ?? (typeof value === "string" ? strValue.replace(/_/g, " ") : strValue);
     }
     return "Not answered";
 };
@@ -260,15 +261,22 @@ export default function NurseDashboard() {
           )
         : new Set<string>();
 
+    const assessmentPoints = selectedAssessment ? mapAnswersToPoints(selectedAssessment.answers || {}) : {};
+
     const selectedQuestionAnswerRows = selectedAssessment
         ? Object.entries(selectedAssessment.answers || {}).map(([questionId, answer]) => {
               const questionMap = getQuestionMapByGender(selectedAssessment.gender);
               const meta = questionMap.get(questionId);
+              const pointScored = assessmentPoints[questionId] || 0;
+              const isMediumFactor = meta?.set === "S2" && pointScored > 0;
+              const isHighFactor = meta?.set === "S1" && pointScored > 0;
+
               return {
                   questionId,
                   question: meta?.text || questionId,
                   answer: formatAnswerValue(answer, meta?.options || {}),
-                  isHighTrigger: highTriggerIds.has(questionId),
+                  isHighTrigger: isHighFactor || highTriggerIds.has(questionId),
+                  isMediumFactor,
               };
           })
         : [];
@@ -641,15 +649,20 @@ export default function NurseDashboard() {
                                 selectedQuestionAnswerRows.map((row) => (
                                     <div
                                         key={row.questionId}
-                                        className={`rounded-xl border p-4 ${row.isHighTrigger ? "border-red-200 bg-red-50/70" : "border-slate-200 bg-slate-50/50"}`}
+                                        className={`rounded-xl border p-4 ${row.isHighTrigger ? "border-red-200 bg-red-50/70" : row.isMediumFactor ? "border-amber-200 bg-amber-50/70" : "border-slate-200 bg-slate-50/50"}`}
                                     >
                                         <div className="flex items-start justify-between gap-3">
-                                            <p className={`text-sm font-bold ${row.isHighTrigger ? "text-red-800" : "text-slate-900"}`}>{row.question}</p>
-                                            {row.isHighTrigger && (
-                                                <Badge className="bg-red-100 text-red-700 border-none">High Trigger</Badge>
-                                            )}
+                                            <p className={`text-sm font-bold ${row.isHighTrigger ? "text-red-800" : row.isMediumFactor ? "text-amber-800" : "text-slate-900"}`}>{row.question}</p>
+                                            <div className="flex flex-col gap-1 items-end">
+                                                {row.isHighTrigger && (
+                                                    <Badge className="bg-red-100 text-red-700 border-none whitespace-nowrap">High Trigger</Badge>
+                                                )}
+                                                {row.isMediumFactor && !row.isHighTrigger && (
+                                                    <Badge className="bg-amber-100 text-amber-700 border-none whitespace-nowrap">Medium Factor</Badge>
+                                                )}
+                                            </div>
                                         </div>
-                                        <p className={`text-sm mt-1 ${row.isHighTrigger ? "text-red-700" : "text-slate-600"}`}>{row.answer}</p>
+                                        <p className={`text-sm mt-1 ${row.isHighTrigger ? "text-red-700" : row.isMediumFactor ? "text-amber-700" : "text-slate-600"}`}>{row.answer}</p>
                                     </div>
                                 ))
                             )}

@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
-import { generatePrescriptionPDFBuffer, getPrescriptionHTML } from "@/lib/pdf-generator";
-import { uploadToCloudinary } from "@/lib/cloudinary";
+import { generatePrescriptionPDFBuffer, getPrescriptionHTML, getPublicAssetDataUri } from "@/lib/pdf-generator";
+import cloudinary, { uploadToCloudinary } from "@/lib/cloudinary";
 
 export async function POST(req: NextRequest) {
   try {
@@ -31,6 +31,8 @@ export async function POST(req: NextRequest) {
       where: { id: session.user.id }
     });
 
+    const logoDataUri = await getPublicAssetDataUri("images/Heal_Cancer_Support_logo-removebg-preview.png");
+
     // 2. PDF Generation
     const html = getPrescriptionHTML({
       doctorName: `${doctor?.firstName} ${doctor?.lastName}`,
@@ -41,7 +43,8 @@ export async function POST(req: NextRequest) {
       phone: assessment.phone,
       bucket: assessment.bucket,
       tests: tests,
-      notes: notes
+      notes: notes,
+      logoUrl: logoDataUri,
     });
 
     const pdfBuffer = await generatePrescriptionPDFBuffer(html);
@@ -54,6 +57,14 @@ export async function POST(req: NextRequest) {
       `api-prescription-${riskAssessmentId}-${timestamp}.pdf`, 
       "raw"
     );
+    if (!pdfUpload?.url) {
+      throw new Error("PDF upload failed (missing URL)");
+    }
+    const pdfDownloadUrl = cloudinary.utils.private_download_url(pdfUpload.public_id, "pdf", {
+      resource_type: "raw",
+      type: "upload",
+      secure: true,
+    });
 
     let audioUrl = "";
     if (audioFile) {
@@ -83,7 +94,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      pdfUrl: pdfUpload.url,
+      pdfUrl: pdfDownloadUrl || pdfUpload.url,
       audioUrl,
       recordId: record.id
     });

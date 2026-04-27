@@ -1,4 +1,4 @@
-export type RiskBucket = "LOW" | "MEDIUM" | "HIGH";
+export type RiskBucket = "NONE" | "LOW" | "MEDIUM" | "HIGH";
 
 export interface RiskConfig {
     buckets: Record<RiskBucket, string>;
@@ -7,13 +7,15 @@ export interface RiskConfig {
 
 export const riskConfig: RiskConfig = {
     buckets: {
-        LOW: "0-2",
-        MEDIUM: "3-5",
-        HIGH: ">=6",
+        NONE: "0",
+        LOW: "1-5",
+        MEDIUM: "6-17",
+        HIGH: ">=18",
     },
     recommendedActions: {
-        HIGH: "Immediate medical evaluation is strongly advised. Early diagnosis can significantly improve outcomes.",
-        MEDIUM: "Some symptoms need evaluation. A doctor consultation is recommended.",
-        LOW: "Currently low cancer risk indicators. Maintain routine screening.",
+        HIGH: "Refer to oncology / specialist within 48-72 hours",
+        MEDIUM: "Investigate within 1-2 weeks",
+        LOW: "Lifestyle + screening + recall",
+        NONE: "Routine screening",
     },
 };

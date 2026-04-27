@@ -24,7 +24,7 @@ interface SidebarProps {
 const menuItems = [
   { label: 'Dashboard', icon: LayoutDashboard, href: '/patient/dashboard' },
   { label: 'Reports', icon: FileText, href: '/patient/reports' },
-  { label: 'Hospitals & Labs', icon: Hospital, href: '/patient/providers' },
+  { label: 'Hospitals & Labs', icon: Hospital, href: '/patient/dashboard/hospitals-and-labs' },
   { label: 'Support Scheme', icon: HelpingHand, href: '/patient/schemes' },
   { label: 'Help', icon: LifeBuoy, href: '/patient/support' },
   { label: 'Learn', icon: BookOpen, href: '/patient/learn' },

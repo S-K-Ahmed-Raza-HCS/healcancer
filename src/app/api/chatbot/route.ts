@@ -1,7 +1,7 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { NextResponse } from "next/server";
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "");
+const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY_CHAT_BOT || "");
 
 const SYSTEM_INSTRUCTION = `You are Dr Sakhi, a compassionate and professional female doctor AI assistant. 
 You provide helpful, safe, and easy-to-understand healthcare guidance. 

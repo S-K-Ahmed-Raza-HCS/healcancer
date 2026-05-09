@@ -30,9 +30,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 const ultrasoundSchema = z.object({
   inputMode: z.enum(["GA", "CRL"]),
   scanDate: z.string().min(1, "Scan date is required"),
-  weeks: z.coerce.number().min(5).max(40).optional(),
-  days: z.coerce.number().min(0).max(6).optional(),
-  crl: z.coerce.number().min(1).max(100).optional(),
+  weeks: z.number().min(5).max(40).optional(),
+  days: z.number().min(0).max(6).optional(),
+  crl: z.number().min(1).max(100).optional(),
 }).refine((data) => {
   if (data.inputMode === "GA") return data.weeks !== undefined;
   if (data.inputMode === "CRL") return data.crl !== undefined;
@@ -52,7 +52,7 @@ export default function UltrasoundDueDatePage() {
   } | null>(null);
 
   const { register, handleSubmit, watch, setValue, formState: { errors, isSubmitting } } = useForm<UltrasoundFormData>({
-    resolver: zodResolver(ultrasoundSchema),
+    resolver: zodResolver(ultrasoundSchema) as any,
     defaultValues: {
       inputMode: "GA",
       weeks: 10,
@@ -165,7 +165,7 @@ export default function UltrasoundDueDatePage() {
                                 <label className="text-sm font-semibold text-slate-700 ml-1">Weeks</label>
                                 <Input 
                                     type="number" 
-                                    {...register("weeks")}
+                                    {...register("weeks", { valueAsNumber: true })}
                                     className="h-12 rounded-xl border-slate-200 focus:border-emerald-300 focus:ring-emerald-100 transition-all"
                                 />
                             </div>
@@ -173,7 +173,7 @@ export default function UltrasoundDueDatePage() {
                                 <label className="text-sm font-semibold text-slate-700 ml-1">Days</label>
                                 <Input 
                                     type="number" 
-                                    {...register("days")}
+                                    {...register("days", { valueAsNumber: true })}
                                     className="h-12 rounded-xl border-slate-200 focus:border-emerald-300 focus:ring-emerald-100 transition-all"
                                 />
                             </div>
@@ -189,7 +189,7 @@ export default function UltrasoundDueDatePage() {
                             <label className="text-sm font-semibold text-slate-700 ml-1">Crown-Rump Length (mm)</label>
                             <Input 
                                 type="number" 
-                                {...register("crl")}
+                                {...register("crl", { valueAsNumber: true })}
                                 placeholder="e.g. 65"
                                 className="h-12 rounded-xl border-slate-200 focus:border-emerald-300 focus:ring-emerald-100 transition-all"
                             />

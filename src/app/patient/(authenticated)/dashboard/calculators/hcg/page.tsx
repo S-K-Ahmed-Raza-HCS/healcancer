@@ -56,7 +56,7 @@ export default function HcgCalculatorPage() {
   } | null>(null);
 
   const { register, control, handleSubmit, formState: { errors, isSubmitting } } = useForm<HcgFormData>({
-    resolver: zodResolver(hcgSchema),
+    resolver: zodResolver(hcgSchema) as any,
     defaultValues: {
       readings: [
         { value: 500, dateTime: format(new Date(Date.now() - 48 * 3600000), "yyyy-MM-dd'T'HH:mm") },

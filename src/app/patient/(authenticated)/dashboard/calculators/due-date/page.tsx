@@ -27,7 +27,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const dueDateSchema = z.object({
   lastPeriodStartDate: z.string().min(1, "Please select a date"),
-  cycleLength: z.coerce.number().min(21, "Min length is 21 days").max(35, "Max length is 35 days"),
+  cycleLength: z.number({ message: "Must be a number" }).min(21, "Min length is 21 days").max(35, "Max length is 35 days"),
 });
 
 type DueDateFormData = z.infer<typeof dueDateSchema>;
@@ -44,7 +44,7 @@ export default function DueDateCalculatorPage() {
   } | null>(null);
 
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<DueDateFormData>({
-    resolver: zodResolver(dueDateSchema),
+    resolver: zodResolver(dueDateSchema) as any,
     defaultValues: {
       cycleLength: 28,
     }
@@ -133,7 +133,7 @@ export default function DueDateCalculatorPage() {
                   </label>
                   <Input 
                     type="number" 
-                    {...register("cycleLength")}
+                    {...register("cycleLength", { valueAsNumber: true })}
                     placeholder="e.g. 28"
                     className="h-12 rounded-xl border-slate-200 focus:border-emerald-300 focus:ring-emerald-100 transition-all"
                   />

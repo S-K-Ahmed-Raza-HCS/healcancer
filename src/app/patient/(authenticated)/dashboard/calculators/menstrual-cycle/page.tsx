@@ -24,8 +24,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const cycleSchema = z.object({
   lastPeriodStartDate: z.string().min(1, "Please select a date"),
-  cycleLength: z.coerce.number().min(21, "Min length is 21 days").max(35, "Max length is 35 days"),
-  predictionCount: z.coerce.number().min(3).max(6),
+  cycleLength: z.number().min(21, "Min length is 21 days").max(35, "Max length is 35 days"),
+  predictionCount: z.number().min(3).max(6),
 });
 
 type CycleFormData = z.infer<typeof cycleSchema>;
@@ -39,7 +39,7 @@ export default function MenstrualCyclePage() {
   } | null>(null);
 
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<CycleFormData>({
-    resolver: zodResolver(cycleSchema),
+    resolver: zodResolver(cycleSchema) as any,
     defaultValues: {
       cycleLength: 28,
       predictionCount: 3,
@@ -131,7 +131,7 @@ export default function MenstrualCyclePage() {
                     </label>
                     <Input 
                       type="number" 
-                      {...register("cycleLength")}
+                      {...register("cycleLength", { valueAsNumber: true })}
                       placeholder="e.g. 28"
                       className="h-12 rounded-xl border-slate-200 focus:border-pink-300 focus:ring-pink-100 transition-all"
                     />
@@ -147,7 +147,7 @@ export default function MenstrualCyclePage() {
                       Number of future cycles
                     </label>
                     <select 
-                      {...register("predictionCount")}
+                      {...register("predictionCount", { valueAsNumber: true })}
                       className="w-full h-12 px-3 rounded-xl border border-slate-200 focus:border-pink-300 focus:ring-4 focus:ring-pink-100 bg-white text-sm outline-none transition-all appearance-none cursor-pointer"
                     >
                       {[3, 4, 5, 6].map(n => (

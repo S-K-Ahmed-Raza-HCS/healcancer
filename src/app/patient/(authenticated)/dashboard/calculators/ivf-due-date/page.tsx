@@ -43,7 +43,7 @@ export default function IvfDueDatePage() {
   } | null>(null);
 
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<IvfFormData>({
-    resolver: zodResolver(ivfSchema),
+    resolver: zodResolver(ivfSchema) as any,
     defaultValues: {
       embryoType: "DAY_5",
     }

@@ -25,7 +25,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const ovulationSchema = z.object({
   lastPeriodStartDate: z.string().min(1, "Please select a date"),
-  cycleLength: z.coerce.number().min(21, "Min length is 21 days").max(35, "Max length is 35 days"),
+  cycleLength: z.number().min(21, "Min length is 21 days").max(35, "Max length is 35 days"),
 });
 
 type OvulationFormData = z.infer<typeof ovulationSchema>;
@@ -40,7 +40,7 @@ export default function OvulationCalculatorPage() {
   } | null>(null);
 
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<OvulationFormData>({
-    resolver: zodResolver(ovulationSchema),
+    resolver: zodResolver(ovulationSchema) as any,
     defaultValues: {
       cycleLength: 28,
     }
@@ -126,7 +126,7 @@ export default function OvulationCalculatorPage() {
                   </label>
                   <Input 
                     type="number" 
-                    {...register("cycleLength")}
+                    {...register("cycleLength", { valueAsNumber: true })}
                     placeholder="e.g. 28"
                     className="h-12 rounded-xl border-slate-200 focus:border-purple-300 focus:ring-purple-100 transition-all"
                   />

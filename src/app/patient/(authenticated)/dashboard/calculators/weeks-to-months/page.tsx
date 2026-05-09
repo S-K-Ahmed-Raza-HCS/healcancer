@@ -28,7 +28,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const weeksSchema = z.object({
   inputMode: z.enum(["WEEKS", "LMP", "DUE_DATE"]),
-  weeks: z.coerce.number().min(1).max(42).optional(),
+  weeks: z.number().min(1).max(42).optional(),
   lastPeriodStartDate: z.string().optional(),
   dueDate: z.string().optional(),
 }).refine((data) => {
@@ -61,7 +61,7 @@ export default function WeeksToMonthsPage() {
   } | null>(null);
 
   const { register, handleSubmit, watch, setValue, formState: { errors, isSubmitting } } = useForm<WeeksFormData>({
-    resolver: zodResolver(weeksSchema),
+    resolver: zodResolver(weeksSchema) as any,
     defaultValues: {
       inputMode: "WEEKS",
       weeks: 10,
@@ -187,7 +187,7 @@ export default function WeeksToMonthsPage() {
                                     type="range" 
                                     min="1" 
                                     max="42" 
-                                    {...register("weeks")}
+                                    {...register("weeks", { valueAsNumber: true })}
                                     className="w-full h-2 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-yellow-500"
                                 />
                             </div>

@@ -24,8 +24,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const periodSchema = z.object({
   lastPeriodStartDate: z.string().min(1, "Please select a date"),
-  cycleLength: z.coerce.number().min(21, "Min length is 21 days").max(35, "Max length is 35 days"),
-  periodDuration: z.coerce.number().min(2, "Min duration is 2 days").max(10, "Max duration is 10 days"),
+  cycleLength: z.number().min(21, "Min length is 21 days").max(35, "Max length is 35 days"),
+  periodDuration: z.number().min(2, "Min duration is 2 days").max(10, "Max duration is 10 days"),
 });
 
 type PeriodFormData = z.infer<typeof periodSchema>;
@@ -39,7 +39,7 @@ export default function PeriodCalculatorPage() {
   } | null>(null);
 
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<PeriodFormData>({
-    resolver: zodResolver(periodSchema),
+    resolver: zodResolver(periodSchema) as any,
     defaultValues: {
       cycleLength: 28,
       periodDuration: 5,
@@ -128,7 +128,7 @@ export default function PeriodCalculatorPage() {
                     </label>
                     <Input 
                       type="number" 
-                      {...register("cycleLength")}
+                      {...register("cycleLength", { valueAsNumber: true })}
                       placeholder="e.g. 28"
                       className="h-12 rounded-xl border-slate-200 focus:border-rose-300 focus:ring-rose-100 transition-all"
                     />
@@ -145,7 +145,7 @@ export default function PeriodCalculatorPage() {
                     </label>
                     <Input 
                       type="number" 
-                      {...register("periodDuration")}
+                      {...register("periodDuration", { valueAsNumber: true })}
                       placeholder="e.g. 5"
                       className="h-12 rounded-xl border-slate-200 focus:border-rose-300 focus:ring-rose-100 transition-all"
                     />

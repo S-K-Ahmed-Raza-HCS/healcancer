@@ -41,7 +41,7 @@ export default function ImplantationCalculatorPage() {
   } | null>(null);
 
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<ImplantationFormData>({
-    resolver: zodResolver(implantationSchema),
+    resolver: zodResolver(implantationSchema) as any,
   });
 
   const onSubmit = (data: ImplantationFormData) => {

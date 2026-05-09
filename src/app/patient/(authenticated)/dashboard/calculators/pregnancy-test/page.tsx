@@ -30,7 +30,7 @@ const testSchema = z.object({
   inputMode: z.enum(["OVULATION", "LMP"]),
   ovulationDate: z.string().optional(),
   lastPeriodStartDate: z.string().optional(),
-  cycleLength: z.coerce.number().min(21).max(35).default(28),
+  cycleLength: z.number().min(21).max(35).default(28),
 }).refine((data) => {
   if (data.inputMode === "OVULATION") return !!data.ovulationDate;
   if (data.inputMode === "LMP") return !!data.lastPeriodStartDate;
@@ -49,7 +49,7 @@ export default function PregnancyTestCalculatorPage() {
   } | null>(null);
 
   const { register, handleSubmit, watch, setValue, formState: { errors, isSubmitting } } = useForm<TestFormData>({
-    resolver: zodResolver(testSchema),
+    resolver: zodResolver(testSchema) as any,
     defaultValues: {
       inputMode: "OVULATION",
       cycleLength: 28,
@@ -172,7 +172,7 @@ export default function PregnancyTestCalculatorPage() {
                                 <label className="text-sm font-semibold text-slate-700 ml-1">Cycle length (days)</label>
                                 <Input 
                                     type="number" 
-                                    {...register("cycleLength")}
+                                    {...register("cycleLength", { valueAsNumber: true })}
                                     className="h-12 rounded-xl border-slate-200 focus:border-teal-300 focus:ring-teal-100 transition-all"
                                 />
                             </div>

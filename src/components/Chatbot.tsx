@@ -5,6 +5,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { MessageCircle, X, Send, User, Bot, Loader2 } from "lucide-react";
 import Image from "next/image";
 
+import ReactMarkdown from "react-markdown";
+
 interface Message {
   role: "user" | "bot";
   content: string;
@@ -18,6 +20,7 @@ const Chatbot = () => {
   ]);
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -32,6 +35,9 @@ const Chatbot = () => {
 
     const userMessage = input.trim();
     setInput("");
+    if (textareaRef.current) {
+      textareaRef.current.style.height = "40px";
+    }
     setMessages((prev) => [...prev, { role: "user", content: userMessage }]);
     setIsLoading(true);
 
@@ -117,7 +123,21 @@ const Chatbot = () => {
                         : "bg-white text-[#1F2937] shadow-sm border border-slate-100 rounded-tl-none"
                     }`}
                   >
-                    {msg.content}
+                    {msg.role === "bot" ? (
+                      <ReactMarkdown 
+                        components={{
+                          p: ({ children }) => <p className="mb-2 last:mb-0">{children}</p>,
+                          ul: ({ children }) => <ul className="list-disc ml-4 mb-2">{children}</ul>,
+                          ol: ({ children }) => <ol className="list-decimal ml-4 mb-2">{children}</ol>,
+                          li: ({ children }) => <li className="mb-1">{children}</li>,
+                          strong: ({ children }) => <strong className="font-bold text-pink-600">{children}</strong>,
+                        }}
+                      >
+                        {msg.content}
+                      </ReactMarkdown>
+                    ) : (
+                      msg.content
+                    )}
                   </div>
                 </div>
               ))}
@@ -133,19 +153,30 @@ const Chatbot = () => {
 
             {/* Input */}
             <div className="p-4 bg-white border-t border-slate-100">
-              <div className="flex gap-2">
-                <input
-                  type="text"
+              <div className="flex items-end gap-2">
+                <textarea
+                  ref={textareaRef}
+                  rows={1}
                   value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  onKeyPress={(e) => e.key === "Enter" && handleSend()}
+                  onChange={(e) => {
+                    setInput(e.target.value);
+                    e.target.style.height = "auto";
+                    e.target.style.height = `${e.target.scrollHeight}px`;
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.shiftKey) {
+                      e.preventDefault();
+                      handleSend();
+                    }
+                  }}
                   placeholder="Ask Dr Sakhi anything..."
-                  className="flex-1 p-2 bg-slate-50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-pink-300/20 border border-slate-200 transition-all"
+                  className="flex-1 p-2 bg-slate-50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-pink-300/20 border border-slate-200 transition-all resize-none max-h-32 overflow-y-auto min-h-[40px] leading-relaxed"
+                  style={{ height: '40px' }}
                 />
                 <button
                   onClick={handleSend}
                   disabled={isLoading || !input.trim()}
-                  className="p-2 bg-[#F9A8D4] text-white rounded-xl hover:bg-pink-400 transition-colors disabled:opacity-50"
+                  className="p-2 bg-[#F9A8D4] text-white rounded-xl hover:bg-pink-400 transition-colors disabled:opacity-50 h-[40px] w-[40px] flex items-center justify-center flex-shrink-0"
                 >
                   <Send size={20} />
                 </button>

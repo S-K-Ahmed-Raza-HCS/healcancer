@@ -14,11 +14,11 @@ export default function Services() {
     },
     // {
     //   imageSrc: '/images/dna HCS.jpg',
-    //   title: 'Onco-Second Opinion Engine',
-    //   subtitle: 'Oncologist specialist tumor board',
-    //   text: 'Specialised guidance to face the demanding responsibilities working carers face.',
-    //   linkText: 'Find out about carer support',
-    //   linkHref: '#',
+    //   title: 'Sakhi AI-ChatBot',
+    //   subtitle: 'Your 24×7 AI health assistant',
+    //   text: 'Your 24×7 AI health assistant, right inside your pocket. Powered by Gemini, Sakhi ChatBot provides instant, reliable answers to your health questions—anytime, anywhere.  Simple, fast, and always available.',
+    //   linkText: 'Chat Now',
+    //   linkHref: '/sakhi-care',
     // },
     {
       imageSrc: '/images/cancer pateints.webp',

@@ -13,7 +13,7 @@ export default async function DashboardLayout({
   const session = await auth();
 
   if (!session.userId) {
-    redirect('/sign-in');
+    redirect('/admin/sign-in');
   }
 
   const user = await currentUser();

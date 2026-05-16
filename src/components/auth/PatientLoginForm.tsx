@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { Loader2, Eye, EyeOff } from "lucide-react";
 import { useForm } from "react-hook-form";
@@ -17,6 +17,8 @@ type LoginValues = z.infer<typeof loginSchema>;
 
 export function PatientLoginForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const redirectUrl = searchParams.get("redirect_url") || "/patient/dashboard";
   const [error, setError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   
@@ -40,8 +42,7 @@ export function PatientLoginForm() {
     if (result?.error) {
       setError("Invalid Patient ID or password");
     } else {
-      router.push("/patient/dashboard");
-      router.refresh();
+      window.location.href = redirectUrl;
     }
   };
 

@@ -1,0 +1,107 @@
+{
+  "Navbar": {
+    "home": "Home",
+    "services": "Our services",
+    "whoWeHelp": "Who we help",
+    "blogs": "Blogs",
+    "about": "About",
+    "contact": "Contact",
+    "login": "Login",
+    "profile": "Profile",
+    "dashboard": "Dashboard"
+  },
+  "Common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "back": "Back",
+    "requestCallback": "Request a call back"
+  },
+  "Hero": {
+    "title1": "Driving better outcomes at \nevery step of \nthe cancer pathway",
+    "title2": "Structured pathways, \nOnco Tumor Board, \nML insights, \ncost optimization",
+    "riskAnalysis": "Free Risk Analysis"
+  },
+  "Services": {
+    "title": "Our services",
+    "description": "Meaningful outcomes for patients. Reducing costs for our partners.",
+    "service1": {
+      "title": "Onco-Second Opinion Engine",
+      "subtitle": "A specialist’s quick second look",
+      "text": "Early detection saves lives. Flexible self-pay or employer-funded options.",
+      "linkText": "Learn about our platform"
+    },
+    "service2": {
+      "title": "Continuum Care",
+      "subtitle": "Daily check-ins with triage",
+      "text": "Expertly navigating Government and private treatment for optimal patient outcomes.",
+      "linkText": "Read more about our support"
+    }
+  },
+  "Advisors": {
+    "title": "Expertise Behind Us",
+    "subtitle": "Clinical Leadership",
+    "sheenaJacob": {
+      "name": "Sheena Jacob, NP-PHC, MHA",
+      "role": "Chief Clinical Advisor",
+      "detail1": "Nurse Practitioner, Women's Health, Science & Humans, Ontario, Canada.",
+      "detail2": "Adjunct Clinical Professor, Western University, Ontario, Canada."
+    }
+  },
+  "Footer": {
+    "tagline": "Cancer navigation and support specialists, assisting throughout the entire cancer pathway",
+    "quickLinks": "Quick Links",
+    "contact": "Contact",
+    "enquiries": "General enquiries"
+  },
+  "Blogs": {
+    "title": "The Blog",
+    "discussions": "Discussions",
+    "noComments": "No discussions yet",
+    "firstToShare": "Be the first to share your thoughts or clinical insights on this topic.",
+    "loadingConversations": "Loading conversations...",
+    "writeReply": "Write a reply...",
+    "shareThoughts": "Share your medical perspective or ask a question...",
+    "reply": "Reply",
+    "replyTo": "Write a reply to {name}...",
+    "addComment": "Add a comment...",
+    "addEmoji": "Add emoji"
+  },
+  "Timeline": {
+    "title": "Advocating through the entire cancer pathway",
+    "description": "Comprehensive clinical navigation and support that improves outcomes",
+    "step1": { "title": "Prevention & awareness", "desc": "Providing information to help you make informed decisions." },
+    "step2": { "title": "Screening", "desc": "Personalised guidance on NHS screening eligibility." },
+    "step3": { "title": "Symptoms", "desc": "Helping people access care at the earliest sign." },
+    "step4": { "title": "Speaking to a GP/clinician", "desc": "Advocating for patients and chasing referrals." },
+    "step5": { "title": "Diagnosis", "desc": "Talking through diagnosis and guiding through appointments." },
+    "step6": { "title": "Treatment", "desc": "Advice on treatment options and managing side effects." },
+    "step7": { "title": "Follow up care", "desc": "Explaining medical terminology and emotional support." },
+    "step8": { "title": "Life after cancer", "desc": "Return to work support and long-term guidance." }
+  },
+  "Testimonials": {
+    "title": "Patient feedback",
+    "description": "Independent reviews from iWantGreatCare – The trusted site for healthcare reviews",
+    "certificate": "Certificate",
+    "excellence": "of Excellence",
+    "quote": "Heal Cancer is, without question, one of the most profoundly supportive services I've ever encountered—and for anyone navigating cancer or any similarly brutal road, I could not recommend them more highly. For two years, Margarida walked beside me, not just offering knowledge and medical insight—though hers was encyclopaedic—but offering true human care. She made my life better in countless, immeasurable ways, through knowing what I needed before I could even articulate it.",
+    "date": "21st June 2025"
+  },
+  "FeatureSplit": {
+    "badge": "With Regulated Cancer Experts",
+    "title": "ML Powered tech support system in which we help the patients to reduce 30-40% the overall cost and better guidance with our clinical experts.",
+    "features": {
+      "f1": "National standards of quality ensuring a safe, effective and patient focused service.",
+      "f2": "Prioritising patient care to drive optimal health outcomes.",
+      "f3": "Clinical guidance from oncology nurses.",
+      "f4": "Clinical navigation through NHS and private care."
+    }
+  },
+  "AudienceGrid": {
+    "title": "We're ready to provide the solution you need",
+    "description": "Find out how we can work with your organisation",
+    "a1": { "title": "Insurers", "text": "A value-add solution for your policy holders.", "link": "Learn more" },
+    "a2": { "title": "Employers", "text": "Offering a potentially life-saving benefit.", "link": "Read more" },
+    "a3": { "title": "Intermediaries", "text": "Covering cancer care in your portfolio.", "link": "Learn more" },
+    "a4": { "title": "Healthcare", "text": "Solutions for private healthcare providers.", "link": "Read more" }
+  }
+}

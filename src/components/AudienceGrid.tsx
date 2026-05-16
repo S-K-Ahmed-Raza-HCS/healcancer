@@ -1,12 +1,14 @@
 import Link from 'next/link';
-import { ChevronRight } from 'lucide-react';
+import { getTranslations } from 'next-intl/server';
 
-export default function AudienceGrid() {
+export default async function AudienceGrid() {
+  const t = await getTranslations('AudienceGrid');
+
   const audiences = [
-    { title: "Insurers", text: "A value-add solution for your policy holders.", link: "Learn more", active: true },
-    { title: "Employers", text: "Offering a potentially life-saving benefit.", link: "Read more", active: true },
-    { title: "Intermediaries", text: "Covering cancer care in your portfolio.", link: "Learn more", active: true },
-    { title: "Healthcare", text: "Solutions for private healthcare providers.", link: "Read more", active: true },
+    { title: t('a1.title'), text: t('a1.text'), link: t('a1.link'), active: true },
+    { title: t('a2.title'), text: t('a2.text'), link: t('a2.link'), active: true },
+    { title: t('a3.title'), text: t('a3.text'), link: t('a3.link'), active: true },
+    { title: t('a4.title'), text: t('a4.text'), link: t('a4.link'), active: true },
   ];
 
   return (
@@ -14,10 +16,10 @@ export default function AudienceGrid() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-black text-slate-900 mb-4">
-            We're ready to provide the <span className="relative inline-block">solution<span className="absolute bottom-1 left-0 w-full h-1 bg-slate-900"></span></span> you need
+            {t('title')}
           </h2>
           <p className="text-gray-700 text-lg">
-            Find out how we can work with your organisation
+            {t('description')}
           </p>
         </div>
 
@@ -38,14 +40,6 @@ export default function AudienceGrid() {
             </div>
           ))}
         </div>
-        
-        {/* <div className="flex justify-end mt-12">
-            <button className="bg-slate-900 text-white px-6 py-3 rounded-full font-bold flex items-center shadow-lg hover:bg-slate-800 transition-colors">
-                <ChevronRight className="h-5 w-5 mr-2 rotate-180" />
-                talk to us
-                <ChevronRight className="h-5 w-5 ml-2" />
-            </button>
-        </div> */}
       </div>
     </section>
   );

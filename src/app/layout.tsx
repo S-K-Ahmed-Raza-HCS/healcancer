@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Playfair_Display } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
+import { SessionProvider } from "next-auth/react";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import Chatbot from "@/components/Chatbot";
 
 const inter = Inter({ subsets: ["latin"] });
+const playfairDisplay = Playfair_Display({ 
+  subsets: ["latin"],
+  variable: "--font-playfair-display",
+  weight: ["400", "700", "800", "900"],
+});
 
 export const metadata: Metadata = {
   title: "Affordable Cancer Treatment | Second Opinions | Heal Cancer",
@@ -83,15 +89,17 @@ export default function RootLayout({
   return (
     <ClerkProvider>
       <html lang="en">
-        <body className={inter.className}>
+        <body className={`${inter.className} ${playfairDisplay.variable}`}>
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
           />
-          {children}
-          <Chatbot />
-          <Analytics />
-          <SpeedInsights />
+          <SessionProvider>
+            {children}
+            <Chatbot />
+            <Analytics />
+            <SpeedInsights />
+          </SessionProvider>
         </body>
       </html>
     </ClerkProvider>

@@ -1,13 +1,16 @@
 import { Star } from 'lucide-react';
+import { getTranslations } from 'next-intl/server';
 
-export default function Testimonials() {
+export default async function Testimonials() {
+  const t = await getTranslations('Testimonials');
+
   return (
     <section id="testimonials" className="bg-brand-beige py-20 md:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h2 className="text-4xl md:text-5xl font-black text-slate-900 mb-4">Patient feedback</h2>
+          <h2 className="text-4xl md:text-5xl font-black text-slate-900 mb-4">{t('title')}</h2>
           <p className="text-gray-600 text-lg">
-            Independent reviews from iWantGreatCare – The trusted site for healthcare reviews
+            {t('description')}
           </p>
         </div>
 
@@ -15,10 +18,9 @@ export default function Testimonials() {
           {/* Badge Side */}
           <div className="flex-shrink-0">
              <div className="bg-white p-4 rounded-lg shadow-sm">
-                {/* Placeholder for the badge image */}
                 <div className="w-48 h-48 bg-teal-50 rounded-md flex flex-col items-center justify-center text-center border-2 border-teal-500">
-                    <span className="text-teal-700 font-bold text-lg">Certificate</span>
-                    <span className="text-teal-600 text-sm">of Excellence</span>
+                    <span className="text-teal-700 font-bold text-lg">{t('certificate')}</span>
+                    <span className="text-teal-600 text-sm">{t('excellence')}</span>
                     <div className="flex my-2">
                         {[...Array(5)].map((_, i) => (
                             <Star key={i} className="h-4 w-4 text-yellow-400 fill-current" />
@@ -38,10 +40,10 @@ export default function Testimonials() {
                 ))}
              </div>
              <blockquote className="text-lg md:text-xl text-gray-700 leading-relaxed text-center mb-6">
-               "Heal Cancer is, without question, one of the most profoundly supportive services I've ever encountered—and for anyone navigating cancer or any similarly brutal road, I could not recommend them more highly. For two years, Margarida walked beside me, not just offering knowledge and medical insight—though hers was encyclopaedic—but offering true human care. She made my life better in countless, immeasurable ways, through knowing what I needed before I could even articulate it."
+               "{t('quote')}"
              </blockquote>
              <div className="text-center text-slate-900 font-bold text-sm">
-               21st June 2025
+               {t('date')}
              </div>
           </div>
         </div>

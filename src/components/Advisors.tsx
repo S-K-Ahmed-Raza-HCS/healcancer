@@ -2,28 +2,31 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Montserrat } from "next/font/google";
-import { Linkedin, Award, ExternalLink } from 'lucide-react';
+import { getTranslations } from 'next-intl/server';
+import { Linkedin, Award } from 'lucide-react';
 
 const montserrat = Montserrat({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700", "800", "900"],
 });
 
-const advisors = [
-  {
-    name: "Sheena Jacob, NP-PHC, MHA",
-    role: "Chief Clinical Advisor",
-    company: "Heal Cancer Support",
-    details: [
-      "Nurse Practitioner, Women's Health, Science & Humans, Ontario, Canada.",
-      "Adjunct Clinical Professor, Western University, Ontario, Canada."
-    ],
-    image: "/images/Sheena_Jacob.png",
-    linkedin: "https://www.linkedin.com/in/sheena-jacob-341166263/"
-  }
-];
+export default async function Advisors() {
+  const t = await getTranslations('Advisors');
 
-export default function Advisors() {
+  const advisors = [
+    {
+      name: t('sheenaJacob.name'),
+      role: t('sheenaJacob.role'),
+      company: "Heal Cancer Support",
+      details: [
+        t('sheenaJacob.detail1'),
+        t('sheenaJacob.detail2')
+      ],
+      image: "/images/Sheena_Jacob.png",
+      linkedin: "https://www.linkedin.com/in/sheena-jacob-341166263/"
+    }
+  ];
+
   return (
     <section 
       id="advisors" 
@@ -34,10 +37,10 @@ export default function Advisors() {
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-sky-200/20 blur-3xl rounded-full -z-10"></div>
           <h2 className="text-sm font-bold text-sky-600 tracking-[0.2em] uppercase mb-4 flex items-center justify-center gap-2">
             <Award className="w-4 h-4" />
-            Clinical Leadership
+            {t('subtitle')}
           </h2>
           <p className="text-4xl md:text-6xl font-black text-slate-900 tracking-tight leading-none">
-            Expertise Behind Us
+            {t('title')}
           </p>
         </div>
 

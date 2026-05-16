@@ -5,6 +5,7 @@ import prisma from '@/lib/prisma';
 // import { RichTextEditor } from '@/components/RichTextEditor'; // Removed, usage replaced
 import { BlogContentDisplay } from '@/components/blog/BlogContentDisplay';
 import { BlogAuthorFooter } from '@/components/blog/BlogAuthorFooter';
+import { CommentsSection } from '@/components/blog/CommentsSection';
 import { BlogStatus } from '@prisma/client';
 import { Metadata } from 'next';
 import { ArrowLeft, Calendar, Clock, ChevronRight } from 'lucide-react';
@@ -92,7 +93,7 @@ export default async function PublicBlogPage({ params }: Props) {
                             <span className="inline-block bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
                                 Blog
                             </span>
-                            <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-gray-900 leading-[1.15]">
+                            <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-gray-900 leading-[1.15]" style={{ fontFamily: 'var(--font-playfair-display)' }}>
                                 {blog.title}
                             </h1>
                             
@@ -153,6 +154,9 @@ export default async function PublicBlogPage({ params }: Props) {
                                 publishedAt={blog.createdAt}
                              />
                         </div>
+
+                        {/* Comments Section */}
+                        <CommentsSection blogId={blog.id} />
                     </article>
 
 
@@ -175,7 +179,7 @@ export default async function PublicBlogPage({ params }: Props) {
                                             />
                                         </div>
                                         <div className="flex-1">
-                                            <h4 className="text-sm font-semibold text-gray-900 leading-snug group-hover:text-blue-600 transition-colors line-clamp-2 mb-1">
+                                            <h4 className="text-sm font-bold text-gray-900 leading-snug group-hover:text-blue-600 transition-colors line-clamp-2 mb-1" style={{ fontFamily: 'var(--font-playfair-display)' }}>
                                                 {sidebarBlog.title}
                                             </h4>
                                             <span className="text-xs text-gray-500">
@@ -230,7 +234,7 @@ export default async function PublicBlogPage({ params }: Props) {
                                 <span className="inline-block text-xs font-semibold text-blue-600 mb-2">
                                     Article
                                 </span>
-                                <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors line-clamp-2">
+                                <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors line-clamp-2" style={{ fontFamily: 'var(--font-playfair-display)' }}>
                                     {bottomBlog.title}
                                 </h3>
                                 <p className="text-sm text-gray-600 line-clamp-2">

@@ -57,7 +57,7 @@ export function FeaturedBlogSection({ blogs }: FeaturedBlogSectionProps) {
                                 <span className="inline-block bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-full">
                                     {featuredBlog.category}
                                 </span>
-                                <h3 className="text-2xl md:text-[28px] font-semibold text-gray-900 group-hover:text-blue-600 transition-colors leading-tight">
+                                <h3 className="text-2xl md:text-[28px] font-bold text-gray-900 group-hover:text-blue-600 transition-colors leading-tight" style={{ fontFamily: 'var(--font-playfair-display)' }}>
                                     {featuredBlog.title}
                                 </h3>
                                 <p className="text-base text-gray-600 line-clamp-3">
@@ -85,7 +85,7 @@ export function FeaturedBlogSection({ blogs }: FeaturedBlogSectionProps) {
                                     />
                                 </div>
                                 <div className="flex flex-col space-y-2">
-                                    <h4 className="text-base font-semibold text-gray-900 group-hover:text-blue-600 transition-colors line-clamp-2 leading-snug">
+                                    <h4 className="text-base font-bold text-gray-900 group-hover:text-blue-600 transition-colors line-clamp-2 leading-snug" style={{ fontFamily: 'var(--font-playfair-display)' }}>
                                         {blog.title}
                                     </h4>
                                     <div className="flex items-center gap-2">

@@ -1,31 +1,26 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { getTranslations } from 'next-intl/server';
 import { Timeline } from '@/components/ui/timeline';
 
-export default function Services() {
+export default async function Services() {
+  const t = await getTranslations('Services');
+
   const services = [
     {
       imageSrc: '/images/cancer pat.jpg',
-      title: 'Onco-Second Opinion Engine',
-      subtitle: 'A specialist’s quick second look',
-      text: 'Early detection saves lives. Flexible self-pay or employer-funded options.',
-      linkText: 'Learn about our platform',
+      title: t('service1.title'),
+      subtitle: t('service1.subtitle'),
+      text: t('service1.text'),
+      linkText: t('service1.linkText'),
       linkHref: '/oncoclarity-lite',
     },
-    // {
-    //   imageSrc: '/images/dna HCS.jpg',
-    //   title: 'Sakhi AI-ChatBot',
-    //   subtitle: 'Your 24×7 AI health assistant',
-    //   text: 'Your 24×7 AI health assistant, right inside your pocket. Powered by Gemini, Sakhi ChatBot provides instant, reliable answers to your health questions—anytime, anywhere.  Simple, fast, and always available.',
-    //   linkText: 'Chat Now',
-    //   linkHref: '/sakhi-care',
-    // },
     {
       imageSrc: '/images/cancer pateints.webp',
-      title: 'Continuum Care',
-      subtitle: 'Daily check-ins with triage',
-      text: 'Expertly navigating Government and private treatment for optimal patient outcomes.',
-      linkText: 'Read more about our support',
+      title: t('service2.title'),
+      subtitle: t('service2.subtitle'),
+      text: t('service2.text'),
+      linkText: t('service2.linkText'),
       linkHref: '#',
     },
   ];
@@ -43,7 +38,6 @@ export default function Services() {
     ),
     content: (
       <div>
-        
         <div className="mb-4">
            <div className="relative h-64 md:h-96 w-full rounded-lg overflow-hidden shadow-lg">
             <Image
@@ -72,8 +66,8 @@ export default function Services() {
     <section id="services" className="bg-white">
       <Timeline 
         data={timelineData} 
-        title="Our services"
-        description="Meaningful outcomes for patients. Reducing costs for our partners."
+        title={t('title')}
+        description={t('description')}
       />
     </section>
   );

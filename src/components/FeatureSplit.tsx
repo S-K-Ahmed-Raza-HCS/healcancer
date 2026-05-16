@@ -1,12 +1,15 @@
 import Image from 'next/image';
+import { getTranslations } from 'next-intl/server';
 import { CheckCircle } from 'lucide-react';
 
-export default function FeatureSplit() {
+export default async function FeatureSplit() {
+  const t = await getTranslations('FeatureSplit');
+
   const features = [
-    "National standards of quality ensuring a safe, effective and patient focused service.",
-    "Prioritising patient care to drive optimal health outcomes.",
-    "Clinical guidance from oncology nurses.",
-    "Clinical navigation through NHS and private care."
+    t('features.f1'),
+    t('features.f2'),
+    t('features.f3'),
+    t('features.f4')
   ];
 
   return (
@@ -27,19 +30,19 @@ export default function FeatureSplit() {
           {/* Content Side */}
           <div className="w-full md:w-1/2">
             <div className="inline-block bg-teal-50 text-teal-700 px-4 py-1.5 rounded-full text-sm font-semibold mb-6">
-              With Regulated Cancer Experts
+              {t('badge')}
             </div>
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-8">
-              ML Powered tech support system in which we help the patients to reduce 30-40%  the overall cost and better guidance with our clinical experts.
+              {t('title')}
             </h2>
-            {/* <ul className="space-y-4">
+            <ul className="space-y-4">
               {features.map((feature, index) => (
                 <li key={index} className="flex items-start">
                   <CheckCircle className="h-6 w-6 text-teal-600 flex-shrink-0 mt-0.5 mr-3" />
                   <span className="text-gray-700 text-lg">{feature}</span>
                 </li>
               ))}
-            </ul> */}
+            </ul>
           </div>
         </div>
       </div>

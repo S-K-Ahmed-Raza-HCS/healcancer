@@ -1,8 +1,10 @@
-import Link from 'next/link';
 import { Facebook, Instagram, Linkedin, X } from 'lucide-react';
-import Image from 'next/image';
+import { getTranslations } from 'next-intl/server';
+import { Link } from '@/i18n/routing';
 
-export default function Footer() {
+export default async function Footer() {
+  const t = await getTranslations('Footer');
+
   return (
     <footer id="footer" className="bg-slate-900 text-white pt-20 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -16,29 +18,8 @@ export default function Footer() {
               <span className="ml-2 text-sm font-normal uppercase tracking-wider mt-1">support</span>
             </Link>
             <p className="text-slate-300 mb-8 max-w-md text-lg">
-              Cancer navigation and support specialists, assisting throughout the entire cancer pathway
+              {t('tagline')}
             </p>
-
-            {/* <div className="flex flex-wrap gap-4 items-center">
-               <div className="bg-white p-2 rounded-md">
-                   <Image src="https://placehold.co/120x60?text=CQC" alt="CQC" width={120} height={60} unoptimized />
-               </div>
-               <div className="bg-white p-2 rounded-md">
-                   <Image src="https://placehold.co/60x60?text=ISO" alt="ISO" width={60} height={60} unoptimized />
-               </div>
-               <div className="bg-white p-2 rounded-md">
-                   <Image src="https://placehold.co/60x60?text=EAP" alt="EAP" width={60} height={60} unoptimized />
-               </div>
-               <div className="bg-white p-2 rounded-md">
-                   <Image src="https://placehold.co/60x60?text=Cover" alt="Cover" width={60} height={60} unoptimized />
-               </div>
-               <div className="bg-white p-2 rounded-md">
-                   <Image src="https://placehold.co/60x60?text=AMII" alt="AMII" width={60} height={60} unoptimized />
-               </div>
-               <div className="bg-white p-2 rounded-md">
-                   <Image src="https://placehold.co/60x60?text=Cert" alt="Cert" width={60} height={60} unoptimized />
-               </div>
-            </div> */}
             
             <div className="mt-12 text-slate-400 text-sm">
               © 2025 Harley Street Concierge Ltd t/a Heal Cancer 
@@ -49,12 +30,12 @@ export default function Footer() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
              {/* Links */}
              <div>
-                <h4 className="text-xl font-bold mb-6 text-white">Quick Links</h4>
+                <h4 className="text-xl font-bold mb-6 text-white">{t('quickLinks')}</h4>
                 <ul className="space-y-3 text-slate-300">
-                  <li><Link href="#" className="hover:text-brand-pink transition-colors">Patient Login</Link></li>
+                  <li><Link href="/patient/login" className="hover:text-brand-pink transition-colors">Patient Login</Link></li>
                   <li><Link href="#" className="hover:text-brand-pink transition-colors">Accessibility</Link></li>
                   <li><Link href="#" className="hover:text-brand-pink transition-colors">Join our team</Link></li>
-                  <li><Link href="#" className="hover:text-brand-pink transition-colors">Blog & resources</Link></li>
+                  <li><Link href="/blogs" className="hover:text-brand-pink transition-colors">Blog & resources</Link></li>
                 </ul>
              </div>
 
@@ -68,11 +49,9 @@ export default function Footer() {
                   <li><Link href="#" className="hover:text-brand-pink transition-colors">Legal</Link></li>
                 </ul>
 
-                <h4 className="text-xl font-bold mb-6 text-white">Contact</h4>
+                <h4 className="text-xl font-bold mb-6 text-white">{t('contact')}</h4>
                 <div className="text-slate-300 space-y-2">
-                    {/* <p>Support team: <span className="font-bold text-white">0207 965 0309</span></p> */}
-                    <p>General enquiries: <span className="font-bold text-white">(+91) 8826993748</span></p>
-                    {/* <p className="text-sm italic">Monday - Friday 9:00 - 17:30 (exc bank holidays)</p> */}
+                    <p>{t('enquiries')}: <span className="font-bold text-white">(+91) 8826993748</span></p>
                 </div>
 
                 <div className="flex space-x-4 mt-8">

@@ -1,14 +1,17 @@
 "use client";
 
-import Link from 'next/link';
 import { ChevronDown, Menu, X, ChevronRight } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useSession } from "next-auth/react";
+import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/routing';
 import PostLoginHandler from "./auth/PostLoginHandler";
 import { CartButton } from "./medicine/CartButton";
 import { ProfileDropdown } from "./medicine/ProfileDropdown";
+import { LanguageTranslator } from "./LanguageTranslator";
 
 export default function Navbar() {
+  const t = useTranslations('Navbar');
   const { status } = useSession();
   const [bgColor, setBgColor] = useState('bg-brand-pink');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -127,7 +130,7 @@ export default function Navbar() {
   ].includes(bgColor);
 
   return (
-    <nav className={`sticky top-0 z-50 transition-colors duration-300 ${bgColor} ${isSeamless ? '' : 'shadow-sm'}`}>
+    <nav className={`sticky top-0 z-[100] transition-colors duration-300 ${bgColor} ${isSeamless ? '' : 'shadow-sm'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
@@ -143,11 +146,11 @@ export default function Navbar() {
           {/* Desktop Menu */}
           <div className="hidden lg:flex space-x-3 xl:space-x-5 2xl:space-x-8 items-center text-sm 2xl:text-base">
             <Link href="/" className={`${textColor} ${hoverColor} font-bold`}>
-              Home
+              {t('home')}
             </Link>
             <div className="relative group">
               <button className={`flex items-center ${textColor} ${hoverColor} font-bold focus:outline-none py-4`}>
-                Our services
+                {t('services')}
                 <ChevronDown className="ml-1 h-4 w-4 transition-transform group-hover:rotate-180" />
               </button>
               {/* Dropdown Menu */}
@@ -165,7 +168,7 @@ export default function Navbar() {
             </div>
             <div className="relative group">
               <button className={`flex items-center ${textColor} ${hoverColor} font-bold focus:outline-none py-4`}>
-                Who we help
+                {t('whoWeHelp')}
                 <ChevronDown className="ml-1 h-4 w-4 transition-transform group-hover:rotate-180" />
               </button>
               {/* Dropdown Menu */}
@@ -191,30 +194,34 @@ export default function Navbar() {
               Medicines
             </Link> */}
             <Link href="/blogs" className={`${textColor} ${hoverColor} font-bold`}>
-              Blogs
+              {t('blogs')}
             </Link>
             <Link href="/about" className={`${textColor} ${hoverColor} font-bold`}>
-              About
+              {t('about')}
             </Link>
             <Link href="/contact" className={`${textColor} ${hoverColor} font-bold`}>
-              Contact
+              {t('contact')}
             </Link>
           </div>
 
           {/* Right Side Actions (Desktop) */}
           <div className="hidden lg:flex items-center space-x-3 xl:space-x-6">
-            {status === "authenticated" ? (
+             {status === "authenticated" ? (
                <div className="flex items-center gap-4">
+                 <LanguageTranslator textColor={textColor} />
                  {/* <CartButton textColor={textColor} /> */}
                  <ProfileDropdown textColor={textColor} />
                </div>
             ) : (
-               <Link
-                 href="/patient/login"
-                 className="bg-slate-800 text-white px-6 py-2 rounded-md font-bold hover:bg-slate-700 transition-colors"
-               >
-                 Login
-               </Link>
+               <div className="flex items-center gap-3">
+                 <LanguageTranslator textColor={textColor} />
+                 <Link
+                   href="/patient/login"
+                   className="bg-slate-800 text-white px-6 py-2 rounded-md font-bold hover:bg-slate-700 transition-colors"
+                 >
+                   {t('login')}
+                 </Link>
+               </div>
             )}
             <PostLoginHandler />
           </div>
@@ -249,13 +256,13 @@ export default function Navbar() {
               className="group flex items-center justify-between w-full py-4 px-4 rounded-2xl text-xl font-bold text-slate-800 hover:bg-brand-pink/20 hover:text-brand-pink transition-all"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              Home
+              {t('home')}
               <ChevronRight className="w-5 h-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
             </Link>
             
             {/* Mobile "Our services" */}
             <div className="bg-slate-50 rounded-3xl p-5 border border-slate-100 shadow-sm">
-              <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4 px-2">Our services</h3>
+              <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4 px-2">{t('services')}</h3>
               <div className="flex flex-col space-y-1">
                 <Link href="#" className="group flex items-center justify-between py-3 px-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-white hover:text-brand-pink hover:shadow-sm transition-all duration-300" onClick={() => setIsMobileMenuOpen(false)}>
                   <span>Cancer screening</span>
@@ -274,7 +281,7 @@ export default function Navbar() {
 
             {/* Mobile "Who we help" */}
             <div className="bg-slate-50 rounded-3xl p-5 border border-slate-100 shadow-sm">
-              <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4 px-2">Who we help</h3>
+              <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4 px-2">{t('whoWeHelp')}</h3>
               <div className="flex flex-col space-y-1">
                 <Link href="#" className="group flex items-center justify-between py-3 px-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-white hover:text-brand-pink hover:shadow-sm transition-all duration-300" onClick={() => setIsMobileMenuOpen(false)}>
                   <span>For Employers</span>
@@ -312,7 +319,7 @@ export default function Navbar() {
               className="group flex items-center justify-between w-full py-4 px-4 rounded-2xl text-xl font-bold text-slate-800 hover:bg-brand-pink/20 hover:text-brand-pink transition-all"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              Blogs
+              {t('blogs')}
               <ChevronRight className="w-5 h-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
             </Link>
             <Link 
@@ -320,7 +327,7 @@ export default function Navbar() {
               className="group flex items-center justify-between w-full py-4 px-4 rounded-2xl text-xl font-bold text-slate-800 hover:bg-brand-pink/20 hover:text-brand-pink transition-all"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              About
+              {t('about')}
               <ChevronRight className="w-5 h-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
             </Link>
             <Link 
@@ -328,7 +335,7 @@ export default function Navbar() {
               className="group flex items-center justify-between w-full py-4 px-4 rounded-2xl text-xl font-bold text-slate-800 hover:bg-brand-pink/20 hover:text-brand-pink transition-all"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              Contact
+              {t('contact')}
               <ChevronRight className="w-5 h-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
             </Link>
 

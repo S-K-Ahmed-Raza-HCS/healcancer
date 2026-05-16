@@ -16,6 +16,7 @@ enum Role {
   NURSE
   LAB_OWNER
   PATIENT
+  USER
   PENDING
 }
 
@@ -39,6 +40,8 @@ model User {
   blogs     Blog[]   @relation("UserBlogs")
   reviewedBlogs Blog[] @relation("SuperAdminReviews")
   prescriptions PrescriptionRecord[]
+  comments  Comment[] @relation("UserComments")
+  commentLikes CommentLike[] @relation("UserCommentLikes")
 }
 
 model Patient {
@@ -158,6 +161,7 @@ model Blog {
   reviewer        User?      @relation("SuperAdminReviews", fields: [approvedBy], references: [clerkId])
   rejectionReason String?
   featuredImage   String?
+  comments        Comment[]
   createdAt       DateTime   @default(now())
   updatedAt       DateTime   @updatedAt
 }
@@ -235,3 +239,28 @@ model PrescriptionRecord {
   createdAt        DateTime @default(now())
 }
 
+model Comment {
+  id        String   @id @default(uuid())
+  content   String
+  blogId    String
+  blog      Blog     @relation(fields: [blogId], references: [id], onDelete: Cascade)
+  authorId  String
+  author    User     @relation("UserComments", fields: [authorId], references: [id], onDelete: Cascade)
+  parentId  String?
+  parent    Comment? @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies   Comment[] @relation("CommentReplies")
+  likes     CommentLike[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model CommentLike {
+  id        String   @id @default(uuid())
+  commentId String
+  comment   Comment  @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation("UserCommentLikes", fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  
+  @@unique([commentId, userId])
+}

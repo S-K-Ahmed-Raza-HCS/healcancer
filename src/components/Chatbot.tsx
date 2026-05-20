@@ -16,7 +16,7 @@ const Chatbot = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<Message[]>([
-    { role: "bot", content: "Hi 👩‍⚕️ I’m Dr Sakhi. How can I assist you today?" },
+    { role: "bot", content: "Hi 👩‍⚕️ I’m Sakhi Ai Assistant. How can I assist you today?" },
   ]);
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -89,13 +89,13 @@ const Chatbot = () => {
                 <div className="relative w-10 h-10 rounded-full bg-white overflow-hidden border-2 border-pink-200">
                   <Image
                     src="/dr-sakhi-avatar.png"
-                    alt="Dr Sakhi"
+                    alt="Sakhi Ai Assistant"
                     fill
                     className="object-cover"
                   />
                 </div>
                 <div>
-                  <h3 className="font-bold text-lg leading-tight">Dr Sakhi</h3>
+                  <h3 className="font-bold text-lg leading-tight">Sakhi Ai Assistant</h3>
                   <p className="text-pink-50 text-xs">Your Health Assistant</p>
                 </div>
               </div>
@@ -169,7 +169,7 @@ const Chatbot = () => {
                       handleSend();
                     }
                   }}
-                  placeholder="Ask Dr Sakhi anything..."
+                  placeholder="Ask Sakhi Ai Assistant anything..."
                   className="flex-1 p-2 bg-slate-50 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-pink-300/20 border border-slate-200 transition-all resize-none max-h-32 overflow-y-auto min-h-[40px] leading-relaxed"
                   style={{ height: '40px' }}
                 />
@@ -204,7 +204,7 @@ const Chatbot = () => {
           <div className="relative w-full h-full">
              <Image
                 src="/dr-sakhi-avatar.png"
-                alt="Dr Sakhi"
+                alt="Sakhi Ai Assistant"
                 fill
                 className="object-cover"
               />

@@ -23,9 +23,9 @@ export default function SakhiCarePage() {
         />
       </div>
 
-      <h1 className="text-4xl md:text-5xl font-bold text-pink-600 mb-4 mt-8">Sakhi AI-ChatBot</h1>
+      <h1 className="text-4xl md:text-5xl font-bold text-pink-600 mb-4 mt-8">Sakhi AI Assistant</h1>
       <p className="text-lg text-slate-600 mb-8 max-w-xl">
-        Your 24×7 AI health assistant, right inside your pocket. Powered by Gemini, Sakhi ChatBot provides instant, reliable answers to your health questions.
+        Your 24×7 AI health assistant, right inside your pocket. Powered by Gemini, Sakhi AI Assistant provides instant, reliable answers to your health questions.
       </p>
       
       {/* Skeleton Container */}

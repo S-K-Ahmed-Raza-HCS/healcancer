@@ -25,7 +25,15 @@ export async function POST(req: Request) {
         }
 
         const body = await req.json();
-        const { title, content, featuredImage } = body;
+        const { 
+            title, 
+            content, 
+            featuredImage,
+            blogAuthorId,
+            seoTitle,
+            seoDescription,
+            seoKeywords
+        } = body;
 
         if (!title) {
             return new NextResponse('Title is required', { status: 400 });
@@ -47,6 +55,10 @@ export async function POST(req: Request) {
                 featuredImage,
                 authorId: userId,
                 status: BlogStatus.DRAFT,
+                blogAuthorId: blogAuthorId || null,
+                seoTitle: seoTitle || null,
+                seoDescription: seoDescription || null,
+                seoKeywords: seoKeywords || null,
             },
         });
 

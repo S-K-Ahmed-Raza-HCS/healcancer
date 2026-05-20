@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { AlertCircle, Loader2 } from 'lucide-react';
+import { AlertCircle, Loader2, Globe } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 import { CoverImageUpload } from '@/components/CoverImageUpload';
@@ -21,8 +21,25 @@ export default function EditBlogPage({ params }: { params: Promise<{ id: string 
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState('');
+    const [authors, setAuthors] = useState<any[]>([]);
+    const [selectedAuthorId, setSelectedAuthorId] = useState('');
+    const [seoTitle, setSeoTitle] = useState('');
+    const [seoDescription, setSeoDescription] = useState('');
+    const [seoKeywords, setSeoKeywords] = useState('');
 
     useEffect(() => {
+        const fetchAuthors = async () => {
+            try {
+                const res = await fetch('/api/authors');
+                if (res.ok) {
+                    const data = await res.json();
+                    setAuthors(data);
+                }
+            } catch (err) {
+                console.error('Failed to fetch authors', err);
+            }
+        };
+
         const fetchBlog = async () => {
             try {
                 const res = await fetch(`/api/blogs/${id}`);
@@ -31,12 +48,18 @@ export default function EditBlogPage({ params }: { params: Promise<{ id: string 
                 setTitle(data.title);
                 setContent(data.content);
                 setCoverImage(data.featuredImage || '');
+                setSelectedAuthorId(data.blogAuthorId || '');
+                setSeoTitle(data.seoTitle || '');
+                setSeoDescription(data.seoDescription || '');
+                setSeoKeywords(data.seoKeywords || '');
             } catch (err: any) {
                 setError(err.message);
             } finally {
                 setLoading(false);
             }
         };
+
+        fetchAuthors();
         fetchBlog();
     }, [id]);
 
@@ -55,6 +78,10 @@ export default function EditBlogPage({ params }: { params: Promise<{ id: string 
                     title,
                     content,
                     featuredImage: coverImage,
+                    blogAuthorId: selectedAuthorId || null,
+                    seoTitle: seoTitle || null,
+                    seoDescription: seoDescription || null,
+                    seoKeywords: seoKeywords || null,
                 }),
             });
 
@@ -120,6 +147,105 @@ export default function EditBlogPage({ params }: { params: Promise<{ id: string 
                                     content={content}
                                     onChange={setContent}
                                 />
+                            </div>
+                        </div>
+
+                        {/* Author Selection */}
+                        <div className="space-y-3 border-t border-slate-100 pt-6">
+                            <Label className="text-base font-semibold text-slate-900">Display Author</Label>
+                            <p className="text-xs text-slate-500">Choose whose name should display as the author of this blog post.</p>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                                <div 
+                                    onClick={() => setSelectedAuthorId('')}
+                                    className={`p-4 border rounded-xl cursor-pointer transition-all flex items-center gap-3 bg-white ${!selectedAuthorId ? 'border-blue-600 bg-blue-50/30 ring-1 ring-blue-600' : 'border-slate-200 hover:bg-slate-50'}`}
+                                >
+                                    <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 font-bold shrink-0 text-sm border border-slate-200">
+                                        U
+                                    </div>
+                                    <div className="min-w-0">
+                                        <p className="font-semibold text-sm text-slate-900 truncate">Default (Me)</p>
+                                        <p className="text-xs text-slate-500 truncate">Creator Account</p>
+                                    </div>
+                                </div>
+                                {authors.map((author) => (
+                                    <div 
+                                        key={author.id}
+                                        onClick={() => setSelectedAuthorId(author.id)}
+                                        className={`p-4 border rounded-xl cursor-pointer transition-all flex items-center gap-3 bg-white ${selectedAuthorId === author.id ? 'border-blue-600 bg-blue-50/30 ring-1 ring-blue-600' : 'border-slate-200 hover:bg-slate-50'}`}
+                                    >
+                                        <div className="relative w-10 h-10 rounded-full overflow-hidden border border-slate-100 bg-slate-50 shrink-0">
+                                            {author.image ? (
+                                                <img src={author.image} alt={author.name} className="w-full h-full object-cover" />
+                                            ) : (
+                                                <div className="w-full h-full flex items-center justify-center bg-blue-50 text-blue-600 font-bold text-sm">
+                                                    {author.name.charAt(0)}
+                                                </div>
+                                            )}
+                                        </div>
+                                        <div className="min-w-0">
+                                            <p className="font-semibold text-sm text-slate-900 truncate">{author.name}</p>
+                                            <p className="text-xs text-slate-500 truncate">{author.occupation || author.position || 'Author'}</p>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* SEO Metadata Settings */}
+                        <div className="border-t border-slate-100 pt-6 space-y-4">
+                            <div className="flex items-center gap-2">
+                                <Globe className="w-5 h-5 text-blue-600" />
+                                <div>
+                                    <h3 className="text-sm font-bold text-slate-900">SEO Search Engine Settings</h3>
+                                    <p className="text-xs text-slate-500">Provide custom titles and descriptions to optimize how this blog appears on Google search results.</p>
+                                </div>
+                            </div>
+
+                            <div className="space-y-4">
+                                <div className="space-y-1.5">
+                                    <div className="flex justify-between items-center">
+                                        <Label htmlFor="seoTitle" className="text-xs font-semibold text-slate-700">SEO Title</Label>
+                                        <span className={`text-[10px] ${seoTitle.length > 60 || seoTitle.length < 30 ? 'text-amber-600 font-medium' : 'text-green-600 font-medium'}`}>
+                                            {seoTitle.length} / 60 chars (Recommended: 30-60)
+                                        </span>
+                                    </div>
+                                    <Input
+                                        id="seoTitle"
+                                        placeholder="Enter search engine title (defaults to Blog Title)..."
+                                        value={seoTitle}
+                                        onChange={(e) => setSeoTitle(e.target.value)}
+                                        className="h-10 border-slate-200 focus:border-blue-500 focus:ring-blue-500 text-sm text-slate-900 placeholder:text-slate-400"
+                                    />
+                                </div>
+
+                                <div className="space-y-1.5">
+                                    <div className="flex justify-between items-center">
+                                        <Label htmlFor="seoDescription" className="text-xs font-semibold text-slate-700">SEO Meta Description</Label>
+                                        <span className={`text-[10px] ${seoDescription.length > 160 || seoDescription.length < 120 ? 'text-amber-600 font-medium' : 'text-green-600 font-medium'}`}>
+                                            {seoDescription.length} / 160 chars (Recommended: 120-160)
+                                        </span>
+                                    </div>
+                                    <textarea
+                                        id="seoDescription"
+                                        rows={3}
+                                        placeholder="Enter a compelling snippet for search results..."
+                                        value={seoDescription}
+                                        onChange={(e) => setSeoDescription(e.target.value)}
+                                        className="w-full p-3 border border-slate-200 rounded-md text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                                    />
+                                </div>
+
+                                <div className="space-y-1.5">
+                                    <Label htmlFor="seoKeywords" className="text-xs font-semibold text-slate-700">SEO Keywords</Label>
+                                    <Input
+                                        id="seoKeywords"
+                                        placeholder="e.g. oncology, cancer treatment, chemotherapy care"
+                                        value={seoKeywords}
+                                        onChange={(e) => setSeoKeywords(e.target.value)}
+                                        className="h-10 border-slate-200 focus:border-blue-500 focus:ring-blue-500 text-sm text-slate-900 placeholder:text-gray-400"
+                                    />
+                                    <p className="text-[10px] text-gray-400">Comma-separated keywords representing this article.</p>
+                                </div>
                             </div>
                         </div>
 

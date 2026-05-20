@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { BlogStatusBadge } from '@/components/BlogStatusBadge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { AlertCircle, CheckCircle, XCircle, ArrowLeft, Loader2, Edit } from 'lucide-react';
+import { AlertCircle, CheckCircle, XCircle, ArrowLeft, Loader2, Edit, Globe } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Label } from '@/components/ui/label';
 import { RichTextEditor } from '@/components/RichTextEditor'; // Used for ready-only view
@@ -139,22 +139,35 @@ export default function PreviewBlogPage({ params }: { params: Promise<{ id: stri
                                  </div>
                              </div>
 
-                             {/* Metadata */}
-                             <div className="flex items-center gap-3 mb-8 pb-8 border-b border-gray-100">
-                                 {blog.author.imageUrl ? (
-                                    <img src={blog.author.imageUrl} alt="" className="h-10 w-10 rounded-full object-cover" />
-                                 ) : (
-                                    <div className="h-10 w-10 rounded-full bg-gray-200" />
-                                 )}
-                                 <div className="text-sm">
-                                     <p className="font-medium text-[#171717]">
-                                         By {blog.author.firstName} {blog.author.lastName}
-                                     </p>
-                                     <p className="text-[#625f5f]">
-                                         {new Date(blog.createdAt).toLocaleDateString()}
-                                     </p>
-                                 </div>
-                             </div>
+                              {/* Metadata */}
+                              <div className="flex items-center gap-3 mb-8 pb-8 border-b border-gray-100">
+                                  {blog.blogAuthor ? (
+                                     blog.blogAuthor.image ? (
+                                        <img src={blog.blogAuthor.image} alt="" className="h-10 w-10 rounded-full object-cover animate-fade-in" />
+                                     ) : (
+                                        <div className="h-10 w-10 rounded-full bg-blue-50 text-blue-600 font-bold flex items-center justify-center text-sm border border-blue-100">
+                                            {blog.blogAuthor.name.charAt(0)}
+                                        </div>
+                                     )
+                                  ) : blog.author?.imageUrl ? (
+                                     <img src={blog.author.imageUrl} alt="" className="h-10 w-10 rounded-full object-cover" />
+                                  ) : (
+                                     <div className="h-10 w-10 rounded-full bg-gray-200" />
+                                  )}
+                                  <div className="text-sm">
+                                      <p className="font-semibold text-[#171717]">
+                                          By {blog.blogAuthor ? blog.blogAuthor.name : `${blog.author?.firstName || ''} ${blog.author?.lastName || ''}`}
+                                          {blog.blogAuthor && (
+                                              <span className="ml-2 text-xs font-normal text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full inline-block">
+                                                  {blog.blogAuthor.occupation || blog.blogAuthor.position || 'Author'}
+                                              </span>
+                                          )}
+                                      </p>
+                                      <p className="text-xs text-[#625f5f] mt-0.5">
+                                          {new Date(blog.createdAt).toLocaleDateString()}
+                                      </p>
+                                  </div>
+                              </div>
 
                              {/* Blog Content */}
                              <div className="prose max-w-none prose-headings:text-[#171717] prose-p:text-[#625f5f] prose-li:text-[#625f5f] prose-strong:text-[#171717]">
@@ -244,6 +257,34 @@ export default function PreviewBlogPage({ params }: { params: Promise<{ id: stri
                                     )}
                                 </div>
                             )}
+                        </div>
+                    </div>
+
+                    {/* SEO Preview Widget */}
+                    <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+                        <div className="flex items-center gap-2 mb-4">
+                            <Globe className="w-5 h-5 text-blue-600" />
+                            <h3 className="text-base font-bold text-[#171717]">SEO Meta Settings</h3>
+                        </div>
+                        <div className="space-y-4 text-xs">
+                            <div className="space-y-1">
+                                <span className="text-[10px] font-semibold text-slate-500 block uppercase tracking-wider">SEO Title</span>
+                                <p className="text-slate-800 bg-slate-50 p-3 rounded-lg border border-slate-100 font-medium">
+                                    {blog.seoTitle || blog.title}
+                                </p>
+                            </div>
+                            <div className="space-y-1">
+                                <span className="text-[10px] font-semibold text-slate-500 block uppercase tracking-wider">SEO Description</span>
+                                <p className="text-slate-600 bg-slate-50 p-3 rounded-lg border border-slate-100 leading-relaxed">
+                                    {blog.seoDescription || 'No custom description set. (Will fall back to default summary)'}
+                                </p>
+                            </div>
+                            <div className="space-y-1">
+                                <span className="text-[10px] font-semibold text-slate-500 block uppercase tracking-wider">SEO Keywords</span>
+                                <p className="text-slate-600 bg-slate-50 p-3 rounded-lg border border-slate-100 font-mono">
+                                    {blog.seoKeywords || 'None specified'}
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </div>

@@ -22,12 +22,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
     if (!blog) return { title: 'Blog Not Found' };
 
+    const title = blog.seoTitle || blog.title;
+    const description = blog.seoDescription || `Read ${blog.title} on our blog.`;
+    const keywords = blog.seoKeywords || undefined;
+
     return {
-        title: blog.title,
-        description: `Read ${blog.title} on our blog.`,
+        title,
+        description,
+        keywords,
         openGraph: {
-            title: blog.title,
-            description: `Read ${blog.title} on our blog.`,
+            title,
+            description,
             type: 'article',
             images: blog.featuredImage ? [blog.featuredImage] : [],
         },
@@ -43,6 +48,7 @@ export default async function PublicBlogPage({ params }: Props) {
             author: {
                 select: { firstName: true, lastName: true, imageUrl: true },
             },
+            blogAuthor: true,
         },
     });
 
@@ -98,10 +104,22 @@ export default async function PublicBlogPage({ params }: Props) {
                             </h1>
                             
                             <div className="flex items-center gap-4 pt-2 border-t border-gray-100 mt-6">
-                                {blog.author.imageUrl ? (
+                                {blog.blogAuthor ? (
+                                    blog.blogAuthor.image ? (
+                                        <img 
+                                            src={blog.blogAuthor.image} 
+                                            alt={blog.blogAuthor.name} 
+                                            className="h-10 w-10 rounded-full object-cover"
+                                        />
+                                    ) : (
+                                        <div className="h-10 w-10 rounded-full bg-blue-50 text-blue-600 font-bold flex items-center justify-center text-xs border border-blue-100">
+                                            {blog.blogAuthor.name.charAt(0)}
+                                        </div>
+                                    )
+                                ) : blog.author?.imageUrl ? (
                                     <img 
                                         src={blog.author.imageUrl} 
-                                        alt={`${blog.author.firstName}`} 
+                                        alt={`${blog.author.firstName || ''}`} 
                                         className="h-10 w-10 rounded-full object-cover"
                                     />
                                 ) : (
@@ -109,7 +127,12 @@ export default async function PublicBlogPage({ params }: Props) {
                                 )}
                                 <div>
                                     <p className="font-semibold text-sm text-gray-900">
-                                        {blog.author.firstName} {blog.author.lastName}
+                                        {blog.blogAuthor ? blog.blogAuthor.name : `${blog.author?.firstName || ''} ${blog.author?.lastName || ''}`}
+                                        {blog.blogAuthor && (
+                                            <span className="ml-2 text-xs font-normal text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full inline-block">
+                                                {blog.blogAuthor.occupation || blog.blogAuthor.position || 'Author'}
+                                            </span>
+                                        )}
                                     </p>
                                     <div className="flex items-center text-xs text-gray-500 gap-3">
                                         <span className="flex items-center">
@@ -146,10 +169,11 @@ export default async function PublicBlogPage({ params }: Props) {
                         {/* Author Footer */}
                         <div className="mt-8">
                              <BlogAuthorFooter 
+                                blogAuthor={blog.blogAuthor}
                                 author={{
-                                    firstName: blog.author.firstName,
-                                    lastName: blog.author.lastName,
-                                    imageUrl: blog.author.imageUrl
+                                    firstName: blog.author?.firstName || null,
+                                    lastName: blog.author?.lastName || null,
+                                    imageUrl: blog.author?.imageUrl || null
                                 }}
                                 publishedAt={blog.createdAt}
                              />

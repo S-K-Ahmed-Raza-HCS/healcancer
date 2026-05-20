@@ -17,7 +17,8 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
                         imageUrl: true,
                         email: true,
                     }
-                }
+                },
+                blogAuthor: true
             }
         });
 
@@ -43,7 +44,15 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
         }
 
         const body = await req.json();
-        const { title, content, featuredImage } = body;
+        const { 
+            title, 
+            content, 
+            featuredImage,
+            blogAuthorId,
+            seoTitle,
+            seoDescription,
+            seoKeywords
+        } = body;
 
         const blog = await prisma.blog.findUnique({
             where: { id },
@@ -94,6 +103,10 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
                 content,
                 featuredImage,
                 slug,
+                blogAuthorId: blogAuthorId || null,
+                seoTitle: seoTitle || null,
+                seoDescription: seoDescription || null,
+                seoKeywords: seoKeywords || null,
                 ...(newStatus && { status: newStatus }),
             },
         });

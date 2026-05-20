@@ -164,6 +164,25 @@ model Blog {
   comments        Comment[]
   createdAt       DateTime   @default(now())
   updatedAt       DateTime   @updatedAt
+
+  // Custom Author and SEO Fields
+  blogAuthorId    String?
+  blogAuthor      Author?    @relation("AuthorBlogs", fields: [blogAuthorId], references: [id])
+  seoTitle        String?
+  seoDescription  String?
+  seoKeywords     String?
+}
+
+model Author {
+  id          String   @id @default(uuid())
+  name        String
+  image       String?
+  description String?
+  occupation  String?
+  position    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  blogs       Blog[]   @relation("AuthorBlogs")
 }
 
 model DataRecord {

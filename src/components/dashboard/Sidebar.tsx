@@ -42,7 +42,13 @@ export function Sidebar({ role, isOpen, onClose }: SidebarProps) {
       label: "Blogs",
       icon: FileText,
       roles: ['SUPERADMIN', 'ADMIN'],
-      excludePaths: ['/dashboard/blogs/approvals']
+      excludePaths: ['/dashboard/blogs/approvals', '/dashboard/blogs/authors']
+    },
+    {
+      href: "/dashboard/blogs/authors",
+      label: "Authors",
+      icon: Users,
+      roles: ['SUPERADMIN', 'ADMIN']
     },
     {
       href: "/dashboard/blogs/approvals",

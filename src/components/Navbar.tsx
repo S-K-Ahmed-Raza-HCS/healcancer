@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react';
 import { useSession } from "next-auth/react";
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
+import NextLink from 'next/link';
 import PostLoginHandler from "./auth/PostLoginHandler";
 import { CartButton } from "./medicine/CartButton";
 import { ProfileDropdown } from "./medicine/ProfileDropdown";
@@ -24,7 +25,7 @@ export default function Navbar() {
         'hero', 'healthcare-hero', 'individuals-hero', 'about-hero', 'contact-hero',
         'our-values', 'what-makes-us-different', 'our-commitment', 'join-us', 'who-we-help', 'company-history',
         'contact-form', 'other-ways', 'feedback',
-        'services', 'advisors', 'testimonials', 'feature-split', 'timeline', 'partners', 'audience-grid', 'footer'
+        'stats', 'services', 'journey', 'team', 'features', 'advisors', 'testimonials', 'feature-split', 'timeline', 'partners', 'audience-grid', 'footer'
       ];
       
       let currentSectionId = '';
@@ -32,10 +33,9 @@ export default function Navbar() {
       for (const sectionId of sections) {
         const section = document.getElementById(sectionId);
         if (section) {
-          const sectionTop = section.offsetTop;
-          const sectionHeight = section.offsetHeight;
-
-          if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+          const rect = section.getBoundingClientRect();
+          // The navbar is 80px-100px tall. We check if a point slightly below it (e.g. 101px from viewport top) is within the section.
+          if (rect.top <= 101 && rect.bottom > 101) {
             currentSectionId = sectionId;
             break;
           }
@@ -81,7 +81,11 @@ export default function Navbar() {
         case 'audience-grid':
           setBgColor('bg-[#e6f088]');
           break;
+        case 'stats':
         case 'services':
+        case 'journey':
+        case 'team':
+        case 'features':
         case 'feature-split':
           setBgColor('bg-white');
           break;
@@ -155,41 +159,19 @@ export default function Navbar() {
               </button>
               {/* Dropdown Menu */}
               <div className="absolute left-0 top-full w-64 bg-white rounded-md shadow-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0">
-                <Link href="#" className="block px-8 py-3 text-sm font-bold text-slate-900 hover:bg-brand-pink hover:text-slate-900 transition-colors">
-                  Cancer screening
-                </Link>
                 <Link href="/services/cancer-navigation" className="block px-8 py-3 text-sm font-bold text-slate-900 hover:bg-brand-pink hover:text-slate-900 transition-colors">
                   Cancer navigation
                 </Link>
-                <Link href="#" className="block px-8 py-3 text-sm font-bold text-slate-900 hover:bg-brand-pink hover:text-slate-900 transition-colors">
-                  Carer support
-                </Link>
               </div>
             </div>
-            <div className="relative group">
-              <button className={`flex items-center ${textColor} ${hoverColor} font-bold focus:outline-none py-4`}>
-                {t('whoWeHelp')}
-                <ChevronDown className="ml-1 h-4 w-4 transition-transform group-hover:rotate-180" />
-              </button>
-              {/* Dropdown Menu */}
-              <div className="absolute left-0 top-full w-72 bg-white rounded-md shadow-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0">
-                <Link href="#" className="block px-8 py-3 text-sm font-bold text-slate-900 hover:bg-brand-pink hover:text-slate-900 transition-colors">
-                  For Employers
-                </Link>
-                <Link href="#" className="block px-8 py-3 text-sm font-bold text-slate-900 hover:bg-brand-pink hover:text-slate-900 transition-colors">
-                  For Insurers
-                </Link>
-                <Link href="#" className="block px-8 py-3 text-sm font-bold text-slate-900 hover:bg-brand-pink hover:text-slate-900 transition-colors">
-                  For Brokers
-                </Link>
-                <Link href="/healthcare-providers" className="block px-8 py-3 text-sm font-bold text-slate-900 hover:bg-brand-pink hover:text-slate-900 transition-colors">
-                  For Healthcare Providers
-                </Link>
-                <Link href="/for-individuals" className="block px-8 py-3 text-sm font-bold text-slate-900 hover:bg-brand-pink hover:text-slate-900 transition-colors">
-                  For Individuals
-                </Link>
-              </div>
-            </div>
+
+            <Link href="/patient-journey" className={`${textColor} ${hoverColor} font-bold`}>
+              {t('patientJourney')}
+            </Link>
+            <Link href="/pricing" className={`${textColor} ${hoverColor} font-bold`}>
+              {t('pricing')}
+            </Link>
+
             {/* <Link href="/medicines" className={`${textColor} ${hoverColor} font-bold`}>
               Medicines
             </Link> */}
@@ -215,12 +197,13 @@ export default function Navbar() {
             ) : (
                <div className="flex items-center gap-3">
                  <LanguageTranslator textColor={textColor} />
-                 <Link
-                   href="/patient/login"
-                   className="bg-slate-800 text-white px-6 py-2 rounded-md font-bold hover:bg-slate-700 transition-colors"
-                 >
-                   {t('login')}
-                 </Link>
+                  <NextLink
+                    href="/patient/login"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="bg-slate-800 text-white px-6 py-2 rounded-md font-bold hover:bg-slate-700 transition-colors"
+                  >
+                    {t('login')}
+                  </NextLink>
                </div>
             )}
             <PostLoginHandler />
@@ -264,47 +247,29 @@ export default function Navbar() {
             <div className="bg-slate-50 rounded-3xl p-5 border border-slate-100 shadow-sm">
               <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4 px-2">{t('services')}</h3>
               <div className="flex flex-col space-y-1">
-                <Link href="#" className="group flex items-center justify-between py-3 px-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-white hover:text-brand-pink hover:shadow-sm transition-all duration-300" onClick={() => setIsMobileMenuOpen(false)}>
-                  <span>Cancer screening</span>
-                  <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
-                </Link>
                 <Link href="/services/cancer-navigation" className="group flex items-center justify-between py-3 px-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-white hover:text-brand-pink hover:shadow-sm transition-all duration-300" onClick={() => setIsMobileMenuOpen(false)}>
                   <span>Cancer navigation</span>
-                  <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
-                </Link>
-                <Link href="#" className="group flex items-center justify-between py-3 px-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-white hover:text-brand-pink hover:shadow-sm transition-all duration-300" onClick={() => setIsMobileMenuOpen(false)}>
-                  <span>Carer support</span>
                   <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
                 </Link>
               </div>
             </div>
 
-            {/* Mobile "Who we help" */}
-            <div className="bg-slate-50 rounded-3xl p-5 border border-slate-100 shadow-sm">
-              <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4 px-2">{t('whoWeHelp')}</h3>
-              <div className="flex flex-col space-y-1">
-                <Link href="#" className="group flex items-center justify-between py-3 px-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-white hover:text-brand-pink hover:shadow-sm transition-all duration-300" onClick={() => setIsMobileMenuOpen(false)}>
-                  <span>For Employers</span>
-                  <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
-                </Link>
-                <Link href="#" className="group flex items-center justify-between py-3 px-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-white hover:text-brand-pink hover:shadow-sm transition-all duration-300" onClick={() => setIsMobileMenuOpen(false)}>
-                  <span>For Insurers</span>
-                  <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
-                </Link>
-                <Link href="#" className="group flex items-center justify-between py-3 px-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-white hover:text-brand-pink hover:shadow-sm transition-all duration-300" onClick={() => setIsMobileMenuOpen(false)}>
-                  <span>For Brokers</span>
-                  <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
-                </Link>
-                <Link href="/healthcare-providers" className="group flex items-center justify-between py-3 px-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-white hover:text-brand-pink hover:shadow-sm transition-all duration-300" onClick={() => setIsMobileMenuOpen(false)}>
-                  <span>For Healthcare Providers</span>
-                  <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
-                </Link>
-                <Link href="/for-individuals" className="group flex items-center justify-between py-3 px-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-white hover:text-brand-pink hover:shadow-sm transition-all duration-300" onClick={() => setIsMobileMenuOpen(false)}>
-                  <span>For Individuals</span>
-                  <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
-                </Link>
-              </div>
-            </div>
+            <Link 
+              href="/patient-journey" 
+              className="group flex items-center justify-between w-full py-4 px-4 rounded-2xl text-xl font-bold text-slate-800 hover:bg-brand-pink/20 hover:text-brand-pink transition-all"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              {t('patientJourney')}
+              <ChevronRight className="w-5 h-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
+            </Link>
+            <Link 
+              href="/pricing" 
+              className="group flex items-center justify-between w-full py-4 px-4 rounded-2xl text-xl font-bold text-slate-800 hover:bg-brand-pink/20 hover:text-brand-pink transition-all"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              {t('pricing')}
+              <ChevronRight className="w-5 h-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
+            </Link>
 
             <Link 
               href="/medicines" 
@@ -353,20 +318,20 @@ export default function Navbar() {
                 </div>
               ) : (
                 <div className="flex flex-col space-y-4 shadow-[0_-10px_40px_rgba(255,255,255,1)]">
-                  <Link
+                  <NextLink
                     href="/patient/login"
                     className="flex items-center justify-center w-full bg-slate-900 text-white px-6 py-4 rounded-2xl font-bold text-lg hover:bg-brand-pink hover:text-slate-900 transition-all duration-300 shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:shadow-[0_8px_30px_rgba(249,168,212,0.4)] hover:-translate-y-1"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     Patient Login
-                  </Link>
-                  <Link
+                  </NextLink>
+                  <NextLink
                     href="/staff/login"
                     className="flex items-center justify-center w-full border-2 border-slate-200 text-slate-600 px-6 py-4 rounded-2xl font-bold text-lg hover:border-slate-900 hover:text-slate-900 transition-all duration-300 bg-white hover:-translate-y-1"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
-                    Staff Portal
-                  </Link>
+                    Staff Login
+                  </NextLink>
                 </div>
               )}
             </div>

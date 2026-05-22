@@ -1,9 +1,26 @@
 "use client";
 
-import React, { useState } from 'react';
-import { RefreshCw } from 'lucide-react';
+import React, { useState, useTransition, useRef, useEffect } from 'react';
+import { RefreshCw, CheckCircle2 } from 'lucide-react';
+import { submitContactForm } from '@/actions/contact';
 
 export default function ContactForm() {
+  const [isPending, startTransition] = useTransition();
+  const [isSuccess, setIsSuccess] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsDropdownOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+  
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -23,6 +40,29 @@ export default function ContactForm() {
     setFormData(prev => ({ ...prev, [name]: checked }));
   };
 
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMsg("");
+    setIsSuccess(false);
+
+    startTransition(async () => {
+      const result = await submitContactForm(formData);
+      if (result.success) {
+        setIsSuccess(true);
+        setFormData({
+          fullName: '',
+          email: '',
+          whoFor: '',
+          message: '',
+          phone: '',
+          agree: false
+        });
+      } else {
+        setErrorMsg(result.error || "An error occurred.");
+      }
+    });
+  };
+
   return (
     <section id="contact-form" className="bg-[#f3efe5] py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl mx-auto">
@@ -35,7 +75,20 @@ export default function ContactForm() {
           </p>
         </div>
 
-        <form className="space-y-8">
+        {isSuccess ? (
+          <div className="bg-green-50 border border-green-200 text-green-800 p-8 rounded-2xl flex flex-col items-center justify-center space-y-4 shadow-sm animate-in fade-in duration-500">
+            <CheckCircle2 className="w-12 h-12 text-green-500" />
+            <h3 className="text-xl font-bold">Message Sent Successfully!</h3>
+            <p className="text-center text-green-700 max-w-md">Thank you for reaching out to us. Our team will review your inquiry and get back to you shortly.</p>
+            <button 
+              onClick={() => setIsSuccess(false)}
+              className="mt-4 px-6 py-2 bg-green-100 hover:bg-green-200 text-green-800 font-semibold rounded-full transition-colors"
+            >
+              Send another message
+            </button>
+          </div>
+        ) : (
+        <form onSubmit={handleSubmit} className="space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Full Name */}
             <div className="space-y-2">
@@ -71,31 +124,41 @@ export default function ContactForm() {
           </div>
 
           {/* Who for */}
-          <div className="space-y-2">
+          <div className="space-y-2 relative" ref={dropdownRef}>
             <label htmlFor="whoFor" className="block text-sm font-medium text-slate-700">
               Who for*
             </label>
-            <div className="relative">
-              <select
-                id="whoFor"
-                name="whoFor"
-                value={formData.whoFor}
-                onChange={handleChange}
-                className="w-full bg-transparent border-b border-slate-400 focus:border-slate-900 outline-none py-2 appearance-none cursor-pointer"
-                required
-              >
-                <option value="" disabled></option>
-                <option value="Myself">Myself</option>
-                <option value="Family Member">Family Member</option>
-                <option value="Friend">Friend</option>
-                <option value="Other">Other</option>
-              </select>
-              <div className="absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none">
-                <svg className="w-4 h-4 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div 
+              className="relative cursor-pointer"
+              onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+            >
+              <div className="w-full bg-transparent border-b border-slate-400 focus-within:border-slate-900 outline-none py-2 flex justify-between items-center transition-colors h-10">
+                <span className={formData.whoFor ? "text-slate-900" : "text-slate-400"}>
+                  {formData.whoFor || "Select an option"}
+                </span>
+                <svg className={`w-4 h-4 text-slate-900 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                 </svg>
               </div>
             </div>
+            
+            {/* Custom Dropdown Menu */}
+            {isDropdownOpen && (
+              <div className="absolute z-10 w-full mt-1 bg-white border border-slate-100 rounded-xl shadow-xl overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
+                {['Myself', 'Family Member', 'Friend', 'Other'].map((option) => (
+                  <div
+                    key={option}
+                    className="px-4 py-3 text-sm text-slate-700 hover:bg-teal-50 hover:text-teal-700 cursor-pointer transition-colors"
+                    onClick={() => {
+                      setFormData(prev => ({ ...prev, whoFor: option }));
+                      setIsDropdownOpen(false);
+                    }}
+                  >
+                    {option}
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Message */}
@@ -163,16 +226,26 @@ export default function ContactForm() {
             </div>
           </div> */}
 
+          {/* Error Message */}
+          {errorMsg && (
+            <div className="text-red-600 text-sm font-medium text-center bg-red-50 p-3 rounded">
+              {errorMsg}
+            </div>
+          )}
+
           {/* Submit Button */}
           <div className="flex justify-center pt-4">
             <button
               type="submit"
-              className="bg-[#333333] text-white font-bold py-3 px-8 rounded hover:bg-black transition-colors shadow-md"
+              disabled={isPending}
+              className="bg-[#333333] text-white font-bold py-3 px-8 rounded hover:bg-black transition-colors shadow-md disabled:opacity-70 flex items-center justify-center gap-2"
             >
-              Submit Details
+              {isPending && <RefreshCw className="w-5 h-5 animate-spin" />}
+              {isPending ? 'Submitting...' : 'Submit Details'}
             </button>
           </div>
         </form>
+        )}
       </div>
     </section>
   );

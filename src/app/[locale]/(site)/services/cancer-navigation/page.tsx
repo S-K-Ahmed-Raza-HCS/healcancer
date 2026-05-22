@@ -26,7 +26,7 @@ export default function CancerNavigationPage() {
           
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
             <Link 
-              href="/auth/cancer-access" 
+              href="/patient/login" 
               className="group flex items-center justify-center bg-teal-600 text-white text-lg font-semibold px-8 py-4 rounded-full shadow-lg shadow-teal-200/50 hover:bg-teal-700 hover:shadow-xl hover:shadow-teal-300/40 transition-all duration-300 transform hover:-translate-y-0.5"
             >
               Let's Begin
@@ -98,7 +98,7 @@ export default function CancerNavigationPage() {
           
           <div className="mt-16 text-center">
             <Link 
-              href="/auth/cancer-access"
+              href="/patient/login"
               className="inline-flex items-center text-teal-700 font-bold text-lg hover:text-teal-800 transition-colors border-b-2 border-teal-200 hover:border-teal-400 pb-1"
             >
               Let's Begin
@@ -158,7 +158,7 @@ export default function CancerNavigationPage() {
           
            <div className="mt-16 text-center">
              <Link 
-              href="/auth/cancer-access"
+              href="/patient/login"
               className="bg-slate-900 text-white px-8 py-3 rounded-md font-bold text-lg hover:bg-slate-800 transition-colors shadow-md hover:shadow-lg"
             >
               Let's Begin
@@ -214,7 +214,7 @@ export default function CancerNavigationPage() {
             Take the first step into a guided cancer service built to support you.
           </p>
           <Link 
-            href="/auth/cancer-access"
+            href="/patient/login"
             className="inline-block bg-brand-pink text-white px-10 py-5 rounded-full font-bold text-xl hover:bg-pink-600 transition-colors shadow-xl shadow-pink-200/50 transform hover:-translate-y-1"
           >
             Let's Begin

@@ -74,7 +74,7 @@ const Chatbot = () => {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex items-end gap-4">
+    <div className="fixed bottom-6 right-6 z-[200] flex flex-col items-end gap-4">
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -189,14 +189,13 @@ const Chatbot = () => {
         )}
       </AnimatePresence>
 
-      {/* Toggle Button */}
       <motion.button
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
-        animate={!isOpen ? { scale: [1, 1.05, 1] } : {}}
-        transition={{ repeat: Infinity, duration: 2 }}
+        animate={!isOpen ? { y: [0, -6, 0] } : {}}
+        transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
         onClick={() => setIsOpen(!isOpen)}
-        className="w-16 h-16 bg-[#F9A8D4] rounded-full shadow-lg flex items-center justify-center text-white relative overflow-hidden"
+        className="w-16 h-16 bg-white border-2 border-pink-100 rounded-full shadow-[0_8px_30px_rgba(249,168,212,0.4)] flex items-center justify-center text-pink-500 relative overflow-hidden group hover:border-pink-300 transition-colors"
       >
         {isOpen ? (
           <X size={28} />
@@ -206,7 +205,7 @@ const Chatbot = () => {
                 src="/dr-sakhi-avatar.png"
                 alt="Sakhi Ai Assistant"
                 fill
-                className="object-cover"
+                className="object-cover group-hover:scale-110 transition-transform duration-500"
               />
           </div>
         )}

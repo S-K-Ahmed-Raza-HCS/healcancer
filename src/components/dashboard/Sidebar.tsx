@@ -59,8 +59,14 @@ export function Sidebar({ role, isOpen, onClose }: SidebarProps) {
     {
       href: "/dashboard/doctors",
       label: "Doctors",
-      icon: Users, // Re-using Users icon or finding another if available, e.g. Stethoscope but lucide-react might not have it or I need to import it. Stethoscope exists in lucide-react.
+      icon: Users,
       roles: ['SUPERADMIN']
+    },
+    {
+      href: "/dashboard/contacts",
+      label: "Contact Inquiries",
+      icon: FileText,
+      roles: ['SUPERADMIN', 'ADMIN']
     }
   ];
 

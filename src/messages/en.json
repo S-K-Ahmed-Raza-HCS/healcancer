@@ -1,7 +1,9 @@
 {
   "Navbar": {
     "home": "Home",
-    "services": "Our services",
+    "services": "Our Offerings",
+    "patientJourney": "Patient Journey",
+    "pricing": "Pricing",
     "whoWeHelp": "Who we help",
     "blogs": "Blogs",
     "about": "About",
@@ -22,8 +24,8 @@
     "riskAnalysis": "Free Risk Analysis"
   },
   "Services": {
-    "title": "Our services",
-    "description": "Meaningful outcomes for patients. Reducing costs for our partners.",
+    "title": "Patient-Centric Modules Built for Precision Care",
+    "description": "Comprehensive, structured tools delivering clear direction right when a family feels most overwhelmed.",
     "service1": {
       "title": "Onco-Second Opinion Engine",
       "subtitle": "A specialist’s quick second look",

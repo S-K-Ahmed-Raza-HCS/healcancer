@@ -13,7 +13,8 @@ import {
   BookOpen, 
   User,
   ShieldCheck,
-  X 
+  X,
+  Stethoscope
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -24,6 +25,7 @@ interface SidebarProps {
 
 const menuItems = [
   { label: 'Dashboard', icon: LayoutDashboard, href: '/patient/dashboard' },
+  { label: 'Medical Profile', icon: Stethoscope, href: '/patient/registration' },
   { label: 'Reports', icon: FileText, href: '/patient/reports' },
   { label: 'Hospitals & Labs', icon: Hospital, href: '/patient/dashboard/hospitals-and-labs' },
   { label: 'Calculators', icon: Calculator, href: '/patient/dashboard/calculators' },

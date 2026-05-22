@@ -7,7 +7,7 @@ import { auth } from "@/auth";
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { routing } from '@/i18n/routing';
+import { routing, Link } from '@/i18n/routing';
 
 export default async function SiteLayout({
   children,
@@ -35,13 +35,12 @@ export default async function SiteLayout({
       <SessionProvider session={session}>
         <Navbar />
         {children}
-        {/* Bottom Left Widget */}
-        <div className="fixed bottom-8 right-8 z-40">
-          <button className="bg-slate-900 text-white px-6 py-3 rounded-full font-bold flex items-center shadow-lg hover:bg-slate-800 transition-colors">
-            <ChevronRight className="h-5 w-5 mr-2 rotate-180" />
+        {/* Bottom Right Widget - Request a Call (Positioned above Chatbot) */}
+        <div className="fixed bottom-[104px] right-6 z-40 hidden md:block">
+          <Link href="/contact" className="bg-teal-600 text-white px-6 py-3.5 rounded-full font-bold flex items-center shadow-[0_8px_30px_rgba(13,148,136,0.3)] hover:bg-teal-700 hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(13,148,136,0.5)] transition-all duration-300 group">
             {t('requestCallback')}
-            <ChevronRight className="h-5 w-5 ml-2" />
-          </button>
+            <ChevronRight className="h-5 w-5 ml-2 group-hover:translate-x-1 transition-transform" />
+          </Link>
         </div>
         <Footer />
         <FeedbackButton />

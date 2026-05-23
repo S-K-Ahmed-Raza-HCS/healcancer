@@ -28,15 +28,15 @@
     "description": "Comprehensive, structured tools delivering clear direction right when a family feels most overwhelmed.",
     "service1": {
       "title": "Onco-Second Opinion Engine",
-      "subtitle": "A specialist’s quick second look",
-      "text": "Early detection saves lives. Flexible self-pay or employer-funded options.",
-      "linkText": "Learn about our platform"
+      "subtitle": "Get absolute certainty with a virtual tumor board review, dosage safety check, and independent expert validation.",
+      "text": "Don't fight the confusion alone. Receive a personalized cost-impact map and hospital negotiation guide within minutes.",
+      "linkText": "Check My Prescription Free"
     },
     "service2": {
       "title": "Continuum Care",
-      "subtitle": "Daily check-ins with triage",
-      "text": "Expertly navigating Government and private treatment for optimal patient outcomes.",
-      "linkText": "Read more about our support"
+      "subtitle": "Your 24/7 Personal Care Companion",
+      "text": "Comprehensive palliative care support with remote symptom tracking and personalized, cancer-safe nutrition plans. We check in daily so you are",
+      "linkText": "Start Free 7-Day Monitoring"
     }
   },
   "Advisors": {
@@ -71,14 +71,38 @@
   "Timeline": {
     "title": "Advocating through the entire cancer pathway",
     "description": "Comprehensive clinical navigation and support that improves outcomes",
-    "step1": { "title": "Prevention & awareness", "desc": "Providing information to help you make informed decisions." },
-    "step2": { "title": "Screening", "desc": "Personalised guidance on NHS screening eligibility." },
-    "step3": { "title": "Symptoms", "desc": "Helping people access care at the earliest sign." },
-    "step4": { "title": "Speaking to a GP/clinician", "desc": "Advocating for patients and chasing referrals." },
-    "step5": { "title": "Diagnosis", "desc": "Talking through diagnosis and guiding through appointments." },
-    "step6": { "title": "Treatment", "desc": "Advice on treatment options and managing side effects." },
-    "step7": { "title": "Follow up care", "desc": "Explaining medical terminology and emotional support." },
-    "step8": { "title": "Life after cancer", "desc": "Return to work support and long-term guidance." }
+    "step1": {
+      "title": "Prevention & awareness",
+      "desc": "Providing information to help you make informed decisions."
+    },
+    "step2": {
+      "title": "Screening",
+      "desc": "Personalised guidance on NHS screening eligibility."
+    },
+    "step3": {
+      "title": "Symptoms",
+      "desc": "Helping people access care at the earliest sign."
+    },
+    "step4": {
+      "title": "Speaking to a GP/clinician",
+      "desc": "Advocating for patients and chasing referrals."
+    },
+    "step5": {
+      "title": "Diagnosis",
+      "desc": "Talking through diagnosis and guiding through appointments."
+    },
+    "step6": {
+      "title": "Treatment",
+      "desc": "Advice on treatment options and managing side effects."
+    },
+    "step7": {
+      "title": "Follow up care",
+      "desc": "Explaining medical terminology and emotional support."
+    },
+    "step8": {
+      "title": "Life after cancer",
+      "desc": "Return to work support and long-term guidance."
+    }
   },
   "Testimonials": {
     "title": "Patient feedback",
@@ -101,9 +125,106 @@
   "AudienceGrid": {
     "title": "We're ready to provide the solution you need",
     "description": "Find out how we can work with your organisation",
-    "a1": { "title": "Insurers", "text": "A value-add solution for your policy holders.", "link": "Learn more" },
-    "a2": { "title": "Employers", "text": "Offering a potentially life-saving benefit.", "link": "Read more" },
-    "a3": { "title": "Intermediaries", "text": "Covering cancer care in your portfolio.", "link": "Learn more" },
-    "a4": { "title": "Healthcare", "text": "Solutions for private healthcare providers.", "link": "Read more" }
+    "a1": {
+      "title": "Insurers",
+      "text": "A value-add solution for your policy holders.",
+      "link": "Learn more"
+    },
+    "a2": {
+      "title": "Employers",
+      "text": "Offering a potentially life-saving benefit.",
+      "link": "Read more"
+    },
+    "a3": {
+      "title": "Intermediaries",
+      "text": "Covering cancer care in your portfolio.",
+      "link": "Learn more"
+    },
+    "a4": {
+      "title": "Healthcare",
+      "text": "Solutions for private healthcare providers.",
+      "link": "Read more"
+    }
+  },
+  "Features": {
+    "title": "Integrated Core Navigation Features",
+    "description": "By matching advanced computational triage systems alongside human support coordinators, our platform addresses the critical structural challenges modern cancer patients face.",
+    "feature1": {
+      "title": "Cost & Scheme Navigator",
+      "desc": "Matches personal patient records automatically with local public medical grants and central relief policies."
+    },
+    "feature2": {
+      "title": "Generic Price Comparisons",
+      "desc": "Compares alternative oncology formulations automatically to provide options with verified pharmacies."
+    },
+    "feature3": {
+      "title": "Recovery Metrics Charting",
+      "desc": "Generates clean health improvement graphs from follow-up records to track ongoing treatment progress."
+    },
+    "system": {
+      "status": "HCS_NAVIGATOR_ENGINE // ACTIVE",
+      "loading": "> Loading patient treatment lifecycle profile...",
+      "patientProfile": "Patient Profile:",
+      "patientName": "Ahmad",
+      "assignedRisk": "Assigned Risk Layer:",
+      "riskLevel": "High (Escalated to Caregiver Contact list)",
+      "actionRoadmap": "Action Roadmap Status:",
+      "step1": "Local Lab Identified",
+      "step2": "Cost Sheet Generated",
+      "step3": "Scheme Verification Pending",
+      "step4": "Pharmacy Delivery System",
+      "chartGenerated": "RECOVERY CHART GENERATED ENGINE GRAPH OVER 45 DAYS:",
+      "chartDesc": "Health Trend Line: [📈 Continuous Patient Improvement Profile Indicator]"
+    }
+  },
+  "Team": {
+    "title": "Clinical Leadership",
+    "description": "Combining clinical design with tech engineering frameworks.",
+    "sheena": {
+      "name": "Sheena Jacob, NP, MHA",
+      "role": "Chief Clinical Advisor",
+      "desc": "Nurse Practitioner (Ontario, Canada) anchoring care quality workflows."
+    }
+  },
+  "Journey": {
+    "title": "From Uncertainty to Clinical Path in Minutes",
+    "description": "A structured timeline that guides patients safely at every intersection of their recovery journey.",
+    "step1": {
+      "title": "Enter Symptoms",
+      "desc": "Submit a short survey through WhatsApp or our application within 3–5 minutes."
+    },
+    "step2": {
+      "title": "AI Risk Bucket",
+      "desc": "Receive an instant risk classification along with clear test recommendations."
+    },
+    "step3": {
+      "title": "Clarity Report",
+      "desc": "Get a 2-page summary mapping cost parameters and government scheme options."
+    },
+    "step4": {
+      "title": "Second Opinion",
+      "desc": "Consult virtual tumor boards for critical dose validation and cost control steps."
+    },
+    "step5": {
+      "title": "Continuum Care",
+      "desc": "Benefit from ongoing health profiling, nutritional updates, and regular progress reports."
+    }
+  },
+  "Stats": {
+    "stat1": {
+      "value": "1.4M+",
+      "title": "New Diagnoses Annually",
+      "desc": "Every year across Indian communities facing navigation challenges."
+    },
+    "stat2": {
+      "value": "70%",
+      "title": "Late Stage Discovery",
+      "desc": "Diagnosed at Stage III or IV because initial warnings were ignored or confused."
+    },
+    "stat3": {
+      "value": "₹4-8L",
+      "title": "Avg. Out-of-Pocket Spend",
+      "desc": "Unnecessary diagnostic paths drive severe financial strain and delays."
+    }
   }
 }

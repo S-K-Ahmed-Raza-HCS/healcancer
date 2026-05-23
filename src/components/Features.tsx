@@ -1,15 +1,18 @@
 import { TrendingUp, Pill, LineChart, CheckCircle2, Clock, Circle } from 'lucide-react';
+import { getTranslations } from 'next-intl/server';
 
-export default function Features() {
+export default async function Features() {
+  const t = await getTranslations('Features');
+
   return (
     <section id="features" className="pt-10 pb-20 lg:pt-10 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-5 space-y-6">
           <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight leading-tight">
-            Integrated Core Navigation Features
+            {t('title')}
           </h2>
           <p className="text-slate-600 text-sm leading-relaxed">
-            By matching advanced computational triage systems alongside human support coordinators, our platform addresses the critical structural challenges modern cancer patients face.
+            {t('description')}
           </p>
           <div className="space-y-4 pt-2">
             <div className="flex items-start space-x-3">
@@ -17,8 +20,8 @@ export default function Features() {
                 <TrendingUp className="w-4 h-4" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-slate-900">Cost & Scheme Navigator</h4>
-                <p className="text-xs text-slate-500">Matches personal patient records automatically with local public medical grants and central relief policies.</p>
+                <h4 className="text-sm font-bold text-slate-900">{t('feature1.title')}</h4>
+                <p className="text-xs text-slate-500">{t('feature1.desc')}</p>
               </div>
             </div>
             <div className="flex items-start space-x-3">
@@ -26,8 +29,8 @@ export default function Features() {
                 <Pill className="w-4 h-4" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-slate-900">Generic Price Comparisons</h4>
-                <p className="text-xs text-slate-500">Compares alternative oncology formulations automatically to provide options with verified pharmacies.</p>
+                <h4 className="text-sm font-bold text-slate-900">{t('feature2.title')}</h4>
+                <p className="text-xs text-slate-500">{t('feature2.desc')}</p>
               </div>
             </div>
             <div className="flex items-start space-x-3">
@@ -35,8 +38,8 @@ export default function Features() {
                 <LineChart className="w-4 h-4" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-slate-900">Recovery Metrics Charting</h4>
-                <p className="text-xs text-slate-500">Generates clean health improvement graphs from follow-up records to track ongoing treatment progress.</p>
+                <h4 className="text-sm font-bold text-slate-900">{t('feature3.title')}</h4>
+                <p className="text-xs text-slate-500">{t('feature3.desc')}</p>
               </div>
             </div>
           </div>
@@ -49,35 +52,35 @@ export default function Features() {
               <span className="w-3 h-3 rounded-full bg-yellow-500"></span>
               <span className="w-3 h-3 rounded-full bg-green-500"></span>
             </div>
-            <span className="text-slate-500 text-[10px]">HCS_NAVIGATOR_ENGINE // ACTIVE</span>
+            <span className="text-slate-500 text-[10px]">{t('system.status')}</span>
           </div>
           
           <div className="space-y-4">
-            <p className="text-indigo-400">&gt; Loading patient treatment lifecycle profile...</p>
+            <p className="text-indigo-400">{t('system.loading')}</p>
             <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
-              <p className="text-slate-400 font-sans text-xs">Patient Profile: <span className="text-white font-bold">Ahmad</span></p>
-              <p className="text-slate-400 font-sans text-xs">Assigned Risk Layer: <span className="text-red-500 font-bold">High (Escalated to Caregiver Contact list)</span></p>
-              <p className="text-slate-400 font-sans text-xs">Action Roadmap Status:</p>
+              <p className="text-slate-400 font-sans text-xs">{t('system.patientProfile')} <span className="text-white font-bold">{t('system.patientName')}</span></p>
+              <p className="text-slate-400 font-sans text-xs">{t('system.assignedRisk')} <span className="text-red-500 font-bold">{t('system.riskLevel')}</span></p>
+              <p className="text-slate-400 font-sans text-xs">{t('system.actionRoadmap')}</p>
               <div className="grid grid-cols-2 gap-2 text-[11px] font-sans pt-1">
                 <div className="bg-slate-900 p-2 rounded border border-slate-800 text-emerald-400 flex items-center">
-                  <CheckCircle2 className="w-3.5 h-3.5 mr-2 shrink-0" /> Local Lab Identified
+                  <CheckCircle2 className="w-3.5 h-3.5 mr-2 shrink-0" /> {t('system.step1')}
                 </div>
                 <div className="bg-slate-900 p-2 rounded border border-slate-800 text-emerald-400 flex items-center">
-                  <CheckCircle2 className="w-3.5 h-3.5 mr-2 shrink-0" /> Cost Sheet Generated
+                  <CheckCircle2 className="w-3.5 h-3.5 mr-2 shrink-0" /> {t('system.step2')}
                 </div>
                 <div className="bg-slate-900 p-2 rounded border border-slate-800 text-amber-400 flex items-center">
-                  <Clock className="w-3.5 h-3.5 mr-2 shrink-0" /> Scheme Verification Pending
+                  <Clock className="w-3.5 h-3.5 mr-2 shrink-0" /> {t('system.step3')}
                 </div>
                 <div className="bg-slate-900 p-2 rounded border border-slate-800 text-slate-500 flex items-center">
-                  <Circle className="w-3.5 h-3.5 mr-2 shrink-0" /> Pharmacy Delivery System
+                  <Circle className="w-3.5 h-3.5 mr-2 shrink-0" /> {t('system.step4')}
                 </div>
               </div>
             </div>
             
             <div className="space-y-1">
-              <p className="text-slate-500 text-[10px]">RECOVERY CHART GENERATED ENGINE GRAPH OVER 45 DAYS:</p>
+              <p className="text-slate-500 text-[10px]">{t('system.chartGenerated')}</p>
               <div className="bg-slate-950 p-3 rounded-xl border border-slate-800 font-sans text-slate-400 text-[11px] space-y-1">
-                <p>Health Trend Line: [📈 Continuous Patient Improvement Profile Indicator]</p>
+                <p>{t('system.chartDesc')}</p>
               </div>
             </div>
           </div>

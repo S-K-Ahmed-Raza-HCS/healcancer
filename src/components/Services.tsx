@@ -16,12 +16,12 @@ export default async function Services() {
       linkHref: '/oncoclarity-lite',
     },
     {
-      imageSrc: '/images/cancer pateints.webp',
+      imageSrc: '/images/cancer pateints.jpg',
       title: t('service2.title'),
       subtitle: t('service2.subtitle'),
       text: t('service2.text'),
       linkText: t('service2.linkText'),
-      linkHref: '#',
+      linkHref: '/continuum-care',
     },
   ];
 
@@ -39,7 +39,7 @@ export default async function Services() {
     content: (
       <div>
         <div className="mb-4">
-           <div className="relative h-64 md:h-96 w-full rounded-lg overflow-hidden shadow-lg">
+          <div className="relative h-64 md:h-96 w-full rounded-lg overflow-hidden shadow-lg">
             <Image
               src={service.imageSrc}
               alt={service.title}
@@ -49,8 +49,8 @@ export default async function Services() {
             />
           </div>
           <p className="text-gray-700 dark:text-neutral-300 text-base md:text-lg mt-8 leading-relaxed">
-          {service.text}
-        </p>
+            {service.text}
+          </p>
         </div>
         <Link
           href={service.linkHref}
@@ -64,8 +64,8 @@ export default async function Services() {
 
   return (
     <section id="services" className="bg-white">
-      <Timeline 
-        data={timelineData} 
+      <Timeline
+        data={timelineData}
         title={t('title')}
         description={t('description')}
       />

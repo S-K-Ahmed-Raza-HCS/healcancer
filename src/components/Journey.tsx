@@ -1,49 +1,53 @@
-export default function Journey() {
+import { getTranslations } from 'next-intl/server';
+
+export default async function Journey() {
+  const t = await getTranslations('Journey');
+
   return (
     <section id="journey" className="pt-20 pb-10 lg:pt-28 lg:pb-10 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         <div className="text-center max-w-3xl mx-auto space-y-4">
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
-            From Uncertainty to Clinical Path in Minutes
+            {t('title')}
           </h2>
           <p className="text-slate-600">
-            A structured timeline that guides patients safely at every intersection of their recovery journey.
+            {t('description')}
           </p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-6 xl:gap-8 relative">
           <div className="space-y-3 relative">
             <p className="text-5xl font-black text-slate-200">01</p>
-            <h4 className="text-lg font-bold text-slate-900">Enter Symptoms</h4>
+            <h4 className="text-lg font-bold text-slate-900">{t('step1.title')}</h4>
             <p className="text-sm text-slate-500">
-              Submit a short survey through WhatsApp or our application within 3–5 minutes.
+              {t('step1.desc')}
             </p>
           </div>
           <div className="space-y-3 relative">
             <p className="text-5xl font-black text-slate-200">02</p>
-            <h4 className="text-lg font-bold text-slate-900">AI Risk Bucket</h4>
+            <h4 className="text-lg font-bold text-slate-900">{t('step2.title')}</h4>
             <p className="text-sm text-slate-500">
-              Receive an instant risk classification along with clear test recommendations.
+              {t('step2.desc')}
             </p>
           </div>
           <div className="space-y-3 relative">
             <p className="text-5xl font-black text-slate-200">03</p>
-            <h4 className="text-lg font-bold text-slate-900">Clarity Report</h4>
+            <h4 className="text-lg font-bold text-slate-900">{t('step3.title')}</h4>
             <p className="text-sm text-slate-500">
-              Get a 2-page summary mapping cost parameters and government scheme options.
+              {t('step3.desc')}
             </p>
           </div>
           <div className="space-y-3 relative">
             <p className="text-5xl font-black text-slate-200">04</p>
-            <h4 className="text-lg font-bold text-slate-900">Second Opinion</h4>
+            <h4 className="text-lg font-bold text-slate-900">{t('step4.title')}</h4>
             <p className="text-sm text-slate-500">
-              Consult virtual tumor boards for critical dose validation and cost control steps.
+              {t('step4.desc')}
             </p>
           </div>
           <div className="space-y-3 relative sm:col-span-2 lg:col-span-1">
             <p className="text-5xl font-black text-slate-200">05</p>
-            <h4 className="text-lg font-bold text-slate-900">Continuum Care</h4>
+            <h4 className="text-lg font-bold text-slate-900">{t('step5.title')}</h4>
             <p className="text-sm text-slate-500">
-              Benefit from ongoing health profiling, nutritional updates, and regular progress reports.
+              {t('step5.desc')}
             </p>
           </div>
         </div>

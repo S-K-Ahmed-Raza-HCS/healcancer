@@ -79,7 +79,7 @@
 
 /* ── LAYOUT ── */
 .sugar-blog-wrapper .container { max-width: 780px; margin: 0 auto; padding: 0 20px; }
-.sugar-blog-wrapper .article-body { padding: 52px 0 80px; }
+.sugar-blog-wrapper .article-body { padding: 52px 20px 80px; }
 
 /* ── MYTH VERDICT BOX ── */
 .sugar-blog-wrapper .verdict-card {
@@ -308,38 +308,133 @@
 /* ── AUTHOR ── */
 .sugar-blog-wrapper .author-bar {
   display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 24px 28px;
-  background: var(--white);
-  border-radius: 10px;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 24px 32px;
+  background: #fbfcfc;
+  border-radius: 16px;
   margin: 32px 0;
-  border: 1px solid var(--border);
+  border: 1px solid #eef0f2;
 }
-.sugar-blog-wrapper .author-avatar {
-  width: 52px;
-  height: 52px;
+.sugar-blog-wrapper .author-avatar-img {
+  width: 80px;
+  height: 80px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--teal-mid), var(--teal));
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid #eef0f2;
+}
+.sugar-blog-wrapper .author-avatar-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sugar-blog-wrapper .author-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sugar-blog-wrapper .author-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #1d4ed8;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+.sugar-blog-wrapper .author-name-row {
   display: flex;
   align-items: center;
-  justify-content: center;
-  color: #fff;
-  font-family: 'Lora', serif;
-  font-size: 1.2rem;
-  font-weight: 700;
-  flex-shrink: 0;
+  gap: 12px;
 }
-.sugar-blog-wrapper .author-info .name { font-weight: 600; font-size: 0.95rem; color: var(--charcoal); }
-.sugar-blog-wrapper .author-info .role { font-size: 0.8rem; color: var(--muted); }
+.sugar-blog-wrapper .author-name-row .name {
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: #111827;
+}
+.sugar-blog-wrapper .author-name-row .badge {
+  background: #f1f5f9;
+  color: #475569;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.sugar-blog-wrapper .author-desc {
+  font-size: 0.95rem;
+  color: #4b5563;
+  margin-bottom: 4px;
+}
+.sugar-blog-wrapper .author-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+.sugar-blog-wrapper .author-date svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
 
 /* ── DIVIDER ── */
 .sugar-blog-wrapper .divider { border: none; border-top: 1px solid var(--border); margin: 44px 0; }
 
 /* ── RESPONSIVE ── */
-@media (max-width: 600px) {
+@media (max-width: 768px) {
+  .sugar-blog-wrapper .hero { padding: 48px 20px 40px; }
+  
+  .sugar-blog-wrapper .author-bar {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 24px 20px;
+    gap: 16px;
+  }
+  .sugar-blog-wrapper .author-name-row {
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+  }
+  .sugar-blog-wrapper .author-date {
+    justify-content: center;
+    text-align: center;
+  }
+  
   .sugar-blog-wrapper .myth-fact { grid-template-columns: 1fr; }
   .sugar-blog-wrapper .food-grid { grid-template-columns: 1fr; }
-  .sugar-blog-wrapper .article-body { padding: 36px 0 60px; }
+  
+  .sugar-blog-wrapper .takeaway-list {
+    padding: 24px 20px;
+  }
+  
+  .sugar-blog-wrapper .references {
+    padding: 24px 20px;
+  }
+  
+  .sugar-blog-wrapper .cta-block {
+    padding: 32px 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .sugar-blog-wrapper .article-body { padding: 36px 20px 60px; }
   .sugar-blog-wrapper h2 { font-size: 1.35rem; }
+  
+  .sugar-blog-wrapper .science-box { padding: 20px; }
+  .sugar-blog-wrapper .verdict-card { padding: 20px; }
+  .sugar-blog-wrapper .pull-quote { 
+    padding: 16px; 
+    font-size: 1rem; 
+    border-left-width: 3px; 
+  }
+  
+  .sugar-blog-wrapper .myth-col, .sugar-blog-wrapper .fact-col { 
+    padding: 20px; 
+  }
+  
+  .sugar-blog-wrapper .food-card {
+    padding: 18px;
+  }
 }

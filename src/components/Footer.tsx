@@ -8,7 +8,7 @@ export default async function Footer() {
   return (
     <footer id="footer" className="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 text-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8">
-        
+
         {/* Column 1: Brand & Links */}
         <div className="space-y-6">
           <div className="space-y-3">
@@ -31,7 +31,7 @@ export default async function Footer() {
             </ul>
           </div>
 
-          <p>© 2026 Harley Street Concierge Ltd t/a Heal Cancer.</p>
+          <p>© 2026 Heal Cancer Support All Rights Reserved.</p>
         </div>
 
         {/* Column 2: Contact */}
@@ -70,7 +70,7 @@ export default async function Footer() {
             </ul>
           </div>
         </div>
-        
+
       </div>
     </footer>
   );

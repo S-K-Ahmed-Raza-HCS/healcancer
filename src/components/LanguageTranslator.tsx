@@ -5,7 +5,7 @@ import { routing, usePathname, useRouter } from "@/i18n/routing";
 import { Languages, Check } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 
-export function LanguageTranslator({ textColor }: { textColor: string }) {
+export function LanguageTranslator({ textColor, iconOnly = false }: { textColor: string, iconOnly?: boolean }) {
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
@@ -38,10 +38,10 @@ export function LanguageTranslator({ textColor }: { textColor: string }) {
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`flex items-center gap-2 px-3 py-2 rounded-lg border-2 border-current/20 hover:border-current/100 transition-all duration-300 text-xs font-black uppercase tracking-tighter ${textColor} hover:bg-white/10`}
+        className={`flex items-center gap-2 ${iconOnly ? 'p-2' : 'px-3 py-2'} rounded-lg border-2 border-current/20 hover:border-current/100 transition-all duration-300 text-xs font-black uppercase tracking-tighter ${textColor} hover:bg-white/10`}
       >
         <Languages className="w-4 h-4" />
-        <span>{languages.find(l => l.code === locale)?.native || "हिन्दी"}</span>
+        {!iconOnly && <span>{languages.find(l => l.code === locale)?.native || "हिन्दी"}</span>}
       </button>
 
       {isOpen && (

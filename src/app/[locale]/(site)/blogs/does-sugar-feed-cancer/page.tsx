@@ -15,7 +15,7 @@ export default function DoesSugarFeedCancerBlog() {
           <div className="hero-meta">
             <span>📅 Published: May 2026</span>
             <span>⏱ 7 min read</span>
-            <span>✍ Rutuja · Nutritional Oncology Team</span>
+            <span>✍ S K Ahmed · Nutritional Oncology Team</span>
           </div>
         </div>
       </section>
@@ -25,10 +25,18 @@ export default function DoesSugarFeedCancerBlog() {
 
         {/* Author bar */}
         <div className="author-bar">
-          <div className="author-avatar">R</div>
+          <div className="author-avatar-img">
+            <img src="/images/ahmed_pic.png" alt="S K Ahmed" />
+          </div>
           <div className="author-info">
-            <div className="name">Rutuja — HealCancerSupport Nutrition Team</div>
-            <div className="role">Reviewed against PubMed, Cancer Research UK, MD Anderson Cancer Center & ICMR guidelines</div>
+            <div className="author-name-row">
+              <div className="name">S K Ahmed</div>
+              <div className="badge">Founder, Rph (MBA)</div>
+            </div>
+            <div className="author-desc">Founder at Heal Cancer Support 7+ Years of Exp in Health Sector</div>
+            <div className="author-date">
+              <span>Reviewed against PubMed, Cancer Research UK, MD Anderson Cancer Center & ICMR guidelines</span>
+            </div>
           </div>
         </div>
 
@@ -114,17 +122,17 @@ export default function DoesSugarFeedCancerBlog() {
         <div className="food-grid">
           <div className="food-card avoid">
             <h4>⚠ Limit These</h4>
-            <div className="food-item"><span className="icon">🥤</span><div><span className="name">Sugary drinks</span><br/><span className="desc">Cola, packaged fruit juices, sweetened lassi, energy drinks</span></div></div>
-            <div className="food-item"><span className="icon">🍮</span><div><span className="name">Indian sweets</span><br/><span className="desc">Gulab jamun, jalebi, barfi, rasgulla — high concentrated sugar, low nutrition</span></div></div>
-            <div className="food-item"><span className="icon">🍪</span><div><span className="name">Ultra-processed snacks</span><br/><span className="desc">Packaged biscuits, chips, instant noodles, ready-to-eat meals</span></div></div>
-            <div className="food-item"><span className="icon">🍞</span><div><span className="name">Refined carbohydrates</span><br/><span className="desc">Maida-based breads, white buns, processed breakfast cereals</span></div></div>
+            <div className="food-item"><span className="icon">🥤</span><div><span className="name">Sugary drinks</span><br /><span className="desc">Cola, packaged fruit juices, sweetened lassi, energy drinks</span></div></div>
+            <div className="food-item"><span className="icon">🍮</span><div><span className="name">Indian sweets</span><br /><span className="desc">Gulab jamun, jalebi, barfi, rasgulla — high concentrated sugar, low nutrition</span></div></div>
+            <div className="food-item"><span className="icon">🍪</span><div><span className="name">Ultra-processed snacks</span><br /><span className="desc">Packaged biscuits, chips, instant noodles, ready-to-eat meals</span></div></div>
+            <div className="food-item"><span className="icon">🍞</span><div><span className="name">Refined carbohydrates</span><br /><span className="desc">Maida-based breads, white buns, processed breakfast cereals</span></div></div>
           </div>
           <div className="food-card include">
             <h4>✅ Include These</h4>
-            <div className="food-item"><span className="icon">🍎</span><div><span className="name">Fresh whole fruits</span><br/><span className="desc">Banana, papaya, pomegranate — natural sugars with fibre and antioxidants</span></div></div>
-            <div className="food-item"><span className="icon">🥣</span><div><span className="name">Whole grains</span><br/><span className="desc">Brown rice, oats, ragi, whole wheat roti — stabilise blood sugar</span></div></div>
-            <div className="food-item"><span className="icon">🫘</span><div><span className="name">Dal, lentils, legumes</span><br/><span className="desc">Protein + complex carbohydrates, excellent for immunity during chemo</span></div></div>
-            <div className="food-item"><span className="icon">🥦</span><div><span className="name">Vegetables</span><br/><span className="desc">Leafy greens, gourd, carrots — fibre-rich, anti-inflammatory</span></div></div>
+            <div className="food-item"><span className="icon">🍎</span><div><span className="name">Fresh whole fruits</span><br /><span className="desc">Banana, papaya, pomegranate — natural sugars with fibre and antioxidants</span></div></div>
+            <div className="food-item"><span className="icon">🥣</span><div><span className="name">Whole grains</span><br /><span className="desc">Brown rice, oats, ragi, whole wheat roti — stabilise blood sugar</span></div></div>
+            <div className="food-item"><span className="icon">🫘</span><div><span className="name">Dal, lentils, legumes</span><br /><span className="desc">Protein + complex carbohydrates, excellent for immunity during chemo</span></div></div>
+            <div className="food-item"><span className="icon">🥦</span><div><span className="name">Vegetables</span><br /><span className="desc">Leafy greens, gourd, carrots — fibre-rich, anti-inflammatory</span></div></div>
           </div>
         </div>
 

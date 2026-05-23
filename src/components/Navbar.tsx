@@ -209,8 +209,12 @@ export default function Navbar() {
             <PostLoginHandler />
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="lg:hidden flex items-center z-50">
+          {/* Mobile Right Actions */}
+          <div className="lg:hidden flex items-center z-50 gap-3">
+            <LanguageTranslator 
+              textColor={isMobileMenuOpen ? 'text-slate-900' : hamburgerColor} 
+              iconOnly={true} 
+            />
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className={`focus:outline-none transition-colors duration-300 ${isMobileMenuOpen ? 'text-slate-900' : hamburgerColor}`}

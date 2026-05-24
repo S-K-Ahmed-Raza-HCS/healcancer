@@ -11,7 +11,7 @@ export default async function BlogsPage() {
         },
         orderBy: [
             { isFeatured: 'desc' },
-            { createdAt: 'desc' },
+            { updatedAt: 'desc' },
         ],
         take: 5, 
         include: {
@@ -35,19 +35,12 @@ export default async function BlogsPage() {
       };
     });
 
-    // Add static blog
-    blogs.unshift({
-      id: 'static-sugar-cancer',
-      title: '"Sugar Feeds Cancer" — What Science Actually Says',
-      excerpt: 'A research-backed guide for cancer patients and caregivers on sugar, glucose, and what your diet should look like during treatment.',
-      slug: 'does-sugar-feed-cancer',
-      category: 'Nutritional Oncology',
-      featuredImage: 'https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?q=80&w=800&auto=format&fit=crop',
-      publishedAt: new Date('2026-05-01').toISOString(),
-    });
+    // The static blog "does-sugar-feed-cancer" is now managed via the database 
+    // and fetched alongside other blogs.
 
     return (
         <main className="min-h-screen bg-white">
+            {/* Removed console.log to fix TS error */}
             <div className=""> {/* Add padding top to account for fixed navbar if needed, or just spacing */}
                 {blogs.length > 0 ? (
                     <FeaturedBlogSection blogs={blogs} />

@@ -81,7 +81,7 @@ export function CommentsSection({ blogId }: CommentsSectionProps) {
       </div>
 
       <div className="mb-12">
-        <div className="bg-cyan-50/30 p-6 rounded-[32px] border border-cyan-100/50 shadow-sm">
+        <div className="bg-cyan-50/30 p-4 sm:p-6 rounded-[24px] sm:rounded-[32px] border border-cyan-100/50 shadow-sm">
           <CommentInput blogId={blogId} onCommentAdded={fetchComments} placeholder={t('shareThoughts')} />
         </div>
       </div>

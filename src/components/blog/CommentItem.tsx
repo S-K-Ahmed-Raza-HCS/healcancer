@@ -61,10 +61,10 @@ export function CommentItem({ comment, currentUserId, onCommentAdded, onLikeTogg
   };
 
   return (
-    <div className="flex gap-4 w-full relative">
+    <div className="flex gap-3 sm:gap-4 w-full relative">
       {/* Avatar Section */}
       <div className="flex flex-col items-center flex-shrink-0">
-        <div className="relative w-10 h-10 rounded-full overflow-hidden ring-2 ring-white shadow-sm flex-shrink-0 bg-cyan-50">
+        <div className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-full overflow-hidden ring-2 ring-white shadow-sm flex-shrink-0 bg-cyan-50">
           {comment.author?.imageUrl ? (
             <img src={comment.author.imageUrl} alt="Avatar" className="w-full h-full object-cover" />
           ) : (
@@ -80,7 +80,7 @@ export function CommentItem({ comment, currentUserId, onCommentAdded, onLikeTogg
 
       {/* Content Section */}
       <div className="flex-1 min-w-0 pb-2">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <span className="font-bold text-[15px] text-slate-900 hover:text-cyan-700 cursor-pointer transition-colors">
             {comment.author?.firstName || "Anonymous"} {comment.author?.lastName || ""}
           </span>
@@ -138,7 +138,7 @@ export function CommentItem({ comment, currentUserId, onCommentAdded, onLikeTogg
 
         {/* Nested Replies Section */}
         {comment.replies && comment.replies.length > 0 && (
-          <div className="mt-6 space-y-6 border-l-2 border-cyan-50 pl-6 ml-1">
+          <div className="mt-4 sm:mt-6 space-y-4 sm:space-y-6 border-l-2 border-cyan-50 pl-3 sm:pl-6 ml-0.5 sm:ml-1">
             {comment.replies.map((reply) => (
               <CommentItem
                 key={reply.id}

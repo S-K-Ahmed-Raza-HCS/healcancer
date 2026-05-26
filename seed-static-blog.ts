@@ -34,7 +34,7 @@ async function main() {
       status: 'PUBLISHED',
       isFeatured: true,
       featuredImage: 'https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?q=80&w=800&auto=format&fit=crop',
-      authorId: user.clerkId,
+      authorId: user.clerkId || 'dummy_author',
     }
   })
   

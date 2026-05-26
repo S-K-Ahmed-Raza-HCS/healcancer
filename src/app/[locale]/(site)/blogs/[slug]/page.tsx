@@ -150,11 +150,14 @@ export default async function PublicBlogPage({ params }: Props) {
 
                         {/* Featured Image */}
                         {blog.featuredImage && (
-                            <div className="relative aspect-video w-full overflow-hidden rounded-2xl mb-10 shadow-sm border border-gray-100">
+                            <div className="w-full overflow-hidden rounded-2xl mb-10 shadow-sm border border-gray-100">
                                 <Image 
                                     src={blog.featuredImage} 
                                     alt={blog.title} 
-                                    fill 
+                                    width={0}
+                                    height={0}
+                                    sizes="100vw"
+                                    style={{ width: '100%', height: 'auto' }}
                                     className="object-cover"
                                     priority
                                 />

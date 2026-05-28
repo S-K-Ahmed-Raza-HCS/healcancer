@@ -1,10 +1,31 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import styles from './continuum.module.css';
+import FAQSchema from '@/components/SEO/FAQSchema';
+
+const continuumCareFaqs = [
+    {
+        question: "What is cancer continuum care?",
+        answer: "Continuum care is an end-to-end, coordinated healthcare model. It supports cancer patients through every phase of their journey—from initial screening and pre-diagnosis, through active treatment (surgery, chemo, radiation), and into long-term survivorship, rehabilitation, and palliative support."
+    },
+    {
+        question: "How does a digital tumor board improve my cancer care?",
+        answer: "A digital tumor board brings together a multi-disciplinary panel of specialists (surgical, medical, and radiation oncologists, radiologists, and pathologists) to review your case collectively. This collaborative approach ensures that your treatment plan is vetted by multiple experts rather than a single doctor."
+    },
+    {
+        question: "Does continuum care include nutritional and emotional support?",
+        answer: "Yes, holistic recovery requires more than clinical treatment. Our continuum care programs offer direct access to specialized oncology nutritionists, emotional counselors, mental health therapists, and patient support groups to support both patients and their families."
+    },
+    {
+        question: "Can family members or primary caregivers participate in continuum care planning?",
+        answer: "Absolutely. Family support is a critical component of successful recovery. Caregivers are given full access to care coordinators, educational resources, medication trackers, and counseling sessions to help them navigate caregiving with confidence and reduced stress."
+    }
+];
 
 export default function ContinuumCarePage() {
     return (
         <div className={styles.wrapper}>
+            <FAQSchema items={continuumCareFaqs} />
             <section className={`${styles.continuumHero} min-h-[100vh] flex items-center justify-center w-full`}>
                 <div className={`${styles.heroContainer} w-full`}>
                     <div className={styles.heroLeft}>
@@ -353,6 +374,24 @@ export default function ContinuumCarePage() {
                                 <strong className="text-[#0e2d45] font-medium">We will never push palliative care aside.</strong>
                                 Comfort and dignity are clinical outcomes — we treat them with the same seriousness as your treatment protocol.
                             </p>
+                        </div>
+                    </div>
+                </section>
+
+                {/* FAQs SECTION */}
+                <section className="py-10 px-6 bg-[#faf8f5]">
+                    <div className="max-w-[800px] mx-auto">
+                        <div className="text-center mb-8">
+                            <span className="inline-block text-[0.65rem] font-medium tracking-widest uppercase text-[#0e7b7b] px-[0.65rem] py-1 rounded-full bg-[#e8f4f4] mb-3">FAQ</span>
+                            <h2 className="font-serif text-[1.4rem] font-bold text-[#0e2d45] leading-[1.25]">Frequently Asked Questions</h2>
+                        </div>
+                        <div className="space-y-4">
+                            {continuumCareFaqs.map((faq, idx) => (
+                                <div key={idx} className="bg-white border border-[#d4e7e7] rounded-[10px] p-6">
+                                    <h3 className="font-serif text-[1rem] font-semibold text-[#0e2d45] mb-2">{faq.question}</h3>
+                                    <p className="text-[0.82rem] text-[#3d5454] leading-[1.65]">{faq.answer}</p>
+                                </div>
+                            ))}
                         </div>
                     </div>
                 </section>

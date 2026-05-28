@@ -1,11 +1,33 @@
+import FAQSchema from '@/components/SEO/FAQSchema';
+
 export const metadata = {
   title: "OncoClarity Lite – Cancer Report Review by Experts",
   description: "Get your cancer report reviewed by clinical experts. Simple explanations, biomarker checks, and cost insights for just INR 499.",
 };
 
+const secondOpinionFaqs = [
+  {
+    question: "Why should I get a second opinion for a cancer diagnosis?",
+    answer: "Cancer diagnoses and treatment paths are highly complex and constantly evolving. A second opinion confirms the exact subtype and staging of the cancer, validates your current treatment plan, and introduces you to cutting-edge clinical trials or advanced therapies that may not have been initially discussed."
+  },
+  {
+    question: "Will my primary oncologist be offended if I ask for a second opinion?",
+    answer: "Not at all. Seeking a second opinion is a standard, highly respected practice in oncology. Professional oncologists welcome independent reviews because it confirms their diagnosis or brings new collaborative strategies to your treatment plan."
+  },
+  {
+    question: "What medical documents do I need to submit for a second opinion?",
+    answer: "You will need to securely upload your latest pathology (biopsy) reports, clinical imaging scans (PET, CT, or MRI), current treatment summaries, blood test results, and any genetic or molecular sequencing profiles."
+  },
+  {
+    question: "How long does it take to receive an expert second opinion?",
+    answer: "Once all required clinical documents and reports are securely uploaded, our network of senior oncologists typically provides a comprehensive, written second opinion review within 48 to 72 hours."
+  }
+];
+
 export default function OncoClarityLitePage() {
   return (
     <main className="bg-slate-50 py-8 text-slate-800 md:py-12">
+      <FAQSchema items={secondOpinionFaqs} />
       <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-6">
         <img 
           src="/images/cancer-ribon.png" 
@@ -138,6 +160,24 @@ export default function OncoClarityLitePage() {
             <li className="flex items-start gap-3 text-sm text-slate-600"><span className="mt-2 h-2 w-2 rounded-full bg-emerald-600" />We will be honest with you, even when the honest answer is hard to hear</li>
             <li className="flex items-start gap-3 text-sm text-slate-600"><span className="mt-2 h-2 w-2 rounded-full bg-emerald-600" />We will never push you toward any specific hospital, brand, or treatment that benefits us over you</li>
           </ul>
+        </section>
+
+        {/* FAQs Section */}
+        <section className="mt-10 py-10 px-6 bg-[#faf8f5] rounded-3xl">
+          <div className="max-w-[800px] mx-auto">
+            <div className="text-center mb-8">
+                <span className="inline-block text-[0.65rem] font-medium tracking-widest uppercase text-[#0e7b7b] px-[0.65rem] py-1 rounded-full bg-[#e8f4f4] mb-3">FAQ</span>
+                <h2 className="text-[1.4rem] font-bold text-[#0e2d45] leading-[1.25]">Frequently Asked Questions</h2>
+            </div>
+            <div className="space-y-4">
+                {secondOpinionFaqs.map((faq, idx) => (
+                    <div key={idx} className="bg-white border border-[#d4e7e7] rounded-[10px] p-6 shadow-sm">
+                        <h3 className="text-[1rem] font-semibold text-[#0e2d45] mb-2">{faq.question}</h3>
+                        <p className="text-[0.82rem] text-[#3d5454] leading-[1.65]">{faq.answer}</p>
+                    </div>
+                ))}
+            </div>
+          </div>
         </section>
 
         <section className="mt-10 rounded-3xl bg-slate-900 px-6 py-10 text-center text-white shadow-xl md:px-10">

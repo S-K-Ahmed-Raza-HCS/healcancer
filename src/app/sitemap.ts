@@ -1,21 +1,23 @@
 import { MetadataRoute } from 'next'
+import prisma from '@/lib/prisma'
+import { BlogStatus } from '@prisma/client'
 
-export default function sitemap(): MetadataRoute.Sitemap {
-    // Base URL of the website
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const baseUrl = 'https://healcancersupport.com'
 
-    return [
+    // 1. Define your static marketing pages
+    const staticPages: MetadataRoute.Sitemap = [
         {
             url: baseUrl,
             lastModified: new Date(),
             changeFrequency: 'daily',
-            priority: 1,
+            priority: 1.0,
         },
         {
             url: `${baseUrl}/blogs`,
             lastModified: new Date(),
-            changeFrequency: 'weekly',
-            priority: 0.8,
+            changeFrequency: 'daily',
+            priority: 0.9,
         },
         {
             url: `${baseUrl}/about`,
@@ -26,11 +28,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
         {
             url: `${baseUrl}/contact`,
             lastModified: new Date(),
-            changeFrequency: 'yearly',
-            priority: 0.5,
+            changeFrequency: 'monthly',
+            priority: 0.6,
         },
         {
-            url: `${baseUrl}/services/cancer-navigation`,
+            url: `${baseUrl}/services`,
             lastModified: new Date(),
             changeFrequency: 'weekly',
             priority: 0.8,
@@ -39,13 +41,39 @@ export default function sitemap(): MetadataRoute.Sitemap {
             url: `${baseUrl}/healthcare-providers`,
             lastModified: new Date(),
             changeFrequency: 'monthly',
-            priority: 0.8,
+            priority: 0.7,
         },
         {
             url: `${baseUrl}/for-individuals`,
             lastModified: new Date(),
             changeFrequency: 'monthly',
-            priority: 0.8,
+            priority: 0.7,
         },
     ]
+
+    // 2. Fetch all published blogs from your database dynamically
+    let blogPages: MetadataRoute.Sitemap = []
+    try {
+        const blogs = await prisma.blog.findMany({
+            where: {
+                status: BlogStatus.PUBLISHED,
+            },
+            select: {
+                slug: true,
+                updatedAt: true,
+            },
+        })
+
+        blogPages = blogs.map((blog) => ({
+            url: `${baseUrl}/blogs/${blog.slug}`,
+            lastModified: blog.updatedAt,
+            changeFrequency: 'weekly',
+            priority: 0.8,
+        }))
+    } catch (error) {
+        console.error('Error generating dynamic sitemap routes:', error)
+    }
+
+    // 3. Combine static and dynamic pages
+    return [...staticPages, ...blogPages]
 }

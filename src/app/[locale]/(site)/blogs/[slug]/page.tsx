@@ -9,6 +9,7 @@ import { CommentsSection } from '@/components/blog/CommentsSection';
 import { BlogStatus } from '@prisma/client';
 import { Metadata } from 'next';
 import { ArrowLeft, Calendar, Clock, ChevronRight } from 'lucide-react';
+import BlogSchema from '@/components/SEO/BlogSchema';
 
 interface Props {
     params: Promise<{ slug: string }>;
@@ -49,6 +50,9 @@ export default async function PublicBlogPage({ params }: Props) {
                 select: { firstName: true, lastName: true, imageUrl: true },
             },
             blogAuthor: true,
+            reviewer: {
+                select: { firstName: true, lastName: true, role: true, qualification: true }
+            }
         },
     });
 
@@ -78,8 +82,23 @@ export default async function PublicBlogPage({ params }: Props) {
     });
 
 
+    const authorName = blog.blogAuthor ? blog.blogAuthor.name : `${blog.author?.firstName || ''} ${blog.author?.lastName || ''}`.trim() || 'Heal Cancer Contributor';
+    const authorTitle = blog.blogAuthor ? (blog.blogAuthor.occupation || blog.blogAuthor.position || 'Medical Contributor') : 'Medical Contributor';
+
+    const blogSchemaData = {
+        title: blog.seoTitle || blog.title,
+        description: blog.seoDescription || `Read ${blog.title} on our blog.`,
+        publishDate: blog.createdAt.toISOString(),
+        modifiedDate: blog.createdAt.toISOString(),
+        authorName,
+        authorTitle,
+        imageUrl: blog.featuredImage || undefined,
+        url: `https://healcancersupport.com/blogs/${blog.slug}`,
+    };
+
     return (
         <main className="min-h-screen bg-white font-sans text-gray-900">
+            <BlogSchema blog={blogSchemaData} />
             
             <div className="pt-28 pb-16 px-6 lg:px-8 max-w-[1280px] mx-auto">
                 {/* Breadcrumb / Back */}
@@ -144,9 +163,30 @@ export default async function PublicBlogPage({ params }: Props) {
                                             5 min read
                                         </span>
                                     </div>
+                                    {blog.reviewer && (
+                                        <div className="mt-4 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-md px-3 py-2 inline-flex items-center gap-2">
+                                            <span className="text-sm">🩺</span>
+                                            Medically Reviewed by: Dr. {blog.reviewer.firstName} {blog.reviewer.lastName} {blog.reviewer.qualification ? `(${blog.reviewer.qualification})` : ''} | Verified Date: {new Date(blog.updatedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+                                        </div>
+                                    )}
                                 </div>
                             </div>
                         </div>
+
+                        {/* Direct Summary Snippet */}
+                        {blog.directSummary && (
+                            <div className="mb-10 bg-blue-50/50 border border-blue-100 rounded-xl p-5 md:p-6 shadow-sm">
+                                <div className="flex items-center gap-2 mb-3">
+                                    <span className="text-blue-600 bg-blue-100 rounded-full p-1.5 flex items-center justify-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                                    </span>
+                                    <h3 className="font-semibold text-blue-900 text-sm tracking-wide uppercase">Quick Answer</h3>
+                                </div>
+                                <p className="text-blue-900/80 leading-relaxed font-medium">
+                                    {blog.directSummary}
+                                </p>
+                            </div>
+                        )}
 
                         {/* Featured Image */}
                         {blog.featuredImage && (
@@ -167,6 +207,13 @@ export default async function PublicBlogPage({ params }: Props) {
                         {/* Content */}
                         <div className="prose prose-lg max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-a:text-blue-600 hover:prose-a:text-blue-700 prose-img:rounded-xl">
                             <BlogContentDisplay content={(blog.content as string) || ''} />
+                        </div>
+
+                        {/* Medical Disclaimer */}
+                        <div className="mt-12 pt-6 border-t border-gray-100">
+                            <p className="text-xs text-gray-500 italic">
+                                *This content is for informational purposes only and does not substitute for professional medical advice. All referenced materials and citations provided by the author are vetted for E-E-A-T (Experience, Expertise, Authoritativeness, and Trustworthiness) standards.
+                            </p>
                         </div>
 
                         {/* Author Footer */}

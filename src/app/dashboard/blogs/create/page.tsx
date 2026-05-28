@@ -23,6 +23,9 @@ export default function CreateBlogPage() {
     const [seoTitle, setSeoTitle] = useState('');
     const [seoDescription, setSeoDescription] = useState('');
     const [seoKeywords, setSeoKeywords] = useState('');
+    const [directSummary, setDirectSummary] = useState('');
+    const [reviewers, setReviewers] = useState<any[]>([]);
+    const [selectedReviewerId, setSelectedReviewerId] = useState('');
 
     useEffect(() => {
         const fetchAuthors = async () => {
@@ -36,7 +39,19 @@ export default function CreateBlogPage() {
                 console.error('Failed to fetch authors', err);
             }
         };
+        const fetchReviewers = async () => {
+            try {
+                const res = await fetch('/api/reviewers');
+                if (res.ok) {
+                    const data = await res.json();
+                    setReviewers(data);
+                }
+            } catch (err) {
+                console.error('Failed to fetch reviewers', err);
+            }
+        };
         fetchAuthors();
+        fetchReviewers();
     }, []);
 
     const handleSubmit = async (e: React.FormEvent | React.MouseEvent, action: 'DRAFT' | 'PUBLISHED' = 'DRAFT') => {
@@ -77,6 +92,8 @@ export default function CreateBlogPage() {
                     seoTitle: seoTitle || null,
                     seoDescription: seoDescription || null,
                     seoKeywords: seoKeywords || null,
+                    directSummary: directSummary || null,
+                    approvedBy: selectedReviewerId || null,
                 }),
             });
 
@@ -262,6 +279,64 @@ export default function CreateBlogPage() {
                                 />
                                 <p className="text-[10px] text-gray-400">Comma-separated keywords representing this article.</p>
                             </div>
+                        </div>
+                    </div>
+
+                    {/* AI Direct Answer Snippet Box */}
+                    <div className="border-t border-gray-100 pt-6 space-y-4">
+                        <div className="space-y-1.5">
+                            <div className="flex justify-between items-center">
+                                <Label htmlFor="directSummary" className="text-xs font-semibold text-gray-700">AI Search Snippet / Direct Summary</Label>
+                                <span className={`text-[10px] ${directSummary.length > 300 ? 'text-amber-600 font-medium' : 'text-gray-500'}`}>
+                                    {directSummary.length} / 300 chars
+                                </span>
+                            </div>
+                            <textarea
+                                id="directSummary"
+                                rows={3}
+                                maxLength={300}
+                                placeholder="Write a concise 50-70 word answer directly answering the main question of the article. This will be shown at the top of the post and indexed by AI search engines."
+                                value={directSummary}
+                                onChange={(e) => setDirectSummary(e.target.value)}
+                                className="w-full p-3 border border-gray-200 rounded-md text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                            />
+                        </div>
+                    </div>
+
+                    {/* Medical Reviewer Selection */}
+                    <div className="space-y-3 border-t border-gray-100 pt-6">
+                        <Label className="text-sm font-semibold text-gray-700">Assigned Medical Reviewer</Label>
+                        <p className="text-xs text-gray-500">Select the licensed medical practitioner who reviewed and approved this article's clinical accuracy.</p>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                            <div 
+                                onClick={() => setSelectedReviewerId('')}
+                                className={`p-4 border rounded-xl cursor-pointer transition-all flex items-center gap-3 bg-white ${!selectedReviewerId ? 'border-blue-600 bg-blue-50/30 ring-1 ring-blue-600' : 'border-gray-200 hover:bg-gray-50'}`}
+                            >
+                                <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-400 font-bold shrink-0 text-sm border border-gray-200">
+                                    N
+                                </div>
+                                <div className="min-w-0">
+                                    <p className="font-semibold text-sm text-gray-900 truncate">No Reviewer</p>
+                                    <p className="text-xs text-gray-500 truncate">Skip medical review</p>
+                                </div>
+                            </div>
+                            {reviewers.map((reviewer) => (
+                                <div 
+                                    key={reviewer.id}
+                                    onClick={() => setSelectedReviewerId(reviewer.clerkId)}
+                                    className={`p-4 border rounded-xl cursor-pointer transition-all flex items-center gap-3 bg-white ${selectedReviewerId === reviewer.clerkId ? 'border-blue-600 bg-blue-50/30 ring-1 ring-blue-600' : 'border-gray-200 hover:bg-gray-50'}`}
+                                >
+                                    <div className="relative w-10 h-10 rounded-full overflow-hidden border border-slate-100 bg-slate-50 shrink-0">
+                                        <div className="w-full h-full flex items-center justify-center bg-blue-50 text-blue-600 font-bold text-sm">
+                                            {reviewer.firstName?.charAt(0) || 'U'}
+                                        </div>
+                                    </div>
+                                    <div className="min-w-0">
+                                        <p className="font-semibold text-sm text-gray-900 truncate">{reviewer.firstName} {reviewer.lastName}</p>
+                                        <p className="text-xs text-gray-500 truncate">{reviewer.role}</p>
+                                    </div>
+                                </div>
+                            ))}
                         </div>
                     </div>
 

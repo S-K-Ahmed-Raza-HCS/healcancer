@@ -25,41 +25,45 @@ export async function POST(req: Request) {
         }
 
         const body = await req.json();
-        const { 
-            title, 
-            content, 
-            featuredImage,
-            blogAuthorId,
-            seoTitle,
-            seoDescription,
-            seoKeywords
-        } = body;
-
-        if (!title) {
-            return new NextResponse('Title is required', { status: 400 });
-        }
-
-        // Generate slug from title
-        let slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
-        // Ensure uniqueness (simple check)
-        const existingSlug = await prisma.blog.findUnique({ where: { slug } });
-        if (existingSlug) {
-            slug = `${slug}-${Date.now()}`;
-        }
-
-        const blog = await prisma.blog.create({
-            data: {
-                title,
-                slug,
-                content: content || {},
+            const { 
+                title, 
+                content, 
                 featuredImage,
-                authorId: userId,
-                status: BlogStatus.DRAFT,
-                blogAuthorId: blogAuthorId || null,
-                seoTitle: seoTitle || null,
-                seoDescription: seoDescription || null,
-                seoKeywords: seoKeywords || null,
-            },
+                blogAuthorId,
+                seoTitle,
+                seoDescription,
+                seoKeywords,
+                directSummary,
+                approvedBy
+            } = body;
+
+            if (!title) {
+                return new NextResponse('Title is required', { status: 400 });
+            }
+
+            // Generate slug from title
+            let slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
+            // Ensure uniqueness (simple check)
+            const existingSlug = await prisma.blog.findUnique({ where: { slug } });
+            if (existingSlug) {
+                slug = `${slug}-${Date.now()}`;
+            }
+
+            const blog = await prisma.blog.create({
+                data: {
+                    title,
+                    slug,
+                    content: content || {},
+                    featuredImage,
+                    authorId: userId,
+                    status: BlogStatus.DRAFT,
+                    blogAuthorId: blogAuthorId || null,
+                    seoTitle: seoTitle || null,
+                    seoDescription: seoDescription || null,
+                    seoKeywords: seoKeywords || null,
+                    directSummary: directSummary || null,
+                    approvedBy: approvedBy || null,
+                },
         });
 
         return NextResponse.json(blog);

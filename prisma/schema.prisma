@@ -171,6 +171,7 @@ model Blog {
   seoTitle        String?
   seoDescription  String?
   seoKeywords     String?
+  directSummary   String?
 }
 
 model Author {

@@ -51,7 +51,9 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
             blogAuthorId,
             seoTitle,
             seoDescription,
-            seoKeywords
+            seoKeywords,
+            directSummary,
+            approvedBy
         } = body;
 
         const blog = await prisma.blog.findUnique({
@@ -107,6 +109,8 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
                 seoTitle: seoTitle || null,
                 seoDescription: seoDescription || null,
                 seoKeywords: seoKeywords || null,
+                directSummary: directSummary || null,
+                approvedBy: approvedBy || null,
                 ...(newStatus && { status: newStatus }),
             },
         });

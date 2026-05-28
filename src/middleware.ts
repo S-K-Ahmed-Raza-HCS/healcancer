@@ -17,7 +17,9 @@ export default clerkMiddleware((auth, req) => {
     path.startsWith("/admin") ||
     path.startsWith("/staff") ||
     path.startsWith("/risk-check") ||
-    path.startsWith("/sakhi-care")
+    path.startsWith("/sakhi-care") ||
+    path === "/sitemap.xml" ||
+    path === "/robots.txt"
   ) {
     return;
   }

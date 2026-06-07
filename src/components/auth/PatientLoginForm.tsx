@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { Loader2, Eye, EyeOff } from "lucide-react";
@@ -18,17 +18,48 @@ type LoginValues = z.infer<typeof loginSchema>;
 export function PatientLoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const redirectUrl = searchParams.get("redirect_url") || "/patient/dashboard";
+  const redirectUrl = searchParams.get("redirect_url") || "/patient/reports";
   const [error, setError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [isAutoLoggingIn, setIsAutoLoggingIn] = useState(false);
   
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
   });
+
+  useEffect(() => {
+    const loginId = searchParams.get("phone") || searchParams.get("patientId") || searchParams.get("email");
+    const otp = searchParams.get("otp");
+
+    if (loginId && otp) {
+      const autoLogin = async () => {
+        setError("");
+        setIsAutoLoggingIn(true);
+        // Pre-fill the form fields for better visual feedback
+        setValue("patientId", loginId);
+        setValue("password", otp);
+
+        const result = await signIn("credentials", {
+          patientId: loginId,
+          password: otp,
+          redirect: false,
+        });
+
+        if (result?.error) {
+          setError("Failed to automatically sign in. The link may have expired or is invalid.");
+          setIsAutoLoggingIn(false);
+        } else {
+          window.location.href = redirectUrl;
+        }
+      };
+      autoLogin();
+    }
+  }, [searchParams, redirectUrl, setValue]);
 
   const onSubmit = async (data: LoginValues) => {
     setError("");
@@ -60,7 +91,7 @@ export function PatientLoginForm() {
           {...register("patientId")}
           type="text" 
           className="w-full px-3 py-2 text-sm rounded-lg border border-[#D1D5DB] focus:ring-1 focus:ring-[#2563EB] focus:border-[#2563EB] outline-none text-[#111827] placeholder-[#6B7280] transition-colors"
-          placeholder="HCS-0001-01"
+          placeholder="HCS-12345678"
         />
         {errors.patientId && (
           <p className="text-red-500 text-xs mt-1">{errors.patientId.message}</p>
@@ -96,10 +127,17 @@ export function PatientLoginForm() {
 
       <button 
         type="submit" 
-        disabled={isSubmitting}
+        disabled={isSubmitting || isAutoLoggingIn}
         className="w-full bg-[#111827] text-white font-bold py-3 rounded-lg hover:bg-gray-800 transition-colors shadow-lg disabled:opacity-70 flex justify-center items-center"
       >
-        {isSubmitting ? <Loader2 className="animate-spin w-5 h-5" /> : "Sign In"}
+        {isSubmitting || isAutoLoggingIn ? (
+          <>
+            <Loader2 className="animate-spin w-5 h-5 mr-2" />
+            {isAutoLoggingIn ? "Verifying your link..." : "Signing In..."}
+          </>
+        ) : (
+          "Sign In"
+        )}
       </button>
     </form>
   );

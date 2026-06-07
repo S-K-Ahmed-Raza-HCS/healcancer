@@ -4,6 +4,7 @@
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { signIn } from "@/auth";
+import { sendWelcomeEmail } from "@/lib/email";
 
 const prisma = new PrismaClient();
 
@@ -14,17 +15,23 @@ export async function registerUser(formData: FormData) {
     const relation = formData.get("relation") as string;
     const password = formData.get("password") as string;
 
-    if (!email || !password || !name) {
+    if ((!email && !phone) || !password || !name) {
         return { error: "Missing required fields" };
     }
 
     // Check if user exists
-    const existingUser = await prisma.patient.findUnique({
-        where: { email },
-    });
+    if (email) {
+        const existingEmail = await prisma.patient.findUnique({
+            where: { email },
+        });
+        if (existingEmail) return { error: "User already exists with this email" };
+    }
 
-    if (existingUser) {
-        return { error: "User already exists" };
+    if (phone) {
+        const existingPhone = await prisma.patient.findFirst({
+            where: { phone },
+        });
+        if (existingPhone) return { error: "User already exists with this phone number" };
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
@@ -47,6 +54,11 @@ export async function registerUser(formData: FormData) {
         // Usually we might redirect to sign in or just return success.
         // NextAuth `signIn` is server-side, can we use it here?
         // Yes, but `redirect` only works if `redirect: true`.
+
+        // Send welcome email asynchronously if email was provided
+        if (email) {
+            sendWelcomeEmail(email, name, patientId);
+        }
 
         return { success: true };
     } catch (error) {

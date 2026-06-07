@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Users, Database, FileText, CheckSquare, X } from "lucide-react";
+import { LayoutDashboard, Users, Database, FileText, CheckSquare, X, ShieldCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface SidebarProps {
@@ -42,11 +42,11 @@ export function Sidebar({ role, isOpen, onClose }: SidebarProps) {
       label: "Blogs",
       icon: FileText,
       roles: ['SUPERADMIN', 'ADMIN'],
-      excludePaths: ['/dashboard/blogs/approvals', '/dashboard/blogs/authors']
+      excludePaths: ['/dashboard/blogs/approvals', '/dashboard/blogs/contributors']
     },
     {
-      href: "/dashboard/blogs/authors",
-      label: "Authors",
+      href: "/dashboard/blogs/contributors",
+      label: "Contributors",
       icon: Users,
       roles: ['SUPERADMIN', 'ADMIN']
     },

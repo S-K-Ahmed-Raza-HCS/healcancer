@@ -48,10 +48,12 @@ model Patient {
   id        String   @id @default(cuid())
   patientId String?  @unique
   name      String
-  email     String   @unique
+  email     String?  @unique
   phone     String?
   password  String
   relation  String?  // "patient", "relative"
+  otpCode   String?
+  otpExpires DateTime?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   history   PatientHistory?
@@ -168,6 +170,8 @@ model Blog {
   // Custom Author and SEO Fields
   blogAuthorId    String?
   blogAuthor      Author?    @relation("AuthorBlogs", fields: [blogAuthorId], references: [id])
+  reviewerId      String?
+  reviewerProfile Reviewer?  @relation("ReviewerBlogs", fields: [reviewerId], references: [id])
   seoTitle        String?
   seoDescription  String?
   seoKeywords     String?
@@ -184,6 +188,20 @@ model Author {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
   blogs       Blog[]   @relation("AuthorBlogs")
+}
+
+model Reviewer {
+  id             String   @id @default(uuid())
+  name           String
+  image          String?
+  description    String?
+  occupation     String?
+  signatureQuote String?
+  career         Json?    // Array of career entry strings
+  officeLocation String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  blogs          Blog[]   @relation("ReviewerBlogs")
 }
 
 model DataRecord {

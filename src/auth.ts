@@ -24,12 +24,31 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 
                 // 1. Check Patient
                 const patient = await (prisma.patient as any).findFirst({
-                    where: loginId.includes('@') ? { email: loginId } : { patientId: loginId },
+                    where: loginId.includes('@')
+                        ? { email: loginId }
+                        : loginId.startsWith('HCS-')
+                            ? { patientId: loginId }
+                            : { phone: loginId },
                 })
 
-                if (patient && patient.password) {
-                    const isValid = await bcrypt.compare(password, patient.password)
-                    if (isValid) {
+                if (patient) {
+                    const isValidOtp =
+                        patient.otpCode === password &&
+                        patient.otpExpires &&
+                        new Date() < new Date(patient.otpExpires);
+
+                    const isValidPassword = patient.password
+                        ? await bcrypt.compare(password, patient.password)
+                        : false;
+
+                    if (isValidOtp || isValidPassword) {
+                        if (isValidOtp) {
+                            // Clear OTP after successful use
+                            await (prisma.patient as any).update({
+                                where: { id: patient.id },
+                                data: { otpCode: null, otpExpires: null }
+                            });
+                        }
                         return {
                             id: patient.id,
                             email: patient.email,

@@ -103,7 +103,7 @@ export function PatientRegisterForm() {
       </div>
 
       <div>
-        <label className="block text-xs font-medium text-[#374151] mb-1">Email Address</label>
+        <label className="block text-xs font-medium text-[#374151] mb-1">Email Address (Optional)</label>
         <input 
           {...register("email")}
           type="email" 
@@ -114,7 +114,7 @@ export function PatientRegisterForm() {
       </div>
 
       <div>
-        <label className="block text-xs font-medium text-[#374151] mb-1">Phone Number</label>
+        <label className="block text-xs font-medium text-[#374151] mb-1">Phone Number (Optional)</label>
         <input 
           {...register("phone")}
           type="tel" 

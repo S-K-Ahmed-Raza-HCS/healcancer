@@ -48,7 +48,7 @@ export async function getPatientDashboardData(userId: string) {
 
   return {
     name: patient.name,
-    patientId: patientData.patientId || "HCS-0001-01",
+    patientId: patientData.patientId || "HCS-12345678",
     profileImage: patientData.profileImageUrl || `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(patient.name || 'HCS')}`,
     location: location,
     phone: patientData.phoneNumber || "No phone linked",

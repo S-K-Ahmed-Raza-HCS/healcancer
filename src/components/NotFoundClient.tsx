@@ -16,7 +16,7 @@ export default function NotFoundClient({ frames }: NotFoundClientProps) {
   const firstFrame = frames.length > 0 ? frames[0].src : undefined;
 
   return (
-    <main className="h-screen w-screen flex items-center justify-center bg-[linear-gradient(139deg,rgba(255,255,255,1)_0%,rgba(61,110,102,1)_82%,rgba(41,61,59,1)_100%)] relative overflow-hidden">
+    <main className="w-full h-[600px] md:h-[700px] flex items-center justify-center bg-[linear-gradient(139deg,rgba(255,255,255,1)_0%,rgba(61,110,102,1)_82%,rgba(41,61,59,1)_100%)] relative overflow-hidden">
         
       {/* Animation Container */}
       <div 
@@ -36,7 +36,7 @@ export default function NotFoundClient({ frames }: NotFoundClientProps) {
                />
              )}
            </div>
-        )}
+         )}
 
         {/* The Animated Image */}
         {/* 
@@ -68,3 +68,4 @@ export default function NotFoundClient({ frames }: NotFoundClientProps) {
     </main>
   );
 }
+

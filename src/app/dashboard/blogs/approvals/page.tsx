@@ -23,7 +23,7 @@ interface Blog {
 export default function BlogApprovalsPage() {
     const [blogs, setBlogs] = useState<Blog[]>([]);
     const [loading, setLoading] = useState(true);
-    const [activeTab, setActiveTab] = useState<'pending' | 'approved'>('pending');
+    const [activeTab, setActiveTab] = useState<'pending' | 'approved' | 'drafts'>('pending');
 
     useEffect(() => {
         fetchBlogs();
@@ -35,6 +35,8 @@ export default function BlogApprovalsPage() {
             let url = '/api/blogs/pending';
             if (activeTab === 'approved') {
                 url = '/api/blogs/admin?status=APPROVED,PUBLISHED';
+            } else if (activeTab === 'drafts') {
+                url = '/api/blogs/admin?status=DRAFT,REJECTED';
             }
             
             const res = await fetch(url);
@@ -121,6 +123,16 @@ export default function BlogApprovalsPage() {
                 >
                     Approved
                 </button>
+                <button
+                    onClick={() => setActiveTab('drafts')}
+                    className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                        activeTab === 'drafts'
+                            ? 'bg-black text-white'
+                            : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                    }`}
+                >
+                    Drafts
+                </button>
             </div>
 
             {loading ? (
@@ -203,7 +215,7 @@ export default function BlogApprovalsPage() {
                                                         {activeTab === 'pending' ? 'Review' : 'View'}
                                                     </button>
                                                 </Link>
-                                                {activeTab === 'approved' && (
+                                                {(activeTab === 'approved' || activeTab === 'drafts') && (
                                                     <>
                                                         <Link href={`/dashboard/blogs/${blog.id}/edit`}>
                                                              <button className="inline-flex items-center justify-center rounded-md text-sm font-medium border border-gray-200 hover:bg-gray-50 text-gray-700 h-9 px-3 transition-colors">
@@ -226,7 +238,11 @@ export default function BlogApprovalsPage() {
                                 {blogs.length === 0 && (
                                     <tr>
                                         <td colSpan={6} className="p-12 text-center text-muted-foreground">
-                                            {activeTab === 'pending' ? 'No pending approvals found.' : 'No approved blogs found.'}
+                                            {activeTab === 'pending' 
+                                                ? 'No pending approvals found.' 
+                                                : activeTab === 'approved' 
+                                                ? 'No approved blogs found.' 
+                                                : 'No drafts found.'}
                                         </td>
                                     </tr>
                                 )}

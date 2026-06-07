@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { AlertCircle, ArrowLeft, Loader2, Globe } from 'lucide-react';
+import { AlertCircle, ArrowLeft, Loader2, Globe, Plus } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { CoverImageUpload } from '@/components/CoverImageUpload';
 
@@ -26,6 +26,8 @@ export default function CreateBlogPage() {
     const [directSummary, setDirectSummary] = useState('');
     const [reviewers, setReviewers] = useState<any[]>([]);
     const [selectedReviewerId, setSelectedReviewerId] = useState('');
+    const [reviewerProfiles, setReviewerProfiles] = useState<any[]>([]);
+    const [selectedReviewerProfileId, setSelectedReviewerProfileId] = useState('');
 
     useEffect(() => {
         const fetchAuthors = async () => {
@@ -50,8 +52,20 @@ export default function CreateBlogPage() {
                 console.error('Failed to fetch reviewers', err);
             }
         };
+        const fetchReviewerProfiles = async () => {
+            try {
+                const res = await fetch('/api/reviewers/profile');
+                if (res.ok) {
+                    const data = await res.json();
+                    setReviewerProfiles(data);
+                }
+            } catch (err) {
+                console.error('Failed to fetch reviewer profiles', err);
+            }
+        };
         fetchAuthors();
         fetchReviewers();
+        fetchReviewerProfiles();
     }, []);
 
     const handleSubmit = async (e: React.FormEvent | React.MouseEvent, action: 'DRAFT' | 'PUBLISHED' = 'DRAFT') => {
@@ -89,6 +103,7 @@ export default function CreateBlogPage() {
                     content,
                     featuredImage: coverImage,
                     blogAuthorId: selectedAuthorId || null,
+                    reviewerId: selectedReviewerProfileId || null,
                     seoTitle: seoTitle || null,
                     seoDescription: seoDescription || null,
                     seoKeywords: seoKeywords || null,
@@ -185,7 +200,19 @@ export default function CreateBlogPage() {
 
                     {/* Author Selection */}
                     <div className="space-y-3 border-t border-gray-100 pt-6">
-                        <Label className="text-sm font-semibold text-gray-700">Display Author</Label>
+                        <div className="flex justify-between items-center">
+                            <Label className="text-sm font-semibold text-gray-700">Display Author</Label>
+                            <Button 
+                                type="button" 
+                                variant="ghost" 
+                                size="sm"
+                                onClick={() => router.push('/dashboard/blogs/contributors?tab=authors')}
+                                className="text-xs text-blue-600 hover:text-blue-700 font-semibold flex items-center gap-1 p-0 h-auto hover:bg-transparent"
+                            >
+                                <Plus className="w-3.5 h-3.5" />
+                                Create New Author
+                            </Button>
+                        </div>
                         <p className="text-xs text-gray-500">Choose whose name should display as the author of this blog post.</p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                             <div 
@@ -218,6 +245,59 @@ export default function CreateBlogPage() {
                                     <div className="min-w-0">
                                         <p className="font-semibold text-sm text-gray-900 truncate">{author.name}</p>
                                         <p className="text-xs text-gray-500 truncate">{author.occupation || author.position || 'Author'}</p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* Display Reviewer Profile Selection */}
+                    <div className="space-y-3 border-t border-gray-100 pt-6">
+                        <div className="flex justify-between items-center">
+                            <Label className="text-sm font-semibold text-gray-700">Display Reviewer Profile</Label>
+                            <Button 
+                                type="button" 
+                                variant="ghost" 
+                                size="sm"
+                                onClick={() => router.push('/dashboard/blogs/contributors?tab=reviewers')}
+                                className="text-xs text-blue-600 hover:text-blue-700 font-semibold flex items-center gap-1 p-0 h-auto hover:bg-transparent"
+                            >
+                                <Plus className="w-3.5 h-3.5" />
+                                Create New Reviewer
+                            </Button>
+                        </div>
+                        <p className="text-xs text-gray-500">Choose which medical professional profile should display as the reviewer of this blog post.</p>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                            <div 
+                                onClick={() => setSelectedReviewerProfileId('')}
+                                className={`p-4 border rounded-xl cursor-pointer transition-all flex items-center gap-3 bg-white ${!selectedReviewerProfileId ? 'border-blue-600 bg-blue-50/30 ring-1 ring-blue-600' : 'border-gray-200 hover:bg-gray-50'}`}
+                            >
+                                <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-400 font-bold shrink-0 text-sm border border-gray-200">
+                                    N
+                                </div>
+                                <div className="min-w-0">
+                                    <p className="font-semibold text-sm text-gray-900 truncate">None</p>
+                                    <p className="text-xs text-gray-500 truncate">Skip reviewer profile display</p>
+                                </div>
+                            </div>
+                            {reviewerProfiles.map((profile) => (
+                                <div 
+                                    key={profile.id}
+                                    onClick={() => setSelectedReviewerProfileId(profile.id)}
+                                    className={`p-4 border rounded-xl cursor-pointer transition-all flex items-center gap-3 bg-white ${selectedReviewerProfileId === profile.id ? 'border-blue-600 bg-blue-50/30 ring-1 ring-blue-600' : 'border-gray-200 hover:bg-gray-50'}`}
+                                >
+                                    <div className="relative w-10 h-10 rounded-full overflow-hidden border border-slate-100 bg-slate-50 shrink-0">
+                                        {profile.image ? (
+                                            <img src={profile.image} alt={profile.name} className="w-full h-full object-cover" />
+                                        ) : (
+                                            <div className="w-full h-full flex items-center justify-center bg-blue-50 text-blue-600 font-bold text-sm">
+                                                {profile.name.charAt(0)}
+                                            </div>
+                                        )}
+                                    </div>
+                                    <div className="min-w-0">
+                                        <p className="font-semibold text-sm text-gray-900 truncate">{profile.name}</p>
+                                        <p className="text-xs text-gray-500 truncate">{profile.occupation || 'Reviewer'}</p>
                                     </div>
                                 </div>
                             ))}
@@ -303,54 +383,21 @@ export default function CreateBlogPage() {
                         </div>
                     </div>
 
-                    {/* Medical Reviewer Selection */}
-                    <div className="space-y-3 border-t border-gray-100 pt-6">
-                        <Label className="text-sm font-semibold text-gray-700">Assigned Medical Reviewer</Label>
-                        <p className="text-xs text-gray-500">Select the licensed medical practitioner who reviewed and approved this article's clinical accuracy.</p>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-                            <div 
-                                onClick={() => setSelectedReviewerId('')}
-                                className={`p-4 border rounded-xl cursor-pointer transition-all flex items-center gap-3 bg-white ${!selectedReviewerId ? 'border-blue-600 bg-blue-50/30 ring-1 ring-blue-600' : 'border-gray-200 hover:bg-gray-50'}`}
-                            >
-                                <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-400 font-bold shrink-0 text-sm border border-gray-200">
-                                    N
-                                </div>
-                                <div className="min-w-0">
-                                    <p className="font-semibold text-sm text-gray-900 truncate">No Reviewer</p>
-                                    <p className="text-xs text-gray-500 truncate">Skip medical review</p>
-                                </div>
-                            </div>
-                            {reviewers.map((reviewer) => (
-                                <div 
-                                    key={reviewer.id}
-                                    onClick={() => setSelectedReviewerId(reviewer.clerkId)}
-                                    className={`p-4 border rounded-xl cursor-pointer transition-all flex items-center gap-3 bg-white ${selectedReviewerId === reviewer.clerkId ? 'border-blue-600 bg-blue-50/30 ring-1 ring-blue-600' : 'border-gray-200 hover:bg-gray-50'}`}
-                                >
-                                    <div className="relative w-10 h-10 rounded-full overflow-hidden border border-slate-100 bg-slate-50 shrink-0">
-                                        <div className="w-full h-full flex items-center justify-center bg-blue-50 text-blue-600 font-bold text-sm">
-                                            {reviewer.firstName?.charAt(0) || 'U'}
-                                        </div>
-                                    </div>
-                                    <div className="min-w-0">
-                                        <p className="font-semibold text-sm text-gray-900 truncate">{reviewer.firstName} {reviewer.lastName}</p>
-                                        <p className="text-xs text-gray-500 truncate">{reviewer.role}</p>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
+
 
                     {/* Footer Actions */}
                     <div className="flex items-center justify-end gap-3 pt-4">
                         <Button 
+                            type="button"
                             variant="outline" 
-                            className="border-gray-300 text-gray-200 hover:bg-gray-50 h-10 px-6"
+                            className="border-gray-300 text-slate-700 hover:bg-gray-50 h-10 px-6"
                             onClick={(e) => handleSubmit(e, 'DRAFT')}
                             disabled={loading}
                         >
                             Save as Draft
                         </Button>
                         <Button 
+                            type="button"
                             className="bg-[#4F46E5] hover:bg-[#4338CA] text-white h-10 px-6" // Indigo/Purple color often used for 'Publish'
                             onClick={(e) => handleSubmit(e, 'PUBLISHED')}
                             disabled={loading}

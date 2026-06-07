@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { AlertCircle, Loader2, Globe } from 'lucide-react';
+import { AlertCircle, Loader2, Globe, Plus } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 import { CoverImageUpload } from '@/components/CoverImageUpload';
@@ -29,6 +29,8 @@ export default function EditBlogPage({ params }: { params: Promise<{ id: string 
     const [directSummary, setDirectSummary] = useState('');
     const [reviewers, setReviewers] = useState<any[]>([]);
     const [selectedReviewerId, setSelectedReviewerId] = useState('');
+    const [reviewerProfiles, setReviewerProfiles] = useState<any[]>([]);
+    const [selectedReviewerProfileId, setSelectedReviewerProfileId] = useState('');
 
     useEffect(() => {
         const fetchAuthors = async () => {
@@ -40,6 +42,18 @@ export default function EditBlogPage({ params }: { params: Promise<{ id: string 
                 }
             } catch (err) {
                 console.error('Failed to fetch authors', err);
+            }
+        };
+
+        const fetchReviewerProfiles = async () => {
+            try {
+                const res = await fetch('/api/reviewers/profile');
+                if (res.ok) {
+                    const data = await res.json();
+                    setReviewerProfiles(data);
+                }
+            } catch (err) {
+                console.error('Failed to fetch reviewer profiles', err);
             }
         };
 
@@ -64,6 +78,7 @@ export default function EditBlogPage({ params }: { params: Promise<{ id: string 
                 setContent(data.content);
                 setCoverImage(data.featuredImage || '');
                 setSelectedAuthorId(data.blogAuthorId || '');
+                setSelectedReviewerProfileId(data.reviewerId || '');
                 setSeoTitle(data.seoTitle || '');
                 setSeoDescription(data.seoDescription || '');
                 setSeoKeywords(data.seoKeywords || '');
@@ -78,6 +93,7 @@ export default function EditBlogPage({ params }: { params: Promise<{ id: string 
 
         fetchAuthors();
         fetchReviewers();
+        fetchReviewerProfiles();
         fetchBlog();
     }, [id]);
 
@@ -97,6 +113,7 @@ export default function EditBlogPage({ params }: { params: Promise<{ id: string 
                     content,
                     featuredImage: coverImage,
                     blogAuthorId: selectedAuthorId || null,
+                    reviewerId: selectedReviewerProfileId || null,
                     seoTitle: seoTitle || null,
                     seoDescription: seoDescription || null,
                     seoKeywords: seoKeywords || null,
@@ -172,7 +189,19 @@ export default function EditBlogPage({ params }: { params: Promise<{ id: string 
 
                         {/* Author Selection */}
                         <div className="space-y-3 border-t border-slate-100 pt-6">
-                            <Label className="text-base font-semibold text-slate-900">Display Author</Label>
+                            <div className="flex justify-between items-center">
+                                <Label className="text-base font-semibold text-slate-900">Display Author</Label>
+                                <Button 
+                                    type="button" 
+                                    variant="ghost" 
+                                    size="sm"
+                                    onClick={() => router.push('/dashboard/blogs/contributors?tab=authors')}
+                                    className="text-xs text-blue-600 hover:text-blue-700 font-semibold flex items-center gap-1 p-0 h-auto hover:bg-transparent"
+                                >
+                                    <Plus className="w-3.5 h-3.5" />
+                                    Create New Author
+                                </Button>
+                            </div>
                             <p className="text-xs text-slate-500">Choose whose name should display as the author of this blog post.</p>
                             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                                 <div 
@@ -205,6 +234,59 @@ export default function EditBlogPage({ params }: { params: Promise<{ id: string 
                                         <div className="min-w-0">
                                             <p className="font-semibold text-sm text-slate-900 truncate">{author.name}</p>
                                             <p className="text-xs text-slate-500 truncate">{author.occupation || author.position || 'Author'}</p>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Display Reviewer Profile Selection */}
+                        <div className="space-y-3 border-t border-slate-100 pt-6">
+                            <div className="flex justify-between items-center">
+                                <Label className="text-base font-semibold text-slate-900">Display Reviewer Profile</Label>
+                                <Button 
+                                    type="button" 
+                                    variant="ghost" 
+                                    size="sm"
+                                    onClick={() => router.push('/dashboard/blogs/contributors?tab=reviewers')}
+                                    className="text-xs text-blue-600 hover:text-blue-700 font-semibold flex items-center gap-1 p-0 h-auto hover:bg-transparent"
+                                >
+                                    <Plus className="w-3.5 h-3.5" />
+                                    Create New Reviewer
+                                </Button>
+                            </div>
+                            <p className="text-xs text-slate-500">Choose which medical professional profile should display as the reviewer of this blog post.</p>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                                <div 
+                                    onClick={() => setSelectedReviewerProfileId('')}
+                                    className={`p-4 border rounded-xl cursor-pointer transition-all flex items-center gap-3 bg-white ${!selectedReviewerProfileId ? 'border-blue-600 bg-blue-50/30 ring-1 ring-blue-600' : 'border-slate-200 hover:bg-slate-50'}`}
+                                >
+                                    <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 font-bold shrink-0 text-sm border border-slate-200">
+                                        N
+                                    </div>
+                                    <div className="min-w-0">
+                                        <p className="font-semibold text-sm text-slate-900 truncate">None</p>
+                                        <p className="text-xs text-slate-500 truncate">Skip reviewer profile display</p>
+                                    </div>
+                                </div>
+                                {reviewerProfiles.map((profile) => (
+                                    <div 
+                                        key={profile.id}
+                                        onClick={() => setSelectedReviewerProfileId(profile.id)}
+                                        className={`p-4 border rounded-xl cursor-pointer transition-all flex items-center gap-3 bg-white ${selectedReviewerProfileId === profile.id ? 'border-blue-600 bg-blue-50/30 ring-1 ring-blue-600' : 'border-slate-200 hover:bg-slate-50'}`}
+                                    >
+                                        <div className="relative w-10 h-10 rounded-full overflow-hidden border border-slate-100 bg-slate-50 shrink-0">
+                                            {profile.image ? (
+                                                <img src={profile.image} alt={profile.name} className="w-full h-full object-cover" />
+                                            ) : (
+                                                <div className="w-full h-full flex items-center justify-center bg-blue-50 text-blue-600 font-bold text-sm">
+                                                    {profile.name.charAt(0)}
+                                                </div>
+                                            )}
+                                        </div>
+                                        <div className="min-w-0">
+                                            <p className="font-semibold text-sm text-slate-900 truncate">{profile.name}</p>
+                                            <p className="text-xs text-slate-500 truncate">{profile.occupation || 'Reviewer'}</p>
                                         </div>
                                     </div>
                                 ))}
@@ -287,43 +369,6 @@ export default function EditBlogPage({ params }: { params: Promise<{ id: string 
                                     onChange={(e) => setDirectSummary(e.target.value)}
                                     className="w-full p-3 border border-slate-200 rounded-md text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
                                 />
-                            </div>
-                        </div>
-
-                        {/* Medical Reviewer Selection */}
-                        <div className="space-y-3 border-t border-slate-100 pt-6">
-                            <Label className="text-base font-semibold text-slate-900">Assigned Medical Reviewer</Label>
-                            <p className="text-xs text-slate-500">Select the licensed medical practitioner who reviewed and approved this article's clinical accuracy.</p>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-                                <div 
-                                    onClick={() => setSelectedReviewerId('')}
-                                    className={`p-4 border rounded-xl cursor-pointer transition-all flex items-center gap-3 bg-white ${!selectedReviewerId ? 'border-blue-600 bg-blue-50/30 ring-1 ring-blue-600' : 'border-slate-200 hover:bg-slate-50'}`}
-                                >
-                                    <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 font-bold shrink-0 text-sm border border-slate-200">
-                                        N
-                                    </div>
-                                    <div className="min-w-0">
-                                        <p className="font-semibold text-sm text-slate-900 truncate">No Reviewer</p>
-                                        <p className="text-xs text-slate-500 truncate">Skip medical review</p>
-                                    </div>
-                                </div>
-                                {reviewers.map((reviewer) => (
-                                    <div 
-                                        key={reviewer.id}
-                                        onClick={() => setSelectedReviewerId(reviewer.clerkId)}
-                                        className={`p-4 border rounded-xl cursor-pointer transition-all flex items-center gap-3 bg-white ${selectedReviewerId === reviewer.clerkId ? 'border-blue-600 bg-blue-50/30 ring-1 ring-blue-600' : 'border-slate-200 hover:bg-slate-50'}`}
-                                    >
-                                        <div className="relative w-10 h-10 rounded-full overflow-hidden border border-slate-100 bg-slate-50 shrink-0">
-                                            <div className="w-full h-full flex items-center justify-center bg-blue-50 text-blue-600 font-bold text-sm">
-                                                {reviewer.firstName?.charAt(0) || 'U'}
-                                            </div>
-                                        </div>
-                                        <div className="min-w-0">
-                                            <p className="font-semibold text-sm text-slate-900 truncate">{reviewer.firstName} {reviewer.lastName}</p>
-                                            <p className="text-xs text-slate-500 truncate">{reviewer.role}</p>
-                                        </div>
-                                    </div>
-                                ))}
                             </div>
                         </div>
 

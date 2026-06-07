@@ -18,7 +18,8 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
                         email: true,
                     }
                 },
-                blogAuthor: true
+                blogAuthor: true,
+                reviewerProfile: true
             }
         });
 
@@ -49,6 +50,7 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
             content, 
             featuredImage,
             blogAuthorId,
+            reviewerId,
             seoTitle,
             seoDescription,
             seoKeywords,
@@ -106,6 +108,7 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
                 featuredImage,
                 slug,
                 blogAuthorId: blogAuthorId || null,
+                reviewerId: reviewerId || null,
                 seoTitle: seoTitle || null,
                 seoDescription: seoDescription || null,
                 seoKeywords: seoKeywords || null,

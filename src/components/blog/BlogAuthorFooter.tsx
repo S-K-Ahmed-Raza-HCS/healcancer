@@ -44,7 +44,7 @@ export function BlogAuthorFooter({ blogAuthor, author, publishedAt }: BlogAuthor
             
             <div className="flex-1">
                 <p className="text-xs font-bold text-blue-600 uppercase tracking-wider mb-2">
-                    Written/Verified by
+                    Written by
                 </p>
                 <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 mb-2 justify-center sm:justify-start">
                     <h3 className="text-xl font-bold text-gray-900">

@@ -5,6 +5,7 @@ import prisma from '@/lib/prisma';
 // import { RichTextEditor } from '@/components/RichTextEditor'; // Removed, usage replaced
 import { BlogContentDisplay } from '@/components/blog/BlogContentDisplay';
 import { BlogAuthorFooter } from '@/components/blog/BlogAuthorFooter';
+import { BlogReviewerFooter } from '@/components/blog/BlogReviewerFooter';
 import { CommentsSection } from '@/components/blog/CommentsSection';
 import { BlogStatus } from '@prisma/client';
 import { Metadata } from 'next';
@@ -50,6 +51,7 @@ export default async function PublicBlogPage({ params }: Props) {
                 select: { firstName: true, lastName: true, imageUrl: true },
             },
             blogAuthor: true,
+            reviewerProfile: true,
             reviewer: {
                 select: { firstName: true, lastName: true, role: true, qualification: true }
             }
@@ -228,6 +230,15 @@ export default async function PublicBlogPage({ params }: Props) {
                                 publishedAt={blog.createdAt}
                              />
                         </div>
+
+                        {/* Reviewer Footer */}
+                        {blog.reviewerProfile && (
+                            <div className="mt-6">
+                                <BlogReviewerFooter 
+                                    reviewerProfile={blog.reviewerProfile}
+                                />
+                            </div>
+                        )}
 
                         {/* Comments Section */}
                         <CommentsSection blogId={blog.id} />

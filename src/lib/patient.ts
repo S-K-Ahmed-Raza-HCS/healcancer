@@ -1,19 +1,10 @@
-import prisma from "./prisma";
+import { randomInt } from "crypto";
 
 /**
- * Generates a new patientId in the format HCS-XXXX-YY
- * XXXX: 4-digit counter (starts from 0001)
- * YY: 2-digit counter (01-99)
- * XXXX increments whenever YY reaches 99.
+ * Generates a new patientId in the format HCS-XXXXXXXX
+ * XXXXXXXX: 8-digit random secure number (10000000 to 99999999)
  */
 export async function generatePatientId(): Promise<string> {
-    const count = await prisma.patient.count();
-    
-    const xxxx = Math.floor(count / 99) + 1;
-    const yy = (count % 99) + 1;
-    
-    const paddedXXXX = xxxx.toString().padStart(4, '0');
-    const paddedYY = yy.toString().padStart(2, '0');
-    
-    return `HCS-${paddedXXXX}-${paddedYY}`;
+    const number = randomInt(10000000, 100000000);
+    return `HCS-${number}`;
 }

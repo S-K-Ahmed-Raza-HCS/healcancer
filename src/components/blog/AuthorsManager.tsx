@@ -1,14 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { CoverImageUpload } from '@/components/CoverImageUpload';
-import { Loader2, Plus, Edit, Trash2, User, Briefcase, BadgeInfo, FileText, ArrowLeft, X } from 'lucide-react';
+import { Loader2, Plus, Edit, Trash2, User, Briefcase, BadgeInfo, X } from 'lucide-react';
 
 interface Author {
     id: string;
@@ -20,8 +19,7 @@ interface Author {
     updatedAt: string;
 }
 
-export default function AuthorsPage() {
-    const router = useRouter();
+export function AuthorsManager() {
     const [authors, setAuthors] = useState<Author[]>([]);
     const [loading, setLoading] = useState(true);
     const [submitting, setSubmitting] = useState(false);
@@ -113,7 +111,6 @@ export default function AuthorsPage() {
             resetForm();
             fetchAuthors();
             
-            // Auto hide success message
             setTimeout(() => setSuccess(''), 3000);
         } catch (err: any) {
             setError(err.message || 'Something went wrong');
@@ -143,11 +140,11 @@ export default function AuthorsPage() {
     };
 
     return (
-        <div className="container mx-auto py-6 md:py-10 space-y-8 px-4 md:px-0 max-w-5xl">
+        <div className="space-y-8">
             {/* Header */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                    <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">Manage Authors</h2>
+                    <h2 className="text-2xl font-bold text-slate-900">Manage Authors</h2>
                     <p className="text-slate-600 mt-1">Add, update, and manage display authors for your blog articles.</p>
                 </div>
                 {!isFormOpen && (

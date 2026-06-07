@@ -17,6 +17,16 @@ const prismaClientSingleton = () => {
         connectionString = connectionString.slice(1, -1);
     }
 
+    // If using a local database, connect directly without the Neon serverless adapter
+    if (connectionString.includes('localhost') || !connectionString.includes('neon.tech')) {
+        console.log("Initializing standard Prisma Client with:", connectionString.replace(/:[^:]*@/, ':****@'));
+        return new PrismaClient({
+            datasources: {
+                db: { url: connectionString }
+            }
+        });
+    }
+
     console.log("Initializing Neon Pool with:", connectionString.replace(/:[^:]*@/, ':****@')); // Log masked URL
 
     const pool = new Pool({ connectionString });

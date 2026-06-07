@@ -2,31 +2,36 @@ import { NextResponse } from "next/server";
 import { patientRegisterSchema } from "@/lib/validations/patientAuth";
 import prisma from "@/lib/prisma";
 import bcrypt from "bcryptjs";
-
-// Generate Patient ID formatted as: HCS-XXXX-YY
-function generatePatientId() {
-  const random4 = Math.floor(1000 + Math.random() * 9000); // 4 digits
-  const random2 = Math.floor(10 + Math.random() * 90);     // 2 digits
-  return `HCS-${random4}-${random2}`;
-}
+import { generatePatientId } from "@/lib/patient";
+import { sendWelcomeEmail } from "@/lib/email";
 
 export async function POST(req: Request) {
   try {
     const body = await req.json();
     const data = patientRegisterSchema.parse(body);
 
-    const existingEmail = await prisma.patient.findUnique({
-      where: { email: data.email },
-    });
+    if (data.email) {
+      const existingEmail = await prisma.patient.findUnique({
+        where: { email: data.email },
+      });
+      if (existingEmail) {
+        return NextResponse.json({ error: "Email is already registered" }, { status: 400 });
+      }
+    }
 
-    if (existingEmail) {
-      return NextResponse.json({ error: "Email is already registered" }, { status: 400 });
+    if (data.phone) {
+      const existingPhone = await prisma.patient.findFirst({
+        where: { phone: data.phone },
+      });
+      if (existingPhone) {
+        return NextResponse.json({ error: "Phone number is already registered" }, { status: 400 });
+      }
     }
 
     const hashedPassword = await bcrypt.hash(data.password, 12);
     
     // Ensure uniqueness for generated ID (extremely rare clash given domain, but safe)
-    let finalPatientId = generatePatientId();
+    let finalPatientId = await generatePatientId();
     let isUnique = false;
     
     while (!isUnique) {
@@ -34,7 +39,7 @@ export async function POST(req: Request) {
       if (!existingId) {
         isUnique = true;
       } else {
-        finalPatientId = generatePatientId();
+        finalPatientId = await generatePatientId();
       }
     }
 
@@ -48,6 +53,11 @@ export async function POST(req: Request) {
         relation: "patient"
       },
     });
+
+    // Send the welcome email asynchronously if email was provided
+    if (data.email) {
+      sendWelcomeEmail(data.email, data.fullName, finalPatientId);
+    }
 
     return NextResponse.json(
       { 

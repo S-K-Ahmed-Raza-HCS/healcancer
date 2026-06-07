@@ -66,7 +66,7 @@ export function Topbar({ onMenuClick }: TopbarProps) {
               {user?.name || "Patient User"}
             </p>
             <p className="text-[10px] text-gray-500 font-medium">
-              {(user as any)?.patientId || "HCS-0001-01"}
+              {(user as any)?.patientId || "HCS-12345678"}
             </p>
           </div>
           <div className="h-10 w-10 bg-gradient-to-br from-teal-500 to-blue-500 rounded-xl flex items-center justify-center text-white shadow-md overflow-hidden">

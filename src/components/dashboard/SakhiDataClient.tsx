@@ -70,6 +70,60 @@ export default function SakhiDataClient({ initialData }: SakhiDataClientProps) {
     }
   };
 
+  const [viewRawJson, setViewRawJson] = useState(false);
+
+  const formatKey = (key: string) => {
+    return key
+      .replace(/([A-Z])/g, " $1")
+      .replace(/[_-]/g, " ")
+      .trim()
+      .split(" ")
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+      .join(" ");
+  };
+
+  const formatValue = (value: any): string => {
+    if (value === true || value === "true") return "Yes";
+    if (value === false || value === "false") return "No";
+    if (typeof value === "object" && value !== null) {
+      if (Array.isArray(value)) {
+        return value.join(", ");
+      }
+      return JSON.stringify(value);
+    }
+    return String(value);
+  };
+
+  const renderKeyValueGrid = (data: Record<string, any>, accentColor: "pink" | "teal") => {
+    if (!data || Object.keys(data).length === 0) {
+      return <p className="text-sm text-slate-500 italic">No data available</p>;
+    }
+
+    const isPink = accentColor === "pink";
+
+    return (
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {Object.entries(data).map(([key, val]) => (
+          <div
+            key={key}
+            className={`p-3 rounded-xl border transition-colors ${
+              isPink 
+                ? "bg-pink-50/30 border-pink-100/50 hover:bg-pink-50/70" 
+                : "bg-teal-50/30 border-teal-100/50 hover:bg-teal-50/70"
+            }`}
+          >
+            <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+              {formatKey(key)}
+            </span>
+            <span className={`block text-sm font-semibold mt-1 ${isPink ? "text-pink-950" : "text-teal-950"}`}>
+              {formatValue(val)}
+            </span>
+          </div>
+        ))}
+      </div>
+    );
+  };
+
   return (
     <div className="space-y-6">
       {/* Header and stats */}
@@ -240,9 +294,9 @@ export default function SakhiDataClient({ initialData }: SakhiDataClientProps) {
                       <td className="px-6 py-4 whitespace-nowrap text-right text-sm">
                         <button
                           onClick={() => setSelectedItem(c)}
-                          className="text-pink-600 hover:text-pink-800 font-medium inline-flex items-center gap-1 cursor-pointer bg-pink-50 hover:bg-pink-100 px-3 py-1 rounded-md transition-colors"
+                          className="text-pink-600 hover:text-pink-850 font-medium inline-flex items-center gap-1 cursor-pointer bg-pink-50 hover:bg-pink-100 px-3 py-1 rounded-md transition-colors"
                         >
-                          View JSON <ExternalLink size={14} />
+                          View Details <ExternalLink size={14} />
                         </button>
                       </td>
                     </tr>
@@ -254,36 +308,55 @@ export default function SakhiDataClient({ initialData }: SakhiDataClientProps) {
         )}
       </div>
 
-      {/* JSON Modal for Calculator Details */}
+      {/* Details Modal for Calculator Run */}
       {selectedItem && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-xl border border-slate-100 flex flex-col max-h-[85vh]">
             <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
               <div>
-                <h3 className="text-lg font-bold text-slate-900 capitalize">{selectedItem.type} Calculator Run</h3>
+                <h3 className="text-lg font-bold text-slate-900 capitalize">{selectedItem.type} Calculator Details</h3>
                 <p className="text-xs text-slate-500 font-mono mt-0.5">ID: {selectedItem.id}</p>
               </div>
-              <button
-                onClick={() => setSelectedItem(null)}
-                className="text-slate-400 hover:text-slate-600 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors"
-              >
-                Close
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setViewRawJson(!viewRawJson)}
+                  className="text-slate-600 hover:text-slate-950 text-xs font-semibold bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
+                >
+                  {viewRawJson ? "Show Simplified" : "Show Raw JSON"}
+                </button>
+                <button
+                  onClick={() => {
+                    setSelectedItem(null);
+                    setViewRawJson(false);
+                  }}
+                  className="text-slate-400 hover:text-slate-650 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors cursor-pointer"
+                >
+                  Close
+                </button>
+              </div>
             </div>
 
-            <div className="flex-1 overflow-y-auto space-y-4 pr-1">
+            <div className="flex-1 overflow-y-auto space-y-6 pr-1">
               <div>
                 <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Inputs Given</h4>
-                <pre className="bg-slate-900 text-pink-400 p-4 rounded-xl text-xs overflow-x-auto font-mono">
-                  {JSON.stringify(selectedItem.inputs, null, 2)}
-                </pre>
+                {viewRawJson ? (
+                  <pre className="bg-slate-900 text-pink-400 p-4 rounded-xl text-xs overflow-x-auto font-mono">
+                    {JSON.stringify(selectedItem.inputs, null, 2)}
+                  </pre>
+                ) : (
+                  renderKeyValueGrid(selectedItem.inputs, "pink")
+                )}
               </div>
 
               <div>
                 <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Output Results</h4>
-                <pre className="bg-slate-900 text-teal-400 p-4 rounded-xl text-xs overflow-x-auto font-mono">
-                  {JSON.stringify(selectedItem.results, null, 2)}
-                </pre>
+                {viewRawJson ? (
+                  <pre className="bg-slate-900 text-teal-400 p-4 rounded-xl text-xs overflow-x-auto font-mono">
+                    {JSON.stringify(selectedItem.results, null, 2)}
+                  </pre>
+                ) : (
+                  renderKeyValueGrid(selectedItem.results, "teal")
+                )}
               </div>
 
               <div className="text-xs text-slate-400 flex items-center gap-4 border-t border-slate-100 pt-4">

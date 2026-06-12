@@ -33,6 +33,7 @@ export default function SakhiDataClient({ initialData }: SakhiDataClientProps) {
   const [activeTab, setActiveTab] = useState<"users" | "calculators">("users");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedItem, setSelectedItem] = useState<any | null>(null);
+  const [userIdFilter, setUserIdFilter] = useState<string | null>(null);
 
   const users = initialData.users || [];
   const calculators = initialData.calculatorData || [];
@@ -45,11 +46,14 @@ export default function SakhiDataClient({ initialData }: SakhiDataClientProps) {
       u.role.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  // Filter calculators based on search
+  // Filter calculators based on search and userIdFilter
   const filteredCalculators = calculators.filter(
-    (c) =>
-      c.type.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      c.userId.toLowerCase().includes(searchQuery.toLowerCase())
+    (c) => {
+      const matchesSearch = c.type.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                            c.userId.toLowerCase().includes(searchQuery.toLowerCase());
+      const matchesUserFilter = userIdFilter ? c.userId === userIdFilter : true;
+      return matchesSearch && matchesUserFilter;
+    }
   );
 
   const formatDate = (dateString: string) => {
@@ -132,6 +136,19 @@ export default function SakhiDataClient({ initialData }: SakhiDataClientProps) {
         </div>
       </div>
 
+      {/* Active User Filter Banner */}
+      {userIdFilter && activeTab === "calculators" && (
+        <div className="bg-pink-50 border border-pink-100 p-3 rounded-lg flex items-center justify-between text-xs text-pink-700">
+          <span>Showing calculator runs for user: <strong>{userIdFilter}</strong></span>
+          <button
+            onClick={() => setUserIdFilter(null)}
+            className="underline hover:text-pink-900 cursor-pointer font-bold"
+          >
+            Clear Filter (Show All)
+          </button>
+        </div>
+      )}
+
       {/* Tables/Lists */}
       <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
         {activeTab === "users" ? (
@@ -142,13 +159,14 @@ export default function SakhiDataClient({ initialData }: SakhiDataClientProps) {
                   <th className="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">User Details</th>
                   <th className="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Role</th>
                   <th className="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Registered At</th>
-                  <th className="px-6 py-3 text-right text-xs font-semibold text-slate-500 uppercase tracking-wider">ID</th>
+                  <th className="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">ID</th>
+                  <th className="px-6 py-3 text-right text-xs font-semibold text-slate-500 uppercase tracking-wider">Actions</th>
                 </tr>
               </thead>
               <tbody className="bg-white divide-y divide-slate-200">
                 {filteredUsers.length === 0 ? (
                   <tr>
-                    <td colSpan={4} className="px-6 py-10 text-center text-slate-500 text-sm">
+                    <td colSpan={5} className="px-6 py-10 text-center text-slate-500 text-sm">
                       No users found.
                     </td>
                   </tr>
@@ -167,8 +185,19 @@ export default function SakhiDataClient({ initialData }: SakhiDataClientProps) {
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">
                         {formatDate(u.createdAt)}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-right text-xs text-slate-400 font-mono">
+                      <td className="px-6 py-4 whitespace-nowrap text-left text-xs text-slate-400 font-mono">
                         {u.id}
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-right text-sm">
+                        <button
+                          onClick={() => {
+                            setUserIdFilter(u.id);
+                            setActiveTab("calculators");
+                          }}
+                          className="text-pink-600 hover:text-pink-800 font-medium inline-flex items-center gap-1 cursor-pointer bg-pink-50 hover:bg-pink-100 px-3 py-1 rounded-md transition-colors"
+                        >
+                          View Runs
+                        </button>
                       </td>
                     </tr>
                   ))

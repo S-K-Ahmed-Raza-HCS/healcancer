@@ -63,6 +63,12 @@ export function Sidebar({ role, isOpen, onClose }: SidebarProps) {
       roles: ['SUPERADMIN']
     },
     {
+      href: "/dashboard/sakhi-data",
+      label: "Sakhi Care Data",
+      icon: ShieldCheck,
+      roles: ['SUPERADMIN']
+    },
+    {
       href: "/dashboard/contacts",
       label: "Contact Inquiries",
       icon: FileText,

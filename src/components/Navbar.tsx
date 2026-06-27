@@ -188,9 +188,9 @@ export default function Navbar() {
                 <Link href="/about-us/about-company" className="block px-8 py-3 text-sm font-bold text-slate-900 hover:bg-brand-pink hover:text-slate-900 transition-colors">
                   {t('aboutCompany')}
                 </Link>
-                <Link href="/about-us/our-team" className="block px-8 py-3 text-sm font-bold text-slate-900 hover:bg-brand-pink hover:text-slate-900 transition-colors">
+                {/* <Link href="/about-us/our-team" className="block px-8 py-3 text-sm font-bold text-slate-900 hover:bg-brand-pink hover:text-slate-900 transition-colors">
                   {t('team')}
-                </Link>
+                </Link> */}
               </div>
             </div>
             <Link href="/contact" className={`${textColor} ${hoverColor} font-bold`}>
@@ -315,14 +315,14 @@ export default function Navbar() {
                   <span>{t('aboutCompany')}</span>
                   <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
                 </Link>
-                <Link 
+                {/* <Link 
                   href="/about-us/our-team" 
                   className="group flex items-center justify-between py-3 px-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-white hover:text-brand-pink hover:shadow-sm transition-all duration-300" 
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   <span>{t('team')}</span>
                   <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
-                </Link>
+                </Link> */}
               </div>
             </div>
             <Link 

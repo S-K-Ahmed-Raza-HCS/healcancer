@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from '@/i18n/routing';
 import { Award, Users, BookOpen, Heart, User, CheckCircle2 } from 'lucide-react';
 import { Metadata } from 'next';
+import Image from 'next/image';
 
 export const metadata: Metadata = {
   title: "Our Team | Heal Cancer Support – Clinical Leadership & Medical Experts",
@@ -29,7 +30,7 @@ export default function OurTeam() {
     "employee": [
       {
         "@type": "Physician",
-        "name": "Chief Medical Advisor",
+        "name": "Dr. Antara Sanyal",
         "description": "M.B.B.S. (Gold Medalist), M.D. Radiation Oncology, D.M. Medical Oncology, ECMO, Certified in Psycho-Oncology. 8+ years clinical experience.",
         "jobTitle": "Chief Medical Advisor",
         "worksFor": { "@type": "Organization", "name": "Heal Cancer Support" }
@@ -72,7 +73,7 @@ export default function OurTeam() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
       />
       
-      <main className="min-h-screen bg-slate-50">
+      <main className="min-h-screen bg-slate-550 bg-slate-50">
         {/* Page Header Hero */}
         <header className="relative bg-gradient-to-br from-teal-950 via-teal-900 to-emerald-950 text-white overflow-hidden py-24 px-6 sm:px-8 text-center" role="banner">
           <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)', backgroundSize: '24px 24px' }} />
@@ -113,115 +114,164 @@ export default function OurTeam() {
         </header>
 
         {/* Clinical Leadership Section */}
-        <section className="max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8" aria-labelledby="clinical-heading">
-          <div className="mb-12">
+        <section className="max-w-7xl mx-auto py-20 px-4 sm:px-6 lg:px-8" aria-labelledby="clinical-heading">
+          <div className="mb-16 text-left">
             <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-teal-700 mb-3">
               <span className="w-5 h-[2px] bg-teal-700" />
               Clinical leadership
             </span>
-            <h2 id="clinical-heading" className="text-3xl font-extrabold text-slate-900 tracking-tight mb-4">
+            <h2 id="clinical-heading" className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mb-4">
               The advisors who anchor every care pathway
             </h2>
-            <p className="text-slate-500 max-w-2xl leading-relaxed">
+            <p className="text-slate-500 max-w-2xl leading-relaxed text-sm sm:text-base">
               Board-certified clinicians who review protocols, validate second opinions, and ensure every recommendation meets the highest safety standard.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Card 1: Chief Medical Advisor */}
-            <article className="bg-white rounded-2xl border border-teal-200 shadow-md hover:shadow-xl hover:border-teal-400 hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden">
-              <div className="aspect-[4/3] bg-gradient-to-br from-teal-50 to-teal-100/50 flex flex-col items-center justify-center relative p-6 border-b border-slate-100">
-                <div className="w-20 h-20 bg-teal-600 text-white rounded-full flex items-center justify-center text-2xl font-bold shadow-md shadow-teal-900/20">
-                  CMA
-                </div>
-                <span className="text-xs text-slate-400 font-medium tracking-wide mt-3">Photo coming soon</span>
-                <span className="absolute top-4 left-4 bg-teal-550 bg-teal-50 text-teal-800 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+            {/* Card 1: Dr. Antara Sanyal */}
+            <article className="bg-white rounded-[2rem] border border-slate-100 p-4 shadow-sm hover:shadow-lg hover:border-teal-200 hover:-translate-y-1 transition-all duration-300 flex flex-col">
+              <div className="aspect-[4/4.2] w-full relative rounded-[1.5rem] overflow-hidden bg-slate-50 border border-slate-100">
+                <Image
+                  src="/images/antara_sanyal_v2.jpg"
+                  alt="Dr. Antara Sanyal"
+                  fill
+                  className="object-cover object-top hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="pt-5 pb-2 px-2 flex-1 flex flex-col">
+                <span className="inline-flex items-center self-start bg-teal-50 text-teal-800 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-2.5">
                   Clinical Leadership
                 </span>
-              </div>
-              <div className="p-6 flex-1 flex flex-col">
-                <h3 className="text-xl font-bold text-slate-900 mb-1">Chief Medical Advisor</h3>
-                <p className="text-xs font-semibold text-teal-700 mb-3 leading-snug">
-                  M.B.B.S. (Gold Medalist) · M.D. Radiation Oncology · D.M. Medical Oncology · ECMO · Certified in Psycho-Oncology
-                </p>
-                <div className="text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-100 pb-3 mb-4">
+                <div className="flex items-center gap-1.5 mb-1">
+                  <h3 className="text-xl font-bold text-slate-900 tracking-tight">Dr. Antara Sanyal</h3>
+                  <CheckCircle2 className="w-5 h-5 text-emerald-500 fill-emerald-50" />
+                </div>
+                <div className="text-xs font-bold text-teal-700 uppercase tracking-wide mb-3">
                   Chief Medical Advisor
                 </div>
-                <p className="text-sm text-slate-650 text-slate-600 leading-relaxed flex-1">
+                <p className="text-[11px] font-medium text-slate-400 mb-3 leading-snug border-b border-slate-100 pb-3">
+                  M.B.B.S. (Gold Medalist) · M.D. Radiation Oncology · D.M. Medical Oncology · ECMO · Certified in Psycho-Oncology
+                </p>
+                <p className="text-sm text-slate-600 leading-relaxed flex-1">
                   A rare dual-trained specialist in both Radiation and Medical Oncology, bringing gold-standard academic credentials and frontline clinical expertise to Heal Cancer Support's second opinion engine and OncoClarity Lite platform.
                 </p>
-                <div className="flex flex-wrap gap-1.5 mt-6 mb-4">
-                  <span className="text-[10px] font-medium bg-slate-105 bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">Radiation Oncology</span>
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">Medical Oncology</span>
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">Psycho-Oncology</span>
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">ECMO</span>
+                <div className="flex flex-wrap gap-1 mt-4 mb-5">
+                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Radiation Oncology</span>
+                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Medical Oncology</span>
+                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Psycho-Oncology</span>
                 </div>
-                <div className="border-t border-slate-100 pt-4 flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-teal-655 bg-teal-600" />
-                  <span className="text-xs text-slate-400 font-medium">
-                    <strong className="text-slate-700 font-semibold">8+ years</strong> total clinical experience
-                  </span>
+                <div className="border-t border-slate-50 pt-4 mt-auto flex items-center justify-between">
+                  <div className="flex items-center gap-4 text-xs font-semibold text-slate-400">
+                    <span className="flex items-center gap-1">
+                      <Award className="w-4 h-4 text-slate-400" />
+                      8+ Yrs Exp
+                    </span>
+                  </div>
+                  <Link
+                    href="/services/cancer-navigation"
+                    className="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs px-4 py-2.5 rounded-full transition-colors"
+                  >
+                    Consult →
+                  </Link>
                 </div>
               </div>
             </article>
 
             {/* Card 2: Sheena Jacob */}
-            <article className="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:border-teal-400 hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden">
-              <div className="aspect-[4/3] bg-gradient-to-br from-teal-50 to-teal-100/50 flex flex-col items-center justify-center relative p-6 border-b border-slate-100">
-                <div className="w-20 h-20 bg-teal-600 text-white rounded-full flex items-center justify-center text-2xl font-bold shadow-md shadow-teal-900/20">
-                  SJ
-                </div>
-                <span className="text-xs text-slate-400 font-medium tracking-wide mt-3">Photo coming soon</span>
-                <span className="absolute top-4 left-4 bg-teal-50 text-teal-800 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+            <article className="bg-white rounded-[2rem] border border-slate-100 p-4 shadow-sm hover:shadow-lg hover:border-teal-200 hover:-translate-y-1 transition-all duration-300 flex flex-col">
+              <div className="aspect-[4/4.2] w-full relative rounded-[1.5rem] overflow-hidden bg-slate-50 border border-slate-100">
+                <Image
+                  src="/images/Sheena_Jacob_1.png"
+                  alt="Sheena Jacob"
+                  fill
+                  className="object-cover object-top hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="pt-5 pb-2 px-2 flex-1 flex flex-col">
+                <span className="inline-flex items-center self-start bg-teal-50 text-teal-800 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-2.5">
                   Clinical Leadership
                 </span>
-              </div>
-              <div className="p-6 flex-1 flex flex-col">
-                <h3 className="text-xl font-bold text-slate-900 mb-1">Sheena Jacob</h3>
-                <p className="text-xs font-semibold text-teal-700 mb-3 leading-snug">
-                  NP · MHA
-                </p>
-                <div className="text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-100 pb-3 mb-4">
+                <div className="flex items-center gap-1.5 mb-1">
+                  <h3 className="text-xl font-bold text-slate-900 tracking-tight">Sheena Jacob</h3>
+                  <CheckCircle2 className="w-5 h-5 text-emerald-500 fill-emerald-50" />
+                </div>
+                <div className="text-xs font-bold text-teal-700 uppercase tracking-wide mb-3">
                   Chief Clinical Advisor
                 </div>
+                <p className="text-[11px] font-medium text-slate-400 mb-3 leading-snug border-b border-slate-100 pb-3">
+                  NP · MHA
+                </p>
                 <p className="text-sm text-slate-600 leading-relaxed flex-1">
                   A licensed Nurse Practitioner in Ontario, Canada, Sheena bridges clinical practice and health systems design. She leads care quality workflows at Heal Cancer Support, applying her dual training in advanced nursing and healthcare administration to ensure every patient touchpoint meets rigorous safety standards.
                 </p>
-                <div className="flex flex-wrap gap-1.5 mt-6">
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">Care Quality Workflows</span>
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">Health Systems Design</span>
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">Ontario, Canada</span>
+                <div className="flex flex-wrap gap-1 mt-4 mb-5">
+                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Care Quality</span>
+                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Health Systems</span>
+                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Canada</span>
+                </div>
+                <div className="border-t border-slate-50 pt-4 mt-auto flex items-center justify-between">
+                  <div className="flex items-center gap-4 text-xs font-semibold text-slate-400">
+                    <span className="flex items-center gap-1">
+                      <Award className="w-4 h-4 text-slate-400" />
+                      Nurse Practitioner
+                    </span>
+                  </div>
+                  <Link
+                    href="/services/cancer-navigation"
+                    className="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs px-4 py-2.5 rounded-full transition-colors"
+                  >
+                    Consult →
+                  </Link>
                 </div>
               </div>
             </article>
 
             {/* Card 3: Rita Shah */}
-            <article className="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:border-teal-400 hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden">
-              <div className="aspect-[4/3] bg-gradient-to-br from-coral-50 to-orange-100/30 flex flex-col items-center justify-center relative p-6 border-b border-slate-100">
-                <div className="w-20 h-20 bg-orange-650 bg-orange-600 text-white rounded-full flex items-center justify-center text-2xl font-bold shadow-md shadow-orange-950/20">
-                  RS
-                </div>
-                <span className="text-xs text-slate-400 font-medium tracking-wide mt-3">Photo coming soon</span>
-                <span className="absolute top-4 left-4 bg-orange-50 text-orange-850 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+            <article className="bg-white rounded-[2rem] border border-slate-100 p-4 shadow-sm hover:shadow-lg hover:border-teal-200 hover:-translate-y-1 transition-all duration-300 flex flex-col">
+              <div className="aspect-[4/4.2] w-full relative rounded-[1.5rem] overflow-hidden bg-slate-50 border border-slate-100">
+                <Image
+                  src="/images/rita_shah_v2.png"
+                  alt="Rita Shah"
+                  fill
+                  className="object-cover object-top hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="pt-5 pb-2 px-2 flex-1 flex flex-col">
+                <span className="inline-flex items-center self-start bg-orange-50 text-orange-800 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-2.5 font-bold">
                   Psycho-Oncology
                 </span>
-              </div>
-              <div className="p-6 flex-1 flex flex-col">
-                <h3 className="text-xl font-bold text-slate-900 mb-1">Rita Shah</h3>
-                <p className="text-xs font-semibold text-teal-700 mb-3 leading-snug">
-                  Expert Cancer Care &amp; Patient Advocacy Specialist
-                </p>
-                <div className="text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-100 pb-3 mb-4">
+                <div className="flex items-center gap-1.5 mb-1">
+                  <h3 className="text-xl font-bold text-slate-900 tracking-tight">Rita Shah</h3>
+                  <CheckCircle2 className="w-5 h-5 text-emerald-500 fill-emerald-50" />
+                </div>
+                <div className="text-xs font-bold text-teal-700 uppercase tracking-wide mb-3">
                   Senior Psycho-Oncology Counsellor &amp; Survivor Advocate
                 </div>
+                <p className="text-[11px] font-medium text-slate-400 mb-3 leading-snug border-b border-slate-100 pb-3">
+                  Expert Cancer Care &amp; Patient Advocacy Specialist
+                </p>
                 <p className="text-sm text-slate-600 leading-relaxed flex-1">
                   Rita brings the irreplaceable perspective of lived experience to Heal Cancer Support's psychosocial care model. As a cancer survivor turned specialist advocate, she provides teleconsultation support, guides patients through emotional and social challenges, and amplifies patient voices through ongoing education initiatives.
                 </p>
-                <div className="flex flex-wrap gap-1.5 mt-6">
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">Psycho-Oncology</span>
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">Survivor Advocacy</span>
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">Patient Counselling</span>
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">Mumbai</span>
+                <div className="flex flex-wrap gap-1 mt-4 mb-5">
+                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Psychosocial</span>
+                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Advocacy</span>
+                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Counselling</span>
+                </div>
+                <div className="border-t border-slate-50 pt-4 mt-auto flex items-center justify-between">
+                  <div className="flex items-center gap-4 text-xs font-semibold text-slate-400">
+                    <span className="flex items-center gap-1">
+                      <Heart className="w-4 h-4 text-slate-400" />
+                      Survivor Advocate
+                    </span>
+                  </div>
+                  <Link
+                    href="/services/cancer-navigation"
+                    className="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs px-4 py-2.5 rounded-full transition-colors"
+                  >
+                    Consult →
+                  </Link>
                 </div>
               </div>
             </article>
@@ -233,85 +283,113 @@ export default function OurTeam() {
         </div>
 
         {/* Clinical & Scientific Content Section */}
-        <section className="max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8" aria-labelledby="content-heading">
-          <div className="mb-12">
+        <section className="max-w-7xl mx-auto py-20 px-4 sm:px-6 lg:px-8" aria-labelledby="content-heading">
+          <div className="mb-16 text-left">
             <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-teal-700 mb-3">
               <span className="w-5 h-[2px] bg-teal-700" />
               Clinical &amp; scientific content
             </span>
-            <h2 id="content-heading" className="text-3xl font-extrabold text-slate-900 tracking-tight mb-4">
+            <h2 id="content-heading" className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mb-4">
               Evidence-based knowledge, rigorously authored
             </h2>
-            <p className="text-slate-500 max-w-2xl leading-relaxed">
+            <p className="text-slate-500 max-w-2xl leading-relaxed text-sm sm:text-base">
               Every article, research summary, and patient guide is produced by credentialled scientists — not generalists — with deep specialisation in oncology and translational biology.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl">
             {/* Card 4: Dr. Sonu Singhal */}
-            <article className="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:border-teal-400 hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden">
-              <div className="aspect-[4/3] bg-gradient-to-br from-purple-50 to-indigo-100/30 flex flex-col items-center justify-center relative p-6 border-b border-slate-100">
-                <div className="w-20 h-20 bg-indigo-600 text-white rounded-full flex items-center justify-center text-2xl font-bold shadow-md shadow-indigo-950/20">
-                  SS
-                </div>
-                <span className="text-xs text-slate-400 font-medium tracking-wide mt-3">Photo coming soon</span>
-                <span className="absolute top-4 left-4 bg-purple-50 text-purple-800 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+            <article className="bg-white rounded-[2rem] border border-slate-100 p-4 shadow-sm hover:shadow-lg hover:border-teal-200 hover:-translate-y-1 transition-all duration-300 flex flex-col">
+              <div className="aspect-[4/4.2] w-full relative rounded-[1.5rem] overflow-hidden bg-slate-50 border border-slate-100">
+                <Image
+                  src="/images/sonu-singhal_v2.png"
+                  alt="Dr. Sonu Singhal"
+                  fill
+                  className="object-cover object-top hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="pt-5 pb-2 px-2 flex-1 flex flex-col">
+                <span className="inline-flex items-center self-start bg-purple-50 text-purple-800 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-2.5 font-bold">
                   Medical Content
                 </span>
-              </div>
-              <div className="p-6 flex-1 flex flex-col">
-                <h3 className="text-xl font-bold text-slate-900 mb-1">Dr. Sonu Singhal</h3>
-                <p className="text-xs font-semibold text-teal-700 mb-3 leading-snug">
-                  PhD
-                </p>
-                <div className="text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-100 pb-3 mb-4">
+                <div className="flex items-center gap-1.5 mb-1">
+                  <h3 className="text-xl font-bold text-slate-900 tracking-tight">Dr. Sonu Singhal</h3>
+                  <CheckCircle2 className="w-5 h-5 text-emerald-500 fill-emerald-50" />
+                </div>
+                <div className="text-xs font-bold text-teal-700 uppercase tracking-wide mb-3">
                   Medical Editorial Lead
                 </div>
+                <p className="text-[11px] font-medium text-slate-400 mb-3 leading-snug border-b border-slate-100 pb-3">
+                  PhD
+                </p>
                 <p className="text-sm text-slate-600 leading-relaxed flex-1">
                   Dr. Singhal translates cutting-edge oncology research into clear, clinically accurate content for patients and practitioners. Her expertise spans tumour immunology, protein biology, and molecular oncology — ensuring Heal Cancer Support's knowledge library reflects the current state of cancer science.
                 </p>
-                <div className="flex flex-wrap gap-1.5 mt-6 mb-4">
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">Oncology</span>
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">Molecular Biology</span>
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">Protein Biology</span>
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">Immunology</span>
+                <div className="flex flex-wrap gap-1 mt-4 mb-5">
+                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Oncology</span>
+                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Molecular Biology</span>
+                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Immunology</span>
                 </div>
-                <div className="border-t border-slate-100 pt-4 flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-teal-655 bg-teal-600" />
-                  <span className="text-xs text-slate-400 font-medium">
-                    <strong className="text-slate-700 font-semibold">4+ years</strong> medical content writing
-                  </span>
+                <div className="border-t border-slate-50 pt-4 mt-auto flex items-center justify-between">
+                  <div className="flex items-center gap-4 text-xs font-semibold text-slate-400">
+                    <span className="flex items-center gap-1">
+                      <Award className="w-4 h-4 text-slate-400" />
+                      4+ Yrs Medical Writing
+                    </span>
+                  </div>
+                  <Link
+                    href="/services/cancer-navigation"
+                    className="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs px-4 py-2.5 rounded-full transition-colors"
+                  >
+                    Read →
+                  </Link>
                 </div>
               </div>
             </article>
 
             {/* Card 5: Rutuja Sawant */}
-            <article className="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:border-teal-400 hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden">
-              <div className="aspect-[4/3] bg-gradient-to-br from-amber-50 to-yellow-100/30 flex flex-col items-center justify-center relative p-6 border-b border-slate-100">
-                <div className="w-20 h-20 bg-amber-600 text-white rounded-full flex items-center justify-center text-2xl font-bold shadow-md shadow-amber-950/20">
+            <article className="bg-white rounded-[2rem] border border-slate-100 p-4 shadow-sm hover:shadow-lg hover:border-teal-200 hover:-translate-y-1 transition-all duration-300 flex flex-col">
+              <div className="aspect-[4/4.2] w-full relative rounded-[1.5rem] overflow-hidden bg-gradient-to-br from-amber-50 to-yellow-50/20 flex flex-col items-center justify-center p-6 border border-slate-100">
+                <div className="w-20 h-20 bg-amber-600 text-white rounded-full flex items-center justify-center text-2xl font-bold shadow-md shadow-amber-950/10">
                   RuS
                 </div>
                 <span className="text-xs text-slate-400 font-medium tracking-wide mt-3">Photo coming soon</span>
-                <span className="absolute top-4 left-4 bg-amber-50 text-amber-850 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+              </div>
+              <div className="pt-5 pb-2 px-2 flex-1 flex flex-col">
+                <span className="inline-flex items-center self-start bg-amber-50 text-amber-800 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-2.5 font-bold">
                   Research
                 </span>
-              </div>
-              <div className="p-6 flex-1 flex flex-col">
-                <h3 className="text-xl font-bold text-slate-900 mb-1">Rutuja Sawant</h3>
-                <p className="text-xs font-semibold text-teal-700 mb-3 leading-snug">
-                  M.Sc. Microbiology
-                </p>
-                <div className="text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-100 pb-3 mb-4">
+                <div className="flex items-center gap-1.5 mb-1">
+                  <h3 className="text-xl font-bold text-slate-900 tracking-tight">Rutuja Sawant</h3>
+                  <CheckCircle2 className="w-5 h-5 text-emerald-500 fill-emerald-50" />
+                </div>
+                <div className="text-xs font-bold text-teal-700 uppercase tracking-wide mb-3">
                   Microbiome Researcher
                 </div>
+                <p className="text-[11px] font-medium text-slate-400 mb-3 leading-snug border-b border-slate-100 pb-3">
+                  M.Sc. Microbiology
+                </p>
                 <p className="text-sm text-slate-600 leading-relaxed flex-1">
                   Rutuja investigates the increasingly understood connection between gut microbiome composition and cancer risk, treatment response, and recovery. Her research informs the nutritional guidance and personalised care protocols embedded in Heal Cancer Support's Continuum Care module.
                 </p>
-                <div className="flex flex-wrap gap-1.5 mt-6">
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">Gut Microbiome</span>
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">Microbiology</span>
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">Cancer Nutrition</span>
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">Maharashtra</span>
+                <div className="flex flex-wrap gap-1 mt-4 mb-5">
+                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Gut Microbiome</span>
+                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Microbiology</span>
+                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Nutrition</span>
+                </div>
+                <div className="border-t border-slate-50 pt-4 mt-auto flex items-center justify-between">
+                  <div className="flex items-center gap-4 text-xs font-semibold text-slate-400">
+                    <span className="flex items-center gap-1">
+                      <BookOpen className="w-4 h-4 text-slate-400" />
+                      M.Sc. Researcher
+                    </span>
+                  </div>
+                  <Link
+                    href="/services/cancer-navigation"
+                    className="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs px-4 py-2.5 rounded-full transition-colors"
+                  >
+                    Read →
+                  </Link>
                 </div>
               </div>
             </article>

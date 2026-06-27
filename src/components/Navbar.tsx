@@ -178,9 +178,21 @@ export default function Navbar() {
             <Link href="/blogs" className={`${textColor} ${hoverColor} font-bold`}>
               {t('blogs')}
             </Link>
-            <Link href="/about" className={`${textColor} ${hoverColor} font-bold`}>
-              {t('about')}
-            </Link>
+            <div className="relative group">
+              <button className={`flex items-center ${textColor} ${hoverColor} font-bold focus:outline-none py-4`}>
+                {t('about')}
+                <ChevronDown className="ml-1 h-4 w-4 transition-transform group-hover:rotate-180" />
+              </button>
+              {/* Dropdown Menu */}
+              <div className="absolute left-0 top-full w-64 bg-white rounded-md shadow-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0 z-50">
+                <Link href="/about-us/about-company" className="block px-8 py-3 text-sm font-bold text-slate-900 hover:bg-brand-pink hover:text-slate-900 transition-colors">
+                  {t('aboutCompany')}
+                </Link>
+                <Link href="/about-us/our-team" className="block px-8 py-3 text-sm font-bold text-slate-900 hover:bg-brand-pink hover:text-slate-900 transition-colors">
+                  {t('team')}
+                </Link>
+              </div>
+            </div>
             <Link href="/contact" className={`${textColor} ${hoverColor} font-bold`}>
               {t('contact')}
             </Link>
@@ -291,14 +303,28 @@ export default function Navbar() {
               {t('blogs')}
               <ChevronRight className="w-5 h-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
             </Link>
-            <Link 
-              href="/about" 
-              className="group flex items-center justify-between w-full py-4 px-4 rounded-2xl text-xl font-bold text-slate-800 hover:bg-brand-pink/20 hover:text-brand-pink transition-all"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              {t('about')}
-              <ChevronRight className="w-5 h-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
-            </Link>
+
+            <div className="bg-slate-50 rounded-3xl p-5 border border-slate-100 shadow-sm">
+              <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4 px-2">{t('about')}</h3>
+              <div className="flex flex-col space-y-1">
+                <Link 
+                  href="/about-us/about-company" 
+                  className="group flex items-center justify-between py-3 px-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-white hover:text-brand-pink hover:shadow-sm transition-all duration-300" 
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  <span>{t('aboutCompany')}</span>
+                  <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
+                </Link>
+                <Link 
+                  href="/about-us/our-team" 
+                  className="group flex items-center justify-between py-3 px-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-white hover:text-brand-pink hover:shadow-sm transition-all duration-300" 
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  <span>{t('team')}</span>
+                  <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
+                </Link>
+              </div>
+            </div>
             <Link 
               href="/contact" 
               className="group flex items-center justify-between w-full py-4 px-4 rounded-2xl text-xl font-bold text-slate-800 hover:bg-brand-pink/20 hover:text-brand-pink transition-all"

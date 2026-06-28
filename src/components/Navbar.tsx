@@ -6,6 +6,7 @@ import { useSession } from "next-auth/react";
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import NextLink from 'next/link';
+import Image from 'next/image';
 import PostLoginHandler from "./auth/PostLoginHandler";
 import { CartButton } from "./medicine/CartButton";
 import { ProfileDropdown } from "./medicine/ProfileDropdown";
@@ -139,86 +140,102 @@ export default function Navbar() {
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
           <div className="flex-shrink-0 flex items-center z-50">
-            <Link href="/" className={`text-2xl font-bold ${isMobileMenuOpen ? 'text-slate-900' : textColor} flex items-center transition-colors duration-300`}>
-              <span className={`${isMobileMenuOpen ? 'text-brand-pink' : logoColor} opacity-80 mr-1 transition-colors duration-300`}>&lt;</span>
-              heal cancer
-              <span className={`${isMobileMenuOpen ? 'text-brand-pink' : logoColor} opacity-80 ml-1 transition-colors duration-300`}>&gt;</span>
-              <span className="ml-2 text-sm font-normal uppercase tracking-wider mt-1">support</span>
+            <Link href="/" className="flex items-center gap-3">
+              <div className="relative w-12 h-12">
+                <Image
+                  src="/images/Heal_Cancer_Support_logo-removebg-preview.png"
+                  alt="Heal Cancer Support Logo"
+                  fill
+                  className="object-contain"
+                  priority
+                />
+              </div>
+              <span className={`text-xs xs:text-sm sm:text-base md:text-lg xl:text-xl font-black tracking-tight ${textColor} transition-colors duration-300 font-sans whitespace-nowrap`}>
+                HEAL CANCER SUPPORT
+              </span>
             </Link>
           </div>
 
-          {/* Desktop Menu */}
-          <div className="hidden lg:flex space-x-3 xl:space-x-5 2xl:space-x-8 items-center text-sm 2xl:text-base">
-            <Link href="/" className={`${textColor} ${hoverColor} font-bold`}>
-              {t('home')}
-            </Link>
-            <div className="relative group">
-              <button className={`flex items-center ${textColor} ${hoverColor} font-bold focus:outline-none py-4`}>
-                {t('services')}
-                <ChevronDown className="ml-1 h-4 w-4 transition-transform group-hover:rotate-180" />
-              </button>
-              {/* Dropdown Menu */}
-              <div className="absolute left-0 top-full w-64 bg-white rounded-md shadow-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0">
-                <Link href="/services/cancer-navigation" className="block px-8 py-3 text-sm font-bold text-slate-900 hover:bg-brand-pink hover:text-slate-900 transition-colors">
-                  Cancer navigation
-                </Link>
+          {/* Desktop Menu & Actions (Right Aligned) */}
+          <div className="hidden lg:flex items-center space-x-8 xl:space-x-12">
+            <div className="flex space-x-4 xl:space-x-6 2xl:space-x-8 items-center text-sm 2xl:text-base">
+              <Link href="/" className={`${textColor} ${hoverColor} font-bold`}>
+                {t('home')}
+              </Link>
+              <div className="relative group">
+                <button className={`flex items-center ${textColor} ${hoverColor} font-bold focus:outline-none py-4`}>
+                  {t('services')}
+                  <ChevronDown className="ml-1 h-4 w-4 transition-transform group-hover:rotate-180" />
+                </button>
+                {/* Dropdown Menu */}
+                <div className="absolute left-0 top-full w-72 bg-white rounded-md shadow-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0">
+                  {/* <Link href="/services/cancer-navigation" className="block px-8 py-3 text-sm font-bold text-slate-900 hover:bg-brand-pink hover:text-slate-900 transition-colors">
+                    Cancer navigation
+                  </Link> */}
+                  <Link href="/onco-second-opinion-engine" className="block px-8 py-3 text-sm font-bold text-slate-900 hover:bg-brand-pink hover:text-slate-900 transition-colors">
+                    {t('secondOpinionEngine')}
+                  </Link>
+                  <Link href="/continuum-care" className="block px-8 py-3 text-sm font-bold text-slate-900 hover:bg-brand-pink hover:text-slate-900 transition-colors">
+                    {t('continuumCare')}
+                  </Link>
+                </div>
               </div>
+
+              <Link href="/patient-journey" className={`${textColor} ${hoverColor} font-bold`}>
+                {t('patientJourney')}
+              </Link>
+              <Link href="/pricing" className={`${textColor} ${hoverColor} font-bold`}>
+                {t('pricing')}
+              </Link>
+
+              {/* <Link href="/medicines" className={`${textColor} ${hoverColor} font-bold`}>
+                Medicines
+              </Link> */}
+              <Link href="/blogs" className={`${textColor} ${hoverColor} font-bold`}>
+                {t('blogs')}
+              </Link>
+              <div className="relative group">
+                <button className={`flex items-center ${textColor} ${hoverColor} font-bold focus:outline-none py-4`}>
+                  {t('about')}
+                  <ChevronDown className="ml-1 h-4 w-4 transition-transform group-hover:rotate-180" />
+                </button>
+                {/* Dropdown Menu */}
+                <div className="absolute left-0 top-full w-64 bg-white rounded-md shadow-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0 z-50">
+                  <Link href="/about-us/about-company" className="block px-8 py-3 text-sm font-bold text-slate-900 hover:bg-brand-pink hover:text-slate-900 transition-colors">
+                    {t('aboutCompany')}
+                  </Link>
+                  {/* <Link href="/about-us/our-team" className="block px-8 py-3 text-sm font-bold text-slate-900 hover:bg-brand-pink hover:text-slate-900 transition-colors">
+                    {t('team')}
+                  </Link> */}
+                </div>
+              </div>
+              <Link href="/contact" className={`${textColor} ${hoverColor} font-bold`}>
+                {t('contact')}
+              </Link>
             </div>
 
-            <Link href="/patient-journey" className={`${textColor} ${hoverColor} font-bold`}>
-              {t('patientJourney')}
-            </Link>
-            <Link href="/pricing" className={`${textColor} ${hoverColor} font-bold`}>
-              {t('pricing')}
-            </Link>
-
-            {/* <Link href="/medicines" className={`${textColor} ${hoverColor} font-bold`}>
-              Medicines
-            </Link> */}
-            <Link href="/blogs" className={`${textColor} ${hoverColor} font-bold`}>
-              {t('blogs')}
-            </Link>
-            <div className="relative group">
-              <button className={`flex items-center ${textColor} ${hoverColor} font-bold focus:outline-none py-4`}>
-                {t('about')}
-                <ChevronDown className="ml-1 h-4 w-4 transition-transform group-hover:rotate-180" />
-              </button>
-              {/* Dropdown Menu */}
-              <div className="absolute left-0 top-full w-64 bg-white rounded-md shadow-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0 z-50">
-                <Link href="/about-us/about-company" className="block px-8 py-3 text-sm font-bold text-slate-900 hover:bg-brand-pink hover:text-slate-900 transition-colors">
-                  {t('aboutCompany')}
-                </Link>
-                {/* <Link href="/about-us/our-team" className="block px-8 py-3 text-sm font-bold text-slate-900 hover:bg-brand-pink hover:text-slate-900 transition-colors">
-                  {t('team')}
-                </Link> */}
-              </div>
+            {/* Right Side Actions */}
+            <div className="flex items-center space-x-3 xl:space-x-4">
+               {status === "authenticated" ? (
+                 <div className="flex items-center gap-4">
+                   <LanguageTranslator textColor={textColor} />
+                   {/* <CartButton textColor={textColor} /> */}
+                   <ProfileDropdown textColor={textColor} />
+                 </div>
+               ) : (
+                  <div className="flex items-center gap-3">
+                    <LanguageTranslator textColor={textColor} />
+                    {/* <NextLink
+                      href="/patient/login"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="bg-slate-800 text-white px-6 py-2 rounded-md font-bold hover:bg-slate-700 transition-colors"
+                    >
+                      {t('login')}
+                    </NextLink> */}
+                  </div>
+               )}
+               <PostLoginHandler />
             </div>
-            <Link href="/contact" className={`${textColor} ${hoverColor} font-bold`}>
-              {t('contact')}
-            </Link>
-          </div>
-
-          {/* Right Side Actions (Desktop) */}
-          <div className="hidden lg:flex items-center space-x-3 xl:space-x-6">
-             {status === "authenticated" ? (
-               <div className="flex items-center gap-4">
-                 <LanguageTranslator textColor={textColor} />
-                 {/* <CartButton textColor={textColor} /> */}
-                 <ProfileDropdown textColor={textColor} />
-               </div>
-            ) : (
-               <div className="flex items-center gap-3">
-                 <LanguageTranslator textColor={textColor} />
-                  <NextLink
-                    href="/patient/login"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="bg-slate-800 text-white px-6 py-2 rounded-md font-bold hover:bg-slate-700 transition-colors"
-                  >
-                    {t('login')}
-                  </NextLink>
-               </div>
-            )}
-            <PostLoginHandler />
           </div>
 
           {/* Mobile Right Actions */}
@@ -241,130 +258,141 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile Menu Backdrop */}
+      {isMobileMenuOpen && (
+        <div 
+          className="fixed inset-0 bg-slate-900/30 backdrop-blur-sm z-40 lg:hidden transition-opacity duration-300"
+          onClick={() => setIsMobileMenuOpen(false)}
+        />
+      )}
+
+      {/* Mobile Menu Sidebar Drawer */}
       <div
-        className={`fixed inset-0 bg-white/95 backdrop-blur-xl z-40 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] transform ${
-          isMobileMenuOpen ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'
-        } lg:hidden`}
-        style={{ top: '0', paddingTop: '80px' }}
+        className={`fixed right-0 top-0 bottom-0 max-w-[340px] w-full bg-white z-50 shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] transform ${
+          isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
+        } lg:hidden flex flex-col h-screen`}
       >
-        <div className="flex flex-col h-full overflow-y-auto px-6 pb-8 pt-2">
-          <div className="flex flex-col space-y-3">
+        {/* Drawer Header */}
+        <div className="flex items-center justify-between px-6 h-20 border-b border-slate-100 flex-shrink-0">
+          <span className="text-xs font-extrabold text-slate-400 uppercase tracking-widest">Menu</span>
+          <button 
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="p-2 text-slate-500 hover:text-slate-900 rounded-full hover:bg-slate-50 transition-colors"
+          >
+            <X className="w-6 h-6" />
+          </button>
+        </div>
+
+        {/* Drawer Body (Scrollable) */}
+        <div className="flex-1 overflow-y-auto px-6 py-6 space-y-6">
+          <div className="flex flex-col space-y-2">
             <Link 
               href="/" 
-              className="group flex items-center justify-between w-full py-4 px-4 rounded-2xl text-xl font-bold text-slate-800 hover:bg-brand-pink/20 hover:text-brand-pink transition-all"
+              className="group flex items-center justify-between w-full py-3 px-4 rounded-xl text-lg font-bold text-slate-800 hover:bg-brand-pink/15 hover:text-slate-950 transition-all"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               {t('home')}
-              <ChevronRight className="w-5 h-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
+              <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-slate-400" />
             </Link>
             
-            {/* Mobile "Our services" */}
-            <div className="bg-slate-50 rounded-3xl p-5 border border-slate-100 shadow-sm">
-              <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4 px-2">{t('services')}</h3>
+            {/* Services Group */}
+            <div className="border-t border-slate-50 pt-4 mt-2">
+              <h4 className="text-[11px] font-extrabold text-slate-400 uppercase tracking-widest mb-3 px-4">{t('services')}</h4>
               <div className="flex flex-col space-y-1">
-                <Link href="/services/cancer-navigation" className="group flex items-center justify-between py-3 px-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-white hover:text-brand-pink hover:shadow-sm transition-all duration-300" onClick={() => setIsMobileMenuOpen(false)}>
-                  <span>Cancer navigation</span>
-                  <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
+                <Link 
+                  href="/onco-second-opinion-engine" 
+                  className="group flex items-center justify-between py-3 px-4 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition-all"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  <span>{t('secondOpinionEngine')}</span>
+                  <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-slate-400" />
+                </Link>
+                <Link 
+                  href="/continuum-care" 
+                  className="group flex items-center justify-between py-3 px-4 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition-all"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  <span>{t('continuumCare')}</span>
+                  <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-slate-400" />
                 </Link>
               </div>
             </div>
 
-            <Link 
-              href="/patient-journey" 
-              className="group flex items-center justify-between w-full py-4 px-4 rounded-2xl text-xl font-bold text-slate-800 hover:bg-brand-pink/20 hover:text-brand-pink transition-all"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              {t('patientJourney')}
-              <ChevronRight className="w-5 h-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
-            </Link>
-            <Link 
-              href="/pricing" 
-              className="group flex items-center justify-between w-full py-4 px-4 rounded-2xl text-xl font-bold text-slate-800 hover:bg-brand-pink/20 hover:text-brand-pink transition-all"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              {t('pricing')}
-              <ChevronRight className="w-5 h-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
-            </Link>
+            {/* Other Core Links */}
+            <div className="border-t border-slate-50 pt-4 mt-2 space-y-1">
+              <Link 
+                href="/patient-journey" 
+                className="group flex items-center justify-between w-full py-3 px-4 rounded-xl text-base font-bold text-slate-800 hover:bg-brand-pink/15 hover:text-slate-950 transition-all"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                {t('patientJourney')}
+                <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-slate-400" />
+              </Link>
+              <Link 
+                href="/pricing" 
+                className="group flex items-center justify-between w-full py-3 px-4 rounded-xl text-base font-bold text-slate-800 hover:bg-brand-pink/15 hover:text-slate-950 transition-all"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                {t('pricing')}
+                <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-slate-400" />
+              </Link>
+              <Link 
+                href="/medicines" 
+                className="group flex items-center justify-between w-full py-3 px-4 rounded-xl text-base font-bold text-slate-800 hover:bg-brand-pink/15 hover:text-slate-950 transition-all"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Medicines
+                <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-slate-400" />
+              </Link>
+              <Link 
+                href="/blogs" 
+                className="group flex items-center justify-between w-full py-3 px-4 rounded-xl text-base font-bold text-slate-800 hover:bg-brand-pink/15 hover:text-slate-950 transition-all"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                {t('blogs')}
+                <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-slate-400" />
+              </Link>
+            </div>
 
-            <Link 
-              href="/medicines" 
-              className="group flex items-center justify-between w-full py-4 px-4 rounded-2xl text-xl font-bold text-slate-800 hover:bg-brand-pink/20 hover:text-brand-pink transition-all"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Medicines
-              <ChevronRight className="w-5 h-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
-            </Link>
-            <Link 
-              href="/blogs" 
-              className="group flex items-center justify-between w-full py-4 px-4 rounded-2xl text-xl font-bold text-slate-800 hover:bg-brand-pink/20 hover:text-brand-pink transition-all"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              {t('blogs')}
-              <ChevronRight className="w-5 h-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
-            </Link>
-
-            <div className="bg-slate-50 rounded-3xl p-5 border border-slate-100 shadow-sm">
-              <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4 px-2">{t('about')}</h3>
+            {/* About Group */}
+            <div className="border-t border-slate-50 pt-4 mt-2">
+              <h4 className="text-[11px] font-extrabold text-slate-400 uppercase tracking-widest mb-3 px-4">{t('about')}</h4>
               <div className="flex flex-col space-y-1">
                 <Link 
                   href="/about-us/about-company" 
-                  className="group flex items-center justify-between py-3 px-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-white hover:text-brand-pink hover:shadow-sm transition-all duration-300" 
+                  className="group flex items-center justify-between py-3 px-4 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition-all" 
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   <span>{t('aboutCompany')}</span>
-                  <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
+                  <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-slate-400" />
                 </Link>
-                {/* <Link 
-                  href="/about-us/our-team" 
-                  className="group flex items-center justify-between py-3 px-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-white hover:text-brand-pink hover:shadow-sm transition-all duration-300" 
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  <span>{t('team')}</span>
-                  <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
-                </Link> */}
               </div>
             </div>
-            <Link 
-              href="/contact" 
-              className="group flex items-center justify-between w-full py-4 px-4 rounded-2xl text-xl font-bold text-slate-800 hover:bg-brand-pink/20 hover:text-brand-pink transition-all"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              {t('contact')}
-              <ChevronRight className="w-5 h-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
-            </Link>
 
-            <div className="pt-8 mt-2 pb-12">
-              {status === "authenticated" ? (
-                <div className="flex justify-around mb-4 mt-2 p-5 bg-white shadow-md shadow-brand-pink/10 rounded-2xl border border-brand-pink/20">
-                  {/* <div className="flex flex-col items-center">
-                    <CartButton textColor="text-slate-900" />
-                    <span className="text-xs font-bold mt-2 text-slate-500 uppercase tracking-widest">Cart</span>
-                  </div> */}
-                  <div className="flex flex-col items-center">
-                    <ProfileDropdown textColor="text-slate-900" />
-                    <span className="text-xs font-bold mt-2 text-slate-500 uppercase tracking-widest">Profile</span>
+            {/* Contact Link */}
+            <div className="border-t border-slate-50 pt-4 mt-2">
+              <Link 
+                href="/contact" 
+                className="group flex items-center justify-between w-full py-3 px-4 rounded-xl text-base font-bold text-slate-800 hover:bg-brand-pink/15 hover:text-slate-950 transition-all"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                {t('contact')}
+                <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-slate-400" />
+              </Link>
+            </div>
+
+            {/* Profile Dropdown if logged in */}
+            {status === "authenticated" && (
+              <div className="border-t border-slate-100 pt-6 mt-6">
+                <div className="flex items-center gap-4 px-4 py-3 bg-slate-50 rounded-2xl border border-slate-100">
+                  <ProfileDropdown textColor="text-slate-900" />
+                  <div className="flex flex-col">
+                    <span className="text-sm font-bold text-slate-800">Account Profile</span>
+                    <span className="text-xs text-slate-400">View details</span>
                   </div>
                 </div>
-              ) : (
-                <div className="flex flex-col space-y-4 shadow-[0_-10px_40px_rgba(255,255,255,1)]">
-                  <NextLink
-                    href="/patient/login"
-                    className="flex items-center justify-center w-full bg-slate-900 text-white px-6 py-4 rounded-2xl font-bold text-lg hover:bg-brand-pink hover:text-slate-900 transition-all duration-300 shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:shadow-[0_8px_30px_rgba(249,168,212,0.4)] hover:-translate-y-1"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    Patient Login
-                  </NextLink>
-                  <NextLink
-                    href="/staff/login"
-                    className="flex items-center justify-center w-full border-2 border-slate-200 text-slate-600 px-6 py-4 rounded-2xl font-bold text-lg hover:border-slate-900 hover:text-slate-900 transition-all duration-300 bg-white hover:-translate-y-1"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    Staff Login
-                  </NextLink>
-                </div>
-              )}
-            </div>
+              </div>
+            )}
           </div>
         </div>
       </div>

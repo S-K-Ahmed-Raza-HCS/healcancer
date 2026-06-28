@@ -13,7 +13,7 @@ export default async function Services() {
       subtitle: t('service1.subtitle'),
       text: t('service1.text'),
       linkText: t('service1.linkText'),
-      linkHref: '/oncoclarity-lite',
+      linkHref: '/onco-second-opinion-engine',
     },
     {
       imageSrc: '/images/cancer pateints.jpg',

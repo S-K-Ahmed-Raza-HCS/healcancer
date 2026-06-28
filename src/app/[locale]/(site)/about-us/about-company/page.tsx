@@ -12,7 +12,7 @@ export default function About() {
       <WhatMakesUsDifferent />
       <OurCommitment />
       <JoinUs />
-      <WhoWeHelp />
+      {/* <WhoWeHelp /> */}
       {/* Full Width Image */}
       <div className="w-full h-[600px] relative">
         <Image 

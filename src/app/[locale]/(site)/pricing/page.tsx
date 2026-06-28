@@ -36,7 +36,7 @@ export default function PricingPage() {
       valueProp: "Save thousands on unnecessary tests & treatments.",
       tierClass: styles.opinionTier,
       buttonText: "Get My Second Opinion",
-      buttonLink: "https://www.healcancersupport.com/en/oncoclarity-lite",
+      buttonLink: "https://www.healcancersupport.com/en/onco-second-opinion-engine",
       buttonClass: styles.btnAccent,
       features: [
         { title: "Second Opinion Snapshot", description: "Oncologist/Tumor board-grade review of your diagnosis and options." },

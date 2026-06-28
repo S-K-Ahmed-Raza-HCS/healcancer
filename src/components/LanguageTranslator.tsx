@@ -38,9 +38,13 @@ export function LanguageTranslator({ textColor, iconOnly = false }: { textColor:
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`flex items-center gap-2 ${iconOnly ? 'p-2' : 'px-3 py-2'} rounded-lg border-2 border-current/20 hover:border-current/100 transition-all duration-300 text-xs font-black uppercase tracking-tighter ${textColor} hover:bg-white/10`}
+        className={`flex items-center justify-center transition-all duration-300 ${
+          iconOnly 
+            ? 'p-2.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-current' 
+            : 'gap-2 px-3 py-2 rounded-lg border-2 border-current/20 hover:border-current/100 text-xs font-black uppercase tracking-tighter hover:bg-white/10'
+        } ${textColor}`}
       >
-        <Languages className="w-4 h-4" />
+        <Languages className="w-5 h-5" />
         {!iconOnly && <span>{languages.find(l => l.code === locale)?.native || "हिन्दी"}</span>}
       </button>
 

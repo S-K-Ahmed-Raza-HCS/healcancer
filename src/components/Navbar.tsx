@@ -181,9 +181,9 @@ export default function Navbar() {
                 </div>
               </div>
 
-              <Link href="/patient-journey" className={`${textColor} ${hoverColor} font-bold`}>
+              {/* <Link href="/patient-journey" className={`${textColor} ${hoverColor} font-bold`}>
                 {t('patientJourney')}
-              </Link>
+              </Link> */}
               <Link href="/pricing" className={`${textColor} ${hoverColor} font-bold`}>
                 {t('pricing')}
               </Link>
@@ -204,9 +204,9 @@ export default function Navbar() {
                   <Link href="/about-us/about-company" className="block px-8 py-3 text-sm font-bold text-slate-900 hover:bg-brand-pink hover:text-slate-900 transition-colors">
                     {t('aboutCompany')}
                   </Link>
-                  {/* <Link href="/about-us/our-team" className="block px-8 py-3 text-sm font-bold text-slate-900 hover:bg-brand-pink hover:text-slate-900 transition-colors">
+                  <Link href="/about-us/our-team" className="block px-8 py-3 text-sm font-bold text-slate-900 hover:bg-brand-pink hover:text-slate-900 transition-colors">
                     {t('team')}
-                  </Link> */}
+                  </Link>
                 </div>
               </div>
               <Link href="/contact" className={`${textColor} ${hoverColor} font-bold`}>
@@ -320,14 +320,14 @@ export default function Navbar() {
 
             {/* Other Core Links */}
             <div className="border-t border-slate-50 pt-4 mt-2 space-y-1">
-              <Link 
+              {/* <Link 
                 href="/patient-journey" 
                 className="group flex items-center justify-between w-full py-3 px-4 rounded-xl text-base font-bold text-slate-800 hover:bg-brand-pink/15 hover:text-slate-950 transition-all"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 {t('patientJourney')}
                 <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-slate-400" />
-              </Link>
+              </Link> */}
               <Link 
                 href="/pricing" 
                 className="group flex items-center justify-between w-full py-3 px-4 rounded-xl text-base font-bold text-slate-800 hover:bg-brand-pink/15 hover:text-slate-950 transition-all"
@@ -364,6 +364,14 @@ export default function Navbar() {
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   <span>{t('aboutCompany')}</span>
+                  <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-slate-400" />
+                </Link>
+                <Link 
+                  href="/about-us/our-team" 
+                  className="group flex items-center justify-between py-3 px-4 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition-all" 
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  <span>{t('team')}</span>
                   <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-slate-400" />
                 </Link>
               </div>

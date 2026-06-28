@@ -101,10 +101,10 @@ export default function OurTeam() {
                 <span className="block text-3xl font-extrabold text-white">8+</span>
                 <span className="text-xs text-teal-200/60 font-medium">Years avg. clinical experience</span>
               </div>
-              <div className="text-center">
+              {/* <div className="text-center">
                 <span className="block text-3xl font-extrabold text-white">3</span>
                 <span className="text-xs text-teal-200/60 font-medium">Countries represented</span>
-              </div>
+              </div> */}
               <div className="text-center">
                 <span className="block text-3xl font-extrabold text-white">4+</span>
                 <span className="text-xs text-teal-200/60 font-medium">Oncology sub-specialties</span>

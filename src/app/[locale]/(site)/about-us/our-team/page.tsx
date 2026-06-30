@@ -267,7 +267,7 @@ export default function OurTeam() {
                     </span>
                   </div>
                   <Link
-                    href="/services/cancer-navigation"
+                    href="/about-us/our-team/rita-shah"
                     className="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs px-4 py-2.5 rounded-full transition-colors"
                   >
                     Consult →

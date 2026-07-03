@@ -284,7 +284,7 @@ export default function Navbar() {
         </div>
 
         {/* Drawer Body (Scrollable) */}
-        <div className="flex-1 overflow-y-auto px-6 py-6 space-y-6">
+        <div className="flex-1 overflow-y-auto px-6 pt-6 pb-24 space-y-6">
           <div className="flex flex-col space-y-2">
             <Link 
               href="/" 
@@ -336,14 +336,14 @@ export default function Navbar() {
                 {t('pricing')}
                 <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-slate-400" />
               </Link>
-              <Link 
+              {/* <Link 
                 href="/medicines" 
                 className="group flex items-center justify-between w-full py-3 px-4 rounded-xl text-base font-bold text-slate-800 hover:bg-brand-pink/15 hover:text-slate-950 transition-all"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 Medicines
                 <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-slate-400" />
-              </Link>
+              </Link> */}
               <Link 
                 href="/blogs" 
                 className="group flex items-center justify-between w-full py-3 px-4 rounded-xl text-base font-bold text-slate-800 hover:bg-brand-pink/15 hover:text-slate-950 transition-all"

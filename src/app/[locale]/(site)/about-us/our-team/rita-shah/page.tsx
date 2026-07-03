@@ -458,15 +458,27 @@ export default function RitaShahProfile() {
         }
 
         @media (max-width: 880px) {
+          .rita-shah-page .hero {
+            padding: 50px 24px 40px;
+          }
           .rita-shah-page .hero-inner {
             grid-template-columns: 1fr;
+            gap: 40px;
           }
           .rita-shah-page .hero-portrait-frame {
+            width: calc(100% - 28px);
             max-width: 320px;
-            margin: 0 auto;
+            margin: 20px auto 0;
+          }
+          .rita-shah-page section {
+            padding: 50px 24px;
+          }
+          .rita-shah-page .field-text {
+            padding: 24px;
           }
           .rita-shah-page .bio-grid {
             grid-template-columns: 1fr;
+            gap: 30px;
           }
           .rita-shah-page .services-grid {
             grid-template-columns: 1fr 1fr;
@@ -547,7 +559,7 @@ export default function RitaShahProfile() {
           </div>
           <div className="bio-grid">
             <div>
-              <p>As a Cancer Survivor Counsellor, Rita has counselled more than 5500 cancer patients and caregivers in government hospitals across Mumbai, providing emotional, psychological, and practical support throughout the cancer journey. Her own experience as a survivor shapes a counselling style built on lived understanding rather than clinical distance.</p>
+              <p>As a Cancer Survivor Counsellor, Rita has counselled 5000+ cancer patients and caregivers in government hospitals across Mumbai, providing emotional, psychological, and practical support throughout the cancer journey. Her own experience as a survivor shapes a counselling style built on lived understanding rather than clinical distance.</p>
               <p>Rita uses Neuro-Linguistic Programming (NLP) and structured counselling techniques to help patients move past the fear, shame, and "burden complex" that so often delay early diagnosis in Indian households — replacing silence with informed, timely action.</p>
             </div>
             <div>

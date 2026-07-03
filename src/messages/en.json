@@ -184,10 +184,20 @@
   "Team": {
     "title": "Clinical Leadership",
     "description": "Combining clinical design with tech engineering frameworks.",
+    "antara": {
+      "name": "Dr. Antara Sanyal, MD, DM",
+      "role": "Chief Medical Advisor",
+      "desc": "Oncologist anchoring our virtual tumor board second opinion engine."
+    },
     "sheena": {
       "name": "Sheena Jacob, NP, MHA",
       "role": "Chief Clinical Advisor",
       "desc": "Nurse Practitioner (Ontario, Canada) anchoring care quality workflows."
+    },
+    "rita": {
+      "name": "Rita Shah",
+      "role": "Senior Psycho-Oncology Counsellor",
+      "desc": "Cancer survivor advocate providing teleconsultation and emotional support."
     }
   },
   "Journey": {

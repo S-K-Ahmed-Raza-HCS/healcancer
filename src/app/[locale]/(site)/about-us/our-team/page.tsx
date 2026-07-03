@@ -349,11 +349,13 @@ export default function OurTeam() {
 
             {/* Card 5: Rutuja Sawant */}
             <article className="bg-white rounded-[2rem] border border-slate-100 p-4 shadow-sm hover:shadow-lg hover:border-teal-200 hover:-translate-y-1 transition-all duration-300 flex flex-col">
-              <div className="aspect-[4/4.2] w-full relative rounded-[1.5rem] overflow-hidden bg-gradient-to-br from-amber-50 to-yellow-50/20 flex flex-col items-center justify-center p-6 border border-slate-100">
-                <div className="w-20 h-20 bg-amber-600 text-white rounded-full flex items-center justify-center text-2xl font-bold shadow-md shadow-amber-950/10">
-                  RuS
-                </div>
-                <span className="text-xs text-slate-400 font-medium tracking-wide mt-3">Photo coming soon</span>
+              <div className="aspect-[4/4.2] w-full relative rounded-[1.5rem] overflow-hidden bg-slate-50 border border-slate-100">
+                <Image
+                  src="/images/Rutuja Sawant.jpeg"
+                  alt="Rutuja Sawant"
+                  fill
+                  className="object-cover object-top hover:scale-105 transition-transform duration-500"
+                />
               </div>
               <div className="pt-5 pb-2 px-2 flex-1 flex flex-col">
                 <span className="inline-flex items-center self-start bg-amber-50 text-amber-800 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-2.5 font-bold">

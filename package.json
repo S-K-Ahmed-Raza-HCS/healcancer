@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && next build",
+    "build": "prisma generate && npx tsx seed-static-blog.ts && next build",
     "start": "next start",
     "lint": "eslint",
     "backfill:risk-triggers": "npx tsx prisma/backfill-risk-trigger-ids.ts",

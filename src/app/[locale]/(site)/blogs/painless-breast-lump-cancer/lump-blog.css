@@ -1,0 +1,348 @@
+.lump-blog-wrapper {
+  --primary: #1e3a8a;
+  --primary-light: #eff6ff;
+  --primary-mid: #3b82f6;
+  --accent: #ec4899;
+  --accent-light: #fdf2f8;
+  --charcoal: #1e293b;
+  --body-text: #334155;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --white: #ffffff;
+  --cream: #f8fafc;
+
+  font-family: 'DM Sans', sans-serif;
+  color: var(--body-text);
+  background: var(--cream);
+  line-height: 1.75;
+  font-size: 17px;
+}
+
+.lump-blog-wrapper *, .lump-blog-wrapper *::before, .lump-blog-wrapper *::after { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+}
+
+/* ── HERO ── */
+.lump-blog-wrapper .hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #3b82f6 100%);
+  padding: 64px 24px 56px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.lump-blog-wrapper .hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.lump-blog-wrapper .hero-tag {
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  color: #bfdbfe;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+.lump-blog-wrapper .hero h1 {
+  font-family: 'Lora', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: #ffffff;
+  max-width: 860px;
+  margin: 0 auto 20px;
+  line-height: 1.3;
+}
+.lump-blog-wrapper .hero-sub {
+  color: rgba(255,255,255,0.75);
+  font-size: 1rem;
+  max-width: 560px;
+  margin: 0 auto 28px;
+  font-weight: 300;
+}
+.lump-blog-wrapper .hero-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  color: rgba(255,255,255,0.6);
+  font-size: 0.82rem;
+}
+.lump-blog-wrapper .hero-meta span { display: flex; align-items: center; gap: 6px; }
+
+/* ── LAYOUT ── */
+.lump-blog-wrapper .container { max-width: 780px; margin: 0 auto; padding: 0 20px; }
+.lump-blog-wrapper .article-body { padding: 52px 20px 80px; }
+
+/* ── QUICK ANSWER BOX ── */
+.lump-blog-wrapper .quick-answer-card {
+  background: var(--primary-light);
+  border-left: 5px solid var(--primary);
+  border-radius: 10px;
+  padding: 28px 32px;
+  margin: 40px 0;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+}
+.lump-blog-wrapper .quick-answer-card .label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lump-blog-wrapper .quick-answer-card p { font-size: 1.05rem; color: var(--charcoal); font-weight: 500;}
+
+/* ── HEADINGS ── */
+.lump-blog-wrapper h2 {
+  font-family: 'Lora', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--charcoal);
+  margin: 48px 0 16px;
+  line-height: 1.3;
+}
+.lump-blog-wrapper h3 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin: 32px 0 12px;
+}
+.lump-blog-wrapper h4 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--charcoal);
+  margin: 20px 0 10px;
+}
+.lump-blog-wrapper p { margin-bottom: 18px; }
+.lump-blog-wrapper p:last-child { margin-bottom: 0; }
+.lump-blog-wrapper ul {
+  margin: 0 0 20px 24px;
+  padding: 0;
+}
+.lump-blog-wrapper li {
+  margin-bottom: 8px;
+}
+
+/* ── TABLE ── */
+.lump-blog-wrapper .comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 32px 0;
+  background: var(--white);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+.lump-blog-wrapper .comparison-table th {
+  background: var(--primary);
+  color: var(--white);
+  font-weight: 600;
+  text-align: left;
+  padding: 16px 20px;
+  font-size: 0.95rem;
+}
+.lump-blog-wrapper .comparison-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+.lump-blog-wrapper .comparison-table tr:last-child td {
+  border-bottom: none;
+}
+.lump-blog-wrapper .comparison-table td:first-child {
+  font-weight: 600;
+  color: var(--charcoal);
+  background: var(--primary-light);
+}
+
+/* ── HIGHLIGHT TEXT ── */
+.lump-blog-wrapper .highlight-box {
+  background: var(--accent-light);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin: 24px 0;
+  color: var(--charcoal);
+  font-weight: 500;
+}
+.lump-blog-wrapper .highlight-box strong {
+  color: var(--accent);
+}
+
+/* ── FAQ ── */
+.lump-blog-wrapper .faq-item {
+  margin-bottom: 24px;
+}
+.lump-blog-wrapper .faq-item h4 {
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+/* ── REFERENCES ── */
+.lump-blog-wrapper .references {
+  background: var(--white);
+  border-radius: 10px;
+  padding: 28px 32px;
+  margin: 44px 0 20px;
+  border: 1px solid var(--border);
+}
+.lump-blog-wrapper .references h3 { color: var(--charcoal); font-size: 1rem; margin-bottom: 18px; }
+.lump-blog-wrapper .references ul {
+  list-style: none;
+  margin: 0;
+}
+.lump-blog-wrapper .references li {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 10px;
+  padding-left: 14px;
+  position: relative;
+  line-height: 1.5;
+}
+.lump-blog-wrapper .references li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+  font-weight: bold;
+}
+
+/* ── DISCLAIMER ── */
+.lump-blog-wrapper .disclaimer {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--muted);
+  margin: 32px 0;
+  padding-left: 16px;
+  border-left: 3px solid var(--border);
+}
+
+/* ── CTA ── */
+.lump-blog-wrapper .cta-block {
+  background: linear-gradient(135deg, var(--primary), #0f172a);
+  border-radius: 14px;
+  padding: 40px 36px;
+  text-align: center;
+  margin: 48px 0 0;
+  color: #fff;
+}
+.lump-blog-wrapper .cta-block h3 { font-family: 'Lora', serif; font-size: 1.5rem; margin-bottom: 12px; color: #fff; }
+.lump-blog-wrapper .cta-block p { color: rgba(255,255,255,0.75); font-size: 0.95rem; margin-bottom: 24px; max-width: 440px; margin-left: auto; margin-right: auto; }
+.lump-blog-wrapper .cta-btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 13px 30px;
+  border-radius: 8px;
+  text-decoration: none;
+  letter-spacing: 0.3px;
+  transition: background 0.2s;
+}
+.lump-blog-wrapper .cta-btn:hover {
+  background: #db2777;
+}
+
+/* ── AUTHOR ── */
+.lump-blog-wrapper .author-bar {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 24px 32px;
+  background: #fbfcfc;
+  border-radius: 16px;
+  margin: 32px 0;
+  border: 1px solid #eef0f2;
+}
+.lump-blog-wrapper .author-avatar-img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid #eef0f2;
+  background: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+}
+.lump-blog-wrapper .author-avatar-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lump-blog-wrapper .author-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.lump-blog-wrapper .author-name-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lump-blog-wrapper .author-name-row .name {
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: #111827;
+}
+.lump-blog-wrapper .author-name-row .badge {
+  background: #f1f5f9;
+  color: #475569;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.lump-blog-wrapper .author-desc {
+  font-size: 0.95rem;
+  color: #4b5563;
+  margin-bottom: 4px;
+}
+.lump-blog-wrapper .author-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+/* ── DIVIDER ── */
+.lump-blog-wrapper .divider { border: none; border-top: 1px solid var(--border); margin: 44px 0; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .lump-blog-wrapper .hero { padding: 48px 20px 40px; }
+  
+  .lump-blog-wrapper .author-bar {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 24px 20px;
+    gap: 16px;
+  }
+  .lump-blog-wrapper .author-name-row {
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+  }
+  
+  .lump-blog-wrapper .comparison-table {
+    display: block;
+    overflow-x: auto;
+  }
+}

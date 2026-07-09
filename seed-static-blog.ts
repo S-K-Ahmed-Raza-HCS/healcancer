@@ -39,6 +39,25 @@ async function main() {
   })
   
   console.log("Upserted blog:", blog)
+  const blog2 = await prisma.blog.upsert({
+    where: { slug: 'painless-breast-lump-cancer' },
+    update: {
+        status: 'PUBLISHED',
+        isFeatured: true,
+        featuredImage: '/images/painless-breast-lump-cancer-diagnosis.png'
+    },
+    create: {
+      title: 'Is a Painless Breast Lump More Likely to Be Cancerous?',
+      slug: 'painless-breast-lump-cancer',
+      content: "This is a static blog. Edit the content in the codebase: src/app/[locale]/(site)/blogs/painless-breast-lump-cancer/page.tsx",
+      status: 'PUBLISHED',
+      isFeatured: true,
+      featuredImage: '/images/painless-breast-lump-cancer-diagnosis.png',
+      authorId: user.clerkId || 'dummy_author',
+    }
+  })
+  
+  console.log("Upserted blog 2:", blog2)
 }
 
 main().catch(console.error).finally(() => prisma.$disconnect())

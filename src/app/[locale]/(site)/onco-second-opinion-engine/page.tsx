@@ -37,22 +37,34 @@ export default function OncoClarityLitePage() {
           alt="Cancer Ribbon" 
           className="absolute -right-2 -top-12 md:-top-15 z-20 w-40 opacity-50 -rotate-[15deg] pointer-events-none select-none md:w-56"
         />
-        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-900 p-6 text-white shadow-xl md:p-10">
+        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-900 p-6 text-white shadow-xl md:p-10">
           <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-emerald-300/10 blur-2xl" />
           <div className="absolute -bottom-20 left-1/3 h-44 w-44 rounded-full bg-sky-300/10 blur-2xl" />
 
-          <div className="relative z-10 max-w-3xl">
-            <span className="inline-flex rounded-full border border-emerald-200/30 bg-emerald-400/20 px-3 py-1 text-xs font-medium uppercase tracking-wider text-emerald-200">
-              Second Opinion Program
-            </span>
-            <h1 className="mt-4 text-3xl font-semibold leading-tight md:text-4xl">
-              You deserve clarity before you begin your cancer journey
-            </h1>
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-200 md:text-base">
-              A cancer diagnosis changes everything. Before you take the next step, let our world-class oncologists review your case
-              — not to replace your doctor, but to make sure you have the full picture. Because the right treatment plan at the
-              start saves lives, time, and money.
-            </p>
+          <div className="relative z-10 grid gap-8 md:grid-cols-12 md:items-center">
+            <div className="md:col-span-8 lg:col-span-7">
+              <span className="inline-flex rounded-full border border-emerald-200/30 bg-emerald-400/20 px-3 py-1 text-xs font-medium uppercase tracking-wider text-emerald-200">
+                Second Opinion Program
+              </span>
+              <h1 className="mt-4 text-3xl font-semibold leading-tight md:text-4xl lg:text-5xl">
+                You deserve clarity before you begin your cancer journey
+              </h1>
+              <p className="mt-4 text-sm leading-7 text-slate-200 md:text-base lg:text-lg max-w-xl">
+                A cancer diagnosis changes everything. Before you take the next step, let our world-class oncologists review your case
+                — not to replace your doctor, but to make sure you have the full picture. Because the right treatment plan at the
+                start saves lives, time, and money.
+              </p>
+            </div>
+            
+            <div className="flex justify-center md:col-span-4 lg:col-span-5 md:justify-end">
+              <div className="relative h-56 w-56 overflow-hidden rounded-full border-4 border-emerald-100/20 shadow-2xl md:h-72 md:w-72 lg:h-80 lg:w-80">
+                <img
+                  src="/images/antara_sanyal.jpg"
+                  alt="Dr. Antara Sanyal"
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+            </div>
           </div>
         </section>
 

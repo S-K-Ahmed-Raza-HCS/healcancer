@@ -1,4 +1,4 @@
-import { Facebook, Instagram, Linkedin, X, Mail, Phone, MapPin } from 'lucide-react';
+import { Facebook, Instagram, Linkedin, Youtube, Mail, Phone, MapPin } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 
@@ -45,9 +45,9 @@ export default async function Footer() {
 
           <div className="pt-2">
             <div className="flex space-x-4">
-              <Link href="#" className="bg-slate-800 text-slate-300 p-2 rounded-full hover:bg-brand-pink hover:text-slate-900 transition-colors" target="_blank"><Facebook size={16} /></Link>
+              <Link href="https://www.facebook.com/profile.php?id=61587197564651" className="bg-slate-800 text-slate-300 p-2 rounded-full hover:bg-brand-pink hover:text-slate-900 transition-colors" target="_blank"><Facebook size={16} /></Link>
               <Link href="https://www.linkedin.com/company/105932412/admin/dashboard/" className="bg-slate-800 text-slate-300 p-2 rounded-full hover:bg-brand-pink hover:text-slate-900 transition-colors" target="_blank"><Linkedin size={16} /></Link>
-              <Link href="#" className="bg-slate-800 text-slate-300 p-2 rounded-full hover:bg-brand-pink hover:text-slate-900 transition-colors" target="_blank"><X size={16} /></Link>
+              <Link href="https://www.youtube.com/@user-rh2wr1bk2/shorts" className="bg-slate-800 text-slate-300 p-2 rounded-full hover:bg-brand-pink hover:text-slate-900 transition-colors" target="_blank"><Youtube size={16} /></Link>
               <Link href="#" className="bg-slate-800 text-slate-300 p-2 rounded-full hover:bg-brand-pink hover:text-slate-900 transition-colors" target="_blank"><Instagram size={16} /></Link>
             </div>
           </div>
@@ -64,9 +64,6 @@ export default async function Footer() {
             <ul className="flex flex-wrap gap-x-4 gap-y-2">
               <li><Link href="#" className="hover:text-brand-pink transition-colors">FAQs</Link></li>
               <li><Link href="#" className="hover:text-brand-pink transition-colors">Privacy Policy</Link></li>
-              <li><Link href="#" className="hover:text-brand-pink transition-colors">Information Policy</Link></li>
-              <li><Link href="#" className="hover:text-brand-pink transition-colors">Modern Slavery</Link></li>
-              <li><Link href="#" className="hover:text-brand-pink transition-colors">Legal</Link></li>
             </ul>
           </div>
         </div>

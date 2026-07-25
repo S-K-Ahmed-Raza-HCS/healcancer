@@ -166,17 +166,7 @@ export default function ContinuumCarePage() {
                             </p>
                             <span className="inline-block mt-3 text-[0.65rem] font-medium text-[#0e7b7b] bg-[#e8f4f4] px-[0.55rem] py-[0.2rem] rounded-full">Adherence Support</span>
                         </div>
-                        {/* Card 4 */}
-                        <div className="bg-white border border-[#d4e7e7] rounded-[12px] p-5 relative after:content-['NEW'] after:absolute after:top-[0.9rem] after:right-[0.9rem] after:bg-[#c9813a] after:text-white after:text-[0.6rem] after:font-semibold after:px-[0.45rem] after:py-[0.15rem] after:rounded-full">
-                            <div className="w-9 h-9 rounded-[8px] bg-[#e8f4f4] flex items-center justify-center text-[1rem] mb-[0.9rem]">🥗</div>
-                            <h3 className="font-serif text-[0.9rem] font-semibold text-[#0e2d45] mb-2">Personalised Nutrition Support</h3>
-                            <p className="text-[0.78rem] text-[#3d5454] leading-[1.7]">
-                                Specific to your cancer type, treatment stage, blood counts, and
-                                Indian dietary habits — including regional cuisines and
-                                religious considerations.
-                            </p>
-                            <span className="inline-block mt-3 text-[0.65rem] font-medium text-[#0e7b7b] bg-[#e8f4f4] px-[0.55rem] py-[0.2rem] rounded-full">Dietician Guided</span>
-                        </div>
+
                         {/* Card 5 */}
                         <div className="bg-white border border-[#d4e7e7] rounded-[12px] p-5 relative after:content-['NEW'] after:absolute after:top-[0.9rem] after:right-[0.9rem] after:bg-[#c9813a] after:text-white after:text-[0.6rem] after:font-semibold after:px-[0.45rem] after:py-[0.15rem] after:rounded-full">
                             <div className="w-9 h-9 rounded-[8px] bg-[#fdf3e8] flex items-center justify-center text-[1rem] mb-[0.9rem]">🧠</div>

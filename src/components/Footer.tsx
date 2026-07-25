@@ -40,7 +40,7 @@ export default async function Footer() {
             <p className="text-sm font-bold text-white">Contact Channels</p>
             <p className="flex items-center"><Mail className="w-4 h-4 mr-2 text-slate-500" /> founder@healcancersupport.com</p>
             <p className="flex items-center"><Phone className="w-4 h-4 mr-2 text-slate-500" /> (+91) 8826993748</p>
-            <p className="flex items-center"><MapPin className="w-4 h-4 mr-2 text-slate-500" /> East Delhi, India</p>
+            <p className="flex items-center"><MapPin className="w-4 h-4 mr-2 text-slate-500" /> East Laxmi Market, New Govindpura, Laxmi Nagar, New Delhi</p>
           </div>
 
           <div className="pt-2">

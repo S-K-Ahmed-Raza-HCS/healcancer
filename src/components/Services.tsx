@@ -15,6 +15,7 @@ export default async function Services() {
       linkText: t('service1.linkText'),
       linkHref: '/onco-second-opinion-engine',
     },
+    /*
     {
       imageSrc: '/images/onco_nutrition.png',
       title: t('service_nutrition.title'),
@@ -23,6 +24,7 @@ export default async function Services() {
       linkText: t('service_nutrition.linkText'),
       linkHref: '#',
     },
+    */
     {
       imageSrc: '/images/cancer pateints.jpg',
       title: t('service2.title'),

@@ -4,6 +4,7 @@ import Services from "@/components/Services";
 import Journey from "@/components/Journey";
 import Team from "@/components/Team";
 import Features from "@/components/Features";
+import FaqSection from "@/components/FAQ";
 
 const SectionDivider = () => (
   <div className="w-full px-8 md:px-16 lg:px-24 max-w-[1400px] mx-auto">
@@ -25,6 +26,8 @@ export default function Home() {
       <Team />
       <SectionDivider />
       <Features />
+      <SectionDivider />
+      <FaqSection />
     </main>
   );
 }

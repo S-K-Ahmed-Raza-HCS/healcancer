@@ -63,7 +63,7 @@ export default async function Footer() {
           <div className="pt-2">
             <ul className="flex flex-wrap gap-x-4 gap-y-2">
               <li><Link href="#" className="hover:text-brand-pink transition-colors">FAQs</Link></li>
-              <li><Link href="#" className="hover:text-brand-pink transition-colors">Privacy Policy</Link></li>
+              <li><Link href="/privacy-policy" className="hover:text-brand-pink transition-colors">Privacy Policy</Link></li>
             </ul>
           </div>
         </div>

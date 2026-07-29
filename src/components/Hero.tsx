@@ -13,16 +13,19 @@ export default async function Hero() {
           <Image
             src="/images/home_page_healcancer.png"
             alt="Heal Cancer Hero Background"
-            fill
-            className="object-cover opacity-35"
+            width={1920}
+            height={1080}
+            className="w-full h-full object-cover opacity-35"
             priority
           />
       </div>
 
       {/* Content */}
       <div className="max-w-4xl mx-auto text-center z-10">
+        <h1 className="sr-only">{t('title1')} {t('title2')}</h1>
         <TextType
-          as="h1"
+          as="div"
+          aria-hidden="true"
           text={[t('title1'), t('title2')]}
           className="text-4xl md:text-6xl font-black text-slate-900 leading-tight tracking-tight mb-10"
           typingSpeed={75}

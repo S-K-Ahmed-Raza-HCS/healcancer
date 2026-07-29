@@ -82,7 +82,6 @@ export default function ContinuumCarePage() {
                                 alt="A caregiver and patient looking reassured while checking a digital care plan on a smartphone"
                                 width={800}
                                 height={533}
-                                unoptimized
                             />
 
                             <div className={styles.overlayCard}>

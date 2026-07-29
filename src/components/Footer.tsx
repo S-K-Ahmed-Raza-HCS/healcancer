@@ -46,7 +46,7 @@ export default async function Footer() {
           <div className="pt-2">
             <div className="flex space-x-4">
               <Link href="https://www.facebook.com/profile.php?id=61587197564651" className="bg-slate-800 text-slate-300 p-2 rounded-full hover:bg-brand-pink hover:text-slate-900 transition-colors" target="_blank"><Facebook size={16} /></Link>
-              <Link href="https://www.linkedin.com/company/105932412/admin/dashboard/" className="bg-slate-800 text-slate-300 p-2 rounded-full hover:bg-brand-pink hover:text-slate-900 transition-colors" target="_blank"><Linkedin size={16} /></Link>
+              <Link href="https://www.linkedin.com/company/healcancersupport/posts/?feedView=all" className="bg-slate-800 text-slate-300 p-2 rounded-full hover:bg-brand-pink hover:text-slate-900 transition-colors" target="_blank"><Linkedin size={16} /></Link>
               <Link href="https://www.youtube.com/@user-rh2wr1bk2/shorts" className="bg-slate-800 text-slate-300 p-2 rounded-full hover:bg-brand-pink hover:text-slate-900 transition-colors" target="_blank"><Youtube size={16} /></Link>
               <Link href="#" className="bg-slate-800 text-slate-300 p-2 rounded-full hover:bg-brand-pink hover:text-slate-900 transition-colors" target="_blank"><Instagram size={16} /></Link>
             </div>

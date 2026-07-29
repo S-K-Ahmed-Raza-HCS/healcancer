@@ -15,17 +15,16 @@ const playfairDisplay = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Affordable Cancer Treatment | Second Opinions | Heal Cancer",
-  description:
-    "India’s 1st AI-powered cancer platform. Save 40% on treatment costs. Get expert second opinions and access digital tumor boards. Trusted precision care.",
+  metadataBase: new URL("https://healcancersupport.com"),
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "Affordable Cancer Treatment | Second Opinions | Heal Cancer",
-    description: "India’s 1st AI-powered cancer platform. Save 40% on treatment costs. Get expert second opinions.",
     url: "https://healcancersupport.com",
     siteName: "Heal Cancer",
     images: [
       {
-        url: "/og-image.png", // Ensure this image exists in public folder
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "Heal Cancer Platform",
@@ -36,9 +35,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Affordable Cancer Treatment | Heal Cancer",
-    description: "Save 40% on cancer treatment costs with India’s 1st AI-powered platform.",
-    images: ["/og-image.png"], // Ensure this image exists in public folder
+    images: ["/og-image.png"],
   },
 };
 

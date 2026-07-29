@@ -1,4 +1,31 @@
 {
+  "OncoSecondOpinion": {
+    "Metadata": {
+      "title": "ଅଙ୍କୋକ୍ଲାରିଟି ଲାଇଟ୍ - ବିଶେଷଜ୍ଞଙ୍କ ଦ୍ୱାରା କର୍କଟ ରିପୋର୍ଟ ସମୀକ୍ଷା |",
+      "description": "କ୍ଲିନିକାଲ୍ ବିଶେଷଜ୍ଞଙ୍କ ଦ୍ୱାରା ଆପଣଙ୍କର କର୍କଟ ରିପୋର୍ଟର ସମୀକ୍ଷା କରନ୍ତୁ | କେବଳ ୪୯୯ ଟଙ୍କାରେ ସରଳ ବ୍ୟାଖ୍ୟା |"
+    },
+    "Hero": {
+      "eyebrow": "SECOND OPINION PROGRAM",
+      "title": "You deserve clarity before you begin your cancer journey",
+      "subtitle": "A cancer diagnosis changes everything. Before you take the next step, let our world-class oncologists review your case — not to replace your doctor, but to make sure you have the full picture. Because the right treatment plan at the start saves lives, time, and money.",
+      "cta": "Request my second opinion"
+    },
+    "Faqs": {
+      "title": "Frequently Asked Questions",
+      "q1": "Why should I get a second opinion for a cancer diagnosis?",
+      "a1": "Cancer diagnoses and treatment paths are highly complex and constantly evolving. A second opinion confirms the exact subtype and staging of the cancer, validates your current treatment plan, and introduces you to cutting-edge clinical trials or advanced therapies that may not have been initially discussed.",
+      "q2": "Will my primary oncologist be offended if I ask for a second opinion?",
+      "a2": "Not at all. Seeking a second opinion is a standard, highly respected practice in oncology. Professional oncologists welcome independent reviews because it confirms their diagnosis or brings new collaborative strategies to your treatment plan.",
+      "q3": "What medical documents do I need to submit for a second opinion?",
+      "a3": "You will need to securely upload your latest pathology (biopsy) reports, clinical imaging scans (PET, CT, or MRI), current treatment summaries, blood test results, and any genetic or molecular sequencing profiles.",
+      "q4": "How long does it take to receive an expert second opinion?",
+      "a4": "Once all required clinical documents and reports are securely uploaded, our network of senior oncologists typically provides a comprehensive, written second opinion review within 48 to 72 hours."
+    }
+  },
+  "Metadata": {
+    "title": "ସୁଲଭ କର୍କଟ ଚିକିତ୍ସା | ଦ୍ୱିତୀୟ ମତାମତ | ହିଲ୍ କ୍ୟାନ୍ସର",
+    "description": "ଭାରତର ପ୍ରଥମ AI-ଚାଳିତ କର୍କଟ ପ୍ଲାଟଫର୍ମ | ଚିକିତ୍ସା ଖର୍ଚ୍ଚରେ ୪୦% ସଞ୍ଚୟ କରନ୍ତୁ | ବିଶେଷଜ୍ଞଙ୍କ ଦ୍ୱିତୀୟ ମତାମତ ପାଆନ୍ତୁ |"
+  },
   "Navbar": {
     "home": "ମୁଖ୍ୟ ପୃଷ୍ଠା",
     "services": "ଆମର ପ୍ରସ୍ତାବ",

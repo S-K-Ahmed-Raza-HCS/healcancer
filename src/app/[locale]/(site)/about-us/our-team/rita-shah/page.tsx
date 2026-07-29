@@ -533,8 +533,9 @@ export default function RitaShahProfile() {
                 <Image
                   src="/images/rita_shah_v2.png?v=1"
                   alt="Rita Shah"
-                  fill
-                  className="object-cover object-top"
+                  width={400}
+                  height={400}
+                  className="w-full h-full object-cover object-top"
                   sizes="(max-width: 880px) 320px, 400px"
                   priority
                 />

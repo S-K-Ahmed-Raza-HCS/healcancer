@@ -90,8 +90,9 @@ const Chatbot = () => {
                   <Image
                     src="/dr-sakhi-avatar.png"
                     alt="Sakhi Ai Assistant"
-                    fill
-                    className="object-cover"
+                    width={200}
+                    height={200}
+                    className="w-full h-full object-cover"
                   />
                 </div>
                 <div>
@@ -204,8 +205,9 @@ const Chatbot = () => {
              <Image
                 src="/dr-sakhi-avatar.png"
                 alt="Sakhi Ai Assistant"
-                fill
-                className="object-cover group-hover:scale-110 transition-transform duration-500"
+                width={200}
+                height={200}
+                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
               />
           </div>
         )}

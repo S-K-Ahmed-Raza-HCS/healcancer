@@ -1,34 +1,28 @@
 import FAQSchema from '@/components/SEO/FAQSchema';
 import Image from 'next/image';
-import { Link } from '@/i18n/routing';
 import { CheckCircle2, Award, Heart } from 'lucide-react';
 import styles from './hero.module.css';
+import { getTranslations } from 'next-intl/server';
+import { useTranslations } from 'next-intl';
 
-export const metadata = {
-  title: "OncoClarity Lite – Cancer Report Review by Experts",
-  description: "Get your cancer report reviewed by clinical experts. Simple explanations, biomarker checks, and cost insights for just INR 499.",
-};
-
-const secondOpinionFaqs = [
-  {
-    question: "Why should I get a second opinion for a cancer diagnosis?",
-    answer: "Cancer diagnoses and treatment paths are highly complex and constantly evolving. A second opinion confirms the exact subtype and staging of the cancer, validates your current treatment plan, and introduces you to cutting-edge clinical trials or advanced therapies that may not have been initially discussed."
-  },
-  {
-    question: "Will my primary oncologist be offended if I ask for a second opinion?",
-    answer: "Not at all. Seeking a second opinion is a standard, highly respected practice in oncology. Professional oncologists welcome independent reviews because it confirms their diagnosis or brings new collaborative strategies to your treatment plan."
-  },
-  {
-    question: "What medical documents do I need to submit for a second opinion?",
-    answer: "You will need to securely upload your latest pathology (biopsy) reports, clinical imaging scans (PET, CT, or MRI), current treatment summaries, blood test results, and any genetic or molecular sequencing profiles."
-  },
-  {
-    question: "How long does it take to receive an expert second opinion?",
-    answer: "Once all required clinical documents and reports are securely uploaded, our network of senior oncologists typically provides a comprehensive, written second opinion review within 48 to 72 hours."
-  }
-];
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'OncoSecondOpinion.Metadata' });
+  return {
+    title: t('title'),
+    description: t('description'),
+  };
+}
 
 export default function OncoClarityLitePage() {
+  const t = useTranslations('OncoSecondOpinion');
+
+  const secondOpinionFaqs = [
+    { question: t('Faqs.q1'), answer: t('Faqs.a1') },
+    { question: t('Faqs.q2'), answer: t('Faqs.a2') },
+    { question: t('Faqs.q3'), answer: t('Faqs.a3') },
+    { question: t('Faqs.q4'), answer: t('Faqs.a4') }
+  ];
   return (
     <div className={styles.wrapper}>
       <FAQSchema items={secondOpinionFaqs} />
@@ -36,18 +30,18 @@ export default function OncoClarityLitePage() {
       <section className={`${styles.continuumHero} flex items-center justify-center w-full min-h-[90vh]`}>
           <div className={`${styles.heroContainer} w-full`}>
               <div className={styles.heroLeft}>
-                  <div className={styles.eyebrow}>SECOND OPINION PROGRAM</div>
+                  <div className={styles.eyebrow}>{t('Hero.eyebrow')}</div>
                   <h1 className={styles.heroTitle} style={{ fontSize: '2.5rem', marginBottom: '16px' }}>
-                      You deserve clarity before you begin your cancer journey
+                      {t('Hero.title')}
                   </h1>
                   <p className={styles.heroSubtitle}>
-                      A cancer diagnosis changes everything. Before you take the next step, let our world-class oncologists review your case — not to replace your doctor, but to make sure you have the full picture. Because the right treatment plan at the start saves lives, time, and money.
+                      {t('Hero.subtitle')}
                   </p>
 
                   <div className={styles.ctaGroup}>
-                      <Link href="https://wa.me/?text=I%20want%20to%20get%20a%20second%20opinion%20from%20Heal%20Cancer%20Support%20%E2%80%94%20how%20do%20I%20share%20my%20medical%20records%3F" className={styles.btnPrimary} target="_blank">
-                          Request my second opinion
-                      </Link>
+                      <a href="https://wa.me/?text=I%20want%20to%20get%20a%20second%20opinion%20from%20Heal%20Cancer%20Support%20%E2%80%94%20how%20do%20I%20share%20my%20medical%20records%3F" className={styles.btnPrimary} target="_blank" rel="noopener noreferrer">
+                          {t('Hero.cta')}
+                      </a>
                   </div>
 
                   <div className={styles.trustBadges}>
@@ -74,11 +68,11 @@ export default function OncoClarityLitePage() {
                           width={800}
                           height={600}
                           className="object-top"
-                          unoptimized
+                          priority={true}
                       />
 
                       <div className={styles.overlayCard}>
-                          <h4 className={styles.overlayTitle} style={{ marginBottom: '8px' }}>Dr. Antara Sanyal</h4>
+                          <h3 className={styles.overlayTitle} style={{ marginBottom: '8px' }}>Dr. Antara Sanyal</h3>
                           <p className="text-[#4db8b3] font-semibold text-[10px] mb-2 tracking-widest uppercase">Chief Medical Advisor</p>
                           <p className="text-[#e5e7eb] text-xs leading-relaxed border-t border-white/20 pt-3">
                               M.B.B.S. (Gold Medalist) · M.D. Radiation Oncology · D.M. Medical Oncology · ECMO · Certified in Psycho-Oncology
@@ -226,8 +220,9 @@ export default function OncoClarityLitePage() {
                 <Image
                   src="/images/antara_sanyal_v2.jpg"
                   alt="Dr. Antara Sanyal"
-                  fill
-                  className="object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
+                  width={400}
+                  height={400}
+                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
               </div>
               
@@ -266,12 +261,14 @@ export default function OncoClarityLitePage() {
                       8+ Years of Excellence
                     </span>
                   </div>
-                  <Link
+                  <a
                     href="https://wa.me/?text=I%20want%20to%20get%20a%20second%20opinion%20from%20Heal%20Cancer%20Support%20%E2%80%94%20how%20do%20I%20share%20my%20medical%20records%3F"
                     className="bg-teal-700 hover:bg-teal-800 text-white text-center font-bold text-sm px-8 py-3.5 rounded-xl transition-all shadow-md hover:shadow-lg w-full sm:w-auto transform hover:-translate-y-0.5"
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     Consult Dr. Sanyal →
-                  </Link>
+                  </a>
                 </div>
               </div>
             </article>
@@ -283,7 +280,7 @@ export default function OncoClarityLitePage() {
           <div className="max-w-[800px] mx-auto">
             <div className="text-center mb-8">
                 <span className="inline-block text-[0.65rem] font-medium tracking-widest uppercase text-[#0e7b7b] px-[0.65rem] py-1 rounded-full bg-[#e8f4f4] mb-3">FAQ</span>
-                <h2 className="text-[1.4rem] font-bold text-[#0e2d45] leading-[1.25]">Frequently Asked Questions</h2>
+                <h2 className="text-[1.4rem] font-bold text-[#0e2d45] leading-[1.25]">{t('Faqs.title')}</h2>
             </div>
             <div className="space-y-4">
                 {secondOpinionFaqs.map((faq, idx) => (
@@ -305,7 +302,7 @@ export default function OncoClarityLitePage() {
             className="mt-6 inline-flex rounded-lg bg-emerald-600 px-6 py-3 text-sm font-medium text-white transition hover:bg-emerald-500"
             href="https://wa.me/?text=I%20want%20to%20get%20a%20second%20opinion%20from%20Heal%20Cancer%20Support%20%E2%80%94%20how%20do%20I%20share%20my%20medical%20records%3F"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             Request my second opinion ↗
           </a>

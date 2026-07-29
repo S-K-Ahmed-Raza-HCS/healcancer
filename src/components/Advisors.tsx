@@ -58,8 +58,9 @@ export default async function Advisors() {
                     <Image
                       src={advisor.image}
                       alt={advisor.name}
-                      fill
-                      className="object-cover"
+                      width={400}
+                      height={400}
+                      className="w-full h-full object-cover"
                       priority
                     />
                   </div>

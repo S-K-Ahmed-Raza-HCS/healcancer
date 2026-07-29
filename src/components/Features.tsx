@@ -20,7 +20,7 @@ export default async function Features() {
                 <TrendingUp className="w-4 h-4" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-slate-900">{t('feature1.title')}</h4>
+                <h3 className="text-sm font-bold text-slate-900">{t('feature1.title')}</h3>
                 <p className="text-xs text-slate-500">{t('feature1.desc')}</p>
               </div>
             </div>
@@ -29,7 +29,7 @@ export default async function Features() {
                 <Pill className="w-4 h-4" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-slate-900">{t('feature2.title')}</h4>
+                <h3 className="text-sm font-bold text-slate-900">{t('feature2.title')}</h3>
                 <p className="text-xs text-slate-500">{t('feature2.desc')}</p>
               </div>
             </div>
@@ -38,7 +38,7 @@ export default async function Features() {
                 <LineChart className="w-4 h-4" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-slate-900">{t('feature3.title')}</h4>
+                <h3 className="text-sm font-bold text-slate-900">{t('feature3.title')}</h3>
                 <p className="text-xs text-slate-500">{t('feature3.desc')}</p>
               </div>
             </div>

@@ -23,7 +23,6 @@ export default async function FeatureSplit() {
               alt="Nurse Consultation"
               fill
               className="object-cover"
-              unoptimized
             />
           </div>
 

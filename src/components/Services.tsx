@@ -53,9 +53,9 @@ export default async function Services() {
             <Image
               src={service.imageSrc}
               alt={service.title}
-              fill
-              className="object-cover"
-              unoptimized
+              width={800}
+              height={600}
+              className="w-full h-full object-cover"
             />
           </div>
           <p className="text-gray-700 dark:text-neutral-300 text-base md:text-lg mt-8 leading-relaxed">

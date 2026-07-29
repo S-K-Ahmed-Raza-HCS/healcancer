@@ -145,8 +145,9 @@ export default function Navbar() {
                 <Image
                   src="/images/Heal_Cancer_Support_logo-removebg-preview.png"
                   alt="Heal Cancer Support Logo"
-                  fill
-                  className="object-contain"
+                  width={200}
+                  height={200}
+                  className="w-full h-full object-contain"
                   priority
                 />
               </div>

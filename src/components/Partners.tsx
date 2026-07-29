@@ -27,7 +27,6 @@ export default function Partners() {
                     width={120} 
                     height={50} 
                     className="object-contain opacity-80 hover:opacity-100 transition-opacity"
-                    unoptimized
                 />
              </div>
           ))}

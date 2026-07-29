@@ -1,4 +1,31 @@
 {
+  "OncoSecondOpinion": {
+    "Metadata": {
+      "title": "ओंकोक्लैरिटी लाइट - विशेषज्ञों द्वारा कैंसर रिपोर्ट की समीक्षा",
+      "description": "नैदानिक विशेषज्ञों द्वारा अपनी कैंसर रिपोर्ट की समीक्षा करवाएं। मात्र INR 499 में सरल स्पष्टीकरण, बायोमार्कर जांच और लागत अंतर्दृष्टि।"
+    },
+    "Hero": {
+      "eyebrow": "SECOND OPINION PROGRAM",
+      "title": "You deserve clarity before you begin your cancer journey",
+      "subtitle": "A cancer diagnosis changes everything. Before you take the next step, let our world-class oncologists review your case — not to replace your doctor, but to make sure you have the full picture. Because the right treatment plan at the start saves lives, time, and money.",
+      "cta": "Request my second opinion"
+    },
+    "Faqs": {
+      "title": "Frequently Asked Questions",
+      "q1": "Why should I get a second opinion for a cancer diagnosis?",
+      "a1": "Cancer diagnoses and treatment paths are highly complex and constantly evolving. A second opinion confirms the exact subtype and staging of the cancer, validates your current treatment plan, and introduces you to cutting-edge clinical trials or advanced therapies that may not have been initially discussed.",
+      "q2": "Will my primary oncologist be offended if I ask for a second opinion?",
+      "a2": "Not at all. Seeking a second opinion is a standard, highly respected practice in oncology. Professional oncologists welcome independent reviews because it confirms their diagnosis or brings new collaborative strategies to your treatment plan.",
+      "q3": "What medical documents do I need to submit for a second opinion?",
+      "a3": "You will need to securely upload your latest pathology (biopsy) reports, clinical imaging scans (PET, CT, or MRI), current treatment summaries, blood test results, and any genetic or molecular sequencing profiles.",
+      "q4": "How long does it take to receive an expert second opinion?",
+      "a4": "Once all required clinical documents and reports are securely uploaded, our network of senior oncologists typically provides a comprehensive, written second opinion review within 48 to 72 hours."
+    }
+  },
+  "Metadata": {
+    "title": "किफायती कैंसर उपचार | दूसरी राय | Heal Cancer",
+    "description": "भारत का पहला एआई-संचालित कैंसर प्लेटफॉर्म। उपचार लागत पर 40% बचाएं। विशेषज्ञ दूसरी राय प्राप्त करें।"
+  },
   "Navbar": {
     "home": "होम",
     "services": "हमारी पेशकश",

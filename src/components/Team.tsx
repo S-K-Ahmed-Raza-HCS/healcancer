@@ -33,13 +33,14 @@ export default async function Team() {
                 <Image 
                   src={member.image} 
                   alt={t(`${member.key}.name`)} 
-                  fill 
-                  className="object-cover object-top" 
+                  width={200}
+                  height={200}
+                  className="w-full h-full object-cover object-top" 
                   sizes="128px"
                 />
               </div>
               <div className="space-y-1">
-                <h4 className="text-lg font-bold text-slate-900 leading-snug">{t(`${member.key}.name`)}</h4>
+                <h3 className="text-lg font-bold text-slate-900 leading-snug">{t(`${member.key}.name`)}</h3>
                 <p className="text-xs font-semibold text-pink-600 uppercase tracking-wider">{t(`${member.key}.role`)}</p>
               </div>
               <p className="text-xs text-slate-500 max-w-xs leading-relaxed">{t(`${member.key}.desc`)}</p>

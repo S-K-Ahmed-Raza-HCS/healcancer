@@ -19,7 +19,6 @@ export default function ServiceCard({ imageSrc, title, text, linkText, linkHref 
           alt={title}
           fill
           className="object-cover"
-          unoptimized
         />
       </div>
       <div className="p-6 flex-1 flex flex-col">

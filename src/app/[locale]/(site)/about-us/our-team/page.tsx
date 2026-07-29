@@ -135,8 +135,9 @@ export default function OurTeam() {
                 <Image
                   src="/images/antara_sanyal_v2.jpg"
                   alt="Dr. Antara Sanyal"
-                  fill
-                  className="object-cover object-top hover:scale-105 transition-transform duration-500"
+                  width={400}
+                  height={400}
+                  className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
                 />
               </div>
               <div className="pt-5 pb-2 px-2 flex-1 flex flex-col">
@@ -184,8 +185,9 @@ export default function OurTeam() {
                 <Image
                   src="/images/Sheena_Jacob_1.png"
                   alt="Sheena Jacob"
-                  fill
-                  className="object-cover object-top hover:scale-105 transition-transform duration-500"
+                  width={400}
+                  height={400}
+                  className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
                 />
               </div>
               <div className="pt-5 pb-2 px-2 flex-1 flex flex-col">
@@ -233,8 +235,9 @@ export default function OurTeam() {
                 <Image
                   src="/images/rita_shah_v2.png"
                   alt="Rita Shah"
-                  fill
-                  className="object-cover object-top hover:scale-105 transition-transform duration-500"
+                  width={400}
+                  height={400}
+                  className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
                 />
               </div>
               <div className="pt-5 pb-2 px-2 flex-1 flex flex-col">

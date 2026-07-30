@@ -1,23 +1,25 @@
 import React from 'react';
 import { Waypoints } from 'lucide-react';
-
-const features = [
-  {
-    title: "Navigating the entire cancer pathway",
-    icon: Waypoints,
-    description: "Heal Cancer Support is not just a tech product — it’s a hybrid care model. Our AI speeds up routine tasks and ensures no urgent signal is missed; our human clinicians bring empathy, clinical judgment, and cultural understanding. We prioritize affordability, data privacy, and measurable outcomes — reducing unnecessary travel, lowering medication costs, and shortening time-to-treatment."
-  },
-  
-];
+import { useTranslations } from 'next-intl';
 
 export default function WhatMakesUsDifferent() {
+  const t = useTranslations('AboutCompany.WhatMakesUsDifferent');
+  
+  const features = [
+    {
+      title: t('itemTitle'),
+      icon: Waypoints,
+      description: t('itemDesc')
+    },
+  ];
+
   return (
     <section id="what-makes-us-different">
       {/* Top Section - Beige */}
       <div className="bg-[#ff8577] pt-20 pb-32 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto text-center">
           <h2 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tight">
-            What makes us different?
+            {t('title')}
           </h2>
         </div>
       </div>

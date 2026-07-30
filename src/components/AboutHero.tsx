@@ -1,7 +1,9 @@
 import React from 'react';
 import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 
 export default function AboutHero() {
+  const t = useTranslations('AboutCompany.Hero');
   return (
     <section id="about-hero" className="bg-slate-900 min-h-[calc(100vh-80px)] flex items-center relative overflow-hidden px-4 sm:px-6 lg:px-8 py-20">
       
@@ -23,15 +25,15 @@ export default function AboutHero() {
           {/* Left Side: Content */}
           <div className="text-left">
             <h1 className="text-3xl md:text-4xl font-black text-white leading-tight tracking-tight mb-8 drop-shadow-sm">
-              Heal Cancer Support — Compassionate, tech based human centric affordable cancer care for every Indian family.
+              {t('title')}
             </h1>
             
             <div className="space-y-6 text-sm md:text-sm text-slate-200 leading-relaxed font-medium">
               <p>
-                At Heal Cancer Support, we believe that every person fighting cancer deserves clear information, fast access to treatment, and a compassionate team at their side — no matter where they live. We combine smart technology with experienced care navigators to deliver second opinions, symptom triage, medication reminders, and practical support that reduces delays, confusion, and out-of-pocket costs.
+                {t('p1')}
               </p>
               <p>
-                Our platform uses AI to triage symptoms and flag urgent issues, automates reminders and access to affordable medicine options, and escalates complex needs to oncologists and local care teams. Whether you’re seeking a trustworthy second opinion, help managing side effects, or a step-by-step plan after treatment, Heal Cancer Support is built to guide patients and families through every stage — with empathy, clinical rigor, and a focus on accessibility across India.
+                {t('p2')}
               </p>
             </div>
             

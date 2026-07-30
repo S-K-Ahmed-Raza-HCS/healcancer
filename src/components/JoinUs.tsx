@@ -1,15 +1,18 @@
 import React from 'react';
 import { HeartHandshake } from 'lucide-react';
-
-const content = [
-  {
-    title: "Join us",
-    icon: HeartHandshake,
-    description: "If you or a loved one needs guidance, or if your clinic wants to partner, Heal Cancer Support is here. Together, we can make cancer care simple, smart, and accessible for every Indian household."
-  }
-];
+import { useTranslations } from 'next-intl';
 
 export default function JoinUs() {
+  const t = useTranslations('AboutCompany.JoinUs');
+
+  const content = [
+    {
+      title: t('itemTitle'),
+      icon: HeartHandshake,
+      description: t('itemDesc')
+    }
+  ];
+
   return (
     <section id="join-us" className="bg-[#e9d5ff] py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">

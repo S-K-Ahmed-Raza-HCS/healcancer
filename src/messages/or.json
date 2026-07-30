@@ -1,4 +1,201 @@
 {
+  "OurTeam": {
+    "Metadata": {
+      "title": "ଆମର ଟିମ୍ | ହିଲ୍ କ୍ୟାନ୍ସର ସପୋର୍ଟ - କ୍ଲିନିକାଲ୍ ଲିଡରସିପ୍ ଏବଂ ମେଡିକାଲ୍ ଏକ୍ସପର୍ଟ",
+      "description": "ହିଲ୍ କ୍ୟାନ୍ସର ସପୋର୍ଟ ପଛରେ ଥିବା କ୍ଲିନିକାଲ୍ ଲିଡରସିପ୍ ଏବଂ ବିଶେଷଜ୍ଞ ଦଳ ସହିତ ସାକ୍ଷାତ କରନ୍ତୁ।",
+      "keywords": "ହିଲ୍ କ୍ୟାନ୍ସର ସପୋର୍ଟ ଟିମ୍, ଅନ୍‌କୋଲୋଜି ବିଶେଷଜ୍ଞ ଭାରତ",
+      "ogTitle": "ଆମର ଟିମ୍ | ହିଲ୍ କ୍ୟାନ୍ସର ସପୋର୍ଟ",
+      "ogDescription": "ଭାରତର ଅଗ୍ରଣୀ କ୍ୟାନ୍ସର କେୟାର୍ ନେଭିଗେସନ୍ ଟିମ୍ ସହିତ ସାକ୍ଷାତ କରନ୍ତୁ।"
+    },
+    "Hero": {
+      "badge": "ହିଲ୍ କ୍ୟାନ୍ସର ସପୋର୍ଟ · ଭାରତ",
+      "title_pt1": "ପ୍ରତ୍ୟେକ ଯତ୍ନ ନିଷ୍ପତ୍ତି ପଛରେ ଥିବା ",
+      "title_pt2": "ଲୋକ",
+      "title_pt3": "",
+      "subtitle": "କ୍ଲିନିସିଆନ୍, କାଉନସେଲର ଏବଂ ରିସର୍ଚ୍ଚର ଯେଉଁମାନେ ଭାରତର ସବୁଠାରୁ ଜଟିଳ କ୍ୟାନ୍ସର ଯାତ୍ରାରେ କଠୋରତା ଆଣନ୍ତି।",
+      "stat1": "5+",
+      "stat1_desc": "କ୍ଲିନିକାଲ୍ ଏବଂ ରିସର୍ଚ୍ଚ ବିଶେଷଜ୍ଞ",
+      "stat2": "8+",
+      "stat2_desc": "ବର୍ଷର ହାରାହାରି କ୍ଲିନିକାଲ୍ ଅଭିଜ୍ଞତା",
+      "stat3": "4+",
+      "stat3_desc": "ଅନ୍‌କୋଲୋଜି ସବ୍-ସ୍ପେସିଆଲିଟି"
+    },
+    "Section1": {
+      "badge": "କ୍ଲିନିକାଲ୍ ଲିଡରସିପ୍",
+      "title": "ଉପଦେଷ୍ଟା ଯେଉଁମାନେ ପ୍ରତ୍ୟେକ କେୟାର୍ ପାଥୱେକୁ ଆଙ୍କର୍ କରନ୍ତି",
+      "desc": "ବୋର୍ଡ-ପ୍ରମାଣିତ କ୍ଲିନିସିଆନ୍ ଯେଉଁମାନେ ପ୍ରୋଟୋକଲ୍ ସମୀକ୍ଷା କରନ୍ତି...",
+      "drAntaraBadge": "କ୍ଲିନିକାଲ୍ ଲିଡରସିପ୍",
+      "drAntaraTitle": "ମୁଖ୍ୟ ଚିକିତ୍ସା ଉପଦେଷ୍ଟା",
+      "drAntaraCred": "ଏମ୍.ବି.ବି.ଏସ୍.",
+      "drAntaraDesc": "ରେଡିଏସନ୍ ଏବଂ ମେଡିକାଲ୍ ଅନ୍‌କୋଲୋଜି ଉଭୟରେ ଏକ ବିରଳ ବିଶେଷଜ୍ଞ...",
+      "drAntaraTags": ["ରେଡିଏସନ୍ ଅନ୍‌କୋଲୋଜି", "ମେଡିକାଲ୍ ଅନ୍‌କୋଲୋଜି", "ସାଇକୋ-ଅନ୍‌କୋଲୋଜି"],
+      "sheenaBadge": "କ୍ଲିନିକାଲ୍ ଲିଡରସିପ୍",
+      "sheenaTitle": "ମୁଖ୍ୟ କ୍ଲିନିକାଲ୍ ଉପଦେଷ୍ଟା",
+      "sheenaCred": "ଏନ୍.ପି · ଏମ୍.ଏଚ୍.ଏ",
+      "sheenaDesc": "ଓଣ୍ଟାରିଓ, କାନାଡାରେ ଏକ ଲାଇସେନ୍ସପ୍ରାପ୍ତ ନର୍ସ ପ୍ରାକ୍ଟିସନର୍...",
+      "sheenaTags": ["କେୟାର୍ କ୍ୱାଲିଟି", "ହେଲ୍ଥ ସିଷ୍ଟମ୍", "କାନାଡା"],
+      "ritaBadge": "ସାଇକୋ-ଅନ୍‌କୋଲୋଜି",
+      "ritaTitle": "ସିନିୟର ସାଇକୋ-ଅନ୍‌କୋଲୋଜି କାଉନସେଲର",
+      "ritaCred": "କ୍ୟାନ୍ସର କେୟାର୍ ବିଶେଷଜ୍ଞ",
+      "ritaDesc": "ରୀତା ଜୀବିତ ଅଭିଜ୍ଞତାର ଏକ ଅଦ୍ୱିତୀୟ ଦୃଷ୍ଟିକୋଣ ଆଣନ୍ତି...",
+      "ritaTags": ["ସାଇକୋସୋସିଆଲ୍", "ଆଡଭୋକେସୀ", "କାଉନସେଲିଂ"],
+      "consultBtn": "ପରାମର୍ଶ କରନ୍ତୁ →"
+    },
+    "Section2": {
+      "badge": "କ୍ଲିନିକାଲ୍ ଏବଂ ବୈଜ୍ଞାନିକ ବିଷୟବସ୍ତୁ",
+      "title": "ପ୍ରମାଣ-ଆଧାରିତ ଜ୍ଞାନ",
+      "desc": "ପ୍ରତ୍ୟେକ ପ୍ରବନ୍ଧ, ଗବେଷଣା ସାରାଂଶ...",
+      "drSonuBadge": "ମେଡିକାଲ୍ କଣ୍ଟେଣ୍ଟ",
+      "drSonuTitle": "ମେଡିକାଲ୍ ଏଡିଟୋରିଆଲ୍ ଲିଡ୍",
+      "drSonuCred": "ପିଏଚ୍‌ଡି",
+      "drSonuDesc": "ଡଃ ସିଂହଲ୍ ଅନ୍‌କୋଲୋଜି ଗବେଷଣାକୁ ସ୍ପଷ୍ଟ, କ୍ଲିନିକାଲି ସଠିକ୍ ବିଷୟବସ୍ତୁରେ ପରିଣତ କରନ୍ତି...",
+      "drSonuTags": ["ଅନ୍‌କୋଲୋଜି", "ମଲିକୁଲାର ବାୟୋଲୋଜି", "ଇମ୍ୟୁନୋଲୋଜି"],
+      "rutujaBadge": "ରିସର୍ଚ୍ଚ",
+      "rutujaTitle": "ମାଇକ୍ରୋବାୟୋମ୍ ରିସର୍ଚ୍ଚର",
+      "rutujaCred": "ଏମ୍.ଏସସି",
+      "rutujaDesc": "ରୁତୁଜା ଗଟ୍ ମାଇକ୍ରୋବାୟୋମ୍ ଏବଂ କ୍ୟାନ୍ସର ରିସ୍କ ମଧ୍ୟରେ ସମ୍ପର୍କ ଅନୁସନ୍ଧାନ କରନ୍ତି...",
+      "rutujaTags": ["ଗଟ୍ ମାଇକ୍ରୋବାୟୋମ୍", "ମାଇକ୍ରୋବାୟୋଲୋଜି", "ନ୍ୟୁଟ୍ରିସନ୍"],
+      "readBtn": "ପଢନ୍ତୁ →"
+    },
+    "CTA": {
+      "desc": "ହିଲ୍ କ୍ୟାନ୍ସର ସପୋର୍ଟରେ ପ୍ରତ୍ୟେକ ନିଷ୍ପତ୍ତିର ସମୀକ୍ଷା କରାଯାଏ।",
+      "btn": "ଆମର ସେକେଣ୍ଡ ଓପିନିୟନ୍ ସର୍ଭିସ୍ ଦେଖନ୍ତୁ →"
+    }
+  },
+  "AboutCompany": {
+    "Metadata": {
+      "title": "ହିଲ୍ କ୍ୟାନ୍ସର ସପୋର୍ଟ ବିଷୟରେ | ଆମର କମ୍ପାନୀ ଏବଂ ଲକ୍ଷ୍ୟ",
+      "description": "ପ୍ରତ୍ୟେକ ଭାରତୀୟ ପରିବାର ପାଇଁ ସୁଲଭ ମୂଲ୍ୟରେ କ୍ୟାନ୍ସର ଯତ୍ନ ପ୍ରଦାନ କରିବା ବିଷୟରେ ଜାଣନ୍ତୁ।"
+    },
+    "Carousel": {
+      "imageAlt": "ଆମ ବିଷୟରେ କାରୋସେଲ୍ ସ୍ଲାଇଡ୍ {index}",
+      "goToSlide": "ସ୍ଲାଇଡ୍ {index} କୁ ଯାଆନ୍ତୁ"
+    },
+    "Hero": {
+      "title": "ହିଲ୍ କ୍ୟାନ୍ସର ସପୋର୍ଟ - ଦୟାଳୁ କ୍ୟାନ୍ସର ଯତ୍ନ।",
+      "p1": "ଆମେ ବିଶ୍ୱାସ କରୁ ଯେ ପ୍ରତ୍ୟେକ ବ୍ୟକ୍ତି ସ୍ପଷ୍ଟ ସୂଚନା ଏବଂ ଚିକିତ୍ସା ପାଇବାକୁ ହକ୍‌ଦାର୍।",
+      "p2": "ଆମର ପ୍ଲାଟଫର୍ମ AI ବ୍ୟବହାର କରି ସାହାଯ୍ୟ କରେ..."
+    },
+    "WhatMakesUsDifferent": {
+      "title": "ଆମକୁ କ'ଣ ଅଲଗା କରେ?",
+      "itemTitle": "ସମ୍ପୂର୍ଣ୍ଣ କ୍ୟାନ୍ସର ପଥରେ ମାର୍ଗଦର୍ଶନ",
+      "itemDesc": "ହିଲ୍ କ୍ୟାନ୍ସର ସପୋର୍ଟ କେବଳ ଏକ ଟେକ୍ ପ୍ରଡକ୍ଟ ନୁହେଁ - ଏହା ଏକ ହାଇବ୍ରିଡ୍ କେୟାର୍ ମଡେଲ୍।"
+    },
+    "OurCommitment": {
+      "itemTitle": "ଆମର ପ୍ରତିବଦ୍ଧତା",
+      "itemDesc": "ଆମେ ଅନ୍‌କୋଲୋଜିଷ୍ଟ ଏବଂ ହସ୍ପିଟାଲ୍ ସହିତ ଭାଗିଦାରୀ କରୁ।"
+    },
+    "JoinUs": {
+      "itemTitle": "ଆମ ସହ ଯୋଗ ଦିଅନ୍ତୁ",
+      "itemDesc": "ଯଦି ଆପଣଙ୍କୁ ମାର୍ଗଦର୍ଶନ ଦରକାର, ତେବେ ହିଲ୍ କ୍ୟାନ୍ସର ସପୋର୍ଟ ଏଠାରେ ଅଛି।"
+    }
+  },
+  "Blogs": {
+    "Metadata": {
+      "title": "ବ୍ଲଗ୍ ଏବଂ ରିସୋର୍ସ | ହିଲ୍ କ୍ୟାନ୍ସର ସପୋର୍ଟ",
+      "description": "କ୍ୟାନ୍ସର ଯତ୍ନ ବିଷୟରେ ଆମର ସର୍ବଶେଷ ଆର୍ଟିକିଲ୍, ଅନ୍ତର୍ଦୃଷ୍ଟି ଏବଂ ରୋଗୀଙ୍କ କାହାଣୀ ପଢ଼ନ୍ତୁ।"
+    },
+    "excerptFallback": "ଏହି ଆର୍ଟିକିଲ୍ ବିଷୟରେ ଅଧିକ ପଢିବାକୁ କ୍ଲିକ୍ କରନ୍ତୁ...",
+    "categoryFallback": "ସାଧାରଣ",
+    "pageHeaderTitle": "ବ୍ଲଗ୍ - ପୃଷ୍ଠା {page}",
+    "pageHeaderDesc": "ଆମର ସମ୍ପୂର୍ଣ୍ଣ ଆର୍ଟିକିଲ୍ ସଂଗ୍ରହ ମାଧ୍ୟମରେ ବ୍ରାଉଜ୍ କରନ୍ତୁ।",
+    "noMoreBlogs": "ଏହି ପୃଷ୍ଠାରେ ଆଉ କୌଣସି ବ୍ଲଗ୍ ମିଳିଲା ନାହିଁ।",
+    "noBlogsFound": "କୌଣସି ପ୍ରକାଶିତ ବ୍ଲଗ୍ ମିଳିଲା ନାହିଁ।"
+  },
+  "Pricing": {
+    "Metadata": {
+      "title": "ହିଲ୍ କ୍ୟାନ୍ସର ସପୋର୍ଟ - କେୟାର୍ ପ୍ଲାନ୍ସ",
+      "description": "ଭାବନାତ୍ମକ ଏବଂ ଆର୍ଥିକ ସାହାଯ୍ୟ ସହିତ ହିଲ୍ କ୍ୟାନ୍ସର ସପୋର୍ଟ ପାଇଁ ମୂଲ୍ୟ ନିର୍ଦ୍ଧାରଣ ଯୋଜନା।"
+    },
+    "Header": {
+      "title_pt1": "Care that puts ",
+      "title_pt2": "your family first.",
+      "subtitle": "At Heal Cancer Support, our core mission is simple: no family should have to fight cancer in the dark due to financial barriers. That is why our foundational risk scans, report decoders, and concierge triage will always be completely free.",
+      "mission_pt1": "Why charge at all?",
+      "mission_pt2": " When you require deep, oncologist-level validation or daily human companionship, we charge a nominal fee (just ₹599 or ₹999). This tiny fraction of standard medical costs allows us to sustain the platform—while ultimately saving your family lakhs of rupees by preventing unnecessary tests, optimizing treatments, and avoiding emergency room visits. ",
+      "mission_pt3": "We are here to help you heal, emotionally and financially."
+    },
+    "plan1": {
+      "title": "Foundation & Clarity Lite",
+      "description": "Because nobody should be confused by their own medical reports. Essential tools for every family, completely free.",
+      "price": "₹0",
+      "pricePeriod": "/ forever",
+      "valueProp": "Cost: Free. Value: Clarity and calm.",
+      "buttonText": "Access Free Tools Now",
+      "features": {
+        "f1": { "title": "OncoClarity Lite", "description": "Upload your pathology/radiology reports and get a 2-page plain-language AI summary instantly." },
+        "f2": { "title": "Check My Prescription Free", "description": "Quick administrative upload tool." },
+        "f3": { "title": "AI Early-Screening Score", "description": "Assess your baseline risk with our symptom survey." },
+        "f4": { "title": "Basic Cost Snapshot", "description": "Get a ballpark price estimate for screenings in your city." },
+        "f5": { "title": "Limited WhatsApp Concierge", "description": "Rule-based basic triage to guide your immediate next steps." }
+      }
+    },
+    "plan2": {
+      "title": "Onco-Second Opinion",
+      "description": "Everything in the free tier, fully unlocked. Get absolute clinical certainty and a complete financial roadmap.",
+      "price": "₹599",
+      "pricePeriod": "/ complete report",
+      "valueProp": "Save thousands on unnecessary tests & treatments.",
+      "buttonText": "Get My Second Opinion",
+      "features": {
+        "f1": { "title": "Second Opinion Snapshot", "description": "Oncologist/Tumor board-grade review of your diagnosis and options." },
+        "f2": { "title": "Dose & Safety Review", "description": "Critical safety checks confirming your chemotherapy dosing limits to minimize side effects." },
+        "f3": { "title": "Personalised Cost Plan", "description": "An itemised breakdown of treatment costs with practical ways to reduce them (e.g., biosimilar alternatives)." },
+        "f4": { "title": "Hospital Negotiation Guide", "description": "Patient-friendly scripts to help you discuss bills and find lower-cost centers safely." },
+        "f5": { "title": "Shareable Family Report", "description": "A simple, clear summary you can share with your local doctor or worried relatives." }
+      }
+    },
+    "plan3": {
+      "title": "Continuum Care",
+      "description": "Cancer doesn't stop between hospital visits, and neither do we. Your 24/7 personal care guardian at home.",
+      "price": "₹999",
+      "pricePeriod": "/ month",
+      "valueProp": "Priceless peace of mind for the entire family.",
+      "badge": "Your Daily Companion",
+      "buttonText": "Start My Care Journey",
+      "features": {
+        "f1": { "title": "Personal Care Companion", "description": "A dedicated human support partner who stays connected with you to navigate day-to-day concerns." },
+        "f2": { "title": "Ongoing Symptom Guidance", "description": "Daily check-ins with AI clinical triage. We step in before a complication becomes an emergency." },
+        "f3": { "title": "Nutrition & Daily Care", "description": "Easy-to-follow, cancer-safe meal guidance designed to rebuild your strength." },
+        "f4": { "title": "Medicine Continuity", "description": "Gentle reminders so medicines are taken on time and sourced reliably without stress." },
+        "f5": { "title": "Caregiver & Family Support", "description": "Mental health space to help caregivers respond calmly and feel emotionally supported." },
+        "f6": { "title": "Financial Advocacy", "description": "Government scheme routing (PM-JAY) and a monthly out-of-pocket savings report." }
+      }
+    }
+  },
+  "ContinuumCare": {
+    "Metadata": {
+      "title": "କର୍କଟ କଣ୍ଟିନୁମ୍ କେୟାର୍ | ହିଲ୍ କ୍ୟାନ୍ସର",
+      "description": "ବ୍ୟାପକ, 24/7 କର୍କଟ କଣ୍ଟିନୁମ୍ କେୟାର୍ | ଆମର ଡିଜିଟାଲ୍ ଟ୍ୟୁମର୍ ବୋର୍ଡରୁ ଲାଭ ଉଠାନ୍ତୁ |"
+    },
+    "Hero": {
+      "eyebrow": "CONTINUUM CARE • YOUR DIGITAL COMPANION",
+      "title_pt1": "Cancer doesn't stop between appointments.",
+      "title_pt2": "Neither do we.",
+      "subtitle": "A dedicated clinical companion by your side every single day. We proactively monitor symptoms, guide your daily nutrition, and step in before complications become emergencies. Because your safety at home matters just as much as your time in the hospital.",
+      "cta1": "Start My Care Assessment",
+      "cta2": "How we support you ↓",
+      "badge1_title": "24/7",
+      "badge1_text_pt1": "AI-Powered",
+      "badge1_text_pt2": "Triage",
+      "badge2_title": "Family-First",
+      "badge2_text_pt1": "Caregiver Support",
+      "badge2_text_pt2": "Included",
+      "badge3_title": "PM-JAY",
+      "badge3_text_pt1": "Government Scheme",
+      "badge3_text_pt2": "Routing"
+    },
+    "Faqs": {
+      "q1": "What is cancer continuum care?",
+      "a1": "Continuum care is an end-to-end, coordinated healthcare model. It supports cancer patients through every phase of their journey—from initial screening and pre-diagnosis, through active treatment (surgery, chemo, radiation), and into long-term survivorship, rehabilitation, and palliative support.",
+      "q2": "How does a digital tumor board improve my cancer care?",
+      "a2": "A digital tumor board brings together a multi-disciplinary panel of specialists (surgical, medical, and radiation oncologists, radiologists, and pathologists) to review your case collectively. This collaborative approach ensures that your treatment plan is vetted by multiple experts rather than a single doctor.",
+      "q3": "Does continuum care include nutritional and emotional support?",
+      "a3": "Yes, holistic recovery requires more than clinical treatment. Our continuum care programs offer direct access to specialized oncology nutritionists, emotional counselors, mental health therapists, and patient support groups to support both patients and their families.",
+      "q4": "Can family members or primary caregivers participate in continuum care planning?",
+      "a4": "Absolutely. Family support is a critical component of successful recovery. Caregivers are given full access to care coordinators, educational resources, medication trackers, and counseling sessions to help them navigate caregiving with confidence and reduced stress."
+    }
+  },
   "OncoSecondOpinion": {
     "Metadata": {
       "title": "ଅଙ୍କୋକ୍ଲାରିଟି ଲାଇଟ୍ - ବିଶେଷଜ୍ଞଙ୍କ ଦ୍ୱାରା କର୍କଟ ରିପୋର୍ଟ ସମୀକ୍ଷା |",

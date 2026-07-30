@@ -2,14 +2,27 @@ import { FeaturedBlogSection, Blog } from '@/components/blog/FeaturedBlogSection
 import { RemainingBlogsList } from '@/components/blog/RemainingBlogsList';
 import { Pagination } from '@/components/blog/Pagination';
 import prisma from '@/lib/prisma';
+import { getTranslations } from 'next-intl/server';
 
 export const dynamic = 'force-dynamic';
 
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+    const { locale } = await params;
+    const t = await getTranslations({ locale, namespace: 'Blogs.Metadata' });
+    return {
+        title: t('title'),
+        description: t('description'),
+    };
+}
+
 interface PageProps {
+    params: Promise<{ locale: string }>;
     searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
-export default async function BlogsPage({ searchParams }: PageProps) {
+export default async function BlogsPage({ params, searchParams }: PageProps) {
+    const { locale } = await params;
+    const t = await getTranslations({ locale, namespace: 'Blogs' });
     const resolvedSearchParams = await searchParams;
     const page = resolvedSearchParams?.page ? Number(resolvedSearchParams.page) : 1;
 
@@ -33,9 +46,9 @@ export default async function BlogsPage({ searchParams }: PageProps) {
         return {
             id: blog.id,
             title: blog.title,
-            excerpt: "Click to read more about this article...",
+            excerpt: t('excerptFallback'),
             slug: blog.slug,
-            category: 'General',
+            category: t('categoryFallback'),
             featuredImage: blog.featuredImage || '/placeholder-image.jpg',
             publishedAt: blog.createdAt.toISOString(),
         };
@@ -104,10 +117,10 @@ export default async function BlogsPage({ searchParams }: PageProps) {
                 {page > 1 && (
                     <div className="max-w-[1200px] mx-auto px-6 py-12">
                         <h2 className="text-4xl font-bold text-gray-900 tracking-tight leading-tight mb-2">
-                            The Blog - Page {page}
+                            {t('pageHeaderTitle', { page })}
                         </h2>
                         <p className="text-lg text-gray-500 max-w-[640px] leading-relaxed">
-                            Browse through our full collection of articles.
+                            {t('pageHeaderDesc')}
                         </p>
                     </div>
                 )}
@@ -118,7 +131,7 @@ export default async function BlogsPage({ searchParams }: PageProps) {
                 ) : (
                     page > 1 && (
                         <div className="flex items-center justify-center h-[30vh] text-gray-500">
-                            No more blogs found on this page.
+                            {t('noMoreBlogs')}
                         </div>
                     )
                 )}
@@ -126,7 +139,7 @@ export default async function BlogsPage({ searchParams }: PageProps) {
                 {/* Fallback when absolutely no blogs are published */}
                 {totalBlogsCount === 0 && (
                     <div className="flex items-center justify-center h-[50vh] text-gray-500">
-                        No published blogs found.
+                        {t('noBlogsFound')}
                     </div>
                 )}
 

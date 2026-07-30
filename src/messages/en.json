@@ -1,4 +1,201 @@
 {
+  "OurTeam": {
+    "Metadata": {
+      "title": "Our Team | Heal Cancer Support – Clinical Leadership & Medical Experts",
+      "description": "Meet the clinical leadership and expert team behind Heal Cancer Support — India's first AI-powered cancer navigation platform. Oncologists, nurse practitioners, psycho-oncology counsellors, and research scientists united by one mission.",
+      "keywords": "Heal Cancer Support team, oncology experts India, cancer care navigation, psycho-oncology counsellor, Chief Medical Advisor oncology, Sheena Jacob NP, cancer second opinion India",
+      "ogTitle": "Our Team | Heal Cancer Support",
+      "ogDescription": "Meet India's leading cancer care navigation team — clinical advisors, oncologists, survivor advocates and research scientists."
+    },
+    "Hero": {
+      "badge": "Heal Cancer Support · India",
+      "title_pt1": "The ",
+      "title_pt2": "people",
+      "title_pt3": " behind every care decision",
+      "subtitle": "Clinicians, counsellors, and researchers who bring rigour, compassion, and lived experience to India's most complex cancer journeys.",
+      "stat1": "5+",
+      "stat1_desc": "Clinical & research specialists",
+      "stat2": "8+",
+      "stat2_desc": "Years avg. clinical experience",
+      "stat3": "4+",
+      "stat3_desc": "Oncology sub-specialties"
+    },
+    "Section1": {
+      "badge": "Clinical leadership",
+      "title": "The advisors who anchor every care pathway",
+      "desc": "Board-certified clinicians who review protocols, validate second opinions, and ensure every recommendation meets the highest safety standard.",
+      "drAntaraBadge": "Clinical Leadership",
+      "drAntaraTitle": "Chief Medical Advisor",
+      "drAntaraCred": "M.B.B.S. (Gold Medalist) · M.D. Radiation Oncology · D.M. Medical Oncology · ECMO · Certified in Psycho-Oncology",
+      "drAntaraDesc": "A rare dual-trained specialist in both Radiation and Medical Oncology, bringing gold-standard academic credentials and frontline clinical expertise to Heal Cancer Support's second opinion engine and OncoClarity Lite platform.",
+      "drAntaraTags": ["Radiation Oncology", "Medical Oncology", "Psycho-Oncology"],
+      "sheenaBadge": "Clinical Leadership",
+      "sheenaTitle": "Chief Clinical Advisor",
+      "sheenaCred": "NP · MHA",
+      "sheenaDesc": "A licensed Nurse Practitioner in Ontario, Canada, Sheena bridges clinical practice and health systems design. She leads care quality workflows at Heal Cancer Support, applying her dual training in advanced nursing and healthcare administration to ensure every patient touchpoint meets rigorous safety standards.",
+      "sheenaTags": ["Care Quality", "Health Systems", "Canada"],
+      "ritaBadge": "Psycho-Oncology",
+      "ritaTitle": "Senior Psycho-Oncology Counsellor & Survivor Advocate",
+      "ritaCred": "Expert Cancer Care & Patient Advocacy Specialist",
+      "ritaDesc": "Rita brings the irreplaceable perspective of lived experience to Heal Cancer Support's psychosocial care model. As a cancer survivor turned specialist advocate, she provides teleconsultation support, guides patients through emotional and social challenges, and amplifies patient voices through ongoing education initiatives.",
+      "ritaTags": ["Psychosocial", "Advocacy", "Counselling"],
+      "consultBtn": "Consult →"
+    },
+    "Section2": {
+      "badge": "Clinical & scientific content",
+      "title": "Evidence-based knowledge, rigorously authored",
+      "desc": "Every article, research summary, and patient guide is produced by credentialled scientists — not generalists — with deep specialisation in oncology and translational biology.",
+      "drSonuBadge": "Medical Content",
+      "drSonuTitle": "Medical Editorial Lead",
+      "drSonuCred": "PhD",
+      "drSonuDesc": "Dr. Singhal translates cutting-edge oncology research into clear, clinically accurate content for patients and practitioners. Her expertise spans tumour immunology, protein biology, and molecular oncology — ensuring Heal Cancer Support's knowledge library reflects the current state of cancer science.",
+      "drSonuTags": ["Oncology", "Molecular Biology", "Immunology"],
+      "rutujaBadge": "Research",
+      "rutujaTitle": "Microbiome Researcher",
+      "rutujaCred": "M.Sc. Microbiology",
+      "rutujaDesc": "Rutuja investigates the increasingly understood connection between gut microbiome composition and cancer risk, treatment response, and recovery. Her research informs the nutritional guidance and personalised care protocols embedded in Heal Cancer Support's Continuum Care module.",
+      "rutujaTags": ["Gut Microbiome", "Microbiology", "Nutrition"],
+      "readBtn": "Read →"
+    },
+    "CTA": {
+      "desc": "Every care decision at Heal Cancer Support is reviewed by a credentialled clinician. Our team spans medical oncology, psycho-oncology, advanced nursing, molecular research, and microbiome science — so no question goes unanswered.",
+      "btn": "Explore our second opinion service →"
+    }
+  },
+  "AboutCompany": {
+    "Metadata": {
+      "title": "About Heal Cancer Support | Our Company & Mission",
+      "description": "Learn about Heal Cancer Support's mission to provide affordable, tech-based, human-centric cancer care for every Indian family."
+    },
+    "Carousel": {
+      "imageAlt": "About Us Carousel Slide {index}",
+      "goToSlide": "Go to slide {index}"
+    },
+    "Hero": {
+      "title": "Heal Cancer Support — Compassionate, tech based human centric affordable cancer care for every Indian family.",
+      "p1": "At Heal Cancer Support, we believe that every person fighting cancer deserves clear information, fast access to treatment, and a compassionate team at their side — no matter where they live. We combine smart technology with experienced care navigators to deliver second opinions, symptom triage, medication reminders, and practical support that reduces delays, confusion, and out-of-pocket costs.",
+      "p2": "Our platform uses AI to triage symptoms and flag urgent issues, automates reminders and access to affordable medicine options, and escalates complex needs to oncologists and local care teams. Whether you’re seeking a trustworthy second opinion, help managing side effects, or a step-by-step plan after treatment, Heal Cancer Support is built to guide patients and families through every stage — with empathy, clinical rigor, and a focus on accessibility across India."
+    },
+    "WhatMakesUsDifferent": {
+      "title": "What makes us different?",
+      "itemTitle": "Navigating the entire cancer pathway",
+      "itemDesc": "Heal Cancer Support is not just a tech product — it’s a hybrid care model. Our AI speeds up routine tasks and ensures no urgent signal is missed; our human clinicians bring empathy, clinical judgment, and cultural understanding. We prioritize affordability, data privacy, and measurable outcomes — reducing unnecessary travel, lowering medication costs, and shortening time-to-treatment."
+    },
+    "OurCommitment": {
+      "itemTitle": "Our commitment",
+      "itemDesc": "We partner with oncologists, hospitals, and patient groups to keep care evidence-based and culturally sensitive. Every step of our platform is built to respect patient privacy, provide clear information in plain language, and offer care options that fit both medical needs and family realities."
+    },
+    "JoinUs": {
+      "itemTitle": "Join us",
+      "itemDesc": "If you or a loved one needs guidance, or if your clinic wants to partner, Heal Cancer Support is here. Together, we can make cancer care simple, smart, and accessible for every Indian household."
+    }
+  },
+  "Blogs": {
+    "Metadata": {
+      "title": "Blog & Resources | Heal Cancer Support",
+      "description": "Read our latest articles, insights, and patient stories about cancer care."
+    },
+    "excerptFallback": "Click to read more about this article...",
+    "categoryFallback": "General",
+    "pageHeaderTitle": "The Blog - Page {page}",
+    "pageHeaderDesc": "Browse through our full collection of articles.",
+    "noMoreBlogs": "No more blogs found on this page.",
+    "noBlogsFound": "No published blogs found."
+  },
+  "Pricing": {
+    "Metadata": {
+      "title": "Heal Cancer Support - Care Plans",
+      "description": "Pricing plans for Heal Cancer Support, offering emotional and financial help."
+    },
+    "Header": {
+      "title_pt1": "Care that puts ",
+      "title_pt2": "your family first.",
+      "subtitle": "At Heal Cancer Support, our core mission is simple: no family should have to fight cancer in the dark due to financial barriers. That is why our foundational risk scans, report decoders, and concierge triage will always be completely free.",
+      "mission_pt1": "Why charge at all?",
+      "mission_pt2": " When you require deep, oncologist-level validation or daily human companionship, we charge a nominal fee (just ₹599 or ₹999). This tiny fraction of standard medical costs allows us to sustain the platform—while ultimately saving your family lakhs of rupees by preventing unnecessary tests, optimizing treatments, and avoiding emergency room visits. ",
+      "mission_pt3": "We are here to help you heal, emotionally and financially."
+    },
+    "plan1": {
+      "title": "Foundation & Clarity Lite",
+      "description": "Because nobody should be confused by their own medical reports. Essential tools for every family, completely free.",
+      "price": "₹0",
+      "pricePeriod": "/ forever",
+      "valueProp": "Cost: Free. Value: Clarity and calm.",
+      "buttonText": "Access Free Tools Now",
+      "features": {
+        "f1": { "title": "OncoClarity Lite", "description": "Upload your pathology/radiology reports and get a 2-page plain-language AI summary instantly." },
+        "f2": { "title": "Check My Prescription Free", "description": "Quick administrative upload tool." },
+        "f3": { "title": "AI Early-Screening Score", "description": "Assess your baseline risk with our symptom survey." },
+        "f4": { "title": "Basic Cost Snapshot", "description": "Get a ballpark price estimate for screenings in your city." },
+        "f5": { "title": "Limited WhatsApp Concierge", "description": "Rule-based basic triage to guide your immediate next steps." }
+      }
+    },
+    "plan2": {
+      "title": "Onco-Second Opinion",
+      "description": "Everything in the free tier, fully unlocked. Get absolute clinical certainty and a complete financial roadmap.",
+      "price": "₹599",
+      "pricePeriod": "/ complete report",
+      "valueProp": "Save thousands on unnecessary tests & treatments.",
+      "buttonText": "Get My Second Opinion",
+      "features": {
+        "f1": { "title": "Second Opinion Snapshot", "description": "Oncologist/Tumor board-grade review of your diagnosis and options." },
+        "f2": { "title": "Dose & Safety Review", "description": "Critical safety checks confirming your chemotherapy dosing limits to minimize side effects." },
+        "f3": { "title": "Personalised Cost Plan", "description": "An itemised breakdown of treatment costs with practical ways to reduce them (e.g., biosimilar alternatives)." },
+        "f4": { "title": "Hospital Negotiation Guide", "description": "Patient-friendly scripts to help you discuss bills and find lower-cost centers safely." },
+        "f5": { "title": "Shareable Family Report", "description": "A simple, clear summary you can share with your local doctor or worried relatives." }
+      }
+    },
+    "plan3": {
+      "title": "Continuum Care",
+      "description": "Cancer doesn't stop between hospital visits, and neither do we. Your 24/7 personal care guardian at home.",
+      "price": "₹999",
+      "pricePeriod": "/ month",
+      "valueProp": "Priceless peace of mind for the entire family.",
+      "badge": "Your Daily Companion",
+      "buttonText": "Start My Care Journey",
+      "features": {
+        "f1": { "title": "Personal Care Companion", "description": "A dedicated human support partner who stays connected with you to navigate day-to-day concerns." },
+        "f2": { "title": "Ongoing Symptom Guidance", "description": "Daily check-ins with AI clinical triage. We step in before a complication becomes an emergency." },
+        "f3": { "title": "Nutrition & Daily Care", "description": "Easy-to-follow, cancer-safe meal guidance designed to rebuild your strength." },
+        "f4": { "title": "Medicine Continuity", "description": "Gentle reminders so medicines are taken on time and sourced reliably without stress." },
+        "f5": { "title": "Caregiver & Family Support", "description": "Mental health space to help caregivers respond calmly and feel emotionally supported." },
+        "f6": { "title": "Financial Advocacy", "description": "Government scheme routing (PM-JAY) and a monthly out-of-pocket savings report." }
+      }
+    }
+  },
+  "ContinuumCare": {
+    "Metadata": {
+      "title": "Cancer Continuum Care & Digital Tumor Board | Heal Cancer",
+      "description": "Comprehensive, 24/7 cancer continuum care. Benefit from our digital tumor board, personalized oncology nutrition, and family support."
+    },
+    "Hero": {
+      "eyebrow": "CONTINUUM CARE • YOUR DIGITAL COMPANION",
+      "title_pt1": "Cancer doesn't stop between appointments.",
+      "title_pt2": "Neither do we.",
+      "subtitle": "A dedicated clinical companion by your side every single day. We proactively monitor symptoms, guide your daily nutrition, and step in before complications become emergencies. Because your safety at home matters just as much as your time in the hospital.",
+      "cta1": "Start My Care Assessment",
+      "cta2": "How we support you ↓",
+      "badge1_title": "24/7",
+      "badge1_text_pt1": "AI-Powered",
+      "badge1_text_pt2": "Triage",
+      "badge2_title": "Family-First",
+      "badge2_text_pt1": "Caregiver Support",
+      "badge2_text_pt2": "Included",
+      "badge3_title": "PM-JAY",
+      "badge3_text_pt1": "Government Scheme",
+      "badge3_text_pt2": "Routing"
+    },
+    "Faqs": {
+      "q1": "What is cancer continuum care?",
+      "a1": "Continuum care is an end-to-end, coordinated healthcare model. It supports cancer patients through every phase of their journey—from initial screening and pre-diagnosis, through active treatment (surgery, chemo, radiation), and into long-term survivorship, rehabilitation, and palliative support.",
+      "q2": "How does a digital tumor board improve my cancer care?",
+      "a2": "A digital tumor board brings together a multi-disciplinary panel of specialists (surgical, medical, and radiation oncologists, radiologists, and pathologists) to review your case collectively. This collaborative approach ensures that your treatment plan is vetted by multiple experts rather than a single doctor.",
+      "q3": "Does continuum care include nutritional and emotional support?",
+      "a3": "Yes, holistic recovery requires more than clinical treatment. Our continuum care programs offer direct access to specialized oncology nutritionists, emotional counselors, mental health therapists, and patient support groups to support both patients and their families.",
+      "q4": "Can family members or primary caregivers participate in continuum care planning?",
+      "a4": "Absolutely. Family support is a critical component of successful recovery. Caregivers are given full access to care coordinators, educational resources, medication trackers, and counseling sessions to help them navigate caregiving with confidence and reduced stress."
+    }
+  },
   "OncoSecondOpinion": {
     "Metadata": {
       "title": "OncoClarity Lite – Cancer Report Review by Experts",

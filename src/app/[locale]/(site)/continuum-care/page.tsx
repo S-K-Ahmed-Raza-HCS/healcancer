@@ -2,74 +2,72 @@ import Image from 'next/image';
 import Link from 'next/link';
 import styles from './continuum.module.css';
 import FAQSchema from '@/components/SEO/FAQSchema';
+import { getTranslations } from 'next-intl/server';
+import { useTranslations } from 'next-intl';
 
-const continuumCareFaqs = [
-    {
-        question: "What is cancer continuum care?",
-        answer: "Continuum care is an end-to-end, coordinated healthcare model. It supports cancer patients through every phase of their journey—from initial screening and pre-diagnosis, through active treatment (surgery, chemo, radiation), and into long-term survivorship, rehabilitation, and palliative support."
-    },
-    {
-        question: "How does a digital tumor board improve my cancer care?",
-        answer: "A digital tumor board brings together a multi-disciplinary panel of specialists (surgical, medical, and radiation oncologists, radiologists, and pathologists) to review your case collectively. This collaborative approach ensures that your treatment plan is vetted by multiple experts rather than a single doctor."
-    },
-    {
-        question: "Does continuum care include nutritional and emotional support?",
-        answer: "Yes, holistic recovery requires more than clinical treatment. Our continuum care programs offer direct access to specialized oncology nutritionists, emotional counselors, mental health therapists, and patient support groups to support both patients and their families."
-    },
-    {
-        question: "Can family members or primary caregivers participate in continuum care planning?",
-        answer: "Absolutely. Family support is a critical component of successful recovery. Caregivers are given full access to care coordinators, educational resources, medication trackers, and counseling sessions to help them navigate caregiving with confidence and reduced stress."
-    }
-];
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+    const { locale } = await params;
+    const t = await getTranslations({ locale, namespace: 'ContinuumCare.Metadata' });
+    return {
+        title: t('title'),
+        description: t('description'),
+    };
+}
 
 export default function ContinuumCarePage() {
+    const t = useTranslations('ContinuumCare');
+
+    const continuumCareFaqs = [
+        { question: t('Faqs.q1'), answer: t('Faqs.a1') },
+        { question: t('Faqs.q2'), answer: t('Faqs.a2') },
+        { question: t('Faqs.q3'), answer: t('Faqs.a3') },
+        { question: t('Faqs.q4'), answer: t('Faqs.a4') }
+    ];
+
     return (
         <div className={styles.wrapper}>
             <FAQSchema items={continuumCareFaqs} />
             <section className={`${styles.continuumHero} min-h-[100vh] flex items-center justify-center w-full`}>
                 <div className={`${styles.heroContainer} w-full`}>
                     <div className={styles.heroLeft}>
-                        <div className={styles.eyebrow}>CONTINUUM CARE • YOUR DIGITAL COMPANION</div>
+                        <div className={styles.eyebrow}>{t('Hero.eyebrow')}</div>
                         <h1 className={styles.heroTitle}>
-                            Cancer doesn&apos;t stop between appointments.<br />
-                            <span className={styles.highlight}>Neither do we.</span>
+                            {t('Hero.title_pt1')}<br />
+                            <span className={styles.highlight}>{t('Hero.title_pt2')}</span>
                         </h1>
                         <p className={styles.heroSubtitle}>
-                            A dedicated clinical companion by your side every single day. We proactively monitor
-                            symptoms, guide your daily nutrition, and step in before complications become
-                            emergencies. Because your safety at home matters just as much as your time in the
-                            hospital.
+                            {t('Hero.subtitle')}
                         </p>
 
                         <div className={styles.ctaGroup}>
                             <Link href="#" className={styles.btnPrimary}>
-                                Start My Care Assessment
+                                {t('Hero.cta1')}
                             </Link>
                             <Link href="#" className={styles.btnSecondary}>
-                                How we support you &darr;
+                                {t('Hero.cta2')}
                             </Link>
                         </div>
 
                         <div className={styles.trustBadges}>
                             <div>
-                                <span className={styles.badgeTitle}>24/7</span>
+                                <span className={styles.badgeTitle}>{t('Hero.badge1_title')}</span>
                                 <span className={styles.badgeText}>
-                                    AI-Powered<br />
-                                    Triage
+                                    {t('Hero.badge1_text_pt1')}<br />
+                                    {t('Hero.badge1_text_pt2')}
                                 </span>
                             </div>
                             <div>
-                                <span className={styles.badgeTitle}>Family-First</span>
+                                <span className={styles.badgeTitle}>{t('Hero.badge2_title')}</span>
                                 <span className={styles.badgeText}>
-                                    Caregiver Support<br />
-                                    Included
+                                    {t('Hero.badge2_text_pt1')}<br />
+                                    {t('Hero.badge2_text_pt2')}
                                 </span>
                             </div>
                             <div>
-                                <span className={styles.badgeTitle}>PM-JAY</span>
+                                <span className={styles.badgeTitle}>{t('Hero.badge3_title')}</span>
                                 <span className={styles.badgeText}>
-                                    Government Scheme<br />
-                                    Routing
+                                    {t('Hero.badge3_text_pt1')}<br />
+                                    {t('Hero.badge3_text_pt2')}
                                 </span>
                             </div>
                         </div>
@@ -82,10 +80,11 @@ export default function ContinuumCarePage() {
                                 alt="A caregiver and patient looking reassured while checking a digital care plan on a smartphone"
                                 width={800}
                                 height={533}
+                                priority={true}
                             />
 
                             <div className={styles.overlayCard}>
-                                <h4 className={styles.overlayTitle}>Your Daily Care Team Includes:</h4>
+                                <h3 className={styles.overlayTitle}>Your Daily Care Team Includes:</h3>
                                 <ul className={styles.featureList}>
                                     <li>
                                         <span className={styles.check}>✓</span> Proactive daily symptom monitoring
@@ -240,7 +239,7 @@ export default function ContinuumCarePage() {
                         <div className="flex gap-4 items-start p-5 rounded-[10px] bg-white border border-[#d4e7e7]">
                             <div className="font-serif text-[1.6rem] font-bold text-transparent leading-[1] shrink-0 w-8" style={{ WebkitTextStroke: '1.5px #0e7b7b' }}>01</div>
                             <div>
-                                <h4 className="font-serif text-[0.85rem] font-semibold text-[#0e2d45] mb-1">Hindi & regional language support</h4>
+                                <h3 className="font-serif text-[0.85rem] font-semibold text-[#0e2d45] mb-1">Hindi & regional language support</h3>
                                 <p className="text-[0.75rem] text-[#3d5454] leading-[1.65]">Check-ins and reports in Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, and Punjabi.</p>
                             </div>
                         </div>
@@ -248,7 +247,7 @@ export default function ContinuumCarePage() {
                         <div className="flex gap-4 items-start p-5 rounded-[10px] bg-white border border-[#d4e7e7]">
                             <div className="font-serif text-[1.6rem] font-bold text-transparent leading-[1] shrink-0 w-8" style={{ WebkitTextStroke: '1.5px #0e7b7b' }}>02</div>
                             <div>
-                                <h4 className="font-serif text-[0.85rem] font-semibold text-[#0e2d45] mb-1">Government + private system fluency</h4>
+                                <h3 className="font-serif text-[0.85rem] font-semibold text-[#0e2d45] mb-1">Government + private system fluency</h3>
                                 <p className="text-[0.75rem] text-[#3d5454] leading-[1.65]">We navigate PM-JAY networks, CGHS, and private oncology centres seamlessly.</p>
                             </div>
                         </div>
@@ -256,7 +255,7 @@ export default function ContinuumCarePage() {
                         <div className="flex gap-4 items-start p-5 rounded-[10px] bg-white border border-[#d4e7e7]">
                             <div className="font-serif text-[1.6rem] font-bold text-transparent leading-[1] shrink-0 w-8" style={{ WebkitTextStroke: '1.5px #0e7b7b' }}>03</div>
                             <div>
-                                <h4 className="font-serif text-[0.85rem] font-semibold text-[#0e2d45] mb-1">Family-centred model</h4>
+                                <h3 className="font-serif text-[0.85rem] font-semibold text-[#0e2d45] mb-1">Family-centred model</h3>
                                 <p className="text-[0.75rem] text-[#3d5454] leading-[1.65]">Up to 3 caregivers included in the care loop — as active, supported participants.</p>
                             </div>
                         </div>
@@ -264,7 +263,7 @@ export default function ContinuumCarePage() {
                         <div className="flex gap-4 items-start p-5 rounded-[10px] bg-white border border-[#d4e7e7]">
                             <div className="font-serif text-[1.6rem] font-bold text-transparent leading-[1] shrink-0 w-8" style={{ WebkitTextStroke: '1.5px #0e7b7b' }}>04</div>
                             <div>
-                                <h4 className="font-serif text-[0.85rem] font-semibold text-[#0e2d45] mb-1">One companion, every day</h4>
+                                <h3 className="font-serif text-[0.85rem] font-semibold text-[#0e2d45] mb-1">One companion, every day</h3>
                                 <p className="text-[0.75rem] text-[#3d5454] leading-[1.65]">The same person every day — someone who knows your case, your name, your family.</p>
                             </div>
                         </div>
@@ -282,25 +281,25 @@ export default function ContinuumCarePage() {
                         {/* Step 1 */}
                         <div className="flex-1 text-center px-3 relative z-10">
                             <div className="w-11 h-11 rounded-full bg-[#0a5c5c] text-white font-serif text-[1.1rem] font-bold flex items-center justify-center mx-auto mb-4 border-[3px] border-white ring-2 ring-[#0a5c5c]">1</div>
-                            <h4 className="font-serif text-[0.82rem] font-semibold text-[#0e2d45] mb-1">Share your records</h4>
+                            <h3 className="font-serif text-[0.82rem] font-semibold text-[#0e2d45] mb-1">Share your records</h3>
                             <p className="text-[0.72rem] text-[#3d5454] leading-[1.6]">Upload reports and prescriptions. We handle the medical review.</p>
                         </div>
                         {/* Step 2 */}
                         <div className="flex-1 text-center px-3 relative z-10">
                             <div className="w-11 h-11 rounded-full bg-[#0a5c5c] text-white font-serif text-[1.1rem] font-bold flex items-center justify-center mx-auto mb-4 border-[3px] border-white ring-2 ring-[#0a5c5c]">2</div>
-                            <h4 className="font-serif text-[0.82rem] font-semibold text-[#0e2d45] mb-1">Meet your companion</h4>
+                            <h3 className="font-serif text-[0.82rem] font-semibold text-[#0e2d45] mb-1">Meet your companion</h3>
                             <p className="text-[0.72rem] text-[#3d5454] leading-[1.6]">Matched within 24 hours. First call sets up your daily rhythm.</p>
                         </div>
                         {/* Step 3 */}
                         <div className="flex-1 text-center px-3 relative z-10">
                             <div className="w-11 h-11 rounded-full bg-[#0a5c5c] text-white font-serif text-[1.1rem] font-bold flex items-center justify-center mx-auto mb-4 border-[3px] border-white ring-2 ring-[#0a5c5c]">3</div>
-                            <h4 className="font-serif text-[0.82rem] font-semibold text-[#0e2d45] mb-1">Daily check-ins begin</h4>
+                            <h3 className="font-serif text-[0.82rem] font-semibold text-[#0e2d45] mb-1">Daily check-ins begin</h3>
                             <p className="text-[0.72rem] text-[#3d5454] leading-[1.6]">Simple WhatsApp or call check-ins. Under 5 minutes each day.</p>
                         </div>
                         {/* Step 4 */}
                         <div className="flex-1 text-center px-3 relative z-10">
                             <div className="w-11 h-11 rounded-full bg-[#0a5c5c] text-white font-serif text-[1.1rem] font-bold flex items-center justify-center mx-auto mb-4 border-[3px] border-white ring-2 ring-[#0a5c5c]">4</div>
-                            <h4 className="font-serif text-[0.82rem] font-semibold text-[#0e2d45] mb-1">Monthly review</h4>
+                            <h3 className="font-serif text-[0.82rem] font-semibold text-[#0e2d45] mb-1">Monthly review</h3>
                             <p className="text-[0.72rem] text-[#3d5454] leading-[1.6]">Treatment summary, cost-savings report, and planning call every 4 weeks.</p>
                         </div>
                     </div>

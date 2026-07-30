@@ -1,4 +1,201 @@
 {
+  "OurTeam": {
+    "Metadata": {
+      "title": "हमारी टीम | हील कैंसर सपोर्ट - क्लिनिकल लीडरशिप और मेडिकल एक्सपर्ट्स",
+      "description": "हील कैंसर सपोर्ट के पीछे क्लिनिकल लीडरशिप और विशेषज्ञ टीम से मिलें। ऑन्कोलॉजिस्ट, नर्स प्रैक्टिशनर, मनो-ऑन्कोलॉजी काउंसलर और शोध वैज्ञानिक।",
+      "keywords": "हील कैंसर सपोर्ट टीम, ऑन्कोलॉजी विशेषज्ञ भारत",
+      "ogTitle": "हमारी टीम | हील कैंसर सपोर्ट",
+      "ogDescription": "भारत की अग्रणी कैंसर देखभाल नेविगेशन टीम से मिलें।"
+    },
+    "Hero": {
+      "badge": "हील कैंसर सपोर्ट · भारत",
+      "title_pt1": "हर देखभाल निर्णय के पीछे के ",
+      "title_pt2": "लोग",
+      "title_pt3": "",
+      "subtitle": "चिकित्सक, परामर्शदाता और शोधकर्ता जो भारत की सबसे जटिल कैंसर यात्राओं में कठोरता, करुणा और जीवित अनुभव लाते हैं।",
+      "stat1": "5+",
+      "stat1_desc": "नैदानिक और अनुसंधान विशेषज्ञ",
+      "stat2": "8+",
+      "stat2_desc": "वर्षों का औसत नैदानिक अनुभव",
+      "stat3": "4+",
+      "stat3_desc": "ऑन्कोलॉजी उप-विशिष्टताएं"
+    },
+    "Section1": {
+      "badge": "नैदानिक नेतृत्व",
+      "title": "सलाहकार जो हर देखभाल मार्ग को एंकर करते हैं",
+      "desc": "बोर्ड-प्रमाणित चिकित्सक जो प्रोटोकॉल की समीक्षा करते हैं...",
+      "drAntaraBadge": "नैदानिक नेतृत्व",
+      "drAntaraTitle": "मुख्य चिकित्सा सलाहकार",
+      "drAntaraCred": "एम.बी.बी.एस. (स्वर्ण पदक विजेता)",
+      "drAntaraDesc": "रेडिएशन और मेडिकल ऑन्कोलॉजी दोनों में एक दुर्लभ दोहरे-प्रशिक्षित विशेषज्ञ...",
+      "drAntaraTags": ["विकिरण ऑन्कोलॉजी", "मेडिकल ऑन्कोलॉजी", "मनो-ऑन्कोलॉजी"],
+      "sheenaBadge": "नैदानिक नेतृत्व",
+      "sheenaTitle": "मुख्य नैदानिक सलाहकार",
+      "sheenaCred": "एनपी · एमएचए",
+      "sheenaDesc": "ओंटारियो, कनाडा में एक लाइसेंस प्राप्त नर्स प्रैक्टिशनर...",
+      "sheenaTags": ["देखभाल की गुणवत्ता", "स्वास्थ्य प्रणाली", "कनाडा"],
+      "ritaBadge": "मनो-ऑन्कोलॉजी",
+      "ritaTitle": "वरिष्ठ मनो-ऑन्कोलॉजी काउंसलर",
+      "ritaCred": "विशेषज्ञ कैंसर देखभाल",
+      "ritaDesc": "रीता हील कैंसर सपोर्ट के मनोसामाजिक देखभाल मॉडल में जीवित अनुभव का अपूरणीय परिप्रेक्ष्य लाती है...",
+      "ritaTags": ["मनोसामाजिक", "वकालत", "परामर्श"],
+      "consultBtn": "परामर्श करें →"
+    },
+    "Section2": {
+      "badge": "नैदानिक और वैज्ञानिक सामग्री",
+      "title": "साक्ष्य-आधारित ज्ञान, कड़ाई से लिखा गया",
+      "desc": "प्रत्येक लेख, शोध सारांश और रोगी गाइड...",
+      "drSonuBadge": "चिकित्सा सामग्री",
+      "drSonuTitle": "चिकित्सा संपादकीय लीड",
+      "drSonuCred": "पीएचडी",
+      "drSonuDesc": "डॉ. सिंघल अत्याधुनिक ऑन्कोलॉजी अनुसंधान का अनुवाद करती हैं...",
+      "drSonuTags": ["ऑन्कोलॉजी", "आणविक जीव विज्ञान", "इम्यूनोलॉजी"],
+      "rutujaBadge": "अनुसंधान",
+      "rutujaTitle": "माइक्रोबायोम शोधकर्ता",
+      "rutujaCred": "एम.एससी. माइक्रोबायोलॉजी",
+      "rutujaDesc": "रुतुजा आंत के माइक्रोबायोम संरचना और कैंसर के जोखिम के बीच संबंध की जांच करती है...",
+      "rutujaTags": ["गट माइक्रोबायोम", "माइक्रोबायोलॉजी", "पोषण"],
+      "readBtn": "पढ़ें →"
+    },
+    "CTA": {
+      "desc": "हील कैंसर सपोर्ट में हर देखभाल निर्णय की समीक्षा एक क्रेडेंशियल क्लिनिशियन द्वारा की जाती है।",
+      "btn": "हमारी दूसरी राय सेवा का अन्वेषण करें →"
+    }
+  },
+  "AboutCompany": {
+    "Metadata": {
+      "title": "हील कैंसर सपोर्ट के बारे में | हमारी कंपनी और मिशन",
+      "description": "हर भारतीय परिवार के लिए किफायती, तकनीक-आधारित, मानव-केंद्रित कैंसर देखभाल प्रदान करने के हील कैंसर सपोर्ट के मिशन के बारे में जानें।"
+    },
+    "Carousel": {
+      "imageAlt": "हमारे बारे में हिंडोला स्लाइड {index}",
+      "goToSlide": "स्लाइड {index} पर जाएं"
+    },
+    "Hero": {
+      "title": "हील कैंसर सपोर्ट - हर भारतीय परिवार के लिए दयालु, तकनीक आधारित मानव केंद्रित किफायती कैंसर देखभाल।",
+      "p1": "हील कैंसर सपोर्ट में, हमारा मानना है कि कैंसर से लड़ने वाला प्रत्येक व्यक्ति स्पष्ट जानकारी, उपचार तक त्वरित पहुँच और उनके पक्ष में एक दयालु टीम का हकदार है - चाहे वे कहीं भी रहें।",
+      "p2": "हमारा मंच लक्षणों का परीक्षण करने और तत्काल मुद्दों को चिह्नित करने के लिए एआई का उपयोग करता है..."
+    },
+    "WhatMakesUsDifferent": {
+      "title": "हमें क्या अलग बनाता है?",
+      "itemTitle": "संपूर्ण कैंसर मार्ग को नेविगेट करना",
+      "itemDesc": "हील कैंसर सपोर्ट सिर्फ एक तकनीकी उत्पाद नहीं है — यह एक हाइब्रिड केयर मॉडल है।"
+    },
+    "OurCommitment": {
+      "itemTitle": "हमारी प्रतिबद्धता",
+      "itemDesc": "हम ऑन्कोलॉजिस्ट, अस्पतालों और रोगी समूहों के साथ साझेदारी करते हैं।"
+    },
+    "JoinUs": {
+      "itemTitle": "हमसे जुड़ें",
+      "itemDesc": "यदि आपको या किसी प्रियजन को मार्गदर्शन की आवश्यकता है, या यदि आपका क्लिनिक साझेदारी करना चाहता है, तो हील कैंसर सपोर्ट यहाँ है।"
+    }
+  },
+  "Blogs": {
+    "Metadata": {
+      "title": "ब्लॉग और संसाधन | हील कैंसर सपोर्ट",
+      "description": "कैंसर देखभाल के बारे में हमारे नवीनतम लेख, अंतर्दृष्टि और रोगी की कहानियां पढ़ें।"
+    },
+    "excerptFallback": "इस लेख के बारे में अधिक पढ़ने के लिए क्लिक करें...",
+    "categoryFallback": "सामान्य",
+    "pageHeaderTitle": "ब्लॉग - पेज {page}",
+    "pageHeaderDesc": "लेखों के हमारे पूर्ण संग्रह के माध्यम से ब्राउज़ करें।",
+    "noMoreBlogs": "इस पृष्ठ पर और कोई ब्लॉग नहीं मिला।",
+    "noBlogsFound": "कोई प्रकाशित ब्लॉग नहीं मिला।"
+  },
+  "Pricing": {
+    "Metadata": {
+      "title": "हील कैंसर सपोर्ट - देखभाल योजनाएं",
+      "description": "भावनात्मक और वित्तीय सहायता के साथ हील कैंसर सपोर्ट के लिए मूल्य निर्धारण योजनाएं।"
+    },
+    "Header": {
+      "title_pt1": "Care that puts ",
+      "title_pt2": "your family first.",
+      "subtitle": "At Heal Cancer Support, our core mission is simple: no family should have to fight cancer in the dark due to financial barriers. That is why our foundational risk scans, report decoders, and concierge triage will always be completely free.",
+      "mission_pt1": "Why charge at all?",
+      "mission_pt2": " When you require deep, oncologist-level validation or daily human companionship, we charge a nominal fee (just ₹599 or ₹999). This tiny fraction of standard medical costs allows us to sustain the platform—while ultimately saving your family lakhs of rupees by preventing unnecessary tests, optimizing treatments, and avoiding emergency room visits. ",
+      "mission_pt3": "We are here to help you heal, emotionally and financially."
+    },
+    "plan1": {
+      "title": "Foundation & Clarity Lite",
+      "description": "Because nobody should be confused by their own medical reports. Essential tools for every family, completely free.",
+      "price": "₹0",
+      "pricePeriod": "/ forever",
+      "valueProp": "Cost: Free. Value: Clarity and calm.",
+      "buttonText": "Access Free Tools Now",
+      "features": {
+        "f1": { "title": "OncoClarity Lite", "description": "Upload your pathology/radiology reports and get a 2-page plain-language AI summary instantly." },
+        "f2": { "title": "Check My Prescription Free", "description": "Quick administrative upload tool." },
+        "f3": { "title": "AI Early-Screening Score", "description": "Assess your baseline risk with our symptom survey." },
+        "f4": { "title": "Basic Cost Snapshot", "description": "Get a ballpark price estimate for screenings in your city." },
+        "f5": { "title": "Limited WhatsApp Concierge", "description": "Rule-based basic triage to guide your immediate next steps." }
+      }
+    },
+    "plan2": {
+      "title": "Onco-Second Opinion",
+      "description": "Everything in the free tier, fully unlocked. Get absolute clinical certainty and a complete financial roadmap.",
+      "price": "₹599",
+      "pricePeriod": "/ complete report",
+      "valueProp": "Save thousands on unnecessary tests & treatments.",
+      "buttonText": "Get My Second Opinion",
+      "features": {
+        "f1": { "title": "Second Opinion Snapshot", "description": "Oncologist/Tumor board-grade review of your diagnosis and options." },
+        "f2": { "title": "Dose & Safety Review", "description": "Critical safety checks confirming your chemotherapy dosing limits to minimize side effects." },
+        "f3": { "title": "Personalised Cost Plan", "description": "An itemised breakdown of treatment costs with practical ways to reduce them (e.g., biosimilar alternatives)." },
+        "f4": { "title": "Hospital Negotiation Guide", "description": "Patient-friendly scripts to help you discuss bills and find lower-cost centers safely." },
+        "f5": { "title": "Shareable Family Report", "description": "A simple, clear summary you can share with your local doctor or worried relatives." }
+      }
+    },
+    "plan3": {
+      "title": "Continuum Care",
+      "description": "Cancer doesn't stop between hospital visits, and neither do we. Your 24/7 personal care guardian at home.",
+      "price": "₹999",
+      "pricePeriod": "/ month",
+      "valueProp": "Priceless peace of mind for the entire family.",
+      "badge": "Your Daily Companion",
+      "buttonText": "Start My Care Journey",
+      "features": {
+        "f1": { "title": "Personal Care Companion", "description": "A dedicated human support partner who stays connected with you to navigate day-to-day concerns." },
+        "f2": { "title": "Ongoing Symptom Guidance", "description": "Daily check-ins with AI clinical triage. We step in before a complication becomes an emergency." },
+        "f3": { "title": "Nutrition & Daily Care", "description": "Easy-to-follow, cancer-safe meal guidance designed to rebuild your strength." },
+        "f4": { "title": "Medicine Continuity", "description": "Gentle reminders so medicines are taken on time and sourced reliably without stress." },
+        "f5": { "title": "Caregiver & Family Support", "description": "Mental health space to help caregivers respond calmly and feel emotionally supported." },
+        "f6": { "title": "Financial Advocacy", "description": "Government scheme routing (PM-JAY) and a monthly out-of-pocket savings report." }
+      }
+    }
+  },
+  "ContinuumCare": {
+    "Metadata": {
+      "title": "कैंसर निरंतर देखभाल | Heal Cancer",
+      "description": "व्यापक, 24/7 कैंसर निरंतर देखभाल। हमारे डिजिटल ट्यूमर बोर्ड और व्यक्तिगत ऑन्कोलॉजी पोषण से लाभ उठाएं।"
+    },
+    "Hero": {
+      "eyebrow": "CONTINUUM CARE • YOUR DIGITAL COMPANION",
+      "title_pt1": "Cancer doesn't stop between appointments.",
+      "title_pt2": "Neither do we.",
+      "subtitle": "A dedicated clinical companion by your side every single day. We proactively monitor symptoms, guide your daily nutrition, and step in before complications become emergencies. Because your safety at home matters just as much as your time in the hospital.",
+      "cta1": "Start My Care Assessment",
+      "cta2": "How we support you ↓",
+      "badge1_title": "24/7",
+      "badge1_text_pt1": "AI-Powered",
+      "badge1_text_pt2": "Triage",
+      "badge2_title": "Family-First",
+      "badge2_text_pt1": "Caregiver Support",
+      "badge2_text_pt2": "Included",
+      "badge3_title": "PM-JAY",
+      "badge3_text_pt1": "Government Scheme",
+      "badge3_text_pt2": "Routing"
+    },
+    "Faqs": {
+      "q1": "What is cancer continuum care?",
+      "a1": "Continuum care is an end-to-end, coordinated healthcare model. It supports cancer patients through every phase of their journey—from initial screening and pre-diagnosis, through active treatment (surgery, chemo, radiation), and into long-term survivorship, rehabilitation, and palliative support.",
+      "q2": "How does a digital tumor board improve my cancer care?",
+      "a2": "A digital tumor board brings together a multi-disciplinary panel of specialists (surgical, medical, and radiation oncologists, radiologists, and pathologists) to review your case collectively. This collaborative approach ensures that your treatment plan is vetted by multiple experts rather than a single doctor.",
+      "q3": "Does continuum care include nutritional and emotional support?",
+      "a3": "Yes, holistic recovery requires more than clinical treatment. Our continuum care programs offer direct access to specialized oncology nutritionists, emotional counselors, mental health therapists, and patient support groups to support both patients and their families.",
+      "q4": "Can family members or primary caregivers participate in continuum care planning?",
+      "a4": "Absolutely. Family support is a critical component of successful recovery. Caregivers are given full access to care coordinators, educational resources, medication trackers, and counseling sessions to help them navigate caregiving with confidence and reduced stress."
+    }
+  },
   "OncoSecondOpinion": {
     "Metadata": {
       "title": "ओंकोक्लैरिटी लाइट - विशेषज्ञों द्वारा कैंसर रिपोर्ट की समीक्षा",

@@ -1,25 +1,38 @@
 import React from 'react';
 import { Link } from '@/i18n/routing';
 import { Award, Users, BookOpen, Heart, User, CheckCircle2 } from 'lucide-react';
-import { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
 import Image from 'next/image';
 
-export const metadata: Metadata = {
-  title: "Our Team | Heal Cancer Support – Clinical Leadership & Medical Experts",
-  description: "Meet the clinical leadership and expert team behind Heal Cancer Support — India's first AI-powered cancer navigation platform. Oncologists, nurse practitioners, psycho-oncology counsellors, and research scientists united by one mission.",
-  keywords: "Heal Cancer Support team, oncology experts India, cancer care navigation, psycho-oncology counsellor, Chief Medical Advisor oncology, Sheena Jacob NP, cancer second opinion India",
-  openGraph: {
-    title: "Our Team | Heal Cancer Support",
-    description: "Meet India's leading cancer care navigation team — clinical advisors, oncologists, survivor advocates and research scientists.",
-    type: "website",
-    url: "https://www.healcancersupport.com/en/about-us/our-team"
-  },
-  alternates: {
-    canonical: "https://www.healcancersupport.com/en/about-us/our-team"
-  }
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'OurTeam.Metadata' });
+  const baseUrl = "https://www.healcancersupport.com";
+  const canonicalUrl = `${baseUrl}/${locale}/about-us/our-team`;
+  
+  return {
+    title: t('title'),
+    description: t('description'),
+    keywords: t('keywords'),
+    openGraph: {
+      title: t('ogTitle'),
+      description: t('ogDescription'),
+      type: "website",
+      url: canonicalUrl
+    },
+    alternates: {
+      canonical: canonicalUrl
+    }
+  };
+}
 
-export default function OurTeam() {
+interface PageProps {
+  params: Promise<{ locale: string }>;
+}
+
+export default async function OurTeam({ params }: PageProps) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'OurTeam' });
   const schemaData = {
     "@context": "https://schema.org",
     "@type": "MedicalOrganization",
@@ -81,33 +94,29 @@ export default function OurTeam() {
           <div className="max-w-4xl mx-auto z-10 relative">
             <span className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-teal-200 mb-8">
               <span className="w-1.5 h-1.5 bg-teal-400 rounded-full animate-ping" />
-              Heal Cancer Support · India
+              {t('Hero.badge')}
             </span>
             
             <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-6 leading-tight">
-              The <em className="italic text-teal-300 font-normal">people</em> behind<br />every care decision
+              {t('Hero.title_pt1')}<em className="italic text-teal-300 font-normal">{t('Hero.title_pt2')}</em>{t('Hero.title_pt3')}
             </h1>
             
             <p className="text-lg text-teal-100/80 max-w-2xl mx-auto mb-12 leading-relaxed">
-              Clinicians, counsellors, and researchers who bring rigour, compassion, and lived experience to India's most complex cancer journeys.
+              {t('Hero.subtitle')}
             </p>
             
             <div className="flex flex-wrap justify-center gap-8 sm:gap-12 border-t border-white/10 pt-8 max-w-3xl mx-auto">
               <div className="text-center">
-                <span className="block text-3xl font-extrabold text-white">5+</span>
-                <span className="text-xs text-teal-200/60 font-medium">Clinical &amp; research specialists</span>
+                <span className="block text-3xl font-extrabold text-white">{t('Hero.stat1')}</span>
+                <span className="text-xs text-teal-200/60 font-medium">{t('Hero.stat1_desc')}</span>
               </div>
               <div className="text-center">
-                <span className="block text-3xl font-extrabold text-white">8+</span>
-                <span className="text-xs text-teal-200/60 font-medium">Years avg. clinical experience</span>
+                <span className="block text-3xl font-extrabold text-white">{t('Hero.stat2')}</span>
+                <span className="text-xs text-teal-200/60 font-medium">{t('Hero.stat2_desc')}</span>
               </div>
-              {/* <div className="text-center">
-                <span className="block text-3xl font-extrabold text-white">3</span>
-                <span className="text-xs text-teal-200/60 font-medium">Countries represented</span>
-              </div> */}
               <div className="text-center">
-                <span className="block text-3xl font-extrabold text-white">4+</span>
-                <span className="text-xs text-teal-200/60 font-medium">Oncology sub-specialties</span>
+                <span className="block text-3xl font-extrabold text-white">{t('Hero.stat3')}</span>
+                <span className="text-xs text-teal-200/60 font-medium">{t('Hero.stat3_desc')}</span>
               </div>
             </div>
           </div>
@@ -118,13 +127,13 @@ export default function OurTeam() {
           <div className="mb-16 text-left">
             <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-teal-700 mb-3">
               <span className="w-5 h-[2px] bg-teal-700" />
-              Clinical leadership
+              {t('Section1.badge')}
             </span>
             <h2 id="clinical-heading" className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mb-4">
-              The advisors who anchor every care pathway
+              {t('Section1.title')}
             </h2>
             <p className="text-slate-500 max-w-2xl leading-relaxed text-sm sm:text-base">
-              Board-certified clinicians who review protocols, validate second opinions, and ensure every recommendation meets the highest safety standard.
+              {t('Section1.desc')}
             </p>
           </div>
 
@@ -142,25 +151,25 @@ export default function OurTeam() {
               </div>
               <div className="pt-5 pb-2 px-2 flex-1 flex flex-col">
                 <span className="inline-flex items-center self-start bg-teal-50 text-teal-800 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-2.5">
-                  Clinical Leadership
+                  {t('Section1.drAntaraBadge')}
                 </span>
                 <div className="flex items-center gap-1.5 mb-1">
                   <h3 className="text-xl font-bold text-slate-900 tracking-tight">Dr. Antara Sanyal</h3>
                   <CheckCircle2 className="w-5 h-5 text-emerald-500 fill-emerald-50" />
                 </div>
                 <div className="text-xs font-bold text-teal-700 uppercase tracking-wide mb-3">
-                  Chief Medical Advisor
+                  {t('Section1.drAntaraTitle')}
                 </div>
                 <p className="text-[11px] font-medium text-slate-400 mb-3 leading-snug border-b border-slate-100 pb-3">
-                  M.B.B.S. (Gold Medalist) · M.D. Radiation Oncology · D.M. Medical Oncology · ECMO · Certified in Psycho-Oncology
+                  {t('Section1.drAntaraCred')}
                 </p>
                 <p className="text-sm text-slate-600 leading-relaxed flex-1">
-                  A rare dual-trained specialist in both Radiation and Medical Oncology, bringing gold-standard academic credentials and frontline clinical expertise to Heal Cancer Support's second opinion engine and OncoClarity Lite platform.
+                  {t('Section1.drAntaraDesc')}
                 </p>
                 <div className="flex flex-wrap gap-1 mt-4 mb-5">
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Radiation Oncology</span>
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Medical Oncology</span>
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Psycho-Oncology</span>
+                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">{t('Section1.drAntaraTags.0')}</span>
+                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">{t('Section1.drAntaraTags.1')}</span>
+                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">{t('Section1.drAntaraTags.2')}</span>
                 </div>
                 <div className="border-t border-slate-50 pt-4 mt-auto flex items-center justify-between">
                   <div className="flex items-center gap-4 text-xs font-semibold text-slate-400">
@@ -173,7 +182,7 @@ export default function OurTeam() {
                     href="/services/cancer-navigation"
                     className="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs px-4 py-2.5 rounded-full transition-colors"
                   >
-                    Consult →
+                    {t('Section1.consultBtn')}
                   </Link>
                 </div>
               </div>
@@ -192,25 +201,25 @@ export default function OurTeam() {
               </div>
               <div className="pt-5 pb-2 px-2 flex-1 flex flex-col">
                 <span className="inline-flex items-center self-start bg-teal-50 text-teal-800 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-2.5">
-                  Clinical Leadership
+                  {t('Section1.sheenaBadge')}
                 </span>
                 <div className="flex items-center gap-1.5 mb-1">
                   <h3 className="text-xl font-bold text-slate-900 tracking-tight">Sheena Jacob</h3>
                   <CheckCircle2 className="w-5 h-5 text-emerald-500 fill-emerald-50" />
                 </div>
                 <div className="text-xs font-bold text-teal-700 uppercase tracking-wide mb-3">
-                  Chief Clinical Advisor
+                  {t('Section1.sheenaTitle')}
                 </div>
                 <p className="text-[11px] font-medium text-slate-400 mb-3 leading-snug border-b border-slate-100 pb-3">
-                  NP · MHA
+                  {t('Section1.sheenaCred')}
                 </p>
                 <p className="text-sm text-slate-600 leading-relaxed flex-1">
-                  A licensed Nurse Practitioner in Ontario, Canada, Sheena bridges clinical practice and health systems design. She leads care quality workflows at Heal Cancer Support, applying her dual training in advanced nursing and healthcare administration to ensure every patient touchpoint meets rigorous safety standards.
+                  {t('Section1.sheenaDesc')}
                 </p>
                 <div className="flex flex-wrap gap-1 mt-4 mb-5">
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Care Quality</span>
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Health Systems</span>
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Canada</span>
+                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">{t('Section1.sheenaTags.0')}</span>
+                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">{t('Section1.sheenaTags.1')}</span>
+                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">{t('Section1.sheenaTags.2')}</span>
                 </div>
                 <div className="border-t border-slate-50 pt-4 mt-auto flex items-center justify-between">
                   <div className="flex items-center gap-4 text-xs font-semibold text-slate-400">
@@ -223,7 +232,7 @@ export default function OurTeam() {
                     href="/services/cancer-navigation"
                     className="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs px-4 py-2.5 rounded-full transition-colors"
                   >
-                    Consult →
+                    {t('Section1.consultBtn')}
                   </Link>
                 </div>
               </div>
@@ -242,25 +251,25 @@ export default function OurTeam() {
               </div>
               <div className="pt-5 pb-2 px-2 flex-1 flex flex-col">
                 <span className="inline-flex items-center self-start bg-orange-50 text-orange-800 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-2.5 font-bold">
-                  Psycho-Oncology
+                  {t('Section1.ritaBadge')}
                 </span>
                 <div className="flex items-center gap-1.5 mb-1">
                   <h3 className="text-xl font-bold text-slate-900 tracking-tight">Rita Shah</h3>
                   <CheckCircle2 className="w-5 h-5 text-emerald-500 fill-emerald-50" />
                 </div>
                 <div className="text-xs font-bold text-teal-700 uppercase tracking-wide mb-3">
-                  Senior Psycho-Oncology Counsellor &amp; Survivor Advocate
+                  {t('Section1.ritaTitle')}
                 </div>
                 <p className="text-[11px] font-medium text-slate-400 mb-3 leading-snug border-b border-slate-100 pb-3">
-                  Expert Cancer Care &amp; Patient Advocacy Specialist
+                  {t('Section1.ritaCred')}
                 </p>
                 <p className="text-sm text-slate-600 leading-relaxed flex-1">
-                  Rita brings the irreplaceable perspective of lived experience to Heal Cancer Support's psychosocial care model. As a cancer survivor turned specialist advocate, she provides teleconsultation support, guides patients through emotional and social challenges, and amplifies patient voices through ongoing education initiatives.
+                  {t('Section1.ritaDesc')}
                 </p>
                 <div className="flex flex-wrap gap-1 mt-4 mb-5">
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Psychosocial</span>
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Advocacy</span>
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Counselling</span>
+                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">{t('Section1.ritaTags.0')}</span>
+                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">{t('Section1.ritaTags.1')}</span>
+                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">{t('Section1.ritaTags.2')}</span>
                 </div>
                 <div className="border-t border-slate-50 pt-4 mt-auto flex items-center justify-between">
                   <div className="flex items-center gap-4 text-xs font-semibold text-slate-400">
@@ -273,7 +282,7 @@ export default function OurTeam() {
                     href="/about-us/our-team/rita-shah"
                     className="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs px-4 py-2.5 rounded-full transition-colors"
                   >
-                    Consult →
+                    {t('Section1.consultBtn')}
                   </Link>
                 </div>
               </div>
@@ -290,13 +299,13 @@ export default function OurTeam() {
           <div className="mb-16 text-left">
             <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-teal-700 mb-3">
               <span className="w-5 h-[2px] bg-teal-700" />
-              Clinical &amp; scientific content
+              {t('Section2.badge')}
             </span>
             <h2 id="content-heading" className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mb-4">
-              Evidence-based knowledge, rigorously authored
+              {t('Section2.title')}
             </h2>
             <p className="text-slate-500 max-w-2xl leading-relaxed text-sm sm:text-base">
-              Every article, research summary, and patient guide is produced by credentialled scientists — not generalists — with deep specialisation in oncology and translational biology.
+              {t('Section2.desc')}
             </p>
           </div>
 
@@ -313,25 +322,25 @@ export default function OurTeam() {
               </div>
               <div className="pt-5 pb-2 px-2 flex-1 flex flex-col">
                 <span className="inline-flex items-center self-start bg-purple-50 text-purple-800 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-2.5 font-bold">
-                  Medical Content
+                  {t('Section2.drSonuBadge')}
                 </span>
                 <div className="flex items-center gap-1.5 mb-1">
                   <h3 className="text-xl font-bold text-slate-900 tracking-tight">Dr. Sonu Singhal</h3>
                   <CheckCircle2 className="w-5 h-5 text-emerald-500 fill-emerald-50" />
                 </div>
                 <div className="text-xs font-bold text-teal-700 uppercase tracking-wide mb-3">
-                  Medical Editorial Lead
+                  {t('Section2.drSonuTitle')}
                 </div>
                 <p className="text-[11px] font-medium text-slate-400 mb-3 leading-snug border-b border-slate-100 pb-3">
-                  PhD
+                  {t('Section2.drSonuCred')}
                 </p>
                 <p className="text-sm text-slate-600 leading-relaxed flex-1">
-                  Dr. Singhal translates cutting-edge oncology research into clear, clinically accurate content for patients and practitioners. Her expertise spans tumour immunology, protein biology, and molecular oncology — ensuring Heal Cancer Support's knowledge library reflects the current state of cancer science.
+                  {t('Section2.drSonuDesc')}
                 </p>
                 <div className="flex flex-wrap gap-1 mt-4 mb-5">
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Oncology</span>
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Molecular Biology</span>
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Immunology</span>
+                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">{t('Section2.drSonuTags.0')}</span>
+                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">{t('Section2.drSonuTags.1')}</span>
+                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">{t('Section2.drSonuTags.2')}</span>
                 </div>
                 <div className="border-t border-slate-50 pt-4 mt-auto flex items-center justify-between">
                   <div className="flex items-center gap-4 text-xs font-semibold text-slate-400">
@@ -344,7 +353,7 @@ export default function OurTeam() {
                     href="/services/cancer-navigation"
                     className="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs px-4 py-2.5 rounded-full transition-colors"
                   >
-                    Read →
+                    {t('Section2.readBtn')}
                   </Link>
                 </div>
               </div>
@@ -362,25 +371,25 @@ export default function OurTeam() {
               </div>
               <div className="pt-5 pb-2 px-2 flex-1 flex flex-col">
                 <span className="inline-flex items-center self-start bg-amber-50 text-amber-800 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-2.5 font-bold">
-                  Research
+                  {t('Section2.rutujaBadge')}
                 </span>
                 <div className="flex items-center gap-1.5 mb-1">
                   <h3 className="text-xl font-bold text-slate-900 tracking-tight">Rutuja Sawant</h3>
                   <CheckCircle2 className="w-5 h-5 text-emerald-500 fill-emerald-50" />
                 </div>
                 <div className="text-xs font-bold text-teal-700 uppercase tracking-wide mb-3">
-                  Microbiome Researcher
+                  {t('Section2.rutujaTitle')}
                 </div>
                 <p className="text-[11px] font-medium text-slate-400 mb-3 leading-snug border-b border-slate-100 pb-3">
-                  M.Sc. Microbiology
+                  {t('Section2.rutujaCred')}
                 </p>
                 <p className="text-sm text-slate-600 leading-relaxed flex-1">
-                  Rutuja investigates the increasingly understood connection between gut microbiome composition and cancer risk, treatment response, and recovery. Her research informs the nutritional guidance and personalised care protocols embedded in Heal Cancer Support's Continuum Care module.
+                  {t('Section2.rutujaDesc')}
                 </p>
                 <div className="flex flex-wrap gap-1 mt-4 mb-5">
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Gut Microbiome</span>
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Microbiology</span>
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Nutrition</span>
+                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">{t('Section2.rutujaTags.0')}</span>
+                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">{t('Section2.rutujaTags.1')}</span>
+                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">{t('Section2.rutujaTags.2')}</span>
                 </div>
                 <div className="border-t border-slate-50 pt-4 mt-auto flex items-center justify-between">
                   <div className="flex items-center gap-4 text-xs font-semibold text-slate-400">
@@ -393,7 +402,7 @@ export default function OurTeam() {
                     href="/services/cancer-navigation"
                     className="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs px-4 py-2.5 rounded-full transition-colors"
                   >
-                    Read →
+                    {t('Section2.readBtn')}
                   </Link>
                 </div>
               </div>
@@ -405,13 +414,13 @@ export default function OurTeam() {
         <section className="bg-teal-950 text-teal-100 py-16 px-6 text-center">
           <div className="max-w-3xl mx-auto">
             <p className="text-base sm:text-lg mb-8 leading-relaxed text-teal-100/80">
-              Every care decision at Heal Cancer Support is reviewed by a credentialled clinician. Our team spans medical oncology, psycho-oncology, advanced nursing, molecular research, and microbiome science — so no question goes unanswered.
+              {t('CTA.desc')}
             </p>
             <Link
               href="/services/cancer-navigation"
               className="inline-flex items-center justify-center bg-teal-400 hover:bg-white text-teal-950 font-bold text-sm px-8 py-3.5 rounded-full transition-colors duration-300 shadow-md hover:shadow-xl"
             >
-              Explore our second opinion service →
+              {t('CTA.btn')}
             </Link>
           </div>
         </section>

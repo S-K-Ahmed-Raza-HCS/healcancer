@@ -1,5 +1,6 @@
 import React from 'react';
 import styles from '@/app/[locale]/(site)/pricing/pricing.module.css';
+import { Link } from '@/i18n/routing';
 
 export interface PricingFeature {
   title: string;
@@ -57,9 +58,9 @@ export default function PricingCard({
         ))}
       </ul>
       
-      <a href={buttonLink} className={`${styles.btn} ${buttonClass}`}>
+      <Link href={buttonLink} className={`${styles.btn} ${buttonClass}`}>
         {buttonText}
-      </a>
+      </Link>
     </div>
   );
 }

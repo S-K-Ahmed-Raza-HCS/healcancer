@@ -1,15 +1,18 @@
 import React from 'react';
 import { Handshake } from 'lucide-react';
-
-const content = [
-  {
-    title: "Our commitment",
-    icon: Handshake,
-    description: "We partner with oncologists, hospitals, and patient groups to keep care evidence-based and culturally sensitive. Every step of our platform is built to respect patient privacy, provide clear information in plain language, and offer care options that fit both medical needs and family realities."
-  }
-];
+import { useTranslations } from 'next-intl';
 
 export default function OurCommitment() {
+  const t = useTranslations('AboutCompany.OurCommitment');
+
+  const content = [
+    {
+      title: t('itemTitle'),
+      icon: Handshake,
+      description: t('itemDesc')
+    }
+  ];
+
   return (
     <section id="our-commitment" className="bg-[#bae6fd] py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">

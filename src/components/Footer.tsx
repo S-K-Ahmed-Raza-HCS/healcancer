@@ -24,20 +24,20 @@ export default async function Footer() {
           <div className="space-y-2">
             <p className="text-sm font-bold text-white">{t('quickLinks')}</p>
             <ul className="flex flex-wrap gap-x-4 gap-y-2">
-              <li><Link href="/patient/login" className="hover:text-brand-pink transition-colors">Patient Login</Link></li>
-              <li><Link href="#" className="hover:text-brand-pink transition-colors">Accessibility</Link></li>
-              <li><Link href="#" className="hover:text-brand-pink transition-colors">Join our team</Link></li>
-              <li><Link href="/blogs" className="hover:text-brand-pink transition-colors">Blog & resources</Link></li>
+              <li><Link href="/patient/login" className="hover:text-brand-pink transition-colors">{t('patientLogin')}</Link></li>
+              <li><Link href="#" className="hover:text-brand-pink transition-colors">{t('accessibility')}</Link></li>
+              <li><Link href="#" className="hover:text-brand-pink transition-colors">{t('joinTeam')}</Link></li>
+              <li><Link href="/blogs" className="hover:text-brand-pink transition-colors">{t('blog')}</Link></li>
             </ul>
           </div>
 
-          <p>© 2026 Heal Cancer Support All Rights Reserved.</p>
+          <p>{t('rights')}</p>
         </div>
 
         {/* Column 2: Contact */}
         <div className="space-y-6">
           <div className="space-y-3">
-            <p className="text-sm font-bold text-white">Contact Channels</p>
+            <p className="text-sm font-bold text-white">{t('contactChannels')}</p>
             <p className="flex items-center"><Mail className="w-4 h-4 mr-2 text-slate-500" /> founder@healcancersupport.com</p>
             <p className="flex items-center"><Phone className="w-4 h-4 mr-2 text-slate-500" /> (+91) 8826993748</p>
             <p className="flex items-center"><MapPin className="w-4 h-4 mr-2 text-slate-500" /> East Laxmi Market, New Govindpura, Laxmi Nagar, New Delhi</p>
@@ -56,14 +56,14 @@ export default async function Footer() {
         {/* Column 3: Disclaimer & Policies */}
         <div className="space-y-6 text-slate-500">
           <div className="space-y-3">
-            <p className="text-sm font-bold text-slate-400">Medical Disclaimer</p>
-            <p className="leading-relaxed pr-4">Heal Cancer Support provides navigation, risk screening analysis, and logistical support tools. We do not provide primary oncology treatments directly.</p>
+            <p className="text-sm font-bold text-slate-400">{t('medicalDisclaimer')}</p>
+            <p className="leading-relaxed pr-4">{t('disclaimerText')}</p>
           </div>
 
           <div className="pt-2">
             <ul className="flex flex-wrap gap-x-4 gap-y-2">
-              <li><Link href="#" className="hover:text-brand-pink transition-colors">FAQs</Link></li>
-              <li><Link href="/privacy-policy" className="hover:text-brand-pink transition-colors">Privacy Policy</Link></li>
+              <li><Link href="#" className="hover:text-brand-pink transition-colors">{t('faqs')}</Link></li>
+              <li><Link href="/privacy-policy" className="hover:text-brand-pink transition-colors">{t('privacyPolicy')}</Link></li>
             </ul>
           </div>
         </div>

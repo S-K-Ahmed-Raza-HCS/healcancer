@@ -28,17 +28,29 @@
       "drAntaraTitle": "ମୁଖ୍ୟ ଚିକିତ୍ସା ଉପଦେଷ୍ଟା",
       "drAntaraCred": "ଏମ୍.ବି.ବି.ଏସ୍.",
       "drAntaraDesc": "ରେଡିଏସନ୍ ଏବଂ ମେଡିକାଲ୍ ଅନ୍‌କୋଲୋଜି ଉଭୟରେ ଏକ ବିରଳ ବିଶେଷଜ୍ଞ...",
-      "drAntaraTags": ["ରେଡିଏସନ୍ ଅନ୍‌କୋଲୋଜି", "ମେଡିକାଲ୍ ଅନ୍‌କୋଲୋଜି", "ସାଇକୋ-ଅନ୍‌କୋଲୋଜି"],
+      "drAntaraTags": [
+        "ରେଡିଏସନ୍ ଅନ୍‌କୋଲୋଜି",
+        "ମେଡିକାଲ୍ ଅନ୍‌କୋଲୋଜି",
+        "ସାଇକୋ-ଅନ୍‌କୋଲୋଜି"
+      ],
       "sheenaBadge": "କ୍ଲିନିକାଲ୍ ଲିଡରସିପ୍",
       "sheenaTitle": "ମୁଖ୍ୟ କ୍ଲିନିକାଲ୍ ଉପଦେଷ୍ଟା",
       "sheenaCred": "ଏନ୍.ପି · ଏମ୍.ଏଚ୍.ଏ",
       "sheenaDesc": "ଓଣ୍ଟାରିଓ, କାନାଡାରେ ଏକ ଲାଇସେନ୍ସପ୍ରାପ୍ତ ନର୍ସ ପ୍ରାକ୍ଟିସନର୍...",
-      "sheenaTags": ["କେୟାର୍ କ୍ୱାଲିଟି", "ହେଲ୍ଥ ସିଷ୍ଟମ୍", "କାନାଡା"],
+      "sheenaTags": [
+        "କେୟାର୍ କ୍ୱାଲିଟି",
+        "ହେଲ୍ଥ ସିଷ୍ଟମ୍",
+        "କାନାଡା"
+      ],
       "ritaBadge": "ସାଇକୋ-ଅନ୍‌କୋଲୋଜି",
       "ritaTitle": "ସିନିୟର ସାଇକୋ-ଅନ୍‌କୋଲୋଜି କାଉନସେଲର",
       "ritaCred": "କ୍ୟାନ୍ସର କେୟାର୍ ବିଶେଷଜ୍ଞ",
       "ritaDesc": "ରୀତା ଜୀବିତ ଅଭିଜ୍ଞତାର ଏକ ଅଦ୍ୱିତୀୟ ଦୃଷ୍ଟିକୋଣ ଆଣନ୍ତି...",
-      "ritaTags": ["ସାଇକୋସୋସିଆଲ୍", "ଆଡଭୋକେସୀ", "କାଉନସେଲିଂ"],
+      "ritaTags": [
+        "ସାଇକୋସୋସିଆଲ୍",
+        "ଆଡଭୋକେସୀ",
+        "କାଉନସେଲିଂ"
+      ],
       "consultBtn": "ପରାମର୍ଶ କରନ୍ତୁ →"
     },
     "Section2": {
@@ -49,12 +61,20 @@
       "drSonuTitle": "ମେଡିକାଲ୍ ଏଡିଟୋରିଆଲ୍ ଲିଡ୍",
       "drSonuCred": "ପିଏଚ୍‌ଡି",
       "drSonuDesc": "ଡଃ ସିଂହଲ୍ ଅନ୍‌କୋଲୋଜି ଗବେଷଣାକୁ ସ୍ପଷ୍ଟ, କ୍ଲିନିକାଲି ସଠିକ୍ ବିଷୟବସ୍ତୁରେ ପରିଣତ କରନ୍ତି...",
-      "drSonuTags": ["ଅନ୍‌କୋଲୋଜି", "ମଲିକୁଲାର ବାୟୋଲୋଜି", "ଇମ୍ୟୁନୋଲୋଜି"],
+      "drSonuTags": [
+        "ଅନ୍‌କୋଲୋଜି",
+        "ମଲିକୁଲାର ବାୟୋଲୋଜି",
+        "ଇମ୍ୟୁନୋଲୋଜି"
+      ],
       "rutujaBadge": "ରିସର୍ଚ୍ଚ",
       "rutujaTitle": "ମାଇକ୍ରୋବାୟୋମ୍ ରିସର୍ଚ୍ଚର",
       "rutujaCred": "ଏମ୍.ଏସସି",
       "rutujaDesc": "ରୁତୁଜା ଗଟ୍ ମାଇକ୍ରୋବାୟୋମ୍ ଏବଂ କ୍ୟାନ୍ସର ରିସ୍କ ମଧ୍ୟରେ ସମ୍ପର୍କ ଅନୁସନ୍ଧାନ କରନ୍ତି...",
-      "rutujaTags": ["ଗଟ୍ ମାଇକ୍ରୋବାୟୋମ୍", "ମାଇକ୍ରୋବାୟୋଲୋଜି", "ନ୍ୟୁଟ୍ରିସନ୍"],
+      "rutujaTags": [
+        "ଗଟ୍ ମାଇକ୍ରୋବାୟୋମ୍",
+        "ମାଇକ୍ରୋବାୟୋଲୋଜି",
+        "ନ୍ୟୁଟ୍ରିସନ୍"
+      ],
       "readBtn": "ପଢନ୍ତୁ →"
     },
     "CTA": {
@@ -91,16 +111,17 @@
     }
   },
   "Blogs": {
-    "Metadata": {
-      "title": "ବ୍ଲଗ୍ ଏବଂ ରିସୋର୍ସ | ହିଲ୍ କ୍ୟାନ୍ସର ସପୋର୍ଟ",
-      "description": "କ୍ୟାନ୍ସର ଯତ୍ନ ବିଷୟରେ ଆମର ସର୍ବଶେଷ ଆର୍ଟିକିଲ୍, ଅନ୍ତର୍ଦୃଷ୍ଟି ଏବଂ ରୋଗୀଙ୍କ କାହାଣୀ ପଢ଼ନ୍ତୁ।"
-    },
-    "excerptFallback": "ଏହି ଆର୍ଟିକିଲ୍ ବିଷୟରେ ଅଧିକ ପଢିବାକୁ କ୍ଲିକ୍ କରନ୍ତୁ...",
-    "categoryFallback": "ସାଧାରଣ",
-    "pageHeaderTitle": "ବ୍ଲଗ୍ - ପୃଷ୍ଠା {page}",
-    "pageHeaderDesc": "ଆମର ସମ୍ପୂର୍ଣ୍ଣ ଆର୍ଟିକିଲ୍ ସଂଗ୍ରହ ମାଧ୍ୟମରେ ବ୍ରାଉଜ୍ କରନ୍ତୁ।",
-    "noMoreBlogs": "ଏହି ପୃଷ୍ଠାରେ ଆଉ କୌଣସି ବ୍ଲଗ୍ ମିଳିଲା ନାହିଁ।",
-    "noBlogsFound": "କୌଣସି ପ୍ରକାଶିତ ବ୍ଲଗ୍ ମିଳିଲା ନାହିଁ।"
+    "title": "ବ୍ଲଗ୍",
+    "discussions": "ଆଲୋଚନା",
+    "noComments": "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଆଲୋଚନା ହୋଇନାହିଁ",
+    "firstToShare": "ଏହି ବିଷୟରେ ଆପଣଙ୍କର ଚିନ୍ତାଧାରା କିମ୍ବା କ୍ଲିନିକାଲ୍ ଅନ୍ତର୍ଦୃଷ୍ଟି ବାଣ୍ଟିବାରେ ପ୍ରଥମ ହୁଅନ୍ତୁ |",
+    "loadingConversations": "କଥାବାର୍ତ୍ତା ଲୋଡ୍ ହେଉଛି...",
+    "writeReply": "ଉତ୍ତର ଲେଖନ୍ତୁ...",
+    "shareThoughts": "ଆପଣଙ୍କର ଚିକିତ୍ସା ଦୃଷ୍ଟିକୋଣ ବାଣ୍ଟନ୍ତୁ କିମ୍ବା ଏକ ପ୍ରଶ୍ନ ପଚାରନ୍ତୁ...",
+    "reply": "ଉତ୍ତର ଦିଅନ୍ତୁ",
+    "replyTo": "{name}ଙ୍କୁ ଉତ୍ତର ଲେଖନ୍ତୁ...",
+    "addComment": "ଏକ ମନ୍ତବ୍ୟ ଯୋଡନ୍ତୁ...",
+    "addEmoji": "ଇମୋଜି ଯୋଡନ୍ତୁ"
   },
   "Pricing": {
     "Metadata": {
@@ -123,11 +144,26 @@
       "valueProp": "Cost: Free. Value: Clarity and calm.",
       "buttonText": "Access Free Tools Now",
       "features": {
-        "f1": { "title": "OncoClarity Lite", "description": "Upload your pathology/radiology reports and get a 2-page plain-language AI summary instantly." },
-        "f2": { "title": "Check My Prescription Free", "description": "Quick administrative upload tool." },
-        "f3": { "title": "AI Early-Screening Score", "description": "Assess your baseline risk with our symptom survey." },
-        "f4": { "title": "Basic Cost Snapshot", "description": "Get a ballpark price estimate for screenings in your city." },
-        "f5": { "title": "Limited WhatsApp Concierge", "description": "Rule-based basic triage to guide your immediate next steps." }
+        "f1": {
+          "title": "OncoClarity Lite",
+          "description": "Upload your pathology/radiology reports and get a 2-page plain-language AI summary instantly."
+        },
+        "f2": {
+          "title": "Check My Prescription Free",
+          "description": "Quick administrative upload tool."
+        },
+        "f3": {
+          "title": "AI Early-Screening Score",
+          "description": "Assess your baseline risk with our symptom survey."
+        },
+        "f4": {
+          "title": "Basic Cost Snapshot",
+          "description": "Get a ballpark price estimate for screenings in your city."
+        },
+        "f5": {
+          "title": "Limited WhatsApp Concierge",
+          "description": "Rule-based basic triage to guide your immediate next steps."
+        }
       }
     },
     "plan2": {
@@ -138,11 +174,26 @@
       "valueProp": "Save thousands on unnecessary tests & treatments.",
       "buttonText": "Get My Second Opinion",
       "features": {
-        "f1": { "title": "Second Opinion Snapshot", "description": "Oncologist/Tumor board-grade review of your diagnosis and options." },
-        "f2": { "title": "Dose & Safety Review", "description": "Critical safety checks confirming your chemotherapy dosing limits to minimize side effects." },
-        "f3": { "title": "Personalised Cost Plan", "description": "An itemised breakdown of treatment costs with practical ways to reduce them (e.g., biosimilar alternatives)." },
-        "f4": { "title": "Hospital Negotiation Guide", "description": "Patient-friendly scripts to help you discuss bills and find lower-cost centers safely." },
-        "f5": { "title": "Shareable Family Report", "description": "A simple, clear summary you can share with your local doctor or worried relatives." }
+        "f1": {
+          "title": "Second Opinion Snapshot",
+          "description": "Oncologist/Tumor board-grade review of your diagnosis and options."
+        },
+        "f2": {
+          "title": "Dose & Safety Review",
+          "description": "Critical safety checks confirming your chemotherapy dosing limits to minimize side effects."
+        },
+        "f3": {
+          "title": "Personalised Cost Plan",
+          "description": "An itemised breakdown of treatment costs with practical ways to reduce them (e.g., biosimilar alternatives)."
+        },
+        "f4": {
+          "title": "Hospital Negotiation Guide",
+          "description": "Patient-friendly scripts to help you discuss bills and find lower-cost centers safely."
+        },
+        "f5": {
+          "title": "Shareable Family Report",
+          "description": "A simple, clear summary you can share with your local doctor or worried relatives."
+        }
       }
     },
     "plan3": {
@@ -154,12 +205,30 @@
       "badge": "Your Daily Companion",
       "buttonText": "Start My Care Journey",
       "features": {
-        "f1": { "title": "Personal Care Companion", "description": "A dedicated human support partner who stays connected with you to navigate day-to-day concerns." },
-        "f2": { "title": "Ongoing Symptom Guidance", "description": "Daily check-ins with AI clinical triage. We step in before a complication becomes an emergency." },
-        "f3": { "title": "Nutrition & Daily Care", "description": "Easy-to-follow, cancer-safe meal guidance designed to rebuild your strength." },
-        "f4": { "title": "Medicine Continuity", "description": "Gentle reminders so medicines are taken on time and sourced reliably without stress." },
-        "f5": { "title": "Caregiver & Family Support", "description": "Mental health space to help caregivers respond calmly and feel emotionally supported." },
-        "f6": { "title": "Financial Advocacy", "description": "Government scheme routing (PM-JAY) and a monthly out-of-pocket savings report." }
+        "f1": {
+          "title": "Personal Care Companion",
+          "description": "A dedicated human support partner who stays connected with you to navigate day-to-day concerns."
+        },
+        "f2": {
+          "title": "Ongoing Symptom Guidance",
+          "description": "Daily check-ins with AI clinical triage. We step in before a complication becomes an emergency."
+        },
+        "f3": {
+          "title": "Nutrition & Daily Care",
+          "description": "Easy-to-follow, cancer-safe meal guidance designed to rebuild your strength."
+        },
+        "f4": {
+          "title": "Medicine Continuity",
+          "description": "Gentle reminders so medicines are taken on time and sourced reliably without stress."
+        },
+        "f5": {
+          "title": "Caregiver & Family Support",
+          "description": "Mental health space to help caregivers respond calmly and feel emotionally supported."
+        },
+        "f6": {
+          "title": "Financial Advocacy",
+          "description": "Government scheme routing (PM-JAY) and a monthly out-of-pocket savings report."
+        }
       }
     }
   },
@@ -202,21 +271,95 @@
       "description": "କ୍ଲିନିକାଲ୍ ବିଶେଷଜ୍ଞଙ୍କ ଦ୍ୱାରା ଆପଣଙ୍କର କର୍କଟ ରିପୋର୍ଟର ସମୀକ୍ଷା କରନ୍ତୁ | କେବଳ ୪୯୯ ଟଙ୍କାରେ ସରଳ ବ୍ୟାଖ୍ୟା |"
     },
     "Hero": {
-      "eyebrow": "SECOND OPINION PROGRAM",
-      "title": "You deserve clarity before you begin your cancer journey",
-      "subtitle": "A cancer diagnosis changes everything. Before you take the next step, let our world-class oncologists review your case — not to replace your doctor, but to make sure you have the full picture. Because the right treatment plan at the start saves lives, time, and money.",
-      "cta": "Request my second opinion"
+      "eyebrow": "ଦ୍ୱିତୀୟ ମତ କାର୍ଯ୍ୟକ୍ରମ",
+      "title": "ଆପଣଙ୍କର କର୍କଟ ଯାତ୍ରା ଆରମ୍ଭ କରିବା ପୂର୍ବରୁ ଆପଣ ସ୍ପଷ୍ଟତାର ହକ୍ଦାର ଅଟନ୍ତି",
+      "subtitle": "କର୍କଟ ନିଦାନ ସବୁକିଛି ବଦଳାଇଦିଏ | ପରବର୍ତ୍ତୀ ପଦକ୍ଷେପ ନେବା ପୂର୍ବରୁ, ଆମର ବିଶ୍ୱସ୍ତରୀୟ ଅଙ୍କୋଲୋଜିଷ୍ଟମାନଙ୍କୁ ଆପଣଙ୍କ କେସ୍ ସମୀକ୍ଷା କରିବାକୁ ଦିଅନ୍ତୁ — ଆପଣଙ୍କ ଡାକ୍ତରଙ୍କୁ ବଦଳାଇବା ପାଇଁ ନୁହେଁ, ବରଂ ନିଶ୍ଚିତ କରିବାକୁ ଯେ ଆପଣଙ୍କ ପାଖରେ ସମ୍ପୂର୍ଣ୍ଣ ଚିତ୍ର ଅଛି | କାରଣ ଆରମ୍ଭରୁ ସଠିକ୍ ଚିକିତ୍ସା ଯୋଜନା ଜୀବନ, ​​ସମୟ ଏବଂ ଅର୍ଥ ବଞ୍ଚାଏ |",
+      "cta": "ମୋର ଦ୍ୱିତୀୟ ମତର ଅନୁରୋଧ କରନ୍ତୁ"
     },
     "Faqs": {
-      "title": "Frequently Asked Questions",
-      "q1": "Why should I get a second opinion for a cancer diagnosis?",
-      "a1": "Cancer diagnoses and treatment paths are highly complex and constantly evolving. A second opinion confirms the exact subtype and staging of the cancer, validates your current treatment plan, and introduces you to cutting-edge clinical trials or advanced therapies that may not have been initially discussed.",
-      "q2": "Will my primary oncologist be offended if I ask for a second opinion?",
-      "a2": "Not at all. Seeking a second opinion is a standard, highly respected practice in oncology. Professional oncologists welcome independent reviews because it confirms their diagnosis or brings new collaborative strategies to your treatment plan.",
-      "q3": "What medical documents do I need to submit for a second opinion?",
-      "a3": "You will need to securely upload your latest pathology (biopsy) reports, clinical imaging scans (PET, CT, or MRI), current treatment summaries, blood test results, and any genetic or molecular sequencing profiles.",
-      "q4": "How long does it take to receive an expert second opinion?",
-      "a4": "Once all required clinical documents and reports are securely uploaded, our network of senior oncologists typically provides a comprehensive, written second opinion review within 48 to 72 hours."
+      "title": "ବାରମ୍ବାର ପଚରାଯାଉଥିବା ପ୍ରଶ୍ନ",
+      "q1": "କର୍କଟ ନିଦାନ ପାଇଁ ମୁଁ କାହିଁକି ଦ୍ୱିତୀୟ ମତ ନେବା ଉଚିତ୍?",
+      "a1": "କର୍କଟ ନିଦାନ ଏବଂ ଚିକିତ୍ସା ପଥ ଅତ୍ୟନ୍ତ ଜଟିଳ ଏବଂ କ୍ରମାଗତ ଭାବରେ ବିକଶିତ ହେଉଛି | ଏକ ଦ୍ୱିତୀୟ ମତ କର୍କଟ ରୋଗର ସଠିକ୍ ଉପପ୍ରକାର ଏବଂ ଷ୍ଟେଜିଂକୁ ନିଶ୍ଚିତ କରେ, ଆପଣଙ୍କର ବର୍ତ୍ତମାନର ଚିକିତ୍ସା ଯୋଜନାକୁ ବୈଧ କରେ, ଏବଂ ଆପଣଙ୍କୁ ଅତ୍ୟାଧୁନିକ କ୍ଲିନିକାଲ୍ ପରୀକ୍ଷା କିମ୍ବା ଉନ୍ନତ ଥେରାପି ସହିତ ପରିଚିତ କରାଏ ଯାହା ପ୍ରାରମ୍ଭରେ ଆଲୋଚନା କରାଯାଇ ନଥାଇପାରେ |",
+      "q2": "ଯଦି ମୁଁ ଦ୍ୱିତୀୟ ମତ ମାଗେ ତେବେ ମୋର ପ୍ରାଥମିକ ଅଙ୍କୋଲୋଜିଷ୍ଟ ଖରାପ ଭାବିବେ କି?",
+      "a2": "ଆଦୌ ନୁହେଁ | ଏକ ଦ୍ୱିତୀୟ ମତ ଖୋଜିବା ହେଉଛି ଅଙ୍କୋଲୋଜିରେ ଏକ ମାନକ, ଅତ୍ୟନ୍ତ ସମ୍ମାନିତ ପ୍ରଥା | ପେସାଦାର ଅଙ୍କୋଲୋଜିଷ୍ଟମାନେ ସ୍ୱାଧୀନ ସମୀକ୍ଷାକୁ ସ୍ୱାଗତ କରନ୍ତି କାରଣ ଏହା ସେମାନଙ୍କର ନିଦାନକୁ ନିଶ୍ଚିତ କରେ କିମ୍ବା ଆପଣଙ୍କ ଚିକିତ୍ସା ଯୋଜନାରେ ନୂତନ ସହଯୋଗୀ ରଣନୀତି ଆଣିଥାଏ |",
+      "q3": "ଦ୍ୱିତୀୟ ମତ ପାଇଁ ମୋତେ କେଉଁ ଡାକ୍ତରୀ ଦଲିଲଗୁଡ଼ିକ ଦାଖଲ କରିବାକୁ ପଡିବ?",
+      "a3": "ଆପଣଙ୍କୁ ଆପଣଙ୍କର ସର୍ବଶେଷ ପାଥୋଲୋଜି (ବାୟୋପ୍ସି) ରିପୋର୍ଟ, କ୍ଲିନିକାଲ୍ ଇମେଜିଙ୍ଗ୍ ସ୍କାନ୍ (PET, CT, କିମ୍ବା MRI), ବର୍ତ୍ତମାନର ଚିକିତ୍ସା ସାରାଂଶ, ରକ୍ତ ପରୀକ୍ଷା ଫଳାଫଳ, ଏବଂ କୌଣସି ଜେନେଟିକ୍ କିମ୍ବା ମଲିକୁଲାର୍ ସିକ୍ୱେନ୍ସିଂ ପ୍ରୋଫାଇଲ୍ ସୁରକ୍ଷିତ ଭାବରେ ଅପଲୋଡ୍ କରିବାକୁ ପଡିବ |",
+      "q4": "ବିଶେଷଜ୍ଞଙ୍କ ଦ୍ୱିତୀୟ ମତ ପାଇବାକୁ କେତେ ସମୟ ଲାଗେ?",
+      "a4": "ଥରେ ସମସ୍ତ ଆବଶ୍ୟକୀୟ କ୍ଲିନିକାଲ୍ ଦଲିଲ୍ ଏବଂ ରିପୋର୍ଟ ସୁରକ୍ଷିତ ଭାବରେ ଅପଲୋଡ୍ ହେବା ପରେ, ବରିଷ୍ଠ ଅଙ୍କୋଲୋଜିଷ୍ଟମାନଙ୍କର ଆମର ନେଟୱାର୍କ ସାଧାରଣତଃ 48 ରୁ 72 ଘଣ୍ଟା ମଧ୍ୟରେ ଏକ ବ୍ୟାପକ, ଲିଖିତ ଦ୍ୱିତୀୟ ମତ ସମୀକ୍ଷା ପ୍ରଦାନ କରେ |"
+    },
+    "Content": {
+      "quote": "\"ଆମେ ଆପଣଙ୍କୁ ପ୍ୟାକେଜ୍ ବିକ୍ରି କରିବାକୁ ଏଠାରେ ନାହୁଁ। ଆମେ ଏଠାରେ ଅଛୁ କାରଣ ଆମେ ପ୍ରତ୍ୟକ୍ଷ ଭାବରେ ଦେଖିଛୁ ଯେ ଭୁଲ୍ ଚିକିତ୍ସା ଏକ ପରିବାରକୁ କ'ଣ ଖର୍ଚ୍ଚ କରେ — କେବଳ ଟଙ୍କାରେ ନୁହେଁ, ମାସ ଏବଂ ଆଶାରେ | ଆମର ଦ୍ୱିତୀୟ ମତ କାର୍ଯ୍ୟକ୍ରମ ନିଶ୍ଚିତ କରିବାକୁ ଅଛି ଯେ ତାହା ଆପଣଙ୍କ ସହିତ କେବେବି ହେବ ନାହିଁ।\"",
+      "quoteAuthor": "— ହିଲ୍ କ୍ୟାନ୍ସର୍ ସପୋର୍ଟ ଟିମ୍",
+      "stat1Value": "30%",
+      "stat1Desc": "ବିଶେଷଜ୍ଞଙ୍କ ଦ୍ୱିତୀୟ ମତ ପରେ କର୍କଟ ରୋଗ ନିଦାନ ପରିବର୍ତ୍ତନ ହୁଏ",
+      "stat2Value": "₹2L+",
+      "stat2Desc": "ଅନାବଶ୍ୟକ ପ୍ରକ୍ରିୟାକୁ ଏଡାଇ ହାରାହାରି ସଞ୍ଚୟ",
+      "stat3Value": "4 ଦିନ ମଧ୍ୟରେ",
+      "stat3Desc": "ଆପଣଙ୍କର ବ୍ୟକ୍ତିଗତ ରିପୋର୍ଟ ପାଇଁ ସାଧାରଣ ସମୟ",
+      "whyTitle": "କାହିଁକି ଏକ ଦ୍ୱିତୀୟ ମତ ସନ୍ଦେହ ନୁହେଁ — ଏହା ବୁଦ୍ଧିମାନ ଅଟେ",
+      "whyDesc": "ଭାରତରେ, ଅଧିକାଂଶ ରୋଗୀ ସେମାନେ ଦେଖୁଥିବା ପ୍ରଥମ ଡାକ୍ତରଙ୍କ ଉପରେ ବିଶ୍ୱାସ କରନ୍ତି | କିନ୍ତୁ ଅଧ୍ୟୟନରୁ ଜଣାପଡିଛି ଯେ ବିଶେଷଜ୍ଞଙ୍କ ସମୀକ୍ଷା ପରେ ଚିକିତ୍ସା ଯୋଜନା ଯଥେଷ୍ଟ ପରିବର୍ତ୍ତନ ହୁଏ — ବିଶେଷକରି ଜଟିଳ କର୍କଟ ପାଇଁ | ଏହା ଅବିଶ୍ୱାସ ବିଷୟରେ ନୁହେଁ | ଏହା ନିଶ୍ଚିତ ହେବା ବିଷୟରେ |",
+      "whyItem1Title": "ଭୁଲ୍ ନିଦାନକୁ ଶୀଘ୍ର ଧରନ୍ତୁ",
+      "whyItem1Desc": "ପାଥୋଲୋଜି ତ୍ରୁଟି ଏବଂ ଷ୍ଟେଜିଂ ଭୁଲ୍ ଲୋକଙ୍କ ଅପେକ୍ଷା ଅଧିକ ସାଧାରଣ ଅଟେ | ଚିକିତ୍ସା ଆରମ୍ଭ ହେବା ପୂର୍ବରୁ ସେଗୁଡିକୁ ଧରିବା ଆପଣଙ୍କୁ ମାସ ମାସର ଭୁଲ୍ ଥେରାପିରୁ ରକ୍ଷା କରେ |",
+      "whyItem2Title": "ଅନାବଶ୍ୟକ ଚିକିତ୍ସାରୁ ଦୂରେଇ ରୁହନ୍ତୁ",
+      "whyItem2Desc": "କିଛି କର୍କଟ ରୋଗର ଅଧିକ ଚିକିତ୍ସା କରାଯାଏ | ଆମର ଅଙ୍କୋଲୋଜିଷ୍ଟମାନେ ସୂଚିତ କରନ୍ତି ଯେଉଁଠାରେ ସତର୍କ ଅପେକ୍ଷା, କମ୍ ଆକ୍ରମଣାତ୍ମକ ବିକଳ୍ପ, କିମ୍ବା ଲକ୍ଷ୍ୟବଦ୍ଧ ଥେରାପିଗୁଡିକ ଆକ୍ରମଣାତ୍ମକ ମାନକ ପ୍ରୋଟୋକଲ୍ ଗୁଡିକୁ ବଦଳାଇ ପାରିବ |",
+      "whyItem3Title": "ଆପଣଙ୍କ ପରିବାରର ଆର୍ଥିକ ସୁରକ୍ଷା କରନ୍ତୁ",
+      "whyItem3Desc": "ଆମେ ଆପଣଙ୍କୁ ସଠିକ୍ ଭାବରେ କହୁଛୁ ଯେ କେଉଁ ପରୀକ୍ଷା, ସ୍କାନ, ଏବଂ ପ୍ରକ୍ରିୟାଗୁଡ଼ିକ ଆପଣ ପ୍ରକୃତରେ ଆବଶ୍ୟକ କରନ୍ତି — ଏବଂ କେଉଁଗୁଡ଼ିକ ଆପଣ ଯତ୍ନ ସହିତ ଆପୋଷ ବୁଝାମଣା ନକରି ଛାଡିପାରିବେ |",
+      "whyItem4Title": "ଆପଣଙ୍କର ବିକଳ୍ପଗୁଡିକ ଜାଣନ୍ତୁ",
+      "whyItem4Desc": "ସରକାରୀ ଯୋଜନା, କ୍ଲିନିକାଲ୍ ପରୀକ୍ଷା, ଜେନେରିକ୍ ଔଷଧର ଉପଲବ୍ଧତା, ଏବଂ ଆପଣଙ୍କ ନିକଟରେ କମ୍ ମୂଲ୍ୟର ଯତ୍ନ କେନ୍ଦ୍ର — ଆମ ଦଳ ଏସବୁ ମ୍ୟାପ୍ କରେ ଯାହାଫଳରେ ଆପଣଙ୍କୁ ଏହାକୁ ଏକାକୀ ଖୋଜିବାକୁ ପଡିବ ନାହିଁ |",
+      "whyItem5Title": "ପୁନରାବୃତ୍ତି ଆଶଙ୍କା ହ୍ରାସ କରନ୍ତୁ",
+      "whyItem5Desc": "ଆମର ଅଙ୍କୋଲୋଜିଷ୍ଟମାନେ ସମୀକ୍ଷା କରନ୍ତି ଯେ ଆପଣଙ୍କର ବର୍ତ୍ତମାନର ଯୋଜନା ଦୀର୍ଘକାଳୀନ ପୁନରାବୃତ୍ତି ପ୍ରତିରୋଧକୁ ସମାଧାନ କରେ କି ନାହିଁ — କେବଳ ତୀବ୍ର ଚିକିତ୍ସା ନୁହେଁ | କାରଣ କର୍କଟ ରୋଗକୁ ଥରେ ପରାସ୍ତ କରିବାର ଅର୍ଥ ଏହାକୁ ଭଲ ପାଇଁ ପରାସ୍ତ କରିବା ହେବା ଉଚିତ୍ |",
+      "whyItem6Title": "ଆତ୍ମବିଶ୍ୱାସର ସହିତ ଚାଲନ୍ତୁ",
+      "whyItem6Desc": "ପରବର୍ତ୍ତୀ ଥର ଯେତେବେଳେ ଆପଣ ଆପଣଙ୍କର ଚିକିତ୍ସା କରୁଥିବା ଡାକ୍ତରଙ୍କ ସାମ୍ନାରେ ବସିବେ, ଆପଣ ଜାଣିବେ କେଉଁ ସଠିକ୍ ପ୍ରଶ୍ନ ପଚାରିବାକୁ ହେବ ଏବଂ କେଉଁ ଉତ୍ତର ଆଶା କରିବାକୁ ହେବ | ସେହି ଶକ୍ତି ଅଟେ |",
+      "whatTitle": "ଆପଣଙ୍କର ହିଲ୍ କ୍ୟାନ୍ସର୍ ଦ୍ୱିତୀୟ ମତରୁ ଆପଣ କ'ଣ ପାଆନ୍ତି",
+      "whatDesc": "ପ୍ରତ୍ୟେକ ରିପୋର୍ଟ ଏକ ବହୁମୁଖୀ ଦଳ ଦ୍ୱାରା ପ୍ରସ୍ତୁତ କରାଯାଏ — ଜଣେ ଡାକ୍ତର ନୁହେଁ, ବରଂ ଏକ ସହଯୋଗୀ ବୋର୍ଡ ଯେଉଁଥିରେ ମେଡିକାଲ୍ ଅଙ୍କୋଲୋଜିଷ୍ଟ୍, ସର୍ଜିକାଲ୍ ବିଶେଷଜ୍ଞ ଏବଂ ପାଥୋଲୋଜି ସମୀକ୍ଷକ ସାମିଲ ଅଛନ୍ତି |",
+      "whatItem1Title": "ଦ୍ୱିତୀୟ ମତ ସ୍ନାପସଟ୍",
+      "whatItem1Desc": "ଆପଣଙ୍କର ନିଦାନର ଏକ ସ୍ପଷ୍ଟ ବିଶେଷଜ୍ଞ-ଗ୍ରେଡ୍ ସାରାଂଶ, ଏହାର ଅର୍ଥ କ'ଣ, ଏବଂ ପ୍ରଶ୍ନଗୁଡିକ ଆପଣ ନିଶ୍ଚୟ ଆପଣଙ୍କର ଚିକିତ୍ସା କରୁଥିବା ଡାକ୍ତରଙ୍କୁ ପଚାରିବା ଉଚିତ୍ |",
+      "whatItem2Title": "ବ୍ୟକ୍ତିଗତ ମୂଲ୍ୟ ଯୋଜନା",
+      "whatItem2Desc": "ଗୁଣବତ୍ତା ହ୍ରାସ ନକରି କେଉଁଠାରେ ଖର୍ଚ୍ଚ କମାଇବାକୁ ହେବ ସେ ସମ୍ବନ୍ଧରେ ବ୍ୟବହାରିକ ମାର୍ଗଦର୍ଶନ ସହିତ ବାସ୍ତବବାଦୀ ଚିକିତ୍ସା ଖର୍ଚ୍ଚର ଏକ ଆକଳନ |",
+      "whatItem3Title": "ଡୋଜ୍ ଏବଂ ସୁରକ୍ଷା ସମୀକ୍ଷା",
+      "whatItem3Desc": "କେମୋଥେରାପି ଡୋଜିଂ, ଡ୍ରଗ୍ ସୁରକ୍ଷା ଯାଞ୍ଚ, ଏବଂ ପାର୍ଶ୍ୱ ପ୍ରତିକ୍ରିୟା ଆଶଙ୍କାର ପତାକା ଯାହା ଆପଣଙ୍କର ଚିକିତ୍ସା ପସନ୍ଦ କିମ୍ବା ମୂଲ୍ୟ ଉପରେ ପ୍ରଭାବ ପକାଇପାରେ |",
+      "whatItem4Title": "ଚିକିତ୍ସା ମୂଲ୍ୟ ସମୟରେଖା",
+      "whatItem4Desc": "ପ୍ରତ୍ୟାଶିତ ଖର୍ଚ୍ଚର ମାସ-ମାସିକ ଦୃଶ୍ୟ ଯାହାଫଳରେ ଆପଣଙ୍କ ପରିବାର ଆଗୁଆ ଯୋଜନା କରିପାରିବେ ଏବଂ ଚିକିତ୍ସା ମଧ୍ୟରେ ଆର୍ଥିକ ଝଟକାକୁ ଏଡାଇ ପାରିବେ |",
+      "whatItem5Title": "ପାରିବାରିକ ସାରାଂଶ ରିପୋର୍ଟ",
+      "whatItem5Desc": "ଯୋଜନାକୁ ବୁଝିବା ପାଇଁ ପରିବାର ସଦସ୍ୟ କିମ୍ବା ଆପଣଙ୍କ ସ୍ଥାନୀୟ ଡାକ୍ତରଙ୍କ ପାଇଁ ଆପଣଙ୍କ ସ୍ଥାନୀୟ ଭାଷାରେ ଏକ ପୃଷ୍ଠାର ସରଳ ଭାଷା ରିପୋର୍ଟ |",
+      "whatItem6Title": "ସ୍ଥାନୀୟ ଯତ୍ନ ଯୋଜନା",
+      "whatItem6Desc": "ଆପଣଙ୍କ ଘର ନିକଟରେ ଗୁଣାତ୍ମକ ଯତ୍ନ ବିକଳ୍ପଗୁଡ଼ିକର ଏକ ମାନଚିତ୍ର — ଯେଉଁଥିରେ ସରକାରୀ ଡାକ୍ତରଖାନା, ବୀମା-ଲିଙ୍କ୍ କେନ୍ଦ୍ର ଏବଂ ସ୍ୱୀକୃତିପ୍ରାପ୍ତ କ୍ଲିନିକ୍ ଅନ୍ତର୍ଭୁକ୍ତ |",
+      "whatItem7Title": "ଡାକ୍ତରଖାନା ବୁଝାମଣା ଗାଇଡ୍",
+      "whatItem7Desc": "ମୂଲ୍ୟ ଏବଂ ଯତ୍ନ ବିକଳ୍ପଗୁଡ଼ିକ ବିଷୟରେ ଡାକ୍ତରଖାନା ସହିତ ଆତ୍ମବିଶ୍ୱାସୀ, ସୂଚନାପୂର୍ଣ୍ଣ ଆଲୋଚନା କରିବାକୁ ସ୍କ୍ରିପ୍ଟ ଏବଂ ବ୍ୟବହାରିକ ପରାମର୍ଶ |",
+      "whatItem8Title": "ଲକ୍ଷଣ ଟ୍ରାଇଜ୍ ଆକ୍ସେସ୍",
+      "whatItem8Desc": "ରିମୋଟ୍ ମନିଟରିଂ ସହାୟତା ଯାହାଫଳରେ ପରିଚାଳନାଯୋଗ୍ୟ ଲକ୍ଷଣଗୁଡିକ ଏଡାଯାଇପାରିବା ଭଳି ଜରୁରୀକାଳୀନ କକ୍ଷ ପରିଦର୍ଶନରେ ପରିଣତ ହୁଏ ନାହିଁ |",
+      "howTitle": "ଏହା କିପରି କାମ କରେ — 4 ସରଳ ପଦକ୍ଷେପ",
+      "howDesc": "କୌଣସି ଜଟିଳ ଫର୍ମ ନାହିଁ | କୌଣସି ଶବ୍ଦଜାଲ ନାହିଁ | କେବଳ ସେହି ଲୋକଙ୍କ ସମର୍ଥନ ଯେଉଁମାନେ କର୍କଟ ୱାର୍ଡ ଭିତରେ ବର୍ଷ ବର୍ଷ ବିତାଇଛନ୍ତି ଏବଂ ରୋଗୀମାନେ ପ୍ରକୃତରେ କ'ଣ ଆବଶ୍ୟକ କରନ୍ତି ତାହା ସଠିକ୍ ଭାବରେ ଜାଣନ୍ତି |",
+      "howItem1Title": "ଆପଣଙ୍କର ରେକର୍ଡଗୁଡିକ ସେୟାର କରନ୍ତୁ",
+      "howItem1Desc": "ଆପଣଙ୍କର ପାଥୋଲୋଜି ରିପୋର୍ଟ, ସ୍କାନ୍, ଡିସଚାର୍ଜ ସାରାଂଶ, କିମ୍ବା ପ୍ରେସକ୍ରିପସନ୍ ଅପଲୋଡ୍ କରନ୍ତୁ — ଆପଣଙ୍କ ପାଖରେ ଯାହା ଅଛି | ବାକି ଆମ ଦଳ ପରିଚାଳନା କରନ୍ତି |",
+      "howItem2Title": "ଆମର ଟ୍ୟୁମର୍ ବୋର୍ଡ ଆପଣଙ୍କ କେସ୍ ସମୀକ୍ଷା କରେ",
+      "howItem2Desc": "ଏକ ବରିଷ୍ଠ ବହୁମୁଖୀ ଅଙ୍କୋଲୋଜି ଦଳ ଆପଣଙ୍କର ସମ୍ପୂର୍ଣ୍ଣ କେସ୍ ଏକାଠି ସମୀକ୍ଷା କରନ୍ତି — ଏକୁଟିଆ କାମ କରୁଥିବା ଜଣେ ଡାକ୍ତର ନୁହେଁ, ବରଂ ଏକ ସହଯୋଗୀ ବିଶେଷଜ୍ଞ ବୋର୍ଡ |",
+      "howItem3Title": "ଆପଣଙ୍କର ବ୍ୟକ୍ତିଗତ ରିପୋର୍ଟ ଗ୍ରହଣ କରନ୍ତୁ",
+      "howItem3Desc": "4 ଦିନ ମଧ୍ୟରେ, ଆପଣ ଆପଣଙ୍କର ପରିସ୍ଥିତି ପାଇଁ ନିର୍ଦ୍ଦିଷ୍ଟ ସୁପାରିଶ ସହିତ ସରଳ ଭାଷାରେ ଏକ ବ୍ୟାପକ ଦ୍ୱିତୀୟ ମତ ରିପୋର୍ଟ ପାଆନ୍ତି |",
+      "howItem4Title": "ଆମ ସହିତ ସିଧାସଳଖ କଥା ହୁଅନ୍ତୁ",
+      "howItem4Desc": "ରିପୋର୍ଟ ମାଧ୍ୟମରେ ଆପଣଙ୍କୁ ନେବାକୁ, ଆପଣଙ୍କର ପ୍ରଶ୍ନର ଉତ୍ତର ଦେବାକୁ, ଏବଂ ସଠିକ୍ ପରବର୍ତ୍ତୀ ପଦକ୍ଷେପ ଉପରେ ନିଷ୍ପତ୍ତି ନେବାରେ ଆପଣଙ୍କୁ ସାହାଯ୍ୟ କରିବାକୁ ଆମର କେୟାର୍ ନେଭିଗେଟର୍ ସହିତ ଏକ ପରାମର୍ଶ କଲ୍ |",
+      "promiseTitle": "ପ୍ରତ୍ୟେକ ରୋଗୀଙ୍କୁ ଆମର ପ୍ରତିଶ୍ରୁତି",
+      "promise1": "ଆମେ କଦାପି ଏପରି ପରୀକ୍ଷା କିମ୍ବା ଚିକିତ୍ସା ସୁପାରିଶ କରିବୁ ନାହିଁ ଯାହା ଆପଣ ପ୍ରକୃତରେ ଆବଶ୍ୟକ କରନ୍ତି ନାହିଁ |",
+      "promise2": "ଆମେ ଆପଣଙ୍କୁ ସର୍ବଦା କମ୍ ମୂଲ୍ୟର ବିକଳ୍ପ ବିଷୟରେ କହିବୁ ଯାହା ସମାନ ଯତ୍ନର ମାନ ପୂରଣ କରେ |",
+      "promise3": "ଆମେ ସରକାରୀ ଯୋଜନା ଏବଂ ବୀମା ଲାଭକୁ ସୂଚିତ କରିବୁ ଯାହା ଆପଣ ଯୋଗ୍ୟ ବୋଲି ଆପଣ ଜାଣି ନଥାଇପାରନ୍ତି |",
+      "promise4": "ଆମେ ସର୍ବଦା ଏପରି ଭାଷାରେ ଜିନିଷ ବ୍ୟାଖ୍ୟା କରିବୁ ଯାହା ଆପଣଙ୍କ ପରିବାର ବୁଝିପାରିବେ — ଡାକ୍ତରୀ ଶବ୍ଦଜାଲ ନୁହେଁ |",
+      "promise5": "ଆମେ ଆପଣଙ୍କ ପ୍ରତି ସଚ୍ଚୋଟ ରହିବୁ, ସଚ୍ଚୋଟ ଉତ୍ତର ଶୁଣିବା କଷ୍ଟକର ହେଲେ ମଧ୍ୟ |",
+      "promise6": "ଆମେ ଆପଣଙ୍କୁ କଦାପି କୌଣସି ନିର୍ଦ୍ଦିଷ୍ଟ ଡାକ୍ତରଖାନା, ବ୍ରାଣ୍ଡ, କିମ୍ବା ଚିକିତ୍ସା ଆଡକୁ ଠେଲିବୁ ନାହିଁ ଯାହା ଆପଣଙ୍କ ଉପରେ ଆମକୁ ଲାଭ ଦିଏ |",
+      "clinicalLabel": "କ୍ଲିନିକାଲ୍ ନେତୃତ୍ୱ",
+      "clinicalTitle": "ବିଶେଷଜ୍ଞ ଯିଏ ଆପଣଙ୍କର ଯତ୍ନ ପଥକୁ ଆଙ୍କର୍ କରନ୍ତି",
+      "clinicalDesc": "ଜଣେ ବୋର୍ଡ-ପ୍ରମାଣିତ ଚିକିତ୍ସକ ଯିଏ ପ୍ରୋଟୋକଲ୍ ସମୀକ୍ଷା କରନ୍ତି, ଦ୍ୱିତୀୟ ମତକୁ ବୈଧ କରନ୍ତି, ଏବଂ ନିଶ୍ଚିତ କରନ୍ତି ଯେ ପ୍ରତ୍ୟେକ ସୁପାରିଶ ସର୍ବୋଚ୍ଚ ସୁରକ୍ଷା ମାନ ପୂରଣ କରେ |",
+      "doctorName": "ଡକ୍ଟର ଅନ୍ତରା ସାନିଆଲ",
+      "doctorTitle": "ମୁଖ୍ୟ ଚିକିତ୍ସା ଉପଦେଷ୍ଟା",
+      "doctorDegree": "M.B.B.S. (ସ୍ୱର୍ଣ୍ଣ ପଦକ ବିଜେତା) • M.D. ବିକିରଣ ଅଙ୍କୋଲୋଜି • D.M. ମେଡିକାଲ୍ ଅଙ୍କୋଲୋଜି • ECMO • ସାଇକୋ-ଅଙ୍କୋଲୋଜିରେ ପ୍ରମାଣିତ",
+      "doctorBio": "ଉଭୟ ରେଡିଏସନ୍ ଏବଂ ମେଡିକାଲ୍ ଅଙ୍କୋଲୋଜିରେ ଏକ ବିରଳ ଦ୍ୱୈତ-ପ୍ରଶିକ୍ଷିତ ବିଶେଷଜ୍ଞ, ହିଲ୍ କ୍ୟାନ୍ସର୍ ସପୋର୍ଟର ଦ୍ୱିତୀୟ ମତ ଇଞ୍ଜିନ୍ ଏବଂ ଅଙ୍କୋକ୍ଲାରିଟି ଲାଇଟ୍ ପ୍ଲାଟଫର୍ମକୁ ସ୍ୱର୍ଣ୍ଣ-ମାନକ ଏକାଡେମିକ୍ ପ୍ରମାଣପତ୍ର ଏବଂ ଫ୍ରଣ୍ଟଲାଇନ୍ କ୍ଲିନିକାଲ୍ ପାରଦର୍ଶିତା ଆଣିଥାଏ |",
+      "doctorTag1": "ବିକିରଣ ଅଙ୍କୋଲୋଜି",
+      "doctorTag2": "ମେଡିକାଲ୍ ଅଙ୍କୋଲୋଜି",
+      "doctorTag3": "ସାଇକୋ-ଅଙ୍କୋଲୋଜି",
+      "doctorExp": "8+ ବର୍ଷର ଉତ୍କର୍ଷତା",
+      "doctorCta": "ଡକ୍ଟର ସାନିଆଲଙ୍କ ସହିତ ପରାମର୍ଶ କରନ୍ତୁ →",
+      "bottomTitle": "ଆଜି ଆପଣଙ୍କର ଦ୍ୱିତୀୟ ମତ ପ୍ରାପ୍ତ କରନ୍ତୁ",
+      "bottomDesc": "ଘରୋଇ ଏବଂ ଆନ୍ତର୍ଜାତୀୟ ରୋଗୀଙ୍କ ପାଇଁ | 4 ଦିନ ମଧ୍ୟରେ ରିପୋର୍ଟ ବିତରଣ କରାଯାଇଛି | ଏକାଧିକ ଭାରତୀୟ ଭାଷାରେ ଉପଲବ୍ଧ |",
+      "bottomCta": "ମୋର ଦ୍ୱିତୀୟ ମତର ଅନୁରୋଧ କରନ୍ତୁ ↗"
     }
   },
   "Metadata": {
@@ -263,8 +406,8 @@
     "service_nutrition": {
       "title": "ଅଙ୍କୋ ନ୍ୟୁଟ୍ରିସନ୍",
       "subtitle": "ଆପଣଙ୍କ ଚିକିତ୍ସା ଅନୁଯାୟୀ ବ୍ୟକ୍ତିଗତ ପୁଷ୍ଟିକର ସହାୟତା",
-      "text": "ଭାରତରେ କର୍କଟ ଯାତ୍ରାରେ ପୁଷ୍ଟିକର ଖାଦ୍ୟ ସବୁଠାରୁ କମ୍ ସମର୍ଥିତ ଅଂଶ ଅଟେ — କେମୋଥେରାପି ସମୟରେ କ'ଣ ଖାଇବା ଉଚିତ୍, ହଠାତ୍ ଓଜନ ହ୍ରାସକୁ କିପରି ପରିଚାଳନା କରାଯିବ, ଜଣେ ଯତ୍ନକାରୀ ଘରେ ପ୍ରକୃତରେ କ'ଣ ରାନ୍ଧିବା ଉଚିତ୍ ତାହା କ୍ୱଚିତ୍ ଧ୍ୟାନ ଆକର୍ଷଣ କରେ | ଅଙ୍କୋ ନ୍ୟୁଟ୍ରିସନ୍ ଆପଣଙ୍କର ଯତ୍ନ ଦଳରେ ଏକ ଉତ୍ସର୍ଗୀକୃତ ଅଙ୍କୋଲୋଜି ପୁଷ୍ଟିକର ବିଶେଷଜ୍ଞଙ୍କୁ ଆଣିଥାଏ, ଯାହା ଆପଣଙ୍କର କର୍କଟ ପ୍ରକାର ଏବଂ ଚିକିତ୍ସା ସ୍ଥିତି ଅନୁଯାୟୀ ବ୍ୟକ୍ତିଗତ ମାର୍ଗଦର୍ଶନ ପ୍ରଦାନ କରେ | ଆମର ଅଙ୍କୋ ନ୍ୟୁଟ୍ରିସନ୍ ପାଞ୍ଚୋଟି ସଂରଚନାତ୍ମକ ପ୍ରୋଗ୍ରାମ ମାଧ୍ୟମରେ ପ୍ରଦାନ କରାଯାଏ, ପ୍ରତ୍ୟେକଟି କର୍କଟ ଯାତ୍ରାରେ ରୋଗୀର ସ୍ଥିତି ସହିତ ମେଳ ଖାଏ — ନିଦାନ ଦିନଠାରୁ ସର୍ଭାଇଭରସିପ୍ ପର୍ଯ୍ୟନ୍ତ | ପ୍ରତ୍ୟେକ ପ୍ରୋଗ୍ରାମ ଫାଉଣ୍ଡେସନ୍ ନ୍ୟୁଟ୍ରିସନ୍ କେୟାର୍ ଉପରେ ନିର୍ମିତ, କ୍ଲିନିକାଲ୍ ଆବଶ୍ୟକତା ବୃଦ୍ଧି ହେଲେ ଅତିରିକ୍ତ ସହାୟତା ସହିତ |",
-      "linkText": "ଅଧିକ ଜାଣନ୍ତୁ"
+      "text": "ପ୍ରତ୍ୟେକ ଭୋଜନ ଉପରେ ସନ୍ଦେହ କରିବା ବନ୍ଦ କରନ୍ତୁ। ଆମର ବିଶେଷଜ୍ଞ ଅଙ୍କୋଲୋଜିଷ୍ଟ କିମ୍ବା ଅଙ୍କୋ-ନ୍ୟୁଟ୍ରିସନିଷ୍ଟ ପ୍ରତିଦିନ ଆପଣଙ୍କ ସାଥୀରେ ଅଛନ୍ତି, ଯାହାଦ୍ୱାରା ଆପଣଙ୍କ ପରିବାର ସମ୍ପୂର୍ଣ୍ଣ ଭାବରେ ଆରୋଗ୍ୟ ଉପରେ ଧ୍ୟାନ କେନ୍ଦ୍ରିତ କରିପାରିବେ।",
+      "linkText": "ଆପଣଙ୍କର ବ୍ୟକ୍ତିଗତ ଯୋଜନା ପ୍ରାପ୍ତ କରନ୍ତୁ"
     },
     "service2": {
       "title": "କ୍ରମାଗତ ଯତ୍ନ",
@@ -284,35 +427,54 @@
     }
   },
   "Footer": {
-    "tagline": "କର୍କଟ ନେଭିଗେସନ୍ ଏବଂ ସହାୟତା ବିଶେଷଜ୍ଞ, ସମ୍ପୂର୍ଣ୍ଣ କର୍କଟ ପଥରେ ସାହାଯ୍ୟ କରନ୍ତି",
-    "quickLinks": "କ୍ୱିକ୍ ଲିଙ୍କ୍",
-    "contact": "ଯୋଗାଯୋଗ",
-    "enquiries": "ସାଧାରଣ ଅନୁସନ୍ଧାନ"
-  },
-  "Blogs": {
-    "title": "ବ୍ଲଗ୍",
-    "discussions": "ଆଲୋଚନା",
-    "noComments": "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଆଲୋଚନା ହୋଇନାହିଁ",
-    "firstToShare": "ଏହି ବିଷୟରେ ଆପଣଙ୍କର ଚିନ୍ତାଧାରା କିମ୍ବା କ୍ଲିନିକାଲ୍ ଅନ୍ତର୍ଦୃଷ୍ଟି ବାଣ୍ଟିବାରେ ପ୍ରଥମ ହୁଅନ୍ତୁ |",
-    "loadingConversations": "କଥାବାର୍ତ୍ତା ଲୋଡ୍ ହେଉଛି...",
-    "writeReply": "ଉତ୍ତର ଲେଖନ୍ତୁ...",
-    "shareThoughts": "ଆପଣଙ୍କର ଚିକିତ୍ସା ଦୃଷ୍ଟିକୋଣ ବାଣ୍ଟନ୍ତୁ କିମ୍ବା ଏକ ପ୍ରଶ୍ନ ପଚାରନ୍ତୁ...",
-    "reply": "ଉତ୍ତର ଦିଅନ୍ତୁ",
-    "replyTo": "{name}ଙ୍କୁ ଉତ୍ତର ଲେଖନ୍ତୁ...",
-    "addComment": "ଏକ ମନ୍ତବ୍ୟ ଯୋଡନ୍ତୁ...",
-    "addEmoji": "ଇମୋଜି ଯୋଡନ୍ତୁ"
+    "tagline": "ସବୁଠାରୁ କଠିନ ଯାତ୍ରାକୁ ସରଳ କରିବା।",
+    "quickLinks": "ଶୀଘ୍ର ଲିଙ୍କ୍",
+    "patientLogin": "ରୋଗୀ ଲଗଇନ୍",
+    "accessibility": "ପ୍ରବେଶଯୋଗ୍ୟତା",
+    "joinTeam": "ଆମ ଦଳରେ ଯୋଗ ଦିଅନ୍ତୁ",
+    "blog": "ବ୍ଲଗ୍ ଏବଂ ସମ୍ବଳ",
+    "rights": "© 2026 ହିଲ୍ କ୍ୟାନ୍ସର୍ ସପୋର୍ଟ ସମସ୍ତ ଅଧିକାର ସଂରକ୍ଷିତ।",
+    "contactChannels": "ସମ୍ପର୍କ ଚ୍ୟାନେଲଗୁଡିକ",
+    "medicalDisclaimer": "ଚିକିତ୍ସା ଅସ୍ୱୀକରଣ",
+    "disclaimerText": "ହିଲ୍ କ୍ୟାନ୍ସର୍ ସପୋର୍ଟ ନେଭିଗେସନ୍, ବିପଦ ସ୍କ୍ରିନିଂ ବିଶ୍ଳେଷଣ ଏବଂ ଲଜିଷ୍ଟିକାଲ୍ ସହାୟତା ଉପକରଣ ପ୍ରଦାନ କରେ। ଆମେ ସିଧାସଳଖ ପ୍ରାଥମିକ ଅଙ୍କୋଲୋଜି ଚିକିତ୍ସା ପ୍ରଦାନ କରୁନାହୁଁ।",
+    "faqs": "ସାଧାରଣ ପ୍ରଶ୍ନଗୁଡ଼ିକ",
+    "privacyPolicy": "ଗୋପନୀୟତା ନୀତି"
   },
   "Timeline": {
     "title": "ସମ୍ପୂର୍ଣ୍ଣ କର୍କଟ ପଥରେ ସହାୟତା କରିବା",
     "description": "ବ୍ୟାପକ କ୍ଲିନିକାଲ୍ ନେଭିଗେସନ୍ ଏବଂ ସମର୍ଥନ ଯାହା ଫଳାଫଳକୁ ଉନ୍ନତ କରିଥାଏ",
-    "step1": { "title": "ପ୍ରତିରୋଧ ଏବଂ ସଚେତନତା", "desc": "ଆପଣଙ୍କୁ ସୂଚନାଯୋଗ୍ୟ ନିଷ୍ପତ୍ତି ନେବାରେ ସାହାଯ୍ୟ କରିବା ପାଇଁ ସୂଚନା ପ୍ରଦାନ କରିବା |" },
-    "step2": { "title": "ସ୍କ୍ରିନିଂ", "desc": "NHS ସ୍କ୍ରିନିଂ ଯୋଗ୍ୟତା ଉପରେ ବ୍ୟକ୍ତିଗତ ମାର୍ଗଦର୍ଶନ |" },
-    "step3": { "title": "ଲକ୍ଷଣ", "desc": "ଲୋକମାନଙ୍କୁ ପ୍ରାରମ୍ଭିକ ସଙ୍କେତରେ ଯତ୍ନ ନେବାରେ ସାହାଯ୍ୟ କରିବା |" },
-    "step4": { "title": "GP/କ୍ଲିନିକାଲ୍ ସହିତ କଥା ହେବା", "desc": "ରୋଗୀଙ୍କ ସପକ୍ଷରେ କହିବା ଏବଂ ରେଫରାଲ୍ ଅନୁସରଣ କରିବା |" },
-    "step5": { "title": "ନିଦାନ", "desc": "ନିଦାନ ବିଷୟରେ ଆଲୋଚନା କରିବା ଏବଂ ନିଯୁକ୍ତି ମାଧ୍ୟମରେ ମାର୍ଗଦର୍ଶନ କରିବା |" },
-    "step6": { "title": "ଚିକିତ୍ସା", "desc": "ଚିକିତ୍ସା ବିକଳ୍ପ ଏବଂ ପାର୍ଶ୍ୱ ପ୍ରତିକ୍ରିୟା ପରିଚାଳନା ଉପରେ ପରାମର୍ଶ |" },
-    "step7": { "title": "ଅନୁସରଣକାରୀ ଯତ୍ନ", "desc": "ଡାକ୍ତରୀ ଶବ୍ଦାବଳୀ ଏବଂ ଭାବପ୍ରବଣ ସମର୍ଥନ ବ୍ୟାଖ୍ୟା କରିବା |" },
-    "step8": { "title": "କର୍କଟ ପରର ଜୀବନ", "desc": "କାର୍ଯ୍ୟକୁ ଫେରିବା ସମର୍ଥନ ଏବଂ ଦୀର୍ଘକାଳୀନ ମାର୍ଗଦର୍ଶନ |" }
+    "step1": {
+      "title": "ପ୍ରତିରୋଧ ଏବଂ ସଚେତନତା",
+      "desc": "ଆପଣଙ୍କୁ ସୂଚନାଯୋଗ୍ୟ ନିଷ୍ପତ୍ତି ନେବାରେ ସାହାଯ୍ୟ କରିବା ପାଇଁ ସୂଚନା ପ୍ରଦାନ କରିବା |"
+    },
+    "step2": {
+      "title": "ସ୍କ୍ରିନିଂ",
+      "desc": "NHS ସ୍କ୍ରିନିଂ ଯୋଗ୍ୟତା ଉପରେ ବ୍ୟକ୍ତିଗତ ମାର୍ଗଦର୍ଶନ |"
+    },
+    "step3": {
+      "title": "ଲକ୍ଷଣ",
+      "desc": "ଲୋକମାନଙ୍କୁ ପ୍ରାରମ୍ଭିକ ସଙ୍କେତରେ ଯତ୍ନ ନେବାରେ ସାହାଯ୍ୟ କରିବା |"
+    },
+    "step4": {
+      "title": "GP/କ୍ଲିନିକାଲ୍ ସହିତ କଥା ହେବା",
+      "desc": "ରୋଗୀଙ୍କ ସପକ୍ଷରେ କହିବା ଏବଂ ରେଫରାଲ୍ ଅନୁସରଣ କରିବା |"
+    },
+    "step5": {
+      "title": "ନିଦାନ",
+      "desc": "ନିଦାନ ବିଷୟରେ ଆଲୋଚନା କରିବା ଏବଂ ନିଯୁକ୍ତି ମାଧ୍ୟମରେ ମାର୍ଗଦର୍ଶନ କରିବା |"
+    },
+    "step6": {
+      "title": "ଚିକିତ୍ସା",
+      "desc": "ଚିକିତ୍ସା ବିକଳ୍ପ ଏବଂ ପାର୍ଶ୍ୱ ପ୍ରତିକ୍ରିୟା ପରିଚାଳନା ଉପରେ ପରାମର୍ଶ |"
+    },
+    "step7": {
+      "title": "ଅନୁସରଣକାରୀ ଯତ୍ନ",
+      "desc": "ଡାକ୍ତରୀ ଶବ୍ଦାବଳୀ ଏବଂ ଭାବପ୍ରବଣ ସମର୍ଥନ ବ୍ୟାଖ୍ୟା କରିବା |"
+    },
+    "step8": {
+      "title": "କର୍କଟ ପରର ଜୀବନ",
+      "desc": "କାର୍ଯ୍ୟକୁ ଫେରିବା ସମର୍ଥନ ଏବଂ ଦୀର୍ଘକାଳୀନ ମାର୍ଗଦର୍ଶନ |"
+    }
   },
   "Testimonials": {
     "title": "ରୋଗୀଙ୍କ ପ୍ରତିକ୍ରିୟା",
@@ -335,10 +497,26 @@
   "AudienceGrid": {
     "title": "ଆପଣଙ୍କ ଆବଶ୍ୟକ କରୁଥିବା ସମାଧାନ ପ୍ରଦାନ କରିବାକୁ ଆମେ ପ୍ରସ୍ତୁତ",
     "description": "ଆମେ ଆପଣଙ୍କ ସଂଗଠନ ସହିତ କିପରି କାର୍ଯ୍ୟ କରିପାରିବା ଜାଣନ୍ତୁ",
-    "a1": { "title": "ବୀମାକାରୀ", "text": "ଆପଣଙ୍କ ପଲିସି ଧାରକମାନଙ୍କ ପାଇଁ ଏକ ମୂଲ୍ୟଯୁକ୍ତ ସମାଧାନ |", "link": "ଅଧିକ ଜାଣନ୍ତୁ" },
-    "a2": { "title": "ନିଯୁକ୍ତିଦାତା", "text": "ଏକ ସମ୍ଭାବ୍ୟ ଜୀବନ ରକ୍ଷାକାରୀ ସୁବିଧା ପ୍ରଦାନ କରିବା |", "link": "ଅଧିକ ପଢନ୍ତୁ" },
-    "a3": { "title": "ମଧ୍ୟସ୍ଥି", "text": "ଆପଣଙ୍କ ପୋର୍ଟଫୋଲିଓରେ କର୍କଟ ଯତ୍ନ ଅନ୍ତର୍ଭୁକ୍ତ କରିବା |", "link": "ଅଧିକ ଜାଣନ୍ତୁ" },
-    "a4": { "title": "ସ୍ୱାସ୍ଥ୍ୟସେବା", "text": "ବେସରକାରୀ ସ୍ୱାସ୍ଥ୍ୟସେବା ପ୍ରଦାନକାରୀଙ୍କ ପାଇଁ ସମାଧାନ |", "link": "ଅଧିକ ପଢନ୍ତୁ" }
+    "a1": {
+      "title": "ବୀମାକାରୀ",
+      "text": "ଆପଣଙ୍କ ପଲିସି ଧାରକମାନଙ୍କ ପାଇଁ ଏକ ମୂଲ୍ୟଯୁକ୍ତ ସମାଧାନ |",
+      "link": "ଅଧିକ ଜାଣନ୍ତୁ"
+    },
+    "a2": {
+      "title": "ନିଯୁକ୍ତିଦାତା",
+      "text": "ଏକ ସମ୍ଭାବ୍ୟ ଜୀବନ ରକ୍ଷାକାରୀ ସୁବିଧା ପ୍ରଦାନ କରିବା |",
+      "link": "ଅଧିକ ପଢନ୍ତୁ"
+    },
+    "a3": {
+      "title": "ମଧ୍ୟସ୍ଥି",
+      "text": "ଆପଣଙ୍କ ପୋର୍ଟଫୋଲିଓରେ କର୍କଟ ଯତ୍ନ ଅନ୍ତର୍ଭୁକ୍ତ କରିବା |",
+      "link": "ଅଧିକ ଜାଣନ୍ତୁ"
+    },
+    "a4": {
+      "title": "ସ୍ୱାସ୍ଥ୍ୟସେବା",
+      "text": "ବେସରକାରୀ ସ୍ୱାସ୍ଥ୍ୟସେବା ପ୍ରଦାନକାରୀଙ୍କ ପାଇଁ ସମାଧାନ |",
+      "link": "ଅଧିକ ପଢନ୍ତୁ"
+    }
   },
   "Features": {
     "title": "ଏକୀକୃତ କୋର୍ ନେଭିଗେସନ୍ ବୈଶିଷ୍ଟ୍ୟଗୁଡିକ",
@@ -430,5 +608,19 @@
       "title": "ହାରାହାରି ନିଜ ପକେଟ୍ ଖର୍ଚ୍ଚ",
       "desc": "ଅନାବଶ୍ୟକ ନିଦାନ ପଥ ଗୁରୁତର ଆର୍ଥିକ ଚାପ ଏବଂ ବିଳମ୍ବ ସୃଷ୍ଟି କରେ |"
     }
+  },
+  "FAQ": {
+    "title": "ବାରମ୍ବାର ପଚରାଯାଉଥିବା ପ୍ରଶ୍ନ",
+    "description": "ଆମର ରୋଗୀ-କୈନ୍ଦ୍ରିକ ମଡ୍ୟୁଲ୍, ବିଶେଷଜ୍ଞ ମତ ଏବଂ ବ୍ୟାପକ ଯତ୍ନ ବିଷୟରେ ସାଧାରଣ ପ୍ରଶ୍ନର ଉତ୍ତର ଖୋଜନ୍ତୁ।",
+    "q1": "ଅଙ୍କୋ-ସେକେଣ୍ଡ୍ ଓପିନିୟନ୍ ଇଞ୍ଜିନ୍ କ'ଣ?",
+    "a1": "ଆମର ସେକେଣ୍ଡ୍ ଓପିନିୟନ୍ ଇଞ୍ଜିନ୍ ଏକ ଭର୍ଚୁଆଲ୍ ଟ୍ୟୁମର୍ ବୋର୍ଡ ସମୀକ୍ଷା, ଡୋଜେଜ୍ ସୁରକ୍ଷା ଯାଞ୍ଚ ଏବଂ ଆପଣଙ୍କ ଚିକିତ୍ସା ଯୋଜନା ବିଷୟରେ ଆପଣଙ୍କୁ ସମ୍ପୂର୍ଣ୍ଣ ନିଶ୍ଚିତତା ଦେବା ପାଇଁ ସ୍ୱାଧୀନ ବିଶେଷଜ୍ଞ ପ୍ରମାଣୀକରଣ ପ୍ରଦାନ କରେ।",
+    "q2": "କଣ୍ଟିନୁମ୍ କେୟାର୍ କିପରି ରୋଗୀମାନଙ୍କୁ ସମର୍ଥନ କରେ?",
+    "a2": "କଣ୍ଟିନୁମ୍ କେୟାର୍ ଆପଣଙ୍କର 24/7 ବ୍ୟକ୍ତିଗତ ଯତ୍ନ ସାଥୀ ଭାବରେ କାର୍ଯ୍ୟ କରେ, ବ୍ୟାପକ ଉପଶମକାରୀ ଯତ୍ନ ସହାୟତା, ରିମୋଟ୍ ଲକ୍ଷଣ ଟ୍ରାକିଂ ଏବଂ ବ୍ୟକ୍ତିଗତ, କର୍କଟ-ସୁରକ୍ଷିତ ପୁଷ୍ଟିକର ଯୋଜନା ପ୍ରଦାନ କରେ।",
+    "q3": "ହିଲ୍ କ୍ୟାନ୍ସର୍ ସପୋର୍ଟ ଟିମ୍ ରେ କିଏ ଅଛନ୍ତି?",
+    "a3": "ଆମେ କ୍ଲିନିକାଲ୍ ନେତୃତ୍ୱ ଦ୍ୱାରା ସମର୍ଥିତ, ଯେଉଁଥିରେ ଅତ୍ୟନ୍ତ ଅଭିଜ୍ଞ ନର୍ସ ପ୍ରାକ୍ଟିସନର୍, ମେଡିକାଲ୍ ଅଙ୍କୋଲୋଜିଷ୍ଟ୍ ଏବଂ ବିଶେଷ ଯତ୍ନକାରୀମାନେ ଅଛନ୍ତି ଯେଉଁମାନେ ଆପଣଙ୍କୁ ପଥର ପ୍ରତ୍ୟେକ ପଦକ୍ଷେପରେ ମାର୍ଗଦର୍ଶନ କରନ୍ତି।",
+    "q4": "କର୍କଟ ଚିକିତ୍ସା ପାଇଁ ଆପଣ ଆର୍ଥିକ ମାର୍ଗଦର୍ଶନ ପ୍ରଦାନ କରନ୍ତି କି?",
+    "a4": "ହଁ, ପରିବାରଗୁଡ଼ିକୁ କର୍କଟ ଯତ୍ନର ଆର୍ଥିକ ଜଟିଳତାକୁ ପ୍ରଭାବଶାଳୀ ଭାବରେ ନେଭିଗେଟ୍ କରିବାରେ ସାହାଯ୍ୟ କରିବା ପାଇଁ ଆମେ ଏକ ବ୍ୟକ୍ତିଗତ ମୂଲ୍ୟ-ପ୍ରଭାବ ମ୍ୟାପ୍ ଏବଂ ଡାକ୍ତରଖାନା ବୁଝାମଣା ଗାଇଡ୍ ପ୍ରଦାନ କରୁ।",
+    "q5": "ମୁଁ କିପରି ଆପଣଙ୍କର ସେବାଗୁଡିକ ବ୍ୟବହାର କରିବା ଆରମ୍ଭ କରିପାରିବି?",
+    "a5": "ଆପଣ ଆମର ମାଗଣା ବିପଦ ବିଶ୍ଳେଷଣ ନେଇ କିମ୍ବା ଆପଣଙ୍କର ନିର୍ଦ୍ଦିଷ୍ଟ ଆବଶ୍ୟକତା ପାଇଁ ସର୍ବୋତ୍ତମ ରୋଗୀ-କୈନ୍ଦ୍ରିକ ମଡ୍ୟୁଲ୍ ବିଷୟରେ ଆଲୋଚନା କରିବାକୁ ଆମର କେୟାର୍ ଟିମ୍ ସହିତ କଲବ୍ୟାକ୍ ନିର୍ଦ୍ଧାରଣ କରି ଆରମ୍ଭ କରିପାରିବେ।"
   }
 }

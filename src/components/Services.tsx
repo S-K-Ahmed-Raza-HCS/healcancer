@@ -15,16 +15,14 @@ export default async function Services() {
       linkText: t('service1.linkText'),
       linkHref: '/onco-second-opinion-engine',
     },
-    /*
     {
-      imageSrc: '/images/onco_nutrition.png',
+      imageSrc: '/images/How We Support Your Family Through Every Chemo Cycle.png',
       title: t('service_nutrition.title'),
       subtitle: t('service_nutrition.subtitle'),
       text: t('service_nutrition.text'),
       linkText: t('service_nutrition.linkText'),
-      linkHref: '#',
+      linkHref: '/onco-nutrition',
     },
-    */
     {
       imageSrc: '/images/cancer pateints.jpg',
       title: t('service2.title'),

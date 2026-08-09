@@ -28,17 +28,29 @@
       "drAntaraTitle": "Chief Medical Advisor",
       "drAntaraCred": "M.B.B.S. (Gold Medalist) · M.D. Radiation Oncology · D.M. Medical Oncology · ECMO · Certified in Psycho-Oncology",
       "drAntaraDesc": "A rare dual-trained specialist in both Radiation and Medical Oncology, bringing gold-standard academic credentials and frontline clinical expertise to Heal Cancer Support's second opinion engine and OncoClarity Lite platform.",
-      "drAntaraTags": ["Radiation Oncology", "Medical Oncology", "Psycho-Oncology"],
+      "drAntaraTags": [
+        "Radiation Oncology",
+        "Medical Oncology",
+        "Psycho-Oncology"
+      ],
       "sheenaBadge": "Clinical Leadership",
       "sheenaTitle": "Chief Clinical Advisor",
       "sheenaCred": "NP · MHA",
       "sheenaDesc": "A licensed Nurse Practitioner in Ontario, Canada, Sheena bridges clinical practice and health systems design. She leads care quality workflows at Heal Cancer Support, applying her dual training in advanced nursing and healthcare administration to ensure every patient touchpoint meets rigorous safety standards.",
-      "sheenaTags": ["Care Quality", "Health Systems", "Canada"],
+      "sheenaTags": [
+        "Care Quality",
+        "Health Systems",
+        "Canada"
+      ],
       "ritaBadge": "Psycho-Oncology",
       "ritaTitle": "Senior Psycho-Oncology Counsellor & Survivor Advocate",
       "ritaCred": "Expert Cancer Care & Patient Advocacy Specialist",
       "ritaDesc": "Rita brings the irreplaceable perspective of lived experience to Heal Cancer Support's psychosocial care model. As a cancer survivor turned specialist advocate, she provides teleconsultation support, guides patients through emotional and social challenges, and amplifies patient voices through ongoing education initiatives.",
-      "ritaTags": ["Psychosocial", "Advocacy", "Counselling"],
+      "ritaTags": [
+        "Psychosocial",
+        "Advocacy",
+        "Counselling"
+      ],
       "consultBtn": "Consult →"
     },
     "Section2": {
@@ -49,12 +61,20 @@
       "drSonuTitle": "Medical Editorial Lead",
       "drSonuCred": "PhD",
       "drSonuDesc": "Dr. Singhal translates cutting-edge oncology research into clear, clinically accurate content for patients and practitioners. Her expertise spans tumour immunology, protein biology, and molecular oncology — ensuring Heal Cancer Support's knowledge library reflects the current state of cancer science.",
-      "drSonuTags": ["Oncology", "Molecular Biology", "Immunology"],
+      "drSonuTags": [
+        "Oncology",
+        "Molecular Biology",
+        "Immunology"
+      ],
       "rutujaBadge": "Research",
       "rutujaTitle": "Microbiome Researcher",
       "rutujaCred": "M.Sc. Microbiology",
       "rutujaDesc": "Rutuja investigates the increasingly understood connection between gut microbiome composition and cancer risk, treatment response, and recovery. Her research informs the nutritional guidance and personalised care protocols embedded in Heal Cancer Support's Continuum Care module.",
-      "rutujaTags": ["Gut Microbiome", "Microbiology", "Nutrition"],
+      "rutujaTags": [
+        "Gut Microbiome",
+        "Microbiology",
+        "Nutrition"
+      ],
       "readBtn": "Read →"
     },
     "CTA": {
@@ -91,16 +111,17 @@
     }
   },
   "Blogs": {
-    "Metadata": {
-      "title": "Blog & Resources | Heal Cancer Support",
-      "description": "Read our latest articles, insights, and patient stories about cancer care."
-    },
-    "excerptFallback": "Click to read more about this article...",
-    "categoryFallback": "General",
-    "pageHeaderTitle": "The Blog - Page {page}",
-    "pageHeaderDesc": "Browse through our full collection of articles.",
-    "noMoreBlogs": "No more blogs found on this page.",
-    "noBlogsFound": "No published blogs found."
+    "title": "The Blog",
+    "discussions": "Discussions",
+    "noComments": "No discussions yet",
+    "firstToShare": "Be the first to share your thoughts or clinical insights on this topic.",
+    "loadingConversations": "Loading conversations...",
+    "writeReply": "Write a reply...",
+    "shareThoughts": "Share your medical perspective or ask a question...",
+    "reply": "Reply",
+    "replyTo": "Write a reply to {name}...",
+    "addComment": "Add a comment...",
+    "addEmoji": "Add emoji"
   },
   "Pricing": {
     "Metadata": {
@@ -123,11 +144,26 @@
       "valueProp": "Cost: Free. Value: Clarity and calm.",
       "buttonText": "Access Free Tools Now",
       "features": {
-        "f1": { "title": "OncoClarity Lite", "description": "Upload your pathology/radiology reports and get a 2-page plain-language AI summary instantly." },
-        "f2": { "title": "Check My Prescription Free", "description": "Quick administrative upload tool." },
-        "f3": { "title": "AI Early-Screening Score", "description": "Assess your baseline risk with our symptom survey." },
-        "f4": { "title": "Basic Cost Snapshot", "description": "Get a ballpark price estimate for screenings in your city." },
-        "f5": { "title": "Limited WhatsApp Concierge", "description": "Rule-based basic triage to guide your immediate next steps." }
+        "f1": {
+          "title": "OncoClarity Lite",
+          "description": "Upload your pathology/radiology reports and get a 2-page plain-language AI summary instantly."
+        },
+        "f2": {
+          "title": "Check My Prescription Free",
+          "description": "Quick administrative upload tool."
+        },
+        "f3": {
+          "title": "AI Early-Screening Score",
+          "description": "Assess your baseline risk with our symptom survey."
+        },
+        "f4": {
+          "title": "Basic Cost Snapshot",
+          "description": "Get a ballpark price estimate for screenings in your city."
+        },
+        "f5": {
+          "title": "Limited WhatsApp Concierge",
+          "description": "Rule-based basic triage to guide your immediate next steps."
+        }
       }
     },
     "plan2": {
@@ -138,11 +174,26 @@
       "valueProp": "Save thousands on unnecessary tests & treatments.",
       "buttonText": "Get My Second Opinion",
       "features": {
-        "f1": { "title": "Second Opinion Snapshot", "description": "Oncologist/Tumor board-grade review of your diagnosis and options." },
-        "f2": { "title": "Dose & Safety Review", "description": "Critical safety checks confirming your chemotherapy dosing limits to minimize side effects." },
-        "f3": { "title": "Personalised Cost Plan", "description": "An itemised breakdown of treatment costs with practical ways to reduce them (e.g., biosimilar alternatives)." },
-        "f4": { "title": "Hospital Negotiation Guide", "description": "Patient-friendly scripts to help you discuss bills and find lower-cost centers safely." },
-        "f5": { "title": "Shareable Family Report", "description": "A simple, clear summary you can share with your local doctor or worried relatives." }
+        "f1": {
+          "title": "Second Opinion Snapshot",
+          "description": "Oncologist/Tumor board-grade review of your diagnosis and options."
+        },
+        "f2": {
+          "title": "Dose & Safety Review",
+          "description": "Critical safety checks confirming your chemotherapy dosing limits to minimize side effects."
+        },
+        "f3": {
+          "title": "Personalised Cost Plan",
+          "description": "An itemised breakdown of treatment costs with practical ways to reduce them (e.g., biosimilar alternatives)."
+        },
+        "f4": {
+          "title": "Hospital Negotiation Guide",
+          "description": "Patient-friendly scripts to help you discuss bills and find lower-cost centers safely."
+        },
+        "f5": {
+          "title": "Shareable Family Report",
+          "description": "A simple, clear summary you can share with your local doctor or worried relatives."
+        }
       }
     },
     "plan3": {
@@ -154,12 +205,30 @@
       "badge": "Your Daily Companion",
       "buttonText": "Start My Care Journey",
       "features": {
-        "f1": { "title": "Personal Care Companion", "description": "A dedicated human support partner who stays connected with you to navigate day-to-day concerns." },
-        "f2": { "title": "Ongoing Symptom Guidance", "description": "Daily check-ins with AI clinical triage. We step in before a complication becomes an emergency." },
-        "f3": { "title": "Nutrition & Daily Care", "description": "Easy-to-follow, cancer-safe meal guidance designed to rebuild your strength." },
-        "f4": { "title": "Medicine Continuity", "description": "Gentle reminders so medicines are taken on time and sourced reliably without stress." },
-        "f5": { "title": "Caregiver & Family Support", "description": "Mental health space to help caregivers respond calmly and feel emotionally supported." },
-        "f6": { "title": "Financial Advocacy", "description": "Government scheme routing (PM-JAY) and a monthly out-of-pocket savings report." }
+        "f1": {
+          "title": "Personal Care Companion",
+          "description": "A dedicated human support partner who stays connected with you to navigate day-to-day concerns."
+        },
+        "f2": {
+          "title": "Ongoing Symptom Guidance",
+          "description": "Daily check-ins with AI clinical triage. We step in before a complication becomes an emergency."
+        },
+        "f3": {
+          "title": "Nutrition & Daily Care",
+          "description": "Easy-to-follow, cancer-safe meal guidance designed to rebuild your strength."
+        },
+        "f4": {
+          "title": "Medicine Continuity",
+          "description": "Gentle reminders so medicines are taken on time and sourced reliably without stress."
+        },
+        "f5": {
+          "title": "Caregiver & Family Support",
+          "description": "Mental health space to help caregivers respond calmly and feel emotionally supported."
+        },
+        "f6": {
+          "title": "Financial Advocacy",
+          "description": "Government scheme routing (PM-JAY) and a monthly out-of-pocket savings report."
+        }
       }
     }
   },
@@ -217,6 +286,80 @@
       "a3": "You will need to securely upload your latest pathology (biopsy) reports, clinical imaging scans (PET, CT, or MRI), current treatment summaries, blood test results, and any genetic or molecular sequencing profiles.",
       "q4": "How long does it take to receive an expert second opinion?",
       "a4": "Once all required clinical documents and reports are securely uploaded, our network of senior oncologists typically provides a comprehensive, written second opinion review within 48 to 72 hours."
+    },
+    "Content": {
+      "quote": "\"We are not here to sell you a package. We are here because we have seen, firsthand, what the wrong treatment costs a family — not just in money, but in months and in hope. Our second opinion program exists to make sure that never happens to yours.\"",
+      "quoteAuthor": "— Heal Cancer Support Team",
+      "stat1Value": "30%",
+      "stat1Desc": "Cancer diagnoses change after a specialist second opinion",
+      "stat2Value": "₹2L+",
+      "stat2Desc": "Average savings by avoiding unnecessary procedures",
+      "stat3Value": "Within 4 Days",
+      "stat3Desc": "Typical turnaround for your personalised report",
+      "whyTitle": "Why a second opinion isn't doubt — it's wisdom",
+      "whyDesc": "In India, most patients trust the first doctor they see. But studies show that treatment plans change significantly after specialist review — especially for complex cancers. It's not about distrust. It's about being sure.",
+      "whyItem1Title": "Catch misdiagnoses early",
+      "whyItem1Desc": "Pathology errors and staging mistakes are more common than people realise. Catching them before treatment begins protects you from months of wrong therapy.",
+      "whyItem2Title": "Avoid unnecessary treatment",
+      "whyItem2Desc": "Some cancers are overtreated. Our oncologists flag where watchful waiting, less invasive options, or targeted therapies can replace aggressive standard protocols.",
+      "whyItem3Title": "Protect your family's finances",
+      "whyItem3Desc": "We tell you exactly which tests, scans, and procedures you actually need — and which ones you can skip, without compromising care.",
+      "whyItem4Title": "Know your options",
+      "whyItem4Desc": "Government schemes, clinical trials, generic drug availability, and lower-cost care centres near you — our team maps all of it so you don't have to figure it out alone.",
+      "whyItem5Title": "Reduce recurrence risk",
+      "whyItem5Desc": "Our oncologists review whether your current plan addresses long-term recurrence prevention — not just acute treatment. Because beating cancer once should mean beating it for good.",
+      "whyItem6Title": "Walk in with confidence",
+      "whyItem6Desc": "When you sit across from your treating doctor next time, you'll know the right questions to ask and what answers to expect. That's power.",
+      "whatTitle": "What you get from your Heal Cancer second opinion",
+      "whatDesc": "Every report is prepared by a multidisciplinary team — not one doctor, but a collaborative board that includes medical oncologists, surgical specialists, and pathology reviewers.",
+      "whatItem1Title": "Second Opinion Snapshot",
+      "whatItem1Desc": "A clear specialist-grade summary of your diagnosis, what it means, and the questions you must ask your treating doctor.",
+      "whatItem2Title": "Personalised cost plan",
+      "whatItem2Desc": "An itemised estimate of realistic treatment costs with practical guidance on where to reduce spend without reducing quality.",
+      "whatItem3Title": "Dose & safety review",
+      "whatItem3Desc": "Chemotherapy dosing, drug safety checks, and flag of side-effect risks that may affect your treatment choice or cost.",
+      "whatItem4Title": "Treatment cost timeline",
+      "whatItem4Desc": "Month-by-month view of expected expenses so your family can plan ahead and avoid financial shocks mid-treatment.",
+      "whatItem5Title": "Family summary report",
+      "whatItem5Desc": "A one-page plain-language report in your local language for family members or your local doctor to understand the plan.",
+      "whatItem6Title": "Local care plan",
+      "whatItem6Desc": "A map of quality care options closer to your home — including government hospitals, insurance-linked centres, and accredited clinics.",
+      "whatItem7Title": "Hospital negotiation guide",
+      "whatItem7Desc": "Scripts and practical advice to have confident, informed conversations with hospitals about costs and care options.",
+      "whatItem8Title": "Symptom triage access",
+      "whatItem8Desc": "Remote monitoring support so that manageable symptoms don't turn into avoidable emergency room visits.",
+      "howTitle": "How it works — 4 simple steps",
+      "howDesc": "No complicated forms. No jargon. Just support from people who have spent years inside cancer wards and know exactly what patients need.",
+      "howItem1Title": "Share your records",
+      "howItem1Desc": "Upload your pathology reports, scans, discharge summaries, or prescriptions — whatever you have. Our team handles the rest.",
+      "howItem2Title": "Our tumor board reviews your case",
+      "howItem2Desc": "A senior multidisciplinary oncology team reviews your full case together — not a single doctor working alone, but a collaborative expert board.",
+      "howItem3Title": "Receive your personalised report",
+      "howItem3Desc": "Within 4 days, you receive a comprehensive second opinion report in plain language, with specific recommendations for your situation.",
+      "howItem4Title": "Talk to us directly",
+      "howItem4Desc": "A consultation call with our care navigator to walk you through the report, answer your questions, and help you decide on the right next step.",
+      "promiseTitle": "Our promise to every patient",
+      "promise1": "We will never recommend a test or treatment you do not genuinely need",
+      "promise2": "We will always tell you about lower-cost alternatives that meet the same standard of care",
+      "promise3": "We will flag government schemes and insurance benefits you may not know you qualify for",
+      "promise4": "We will always explain things in language your family can understand — not medical jargon",
+      "promise5": "We will be honest with you, even when the honest answer is hard to hear",
+      "promise6": "We will never push you toward any specific hospital, brand, or treatment that benefits us over you",
+      "clinicalLabel": "Clinical leadership",
+      "clinicalTitle": "The expert who anchors your care pathway",
+      "clinicalDesc": "A board-certified clinician who reviews protocols, validates second opinions, and ensures every recommendation meets the highest safety standard.",
+      "doctorName": "Dr. Antara Sanyal",
+      "doctorTitle": "Chief Medical Advisor",
+      "doctorDegree": "M.B.B.S. (Gold Medalist) • M.D. Radiation Oncology • D.M. Medical Oncology • ECMO • Certified in Psycho-Oncology",
+      "doctorBio": "A rare dual-trained specialist in both Radiation and Medical Oncology, bringing gold-standard academic credentials and frontline clinical expertise to Heal Cancer Support's second opinion engine and OncoClarity Lite platform.",
+      "doctorTag1": "Radiation Oncology",
+      "doctorTag2": "Medical Oncology",
+      "doctorTag3": "Psycho-Oncology",
+      "doctorExp": "8+ Years of Excellence",
+      "doctorCta": "Consult Dr. Sanyal →",
+      "bottomTitle": "Get your second opinion today",
+      "bottomDesc": "For domestic and international patients. Reports delivered within 4 days. Available in multiple Indian languages.",
+      "bottomCta": "Request my second opinion ↗"
     }
   },
   "Metadata": {
@@ -263,8 +406,8 @@
     "service_nutrition": {
       "title": "Onco Nutrition",
       "subtitle": "Personalised nutrition support, built around your treatment",
-      "text": "Nutrition is one of the most under-supported parts of a cancer journey in India — what to eat during chemotherapy, how to manage sudden weight loss, what a caregiver should actually cook at home rarely gets the attention it deserves. Onco Nutrition brings a dedicated oncology nutrition expert onto your care team, with guidance personalised to your cancer type and segmented by exactly where you are in treatment. Our onco Nutrition is delivered through five structured programs, each matched to where a patient is in their cancer journey — from the day of diagnosis through survivorship. Every program is built on the Foundation Nutrition Care above, with additional layers of support as clinical need increases.",
-      "linkText": "Learn More"
+      "text": "Stop second-guessing every meal. Our expert Oncologist or Onco-Nutritionists are by your side daily, so your family can focus entirely on healing.",
+      "linkText": "Get Your Personalized Plan"
     },
     "service2": {
       "title": "Continuum Care",
@@ -284,23 +427,18 @@
     }
   },
   "Footer": {
-    "tagline": "Cancer navigation and support specialists, assisting throughout the entire cancer pathway",
+    "tagline": "Simplifying the hardest journey.",
     "quickLinks": "Quick Links",
-    "contact": "Contact",
-    "enquiries": "General enquiries"
-  },
-  "Blogs": {
-    "title": "The Blog",
-    "discussions": "Discussions",
-    "noComments": "No discussions yet",
-    "firstToShare": "Be the first to share your thoughts or clinical insights on this topic.",
-    "loadingConversations": "Loading conversations...",
-    "writeReply": "Write a reply...",
-    "shareThoughts": "Share your medical perspective or ask a question...",
-    "reply": "Reply",
-    "replyTo": "Write a reply to {name}...",
-    "addComment": "Add a comment...",
-    "addEmoji": "Add emoji"
+    "patientLogin": "Patient Login",
+    "accessibility": "Accessibility",
+    "joinTeam": "Join our team",
+    "blog": "Blog & resources",
+    "rights": "© 2026 Heal Cancer Support All Rights Reserved.",
+    "contactChannels": "Contact Channels",
+    "medicalDisclaimer": "Medical Disclaimer",
+    "disclaimerText": "Heal Cancer Support provides navigation, risk screening analysis, and logistical support tools. We do not provide primary oncology treatments directly.",
+    "faqs": "FAQs",
+    "privacyPolicy": "Privacy Policy"
   },
   "Timeline": {
     "title": "Advocating through the entire cancer pathway",
@@ -470,5 +608,19 @@
       "title": "Avg. Out-of-Pocket Spend",
       "desc": "Unnecessary diagnostic paths drive severe financial strain and delays."
     }
+  },
+  "FAQ": {
+    "title": "Frequently Asked Questions",
+    "description": "Find answers to common questions about our patient-centric modules, expert opinions, and comprehensive care.",
+    "q1": "What is the Onco-Second Opinion Engine?",
+    "a1": "Our Second Opinion Engine provides a virtual tumor board review, dosage safety checks, and independent expert validation to give you absolute certainty about your treatment plan.",
+    "q2": "How does Continuum Care support patients?",
+    "a2": "Continuum Care acts as your 24/7 personal care companion, offering comprehensive palliative care support, remote symptom tracking, and personalized, cancer-safe nutrition plans.",
+    "q3": "Who makes up the Heal Cancer Support team?",
+    "a3": "We are backed by clinical leadership, including highly experienced Nurse Practitioners, Medical Oncologists, and specialized caregivers who guide you through every step of the pathway.",
+    "q4": "Do you offer financial guidance for cancer treatments?",
+    "a4": "Yes, we provide a personalized cost-impact map and hospital negotiation guide to help families navigate the financial complexities of cancer care effectively.",
+    "q5": "How can I start using your services?",
+    "a5": "You can begin by taking our Free Risk Analysis or scheduling a callback with our care team to discuss the best patient-centric modules for your specific needs."
   }
 }

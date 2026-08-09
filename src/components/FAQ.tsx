@@ -4,36 +4,34 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 
-const faqs = [
-  {
-    question: "What is the Onco-Second Opinion Engine?",
-    answer:
-      "Our Second Opinion Engine provides a virtual tumor board review, dosage safety checks, and independent expert validation to give you absolute certainty about your treatment plan.",
-  },
-  {
-    question: "How does Continuum Care support patients?",
-    answer:
-      "Continuum Care acts as your 24/7 personal care companion, offering comprehensive palliative care support, remote symptom tracking, and personalized, cancer-safe nutrition plans.",
-  },
-  {
-    question: "Who makes up the Heal Cancer Support team?",
-    answer:
-      "We are backed by clinical leadership, including highly experienced Nurse Practitioners, Medical Oncologists, and specialized caregivers who guide you through every step of the pathway.",
-  },
-  {
-    question: "Do you offer financial guidance for cancer treatments?",
-    answer:
-      "Yes, we provide a personalized cost-impact map and hospital negotiation guide to help families navigate the financial complexities of cancer care effectively.",
-  },
-  {
-    question: "How can I start using your services?",
-    answer:
-      "You can begin by taking our Free Risk Analysis or scheduling a callback with our care team to discuss the best patient-centric modules for your specific needs.",
-  },
-];
+import { useTranslations } from "next-intl";
 
 export default function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const t = useTranslations("FAQ");
+
+  const faqs = [
+    {
+      question: t("q1"),
+      answer: t("a1"),
+    },
+    {
+      question: t("q2"),
+      answer: t("a2"),
+    },
+    {
+      question: t("q3"),
+      answer: t("a3"),
+    },
+    {
+      question: t("q4"),
+      answer: t("a4"),
+    },
+    {
+      question: t("q5"),
+      answer: t("a5"),
+    },
+  ];
 
   const toggleFAQ = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
@@ -61,10 +59,10 @@ export default function FaqSection() {
       <div className="max-w-4xl mx-auto px-6 md:px-8">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-5xl font-bold text-slate-900 mb-6">
-            Frequently Asked Questions
+            {t("title")}
           </h2>
           <p className="text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Find answers to common questions about our patient-centric modules, expert opinions, and comprehensive care.
+            {t("description")}
           </p>
         </div>
 

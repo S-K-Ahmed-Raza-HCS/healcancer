@@ -16,6 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default function OncoClarityLitePage() {
   const t = useTranslations('OncoSecondOpinion');
+  const tc = useTranslations('OncoSecondOpinion.Content');
 
   const secondOpinionFaqs = [
     { question: t('Faqs.q1'), answer: t('Faqs.a1') },
@@ -46,15 +47,15 @@ export default function OncoClarityLitePage() {
 
                   <div className={styles.trustBadges}>
                       <div>
-                          <span className={styles.badgeTitle}>Radiation Oncology</span>
+                          <span className={styles.badgeTitle}>{tc('doctorTag1')}</span>
                           <span className={styles.badgeText}>Specialist</span>
                       </div>
                       <div>
-                          <span className={styles.badgeTitle}>Medical Oncology</span>
+                          <span className={styles.badgeTitle}>{tc('doctorTag2')}</span>
                           <span className={styles.badgeText}>Specialist</span>
                       </div>
                       <div>
-                          <span className={styles.badgeTitle}>Psycho-Oncology</span>
+                          <span className={styles.badgeTitle}>{tc('doctorTag3')}</span>
                           <span className={styles.badgeText}>Certified</span>
                       </div>
                   </div>
@@ -64,7 +65,7 @@ export default function OncoClarityLitePage() {
                   <div className={styles.imageWrapper}>
                       <Image
                           src="/images/antara_sanyal.jpg"
-                          alt="Dr. Antara Sanyal"
+                          alt={tc('doctorName')}
                           width={800}
                           height={600}
                           className="object-top"
@@ -72,10 +73,10 @@ export default function OncoClarityLitePage() {
                       />
 
                       <div className={styles.overlayCard}>
-                          <h3 className={styles.overlayTitle} style={{ marginBottom: '8px' }}>Dr. Antara Sanyal</h3>
-                          <p className="text-[#4db8b3] font-semibold text-[10px] mb-2 tracking-widest uppercase">Chief Medical Advisor</p>
+                          <h3 className={styles.overlayTitle} style={{ marginBottom: '8px' }}>{tc('doctorName')}</h3>
+                          <p className="text-[#4db8b3] font-semibold text-[10px] mb-2 tracking-widest uppercase">{tc('doctorTitle')}</p>
                           <p className="text-[#e5e7eb] text-xs leading-relaxed border-t border-white/20 pt-3">
-                              M.B.B.S. (Gold Medalist) · M.D. Radiation Oncology · D.M. Medical Oncology · ECMO · Certified in Psycho-Oncology
+                              {tc('doctorDegree')}
                           </p>
                       </div>
                   </div>
@@ -88,110 +89,105 @@ export default function OncoClarityLitePage() {
 
         <section className="mt-8 rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm md:p-7">
           <p className="border-l-4 border-emerald-600 pl-4 text-sm italic leading-7 text-slate-600 md:text-base">
-            &quot;We are not here to sell you a package. We are here because we have seen, firsthand, what the wrong treatment costs a
-            family — not just in money, but in months and in hope. Our second opinion program exists to make sure that never happens
-            to yours.&quot;
-            <span className="mt-2 block text-xs not-italic text-slate-500">— Heal Cancer Support Team</span>
+            {tc('quote')}
+            <span className="mt-2 block text-xs not-italic text-slate-500">{tc('quoteAuthor')}</span>
           </p>
         </section>
 
         <section className="mt-6 grid gap-4 md:mt-8 md:grid-cols-3">
           <div className="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm">
-            <span className="block text-3xl font-semibold text-emerald-600">30%</span>
-            <span className="mt-1 block text-xs leading-5 text-slate-500">Cancer diagnoses change after a specialist second opinion</span>
+            <span className="block text-3xl font-semibold text-emerald-600">{tc('stat1Value')}</span>
+            <span className="mt-1 block text-xs leading-5 text-slate-500">{tc('stat1Desc')}</span>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm">
-            <span className="block text-3xl font-semibold text-emerald-600">₹2L+</span>
-            <span className="mt-1 block text-xs leading-5 text-slate-500">Average savings by avoiding unnecessary procedures</span>
+            <span className="block text-3xl font-semibold text-emerald-600">{tc('stat2Value')}</span>
+            <span className="mt-1 block text-xs leading-5 text-slate-500">{tc('stat2Desc')}</span>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm">
-            <span className="block text-3xl font-semibold text-emerald-600">Within 4 Days</span>
-            <span className="mt-1 block text-xs leading-5 text-slate-500">Typical turnaround for your personalised report</span>
+            <span className="block text-3xl font-semibold text-emerald-600">{tc('stat3Value')}</span>
+            <span className="mt-1 block text-xs leading-5 text-slate-500">{tc('stat3Desc')}</span>
           </div>
         </section>
 
         <section className="mt-10">
-          <h2 className="text-2xl font-semibold text-slate-900">Why a second opinion isn&apos;t doubt — it&apos;s wisdom</h2>
+          <h2 className="text-2xl font-semibold text-slate-900">{tc('whyTitle')}</h2>
           <p className="mt-3 max-w-4xl text-sm leading-7 text-slate-600">
-            In India, most patients trust the first doctor they see. But studies show that treatment plans change significantly after
-            specialist review — especially for complex cancers. It&apos;s not about distrust. It&apos;s about being sure.
+            {tc('whyDesc')}
           </p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
               <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-lg">🔬</div>
-              <h3 className="text-sm font-semibold text-slate-900">Catch misdiagnoses early</h3>
-              <p className="mt-1 text-xs leading-6 text-slate-600">Pathology errors and staging mistakes are more common than people realise. Catching them before treatment begins protects you from months of wrong therapy.</p>
+              <h3 className="text-sm font-semibold text-slate-900">{tc('whyItem1Title')}</h3>
+              <p className="mt-1 text-xs leading-6 text-slate-600">{tc('whyItem1Desc')}</p>
             </article>
             <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
               <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-sky-50 text-lg">💊</div>
-              <h3 className="text-sm font-semibold text-slate-900">Avoid unnecessary treatment</h3>
-              <p className="mt-1 text-xs leading-6 text-slate-600">Some cancers are overtreated. Our oncologists flag where watchful waiting, less invasive options, or targeted therapies can replace aggressive standard protocols.</p>
+              <h3 className="text-sm font-semibold text-slate-900">{tc('whyItem2Title')}</h3>
+              <p className="mt-1 text-xs leading-6 text-slate-600">{tc('whyItem2Desc')}</p>
             </article>
             <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
               <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-amber-50 text-lg">💰</div>
-              <h3 className="text-sm font-semibold text-slate-900">Protect your family&apos;s finances</h3>
-              <p className="mt-1 text-xs leading-6 text-slate-600">We tell you exactly which tests, scans, and procedures you actually need — and which ones you can skip, without compromising care.</p>
+              <h3 className="text-sm font-semibold text-slate-900">{tc('whyItem3Title')}</h3>
+              <p className="mt-1 text-xs leading-6 text-slate-600">{tc('whyItem3Desc')}</p>
             </article>
             <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
               <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-rose-50 text-lg">🏥</div>
-              <h3 className="text-sm font-semibold text-slate-900">Know your options</h3>
-              <p className="mt-1 text-xs leading-6 text-slate-600">Government schemes, clinical trials, generic drug availability, and lower-cost care centres near you — our team maps all of it so you don&apos;t have to figure it out alone.</p>
+              <h3 className="text-sm font-semibold text-slate-900">{tc('whyItem4Title')}</h3>
+              <p className="mt-1 text-xs leading-6 text-slate-600">{tc('whyItem4Desc')}</p>
             </article>
             <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
               <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-lime-50 text-lg">🧬</div>
-              <h3 className="text-sm font-semibold text-slate-900">Reduce recurrence risk</h3>
-              <p className="mt-1 text-xs leading-6 text-slate-600">Our oncologists review whether your current plan addresses long-term recurrence prevention — not just acute treatment. Because beating cancer once should mean beating it for good.</p>
+              <h3 className="text-sm font-semibold text-slate-900">{tc('whyItem5Title')}</h3>
+              <p className="mt-1 text-xs leading-6 text-slate-600">{tc('whyItem5Desc')}</p>
             </article>
             <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
               <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-violet-50 text-lg">🤝</div>
-              <h3 className="text-sm font-semibold text-slate-900">Walk in with confidence</h3>
-              <p className="mt-1 text-xs leading-6 text-slate-600">When you sit across from your treating doctor next time, you&apos;ll know the right questions to ask and what answers to expect. That&apos;s power.</p>
+              <h3 className="text-sm font-semibold text-slate-900">{tc('whyItem6Title')}</h3>
+              <p className="mt-1 text-xs leading-6 text-slate-600">{tc('whyItem6Desc')}</p>
             </article>
           </div>
         </section>
 
         <section className="mt-10 border-t border-slate-200 pt-10">
-          <h2 className="text-2xl font-semibold text-slate-900">What you get from your Heal Cancer second opinion</h2>
+          <h2 className="text-2xl font-semibold text-slate-900">{tc('whatTitle')}</h2>
           <p className="mt-3 max-w-4xl text-sm leading-7 text-slate-600">
-            Every report is prepared by a multidisciplinary team — not one doctor, but a collaborative board that includes medical
-            oncologists, surgical specialists, and pathology reviewers.
+            {tc('whatDesc')}
           </p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"><h3 className="text-sm font-semibold text-slate-900">Second Opinion Snapshot</h3><p className="mt-1 text-xs leading-6 text-slate-600">A clear specialist-grade summary of your diagnosis, what it means, and the questions you must ask your treating doctor.</p></article>
-            <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"><h3 className="text-sm font-semibold text-slate-900">Personalised cost plan</h3><p className="mt-1 text-xs leading-6 text-slate-600">An itemised estimate of realistic treatment costs with practical guidance on where to reduce spend without reducing quality.</p></article>
-            <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"><h3 className="text-sm font-semibold text-slate-900">Dose &amp; safety review</h3><p className="mt-1 text-xs leading-6 text-slate-600">Chemotherapy dosing, drug safety checks, and flag of side-effect risks that may affect your treatment choice or cost.</p></article>
-            <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"><h3 className="text-sm font-semibold text-slate-900">Treatment cost timeline</h3><p className="mt-1 text-xs leading-6 text-slate-600">Month-by-month view of expected expenses so your family can plan ahead and avoid financial shocks mid-treatment.</p></article>
-            <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"><h3 className="text-sm font-semibold text-slate-900">Family summary report</h3><p className="mt-1 text-xs leading-6 text-slate-600">A one-page plain-language report in your local language for family members or your local doctor to understand the plan.</p></article>
-            <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"><h3 className="text-sm font-semibold text-slate-900">Local care plan</h3><p className="mt-1 text-xs leading-6 text-slate-600">A map of quality care options closer to your home — including government hospitals, insurance-linked centres, and accredited clinics.</p></article>
-            <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"><h3 className="text-sm font-semibold text-slate-900">Hospital negotiation guide</h3><p className="mt-1 text-xs leading-6 text-slate-600">Scripts and practical advice to have confident, informed conversations with hospitals about costs and care options.</p></article>
-            <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"><h3 className="text-sm font-semibold text-slate-900">Symptom triage access</h3><p className="mt-1 text-xs leading-6 text-slate-600">Remote monitoring support so that manageable symptoms don&apos;t turn into avoidable emergency room visits.</p></article>
+            <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"><h3 className="text-sm font-semibold text-slate-900">{tc('whatItem1Title')}</h3><p className="mt-1 text-xs leading-6 text-slate-600">{tc('whatItem1Desc')}</p></article>
+            <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"><h3 className="text-sm font-semibold text-slate-900">{tc('whatItem2Title')}</h3><p className="mt-1 text-xs leading-6 text-slate-600">{tc('whatItem2Desc')}</p></article>
+            <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"><h3 className="text-sm font-semibold text-slate-900">{tc('whatItem3Title')}</h3><p className="mt-1 text-xs leading-6 text-slate-600">{tc('whatItem3Desc')}</p></article>
+            <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"><h3 className="text-sm font-semibold text-slate-900">{tc('whatItem4Title')}</h3><p className="mt-1 text-xs leading-6 text-slate-600">{tc('whatItem4Desc')}</p></article>
+            <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"><h3 className="text-sm font-semibold text-slate-900">{tc('whatItem5Title')}</h3><p className="mt-1 text-xs leading-6 text-slate-600">{tc('whatItem5Desc')}</p></article>
+            <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"><h3 className="text-sm font-semibold text-slate-900">{tc('whatItem6Title')}</h3><p className="mt-1 text-xs leading-6 text-slate-600">{tc('whatItem6Desc')}</p></article>
+            <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"><h3 className="text-sm font-semibold text-slate-900">{tc('whatItem7Title')}</h3><p className="mt-1 text-xs leading-6 text-slate-600">{tc('whatItem7Desc')}</p></article>
+            <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"><h3 className="text-sm font-semibold text-slate-900">{tc('whatItem8Title')}</h3><p className="mt-1 text-xs leading-6 text-slate-600">{tc('whatItem8Desc')}</p></article>
           </div>
         </section>
 
         <section className="mt-10 border-t border-slate-200 pt-10">
-          <h2 className="text-2xl font-semibold text-slate-900">How it works — 4 simple steps</h2>
+          <h2 className="text-2xl font-semibold text-slate-900">{tc('howTitle')}</h2>
           <p className="mt-3 max-w-4xl text-sm leading-7 text-slate-600">
-            No complicated forms. No jargon. Just support from people who have spent years inside cancer wards and know exactly what
-            patients need.
+            {tc('howDesc')}
           </p>
 
           <div className="mt-6 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white shadow-sm">
-            <article className="flex gap-4 p-5"><div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-900 text-xs font-semibold text-emerald-200">1</div><div><h3 className="text-sm font-semibold text-slate-900">Share your records</h3><p className="mt-1 text-xs leading-6 text-slate-600">Upload your pathology reports, scans, discharge summaries, or prescriptions — whatever you have. Our team handles the rest.</p></div></article>
-            <article className="flex gap-4 p-5"><div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-900 text-xs font-semibold text-emerald-200">2</div><div><h3 className="text-sm font-semibold text-slate-900">Our tumor board reviews your case</h3><p className="mt-1 text-xs leading-6 text-slate-600">A senior multidisciplinary oncology team reviews your full case together — not a single doctor working alone, but a collaborative expert board.</p></div></article>
-            <article className="flex gap-4 p-5"><div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-900 text-xs font-semibold text-emerald-200">3</div><div><h3 className="text-sm font-semibold text-slate-900">Receive your personalised report</h3><p className="mt-1 text-xs leading-6 text-slate-600">Within 4 days, you receive a comprehensive second opinion report in plain language, with specific recommendations for your situation.</p></div></article>
-            <article className="flex gap-4 p-5"><div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-900 text-xs font-semibold text-emerald-200">4</div><div><h3 className="text-sm font-semibold text-slate-900">Talk to us directly</h3><p className="mt-1 text-xs leading-6 text-slate-600">A consultation call with our care navigator to walk you through the report, answer your questions, and help you decide on the right next step.</p></div></article>
+            <article className="flex gap-4 p-5"><div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-900 text-xs font-semibold text-emerald-200">1</div><div><h3 className="text-sm font-semibold text-slate-900">{tc('howItem1Title')}</h3><p className="mt-1 text-xs leading-6 text-slate-600">{tc('howItem1Desc')}</p></div></article>
+            <article className="flex gap-4 p-5"><div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-900 text-xs font-semibold text-emerald-200">2</div><div><h3 className="text-sm font-semibold text-slate-900">{tc('howItem2Title')}</h3><p className="mt-1 text-xs leading-6 text-slate-600">{tc('howItem2Desc')}</p></div></article>
+            <article className="flex gap-4 p-5"><div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-900 text-xs font-semibold text-emerald-200">3</div><div><h3 className="text-sm font-semibold text-slate-900">{tc('howItem3Title')}</h3><p className="mt-1 text-xs leading-6 text-slate-600">{tc('howItem3Desc')}</p></div></article>
+            <article className="flex gap-4 p-5"><div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-900 text-xs font-semibold text-emerald-200">4</div><div><h3 className="text-sm font-semibold text-slate-900">{tc('howItem4Title')}</h3><p className="mt-1 text-xs leading-6 text-slate-600">{tc('howItem4Desc')}</p></div></article>
           </div>
         </section>
 
         <section className="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
-          <h2 className="text-xl font-semibold text-slate-900">Our promise to every patient</h2>
+          <h2 className="text-xl font-semibold text-slate-900">{tc('promiseTitle')}</h2>
           <ul className="mt-4 space-y-3">
-            <li className="flex items-start gap-3 text-sm text-slate-600"><span className="mt-2 h-2 w-2 rounded-full bg-emerald-600" />We will never recommend a test or treatment you do not genuinely need</li>
-            <li className="flex items-start gap-3 text-sm text-slate-600"><span className="mt-2 h-2 w-2 rounded-full bg-emerald-600" />We will always tell you about lower-cost alternatives that meet the same standard of care</li>
-            <li className="flex items-start gap-3 text-sm text-slate-600"><span className="mt-2 h-2 w-2 rounded-full bg-emerald-600" />We will flag government schemes and insurance benefits you may not know you qualify for</li>
-            <li className="flex items-start gap-3 text-sm text-slate-600"><span className="mt-2 h-2 w-2 rounded-full bg-emerald-600" />We will always explain things in language your family can understand — not medical jargon</li>
-            <li className="flex items-start gap-3 text-sm text-slate-600"><span className="mt-2 h-2 w-2 rounded-full bg-emerald-600" />We will be honest with you, even when the honest answer is hard to hear</li>
-            <li className="flex items-start gap-3 text-sm text-slate-600"><span className="mt-2 h-2 w-2 rounded-full bg-emerald-600" />We will never push you toward any specific hospital, brand, or treatment that benefits us over you</li>
+            <li className="flex items-start gap-3 text-sm text-slate-600"><span className="mt-2 h-2 w-2 rounded-full bg-emerald-600" />{tc('promise1')}</li>
+            <li className="flex items-start gap-3 text-sm text-slate-600"><span className="mt-2 h-2 w-2 rounded-full bg-emerald-600" />{tc('promise2')}</li>
+            <li className="flex items-start gap-3 text-sm text-slate-600"><span className="mt-2 h-2 w-2 rounded-full bg-emerald-600" />{tc('promise3')}</li>
+            <li className="flex items-start gap-3 text-sm text-slate-600"><span className="mt-2 h-2 w-2 rounded-full bg-emerald-600" />{tc('promise4')}</li>
+            <li className="flex items-start gap-3 text-sm text-slate-600"><span className="mt-2 h-2 w-2 rounded-full bg-emerald-600" />{tc('promise5')}</li>
+            <li className="flex items-start gap-3 text-sm text-slate-600"><span className="mt-2 h-2 w-2 rounded-full bg-emerald-600" />{tc('promise6')}</li>
           </ul>
         </section>
 
@@ -200,13 +196,13 @@ export default function OncoClarityLitePage() {
           <div className="mb-10 text-left">
             <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-teal-700 mb-3">
               <span className="w-5 h-[2px] bg-teal-700" />
-              Clinical leadership
+              {tc('clinicalLabel')}
             </span>
             <h2 id="clinical-heading" className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mb-4">
-              The expert who anchors your care pathway
+              {tc('clinicalTitle')}
             </h2>
             <p className="text-slate-500 max-w-2xl leading-relaxed text-sm">
-              A board-certified clinician who reviews protocols, validates second opinions, and ensures every recommendation meets the highest safety standard.
+              {tc('clinicalDesc')}
             </p>
           </div>
 
@@ -219,7 +215,7 @@ export default function OncoClarityLitePage() {
               <div className="w-full md:w-2/5 lg:w-1/3 aspect-square sm:aspect-[4/3] md:aspect-[3/4] relative rounded-[1.5rem] overflow-hidden bg-slate-50 border border-slate-100 shrink-0 shadow-md group">
                 <Image
                   src="/images/antara_sanyal_v2.jpg"
-                  alt="Dr. Antara Sanyal"
+                  alt={tc('doctorName')}
                   width={400}
                   height={400}
                   className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
@@ -228,37 +224,37 @@ export default function OncoClarityLitePage() {
               
               <div className="flex-1 flex flex-col relative z-10">
                 <span className="inline-flex items-center self-start bg-teal-50 text-teal-800 text-[10px] sm:text-xs font-extrabold px-3 sm:px-4 py-1.5 rounded-full uppercase tracking-wider mb-4 border border-teal-100 shadow-sm">
-                  Clinical Leadership
+                  {tc('clinicalLabel')}
                 </span>
                 
                 <div className="flex items-center gap-2 mb-1">
-                  <h3 className="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">Dr. Antara Sanyal</h3>
+                  <h3 className="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">{tc('doctorName')}</h3>
                   <CheckCircle2 className="w-6 h-6 sm:w-8 sm:h-8 text-emerald-500 fill-emerald-50" />
                 </div>
                 
                 <div className="text-sm sm:text-base font-bold text-teal-700 uppercase tracking-widest mb-4">
-                  Chief Medical Advisor
+                  {tc('doctorTitle')}
                 </div>
                 
                 <p className="text-xs sm:text-sm font-semibold text-slate-500 mb-5 leading-snug border-b border-slate-100 pb-5">
-                  M.B.B.S. (Gold Medalist) <span className="mx-1 text-slate-300">•</span> M.D. Radiation Oncology <span className="mx-1 text-slate-300">•</span> D.M. Medical Oncology <span className="mx-1 text-slate-300">•</span> ECMO <span className="mx-1 text-slate-300">•</span> Certified in Psycho-Oncology
+                  {tc('doctorDegree')}
                 </p>
                 
                 <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-6 max-w-3xl">
-                  A rare dual-trained specialist in both Radiation and Medical Oncology, bringing gold-standard academic credentials and frontline clinical expertise to Heal Cancer Support's second opinion engine and OncoClarity Lite platform.
+                  {tc('doctorBio')}
                 </p>
                 
                 <div className="flex flex-wrap gap-2 mb-8">
-                  <span className="text-xs font-semibold bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg border border-slate-200">Radiation Oncology</span>
-                  <span className="text-xs font-semibold bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg border border-slate-200">Medical Oncology</span>
-                  <span className="text-xs font-semibold bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg border border-slate-200">Psycho-Oncology</span>
+                  <span className="text-xs font-semibold bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg border border-slate-200">{tc('doctorTag1')}</span>
+                  <span className="text-xs font-semibold bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg border border-slate-200">{tc('doctorTag2')}</span>
+                  <span className="text-xs font-semibold bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg border border-slate-200">{tc('doctorTag3')}</span>
                 </div>
                 
                 <div className="border-t border-slate-100 pt-6 flex flex-col sm:flex-row sm:items-center gap-4 justify-between mt-auto">
                   <div className="flex items-center gap-4 text-sm font-semibold text-slate-600">
                     <span className="flex items-center gap-2 bg-emerald-50 text-emerald-800 px-3 py-1.5 rounded-lg">
                       <Award className="w-4 h-4" />
-                      8+ Years of Excellence
+                      {tc('doctorExp')}
                     </span>
                   </div>
                   <a
@@ -267,7 +263,7 @@ export default function OncoClarityLitePage() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Consult Dr. Sanyal →
+                    {tc('doctorCta')}
                   </a>
                 </div>
               </div>
@@ -294,9 +290,9 @@ export default function OncoClarityLitePage() {
         </section>
 
         <section className="mt-10 rounded-3xl bg-slate-900 px-6 py-10 text-center text-white shadow-xl md:px-10">
-          <h2 className="text-2xl font-semibold">Get your second opinion today</h2>
+          <h2 className="text-2xl font-semibold">{tc('bottomTitle')}</h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-slate-300">
-            For domestic and international patients. Reports delivered within 4 days. Available in multiple Indian languages.
+            {tc('bottomDesc')}
           </p>
           <a
             className="mt-6 inline-flex rounded-lg bg-emerald-600 px-6 py-3 text-sm font-medium text-white transition hover:bg-emerald-500"
@@ -304,7 +300,7 @@ export default function OncoClarityLitePage() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Request my second opinion ↗
+            {tc('bottomCta')}
           </a>
         </section>
       </div>

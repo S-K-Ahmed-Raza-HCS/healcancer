@@ -1,6 +1,7 @@
 'use client';
 
 import { useEditor, EditorContent } from '@tiptap/react';
+import { BubbleMenu } from '@tiptap/react/menus';
 import StarterKit from '@tiptap/starter-kit';
 import Image from '@tiptap/extension-image';
 import Link from '@tiptap/extension-link';
@@ -253,6 +254,29 @@ export function RichTextEditor({ content, onChange, editable = true }: RichTextE
 
             {/* Editor Area */}
             <div className="tiptap-editor-container min-h-[500px] relative">
+                {editor && (
+                    <BubbleMenu editor={editor} className="flex items-center gap-1 p-1 bg-white border border-gray-200 shadow-lg rounded-lg overflow-hidden z-50">
+                        <MenuButton onClick={() => editor.chain().focus().toggleBold().run()} isActive={editor.isActive('bold')} title="Bold">
+                            <Bold className="w-4 h-4" />
+                        </MenuButton>
+                        <MenuButton onClick={() => editor.chain().focus().toggleItalic().run()} isActive={editor.isActive('italic')} title="Italic">
+                            <Italic className="w-4 h-4" />
+                        </MenuButton>
+                        <MenuButton onClick={() => editor.chain().focus().toggleUnderline().run()} isActive={editor.isActive('underline')} title="Underline">
+                            <UnderlineIcon className="w-4 h-4" />
+                        </MenuButton>
+                        <MenuButton onClick={() => editor.chain().focus().toggleStrike().run()} isActive={editor.isActive('strike')} title="Strikethrough">
+                            <Strikethrough className="w-4 h-4" />
+                        </MenuButton>
+                        <div className="w-px h-4 bg-gray-300 mx-1" />
+                        <MenuButton onClick={setLink} isActive={editor.isActive('link')} title="Insert Link">
+                            <LinkIcon className="w-4 h-4" />
+                        </MenuButton>
+                        <MenuButton onClick={() => editor.chain().focus().toggleHighlight().run()} isActive={editor.isActive('highlight')} title="Highlight">
+                            <Palette className="w-4 h-4" />
+                        </MenuButton>
+                    </BubbleMenu>
+                )}
                  <EditorContent editor={editor} className="min-h-[500px]" />
             </div>
             

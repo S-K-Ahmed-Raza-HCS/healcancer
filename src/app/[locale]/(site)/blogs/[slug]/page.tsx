@@ -165,12 +165,17 @@ export default async function PublicBlogPage({ params }: Props) {
                                             5 min read
                                         </span>
                                     </div>
-                                    {blog.reviewer && (
+                                    {(blog.reviewerProfile && blog.reviewerProfile.name) ? (
+                                        <div className="mt-4 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-md px-3 py-2 inline-flex items-center gap-2">
+                                            <span className="text-sm">🩺</span>
+                                            Medically Reviewed by: {blog.reviewerProfile.name} | Verified Date: {new Date(blog.updatedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+                                        </div>
+                                    ) : (blog.reviewer && blog.reviewer.firstName) ? (
                                         <div className="mt-4 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-md px-3 py-2 inline-flex items-center gap-2">
                                             <span className="text-sm">🩺</span>
                                             Medically Reviewed by: Dr. {blog.reviewer.firstName} {blog.reviewer.lastName} {blog.reviewer.qualification ? `(${blog.reviewer.qualification})` : ''} | Verified Date: {new Date(blog.updatedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
                                         </div>
-                                    )}
+                                    ) : null}
                                 </div>
                             </div>
                         </div>

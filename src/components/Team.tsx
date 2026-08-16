@@ -12,10 +12,6 @@ export default async function Team() {
     {
       key: 'sheena',
       image: '/images/Sheena_Jacob.png',
-    },
-    {
-      key: 'rita',
-      image: '/images/rita_shah_v2.png',
     }
   ];
 
@@ -26,7 +22,7 @@ export default async function Team() {
           <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">{t('title')}</h2>
           <p className="text-slate-600 text-sm">{t('description')}</p>
         </div>
-        <div className="grid md:grid-cols-3 gap-12 justify-center max-w-5xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-12 justify-center max-w-4xl mx-auto">
           {members.map((member) => (
             <div key={member.key} className="text-center space-y-3 flex flex-col items-center">
               <div className="w-32 h-32 rounded-full bg-slate-100 border border-slate-200 overflow-hidden flex items-center justify-center relative shadow-sm">

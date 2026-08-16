@@ -57,13 +57,6 @@ export default async function OurTeam({ params }: PageProps) {
       },
       {
         "@type": "Person",
-        "name": "Rita Shah",
-        "jobTitle": "Senior Psycho-Oncology Counsellor & Survivor Advocate",
-        "description": "Expert Cancer Care & Patient Advocacy Specialist with deep expertise in psycho-oncology and cancer survivor support.",
-        "worksFor": { "@type": "Organization", "name": "Heal Cancer Support" }
-      },
-      {
-        "@type": "Person",
         "name": "Dr. Sonu Singhal",
         "jobTitle": "PhD, Medical Editorial Lead",
         "description": "4+ years extensive experience in medical content writing. Specialization in oncology, molecular biology, protein biology and immunology.",
@@ -137,7 +130,7 @@ export default async function OurTeam({ params }: PageProps) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {/* Card 1: Dr. Antara Sanyal */}
             <article className="bg-white rounded-[2rem] border border-slate-100 p-4 shadow-sm hover:shadow-lg hover:border-teal-200 hover:-translate-y-1 transition-all duration-300 flex flex-col">
               <div className="aspect-[4/4.2] w-full relative rounded-[1.5rem] overflow-hidden bg-slate-50 border border-slate-100">
@@ -238,55 +231,7 @@ export default async function OurTeam({ params }: PageProps) {
               </div>
             </article>
 
-            {/* Card 3: Rita Shah */}
-            <article className="bg-white rounded-[2rem] border border-slate-100 p-4 shadow-sm hover:shadow-lg hover:border-teal-200 hover:-translate-y-1 transition-all duration-300 flex flex-col">
-              <div className="aspect-[4/4.2] w-full relative rounded-[1.5rem] overflow-hidden bg-slate-50 border border-slate-100">
-                <Image
-                  src="/images/rita_shah_v2.png"
-                  alt="Rita Shah"
-                  width={400}
-                  height={400}
-                  className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <div className="pt-5 pb-2 px-2 flex-1 flex flex-col">
-                <span className="inline-flex items-center self-start bg-orange-50 text-orange-800 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-2.5 font-bold">
-                  {t('Section1.ritaBadge')}
-                </span>
-                <div className="flex items-center gap-1.5 mb-1">
-                  <h3 className="text-xl font-bold text-slate-900 tracking-tight">Rita Shah</h3>
-                  <CheckCircle2 className="w-5 h-5 text-emerald-500 fill-emerald-50" />
-                </div>
-                <div className="text-xs font-bold text-teal-700 uppercase tracking-wide mb-3">
-                  {t('Section1.ritaTitle')}
-                </div>
-                <p className="text-[11px] font-medium text-slate-400 mb-3 leading-snug border-b border-slate-100 pb-3">
-                  {t('Section1.ritaCred')}
-                </p>
-                <p className="text-sm text-slate-600 leading-relaxed flex-1">
-                  {t('Section1.ritaDesc')}
-                </p>
-                <div className="flex flex-wrap gap-1 mt-4 mb-5">
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">{t('Section1.ritaTags.0')}</span>
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">{t('Section1.ritaTags.1')}</span>
-                  <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">{t('Section1.ritaTags.2')}</span>
-                </div>
-                <div className="border-t border-slate-50 pt-4 mt-auto flex items-center justify-between">
-                  <div className="flex items-center gap-4 text-xs font-semibold text-slate-400">
-                    <span className="flex items-center gap-1">
-                      <Heart className="w-4 h-4 text-slate-400" />
-                      Survivor Advocate
-                    </span>
-                  </div>
-                  <Link
-                    href="/about-us/our-team/rita-shah"
-                    className="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs px-4 py-2.5 rounded-full transition-colors"
-                  >
-                    {t('Section1.consultBtn')}
-                  </Link>
-                </div>
-              </div>
-            </article>
+
           </div>
         </section>
 

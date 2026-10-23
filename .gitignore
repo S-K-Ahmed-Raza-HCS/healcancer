@@ -58,7 +58,8 @@ bin/
 *.dll
 *.so
 *.dylib
-api
+/backend/bin/api
+/bin/api
 
 # Uploaded test files & patient data
 backend/uploads/

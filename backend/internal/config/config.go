@@ -1,0 +1,126 @@
+package config
+
+import (
+	"errors"
+	"fmt"
+	"os"
+	"strconv"
+	"strings"
+	"time"
+)
+
+var (
+	ErrInsecureJWTSecret = errors.New("JWT_SECRET must be at least 32 characters in production")
+	ErrMissingDBURL      = errors.New("DATABASE_URL is required")
+	ErrExcessiveDBConns  = errors.New("MaxDBConns exceeds 1 GB VPS limit of 10 connections")
+)
+
+// Config holds runtime configuration parameters for the Go backend service.
+type Config struct {
+	Port                   string
+	DatabaseURL            string
+	JWTSecret              string
+	JWTExpiry              time.Duration
+	Environment            string
+	AllowedOrigins         []string
+	MaxDBConns             int32
+	MinDBConns             int32
+	PatientPartnerSecret   string
+	CloudinaryCloudName    string
+	CloudinaryAPIKey       string
+	CloudinaryAPISecret    string
+	SakhiAPIBaseURL        string
+	SakhiAdminEmail        string
+	SakhiAdminPassword     string
+	GoogleMapsServerAPIKey string
+	GeminiAPIKey           string
+	GeminiModel            string
+	OpenAIAPIKey           string
+	OpenAIModel            string
+	VisionAPIKey           string
+}
+
+// Load reads configuration from environment variables with safe defaults.
+func Load() (*Config, error) {
+	port := getEnv("PORT", "8080")
+	dbURL := getEnv("DATABASE_URL", "postgres://healcancer_user:local_dev_password@localhost:5432/healcancer_test?sslmode=disable")
+	jwtSecret := getEnv("JWT_SECRET", "dev_jwt_secret_healcancer_2026_local_test_key_only")
+	env := getEnv("ENVIRONMENT", getEnv("APP_ENV", "development"))
+	partnerSecret := getEnv("PATIENT_REGISTRATION_PARTNER_SECRET", "")
+
+	expiryHoursStr := getEnv("JWT_EXPIRY_HOURS", "336") // 14 days default
+	expiryHours, err := strconv.Atoi(expiryHoursStr)
+	if err != nil {
+		expiryHours = 336
+	}
+
+	originsStr := getEnv("ALLOWED_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000")
+	var origins []string
+	for _, o := range strings.Split(originsStr, ",") {
+		if trimmed := strings.TrimSpace(o); trimmed != "" {
+			origins = append(origins, trimmed)
+		}
+	}
+
+	geminiKey := getEnv("GEMINI_API_KEY", "")
+	mapsKey := getEnv("GOOGLE_MAPS_SERVER_API_KEY", geminiKey)
+	visionKey := getEnv("VISION_API_KEY", getEnv("GOOGLE_CLOUD_VISION_API_KEY", geminiKey))
+
+	cfg := &Config{
+		Port:                   port,
+		DatabaseURL:            dbURL,
+		JWTSecret:              jwtSecret,
+		JWTExpiry:              time.Duration(expiryHours) * time.Hour,
+		Environment:            env,
+		AllowedOrigins:         origins,
+		MaxDBConns:             10, // Max 10 connections for 1 GB VPS memory constraint
+		MinDBConns:             2,
+		PatientPartnerSecret:   partnerSecret,
+		CloudinaryCloudName:    getEnv("CLOUDINARY_CLOUD_NAME", ""),
+		CloudinaryAPIKey:       getEnv("CLOUDINARY_API_KEY", ""),
+		CloudinaryAPISecret:    getEnv("CLOUDINARY_API_SECRET", ""),
+		SakhiAPIBaseURL:        getEnv("SAKHI_API_BASE_URL", ""),
+		SakhiAdminEmail:        getEnv("SAKHI_ADMIN_EMAIL", ""),
+		SakhiAdminPassword:     getEnv("SAKHI_ADMIN_PASSWORD", ""),
+		GoogleMapsServerAPIKey: mapsKey,
+		GeminiAPIKey:           geminiKey,
+		GeminiModel:            getEnv("GEMINI_MODEL", "gemini-2.0-flash"),
+		OpenAIAPIKey:           getEnv("OPENAI_API_KEY", ""),
+		OpenAIModel:            getEnv("OPENAI_MODEL", "gpt-4o-mini"),
+		VisionAPIKey:           visionKey,
+	}
+
+	if err := cfg.Validate(); err != nil {
+		return nil, err
+	}
+
+	return cfg, nil
+}
+
+// Validate enforces security and resource governance rules.
+func (c *Config) Validate() error {
+	if c.DatabaseURL == "" {
+		return ErrMissingDBURL
+	}
+
+	// Governance check: low-memory VPS cannot support >10 DB pool connections
+	if c.MaxDBConns > 10 {
+		return fmt.Errorf("%w (configured: %d)", ErrExcessiveDBConns, c.MaxDBConns)
+	}
+
+	// In production, reject weak or default JWT secrets
+	if c.Environment == "production" {
+		if len(c.JWTSecret) < 32 || c.JWTSecret == "dev_jwt_secret_healcancer_2026_local_test_key_only" {
+			return ErrInsecureJWTSecret
+		}
+	}
+
+	return nil
+}
+
+func getEnv(key, defaultVal string) string {
+	if val, ok := os.LookupEnv(key); ok && val != "" {
+		return val
+	}
+	return defaultVal
+}

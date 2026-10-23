@@ -1,0 +1,1330 @@
+[
+  {
+    "type": "route",
+    "file": "src/app/api/ai/analyze-history/route.ts",
+    "endpoint": "/api/ai/analyze-history",
+    "methods": [
+      "POST"
+    ],
+    "has_auth": true,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [
+      "DOCTOR"
+    ],
+    "prisma_tables": [
+      "patientHistory",
+      "patientHistoryDetails"
+    ],
+    "gemini": true,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/ai/analyze-reports/route.ts",
+    "endpoint": "/api/ai/analyze-reports",
+    "methods": [
+      "POST"
+    ],
+    "has_auth": true,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [
+      "PATIENT"
+    ],
+    "prisma_tables": [
+      "patient",
+      "riskAssessment"
+    ],
+    "gemini": true,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/auth/change-password/route.ts",
+    "endpoint": "/api/auth/change-password",
+    "methods": [
+      "POST"
+    ],
+    "has_auth": true,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [],
+    "prisma_tables": [
+      "user"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": true,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/auth/[...nextauth]/route.ts",
+    "endpoint": "/api/auth/[...nextauth]",
+    "methods": [],
+    "has_auth": false,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [],
+    "prisma_tables": [],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/authors/route.ts",
+    "endpoint": "/api/authors",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "has_auth": true,
+    "clerk": true,
+    "nextauth": false,
+    "roles": [
+      "SUPERADMIN"
+    ],
+    "prisma_tables": [
+      "author",
+      "user"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/authors/[id]/route.ts",
+    "endpoint": "/api/authors/[id]",
+    "methods": [
+      "GET",
+      "PUT",
+      "DELETE"
+    ],
+    "has_auth": true,
+    "clerk": true,
+    "nextauth": false,
+    "roles": [
+      "SUPERADMIN"
+    ],
+    "prisma_tables": [
+      "author",
+      "blog",
+      "user"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/blogs/route.ts",
+    "endpoint": "/api/blogs",
+    "methods": [
+      "POST",
+      "GET"
+    ],
+    "has_auth": true,
+    "clerk": true,
+    "nextauth": false,
+    "roles": [
+      "SUPERADMIN"
+    ],
+    "prisma_tables": [
+      "blog",
+      "user"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/blogs/admin/route.ts",
+    "endpoint": "/api/blogs/admin",
+    "methods": [
+      "GET"
+    ],
+    "has_auth": true,
+    "clerk": true,
+    "nextauth": false,
+    "roles": [
+      "SUPERADMIN"
+    ],
+    "prisma_tables": [
+      "blog",
+      "user"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/blogs/pending/route.ts",
+    "endpoint": "/api/blogs/pending",
+    "methods": [
+      "GET"
+    ],
+    "has_auth": true,
+    "clerk": true,
+    "nextauth": false,
+    "roles": [
+      "SUPERADMIN"
+    ],
+    "prisma_tables": [
+      "blog",
+      "user"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/blogs/[id]/route.ts",
+    "endpoint": "/api/blogs/[id]",
+    "methods": [
+      "GET",
+      "PUT",
+      "DELETE"
+    ],
+    "has_auth": true,
+    "clerk": true,
+    "nextauth": false,
+    "roles": [
+      "SUPERADMIN"
+    ],
+    "prisma_tables": [
+      "blog",
+      "user"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/blogs/[id]/approve/route.ts",
+    "endpoint": "/api/blogs/[id]/approve",
+    "methods": [
+      "PUT"
+    ],
+    "has_auth": true,
+    "clerk": true,
+    "nextauth": false,
+    "roles": [
+      "SUPERADMIN"
+    ],
+    "prisma_tables": [
+      "blog",
+      "user"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/blogs/[id]/feature/route.ts",
+    "endpoint": "/api/blogs/[id]/feature",
+    "methods": [
+      "PUT"
+    ],
+    "has_auth": true,
+    "clerk": true,
+    "nextauth": false,
+    "roles": [
+      "SUPERADMIN"
+    ],
+    "prisma_tables": [
+      "blog",
+      "user"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/blogs/[id]/reject/route.ts",
+    "endpoint": "/api/blogs/[id]/reject",
+    "methods": [
+      "PUT"
+    ],
+    "has_auth": true,
+    "clerk": true,
+    "nextauth": false,
+    "roles": [
+      "SUPERADMIN"
+    ],
+    "prisma_tables": [
+      "blog",
+      "user"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/blogs/[id]/submit/route.ts",
+    "endpoint": "/api/blogs/[id]/submit",
+    "methods": [
+      "PUT"
+    ],
+    "has_auth": true,
+    "clerk": true,
+    "nextauth": false,
+    "roles": [],
+    "prisma_tables": [
+      "blog"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/chatbot/route.ts",
+    "endpoint": "/api/chatbot",
+    "methods": [
+      "POST"
+    ],
+    "has_auth": false,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [],
+    "prisma_tables": [],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/comments/route.ts",
+    "endpoint": "/api/comments",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "has_auth": true,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [],
+    "prisma_tables": [
+      "comment"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/comments/like/route.ts",
+    "endpoint": "/api/comments/like",
+    "methods": [
+      "POST"
+    ],
+    "has_auth": true,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [],
+    "prisma_tables": [
+      "commentLike"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/dashboard/doctors/route.ts",
+    "endpoint": "/api/dashboard/doctors",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "has_auth": false,
+    "clerk": true,
+    "nextauth": false,
+    "roles": [
+      "SUPERADMIN",
+      "DOCTOR"
+    ],
+    "prisma_tables": [
+      "user"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": true,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/dashboard/doctors/reset-password/route.ts",
+    "endpoint": "/api/dashboard/doctors/reset-password",
+    "methods": [
+      "POST"
+    ],
+    "has_auth": false,
+    "clerk": true,
+    "nextauth": false,
+    "roles": [
+      "SUPERADMIN"
+    ],
+    "prisma_tables": [
+      "user"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": true,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/dashboard/users/route.ts",
+    "endpoint": "/api/dashboard/users",
+    "methods": [
+      "POST"
+    ],
+    "has_auth": false,
+    "clerk": true,
+    "nextauth": false,
+    "roles": [
+      "SUPERADMIN",
+      "DOCTOR",
+      "NURSE"
+    ],
+    "prisma_tables": [
+      "user"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": true,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/dashboard-data/route.ts",
+    "endpoint": "/api/dashboard-data",
+    "methods": [
+      "GET"
+    ],
+    "has_auth": false,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [],
+    "prisma_tables": [],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/data/route.ts",
+    "endpoint": "/api/data",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "has_auth": true,
+    "clerk": true,
+    "nextauth": false,
+    "roles": [],
+    "prisma_tables": [
+      "dataRecord"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/doctor/change-password/route.ts",
+    "endpoint": "/api/doctor/change-password",
+    "methods": [
+      "POST"
+    ],
+    "has_auth": true,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [
+      "DOCTOR"
+    ],
+    "prisma_tables": [
+      "doctor"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": true,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/doctor/prescription/route.ts",
+    "endpoint": "/api/doctor/prescription",
+    "methods": [
+      "POST"
+    ],
+    "has_auth": true,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [
+      "DOCTOR"
+    ],
+    "prisma_tables": [
+      "prescriptionRecord",
+      "riskAssessment",
+      "user"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": true,
+    "pdf": true,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/doctor/treatment/route.ts",
+    "endpoint": "/api/doctor/treatment",
+    "methods": [
+      "POST"
+    ],
+    "has_auth": true,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [
+      "DOCTOR"
+    ],
+    "prisma_tables": [
+      "patientHistory",
+      "treatmentPlan"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/maps/key/route.ts",
+    "endpoint": "/api/maps/key",
+    "methods": [
+      "GET"
+    ],
+    "has_auth": true,
+    "clerk": true,
+    "nextauth": false,
+    "roles": [],
+    "prisma_tables": [],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/maps/nearby-places/route.ts",
+    "endpoint": "/api/maps/nearby-places",
+    "methods": [
+      "POST"
+    ],
+    "has_auth": true,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [
+      "PATIENT"
+    ],
+    "prisma_tables": [],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/nurse/risk-assessments/route.ts",
+    "endpoint": "/api/nurse/risk-assessments",
+    "methods": [
+      "GET"
+    ],
+    "has_auth": true,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [
+      "NURSE"
+    ],
+    "prisma_tables": [
+      "riskAssessment"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/nurse/update-risk-status/route.ts",
+    "endpoint": "/api/nurse/update-risk-status",
+    "methods": [
+      "PATCH"
+    ],
+    "has_auth": true,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [
+      "NURSE"
+    ],
+    "prisma_tables": [
+      "riskAssessment"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/ocr/route.ts",
+    "endpoint": "/api/ocr",
+    "methods": [
+      "POST"
+    ],
+    "has_auth": false,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [],
+    "prisma_tables": [],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/patient/already-diagnosed/route.ts",
+    "endpoint": "/api/patient/already-diagnosed",
+    "methods": [
+      "POST"
+    ],
+    "has_auth": true,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [],
+    "prisma_tables": [
+      "patient",
+      "patientHistory"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/patient/analyze/route.ts",
+    "endpoint": "/api/patient/analyze",
+    "methods": [
+      "POST"
+    ],
+    "has_auth": true,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [],
+    "prisma_tables": [],
+    "gemini": true,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/patient/contact/route.ts",
+    "endpoint": "/api/patient/contact",
+    "methods": [
+      "POST"
+    ],
+    "has_auth": true,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [],
+    "prisma_tables": [
+      "patient",
+      "patientHistory"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/patient/dashboard/route.ts",
+    "endpoint": "/api/patient/dashboard",
+    "methods": [
+      "GET"
+    ],
+    "has_auth": true,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [
+      "PATIENT"
+    ],
+    "prisma_tables": [],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/patient/external-registration/route.ts",
+    "endpoint": "/api/patient/external-registration",
+    "methods": [
+      "POST"
+    ],
+    "has_auth": false,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [],
+    "prisma_tables": [
+      "patient"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": true
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/patient/history/route.ts",
+    "endpoint": "/api/patient/history",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "has_auth": true,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [],
+    "prisma_tables": [
+      "patientHistory",
+      "patientHistoryDetails"
+    ],
+    "gemini": true,
+    "vision": false,
+    "cloudinary": true,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/patient/journey/route.ts",
+    "endpoint": "/api/patient/journey",
+    "methods": [
+      "GET"
+    ],
+    "has_auth": true,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [
+      "PATIENT"
+    ],
+    "prisma_tables": [
+      "patientHistory",
+      "prescriptionRecord",
+      "reportAnalysis",
+      "riskAssessment"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/patient/profile/route.ts",
+    "endpoint": "/api/patient/profile",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "has_auth": true,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [
+      "PATIENT"
+    ],
+    "prisma_tables": [
+      "patient"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/patient/recover-id/route.ts",
+    "endpoint": "/api/patient/recover-id",
+    "methods": [
+      "POST"
+    ],
+    "has_auth": false,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [],
+    "prisma_tables": [
+      "patient"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/patient/registration/route.ts",
+    "endpoint": "/api/patient/registration",
+    "methods": [
+      "POST"
+    ],
+    "has_auth": false,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [],
+    "prisma_tables": [
+      "patient"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": true
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/patient/reports/route.ts",
+    "endpoint": "/api/patient/reports",
+    "methods": [
+      "GET"
+    ],
+    "has_auth": true,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [
+      "PATIENT"
+    ],
+    "prisma_tables": [
+      "patientHistory",
+      "prescriptionRecord",
+      "riskAssessment"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/patient/reports-with-analysis/route.ts",
+    "endpoint": "/api/patient/reports-with-analysis",
+    "methods": [
+      "GET"
+    ],
+    "has_auth": true,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [
+      "PATIENT"
+    ],
+    "prisma_tables": [
+      "patientHistory",
+      "reportAnalysis",
+      "riskAssessment"
+    ],
+    "gemini": true,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/patient/upload/route.ts",
+    "endpoint": "/api/patient/upload",
+    "methods": [
+      "POST"
+    ],
+    "has_auth": true,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [
+      "PATIENT"
+    ],
+    "prisma_tables": [],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": true,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/patient/upload-prescription/route.ts",
+    "endpoint": "/api/patient/upload-prescription",
+    "methods": [
+      "POST"
+    ],
+    "has_auth": true,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [],
+    "prisma_tables": [
+      "patient",
+      "patientHistory"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/reviewers/route.ts",
+    "endpoint": "/api/reviewers",
+    "methods": [
+      "GET"
+    ],
+    "has_auth": true,
+    "clerk": true,
+    "nextauth": false,
+    "roles": [
+      "SUPERADMIN",
+      "DOCTOR"
+    ],
+    "prisma_tables": [
+      "user"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/reviewers/profile/route.ts",
+    "endpoint": "/api/reviewers/profile",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "has_auth": true,
+    "clerk": true,
+    "nextauth": false,
+    "roles": [
+      "SUPERADMIN"
+    ],
+    "prisma_tables": [
+      "reviewer",
+      "user"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/reviewers/profile/[id]/route.ts",
+    "endpoint": "/api/reviewers/profile/[id]",
+    "methods": [
+      "GET",
+      "PUT",
+      "DELETE"
+    ],
+    "has_auth": true,
+    "clerk": true,
+    "nextauth": false,
+    "roles": [
+      "SUPERADMIN"
+    ],
+    "prisma_tables": [
+      "blog",
+      "reviewer",
+      "user"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/risk-men/route.ts",
+    "endpoint": "/api/risk-men",
+    "methods": [
+      "POST"
+    ],
+    "has_auth": false,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [],
+    "prisma_tables": [
+      "riskAssessment"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/risk-women/route.ts",
+    "endpoint": "/api/risk-women",
+    "methods": [
+      "POST"
+    ],
+    "has_auth": false,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [],
+    "prisma_tables": [
+      "riskAssessment"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/test-route/route.ts",
+    "endpoint": "/api/test-route",
+    "methods": [
+      "GET"
+    ],
+    "has_auth": false,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [],
+    "prisma_tables": [],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/upload/image/route.ts",
+    "endpoint": "/api/upload/image",
+    "methods": [
+      "POST"
+    ],
+    "has_auth": true,
+    "clerk": true,
+    "nextauth": false,
+    "roles": [
+      "SUPERADMIN"
+    ],
+    "prisma_tables": [
+      "user"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": true,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/upload/patient-avatar/route.ts",
+    "endpoint": "/api/upload/patient-avatar",
+    "methods": [
+      "POST"
+    ],
+    "has_auth": true,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [
+      "PATIENT"
+    ],
+    "prisma_tables": [],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": true,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/user/me/route.ts",
+    "endpoint": "/api/user/me",
+    "methods": [
+      "GET"
+    ],
+    "has_auth": true,
+    "clerk": true,
+    "nextauth": false,
+    "roles": [],
+    "prisma_tables": [
+      "user"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/user/registration/route.ts",
+    "endpoint": "/api/user/registration",
+    "methods": [
+      "POST"
+    ],
+    "has_auth": false,
+    "clerk": false,
+    "nextauth": false,
+    "roles": [],
+    "prisma_tables": [
+      "user"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": true,
+    "bcrypt": false
+  },
+  {
+    "type": "route",
+    "file": "src/app/api/users/route.ts",
+    "endpoint": "/api/users",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "has_auth": true,
+    "clerk": true,
+    "nextauth": false,
+    "roles": [],
+    "prisma_tables": [
+      "user"
+    ],
+    "gemini": false,
+    "vision": false,
+    "cloudinary": false,
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "action",
+    "file": "src/actions/auth.ts",
+    "actions": [
+      "logout",
+      "getUserRole"
+    ],
+    "has_auth": false,
+    "prisma_tables": [
+      "user"
+    ],
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "action",
+    "file": "src/actions/contact.ts",
+    "actions": [
+      "submitContactForm"
+    ],
+    "has_auth": false,
+    "prisma_tables": [
+      "contactInquiry"
+    ],
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "action",
+    "file": "src/actions/register.ts",
+    "actions": [
+      "registerUser"
+    ],
+    "has_auth": false,
+    "prisma_tables": [
+      "patient"
+    ],
+    "pdf": false,
+    "argon": false,
+    "bcrypt": true
+  },
+  {
+    "type": "action",
+    "file": "src/actions/risk-actions.ts",
+    "actions": [
+      "updateRiskAssessmentStatus"
+    ],
+    "has_auth": false,
+    "prisma_tables": [
+      "riskAssessment"
+    ],
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "action",
+    "file": "src/actions/doctor/create-prescription.ts",
+    "actions": [
+      "createPrescription"
+    ],
+    "has_auth": true,
+    "prisma_tables": [
+      "prescription"
+    ],
+    "pdf": false,
+    "argon": false,
+    "bcrypt": false
+  },
+  {
+    "type": "action",
+    "file": "src/actions/doctor/generate-prescription.ts",
+    "actions": [
+      "generatePrescription"
+    ],
+    "has_auth": true,
+    "prisma_tables": [
+      "prescriptionRecord",
+      "riskAssessment",
+      "user"
+    ],
+    "pdf": true,
+    "argon": false,
+    "bcrypt": false
+  }
+]

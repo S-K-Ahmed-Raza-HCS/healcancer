@@ -1,0 +1,57 @@
+{
+  "browser": "chrome.exe",
+  "tests": [
+    {
+      "name": "1. Render Public Home Page (/en)",
+      "status": "PASS",
+      "details": "HTTP 200, Title: 'Affordable Cancer Treatment | Second Opinions | Heal Cancer', body chars: 4341"
+    },
+    {
+      "name": "1b. Render About Page (/en/about)",
+      "status": "PASS",
+      "details": "HTTP 200"
+    },
+    {
+      "name": "2. Patient Recovery Neutrality (DOM & API)",
+      "status": "PASS",
+      "details": "Rendered: 'Recovery Request Processed' (Neutral msg: True, Zero fullId in DOM: True)"
+    },
+    {
+      "name": "3. Invalid Login Safe Error Handling",
+      "status": "PASS",
+      "details": "No stack trace, DB host, or Neon references leaked"
+    },
+    {
+      "name": "4. Doctor Protected Dashboard Gating",
+      "status": "PASS",
+      "details": "Final URL: http://localhost:3000/staff/login, status: 200"
+    },
+    {
+      "name": "5. Sign-Out Redirect & Cookie Handling",
+      "status": "PASS",
+      "details": "Redirect target: http://localhost:3000/staff/login, session cleared: True"
+    },
+    {
+      "name": "6. Browser Fetch Migrated Route to Go",
+      "status": "PASS",
+      "details": "HTTP 200, Version: 1.2.0-phase2, DB: healthy"
+    },
+    {
+      "name": "7a. Doctor Treatment POST Unauthenticated",
+      "status": "PASS",
+      "details": "Status: 401 (Correctly rejected with 401 Unauthorized)"
+    },
+    {
+      "name": "7b. Doctor Treatment GET Method Check",
+      "status": "PASS",
+      "details": "Status: 405 (Expected 405 Method Not Allowed - route is POST-only)"
+    },
+    {
+      "name": "7c. Doctor Treatment Authenticated Contract (Synthetic DOCTOR JWT)",
+      "status": "PASS",
+      "details": "Status: 400 (Authentication succeeded, payload evaluated by Go handler: {'error': 'Missing required fields'})"
+    }
+  ],
+  "network_logs": [],
+  "console_logs": []
+}

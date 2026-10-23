@@ -1,0 +1,276 @@
+[
+  {
+    "file": "src/app/admin/sign-in/[[...sign-in]]/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Dynamic page page.tsx lacks generateStaticParams()"
+    ]
+  },
+  {
+    "file": "src/app/admin/sign-up/[[...sign-up]]/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Dynamic page page.tsx lacks generateStaticParams()"
+    ]
+  },
+  {
+    "file": "src/app/auth/cancer-access/page.tsx",
+    "is_client": true,
+    "issues": [
+      "Component imports Server Action from src/actions/"
+    ]
+  },
+  {
+    "file": "src/app/doctor/(protected)/change-password/page.tsx",
+    "is_client": true,
+    "issues": [
+      "Component imports Server Action from src/actions/"
+    ]
+  },
+  {
+    "file": "src/app/doctor/(protected)/dashboard/SignOutButton.tsx",
+    "is_client": true,
+    "issues": [
+      "Component imports Server Action from src/actions/"
+    ]
+  },
+  {
+    "file": "src/app/doctor/(protected)/prescription/[riskId]/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Dynamic page page.tsx lacks generateStaticParams()"
+    ]
+  },
+  {
+    "file": "src/app/doctor/(protected)/treatment/[id]/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Dynamic page page.tsx lacks generateStaticParams()"
+    ]
+  },
+  {
+    "file": "src/app/nurse/dashboard/page.tsx",
+    "is_client": true,
+    "issues": [
+      "Component imports Server Action from src/actions/"
+    ]
+  },
+  {
+    "file": "src/app/patient/(authenticated)/journey/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Server component calls cookies()",
+      "Server component calls headers()"
+    ]
+  },
+  {
+    "file": "src/app/staff/login/page.tsx",
+    "is_client": true,
+    "issues": [
+      "Component imports Server Action from src/actions/"
+    ]
+  },
+  {
+    "file": "src/app/[locale]/(site)/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Dynamic page page.tsx lacks generateStaticParams()"
+    ]
+  },
+  {
+    "file": "src/app/[locale]/(site)/about/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Dynamic page page.tsx lacks generateStaticParams()"
+    ]
+  },
+  {
+    "file": "src/app/[locale]/(site)/about-us/about-company/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Dynamic page page.tsx lacks generateStaticParams()"
+    ]
+  },
+  {
+    "file": "src/app/[locale]/(site)/about-us/our-team/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Dynamic page page.tsx lacks generateStaticParams()"
+    ]
+  },
+  {
+    "file": "src/app/[locale]/(site)/about-us/our-team/rita-shah/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Dynamic page page.tsx lacks generateStaticParams()"
+    ]
+  },
+  {
+    "file": "src/app/[locale]/(site)/analyzed/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Dynamic page page.tsx lacks generateStaticParams()"
+    ]
+  },
+  {
+    "file": "src/app/[locale]/(site)/blogs/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Dynamic page page.tsx lacks generateStaticParams()"
+    ]
+  },
+  {
+    "file": "src/app/[locale]/(site)/blogs/does-sugar-feed-cancer/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Dynamic page page.tsx lacks generateStaticParams()"
+    ]
+  },
+  {
+    "file": "src/app/[locale]/(site)/blogs/painless-breast-lump-cancer/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Dynamic page page.tsx lacks generateStaticParams()"
+    ]
+  },
+  {
+    "file": "src/app/[locale]/(site)/blogs/[slug]/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Dynamic page page.tsx lacks generateStaticParams()"
+    ]
+  },
+  {
+    "file": "src/app/[locale]/(site)/cart/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Dynamic page page.tsx lacks generateStaticParams()"
+    ]
+  },
+  {
+    "file": "src/app/[locale]/(site)/contact/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Dynamic page page.tsx lacks generateStaticParams()"
+    ]
+  },
+  {
+    "file": "src/app/[locale]/(site)/continuum-care/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Dynamic page page.tsx lacks generateStaticParams()"
+    ]
+  },
+  {
+    "file": "src/app/[locale]/(site)/for-individuals/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Dynamic page page.tsx lacks generateStaticParams()"
+    ]
+  },
+  {
+    "file": "src/app/[locale]/(site)/healthcare-providers/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Dynamic page page.tsx lacks generateStaticParams()"
+    ]
+  },
+  {
+    "file": "src/app/[locale]/(site)/medicines/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Dynamic page page.tsx lacks generateStaticParams()"
+    ]
+  },
+  {
+    "file": "src/app/[locale]/(site)/medicines/[category]/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Dynamic page page.tsx lacks generateStaticParams()"
+    ]
+  },
+  {
+    "file": "src/app/[locale]/(site)/medicines/[category]/[id]/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Dynamic page page.tsx lacks generateStaticParams()"
+    ]
+  },
+  {
+    "file": "src/app/[locale]/(site)/onco-nutrition/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Dynamic page page.tsx lacks generateStaticParams()"
+    ]
+  },
+  {
+    "file": "src/app/[locale]/(site)/onco-second-opinion-engine/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Dynamic page page.tsx lacks generateStaticParams()"
+    ]
+  },
+  {
+    "file": "src/app/[locale]/(site)/patient-journey/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Dynamic page page.tsx lacks generateStaticParams()"
+    ]
+  },
+  {
+    "file": "src/app/[locale]/(site)/pricing/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Dynamic page page.tsx lacks generateStaticParams()"
+    ]
+  },
+  {
+    "file": "src/app/[locale]/(site)/privacy-policy/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Dynamic page page.tsx lacks generateStaticParams()"
+    ]
+  },
+  {
+    "file": "src/app/[locale]/(site)/profile/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Dynamic page page.tsx lacks generateStaticParams()"
+    ]
+  },
+  {
+    "file": "src/app/[locale]/(site)/reviewers/[id]/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Dynamic page page.tsx lacks generateStaticParams()"
+    ]
+  },
+  {
+    "file": "src/app/[locale]/(site)/services/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Dynamic page page.tsx lacks generateStaticParams()"
+    ]
+  },
+  {
+    "file": "src/app/[locale]/(site)/services/cancer-navigation/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Dynamic page page.tsx lacks generateStaticParams()"
+    ]
+  },
+  {
+    "file": "src/app/[locale]/(site)/sign-in/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Dynamic page page.tsx lacks generateStaticParams()"
+    ]
+  },
+  {
+    "file": "src/app/[locale]/(site)/sign-up/page.tsx",
+    "is_client": false,
+    "issues": [
+      "Dynamic page page.tsx lacks generateStaticParams()"
+    ]
+  }
+]

@@ -1,4 +1,5 @@
 import React from 'react';
+import { cookies } from "next/headers";
 import { auth } from "@/auth";
 import { redirect } from "next/navigation";
 import { MedicalCalendar } from "@/components/patient/reports/MedicalCalendar";
@@ -10,11 +11,20 @@ import {
   AlertCircle
 } from "lucide-react";
 import Link from 'next/link';
+import { verifySessionToken } from "@/lib/session-token";
 
 export default async function PatientReportsPage() {
   const session = await auth();
+  const cookieStore = await cookies();
+  const goSession = cookieStore.get("healcancer_session")?.value;
 
-  if (!session || session.user.role !== "PATIENT") {
+  let role = session?.user?.role;
+  if (!role && goSession) {
+    const verified = verifySessionToken(goSession);
+    if (verified) role = verified.role;
+  }
+
+  if (!role || role !== "PATIENT") {
     redirect("/patient/login");
   }
 

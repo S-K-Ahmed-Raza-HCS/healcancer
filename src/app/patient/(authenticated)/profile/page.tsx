@@ -1,20 +1,45 @@
+import { cookies } from "next/headers";
 import { auth } from "@/auth";
 import { redirect } from "next/navigation";
-import prisma from "@/lib/prisma";
 import { ProfileForm } from "@/components/patient/profile/ProfileForm";
-import { Sidebar } from "@/components/patient/Sidebar";
-import { Topbar } from "@/components/patient/Topbar";
+import { verifySessionToken } from "@/lib/session-token";
 
 export default async function PatientProfilePage() {
   const session = await auth();
+  const cookieStore = await cookies();
+  const goSession = cookieStore.get("healcancer_session")?.value;
 
-  if (!session || session.user?.role !== "PATIENT") {
+  let role = session?.user?.role;
+  let userId = session?.user?.id;
+
+  if (!role && goSession) {
+    const verified = verifySessionToken(goSession);
+    if (verified) {
+      role = verified.role;
+      userId = verified.sub;
+    }
+  }
+
+  if (!role || role !== "PATIENT" || !userId) {
     redirect("/patient/login");
   }
 
-  const patient = await prisma.patient.findUnique({
-    where: { id: session.user.id },
-  });
+  const goApiUrl = process.env.NEXT_PUBLIC_GO_API_URL || "http://127.0.0.1:8080";
+  let patient: any = null;
+  try {
+    const res = await fetch(`${goApiUrl}/api/patient/profile`, {
+      headers: {
+        Cookie: cookieStore.toString(),
+      },
+      cache: "no-store",
+    });
+
+    if (res.ok) {
+      patient = await res.json();
+    }
+  } catch (err) {
+    console.error("[PROFILE_PAGE_FETCH_ERROR]", err);
+  }
 
   if (!patient) {
     redirect("/patient/login");
@@ -27,7 +52,8 @@ export default async function PatientProfilePage() {
         <p className="text-gray-500">Manage your personal information, medical history, and health preferences.</p>
       </div>
       
-      <ProfileForm initialData={JSON.parse(JSON.stringify(patient))} />
+      <ProfileForm initialData={patient} />
     </div>
   );
 }
+

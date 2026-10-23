@@ -1,0 +1,96 @@
+{
+  "total": 18,
+  "passed": 18,
+  "results": [
+    {
+      "name": "1a. Contact Submission Empty Payload Rejection",
+      "status": "PASS",
+      "details": "HTTP 400"
+    },
+    {
+      "name": "1b. Contact Submission Bad Email Rejection",
+      "status": "PASS",
+      "details": "HTTP 400"
+    },
+    {
+      "name": "1c. Contact Submission Valid Success",
+      "status": "PASS",
+      "details": "HTTP 200, response: {'inquiry': {'id': '59a7c9e0-a346-4433-b699-985a069054be', 'fullName': 'Synthetic Contact 03c54d68', 'email': 'contact_03c54d68@test.local', 'whoFor': 'Self', 'message': 'Synthetic contact inquiry for audit.', 'phone': '+919876543210', 'agree': True, 'status': 'pending', 'createdAt': '2026-10-21T13:17:06.781Z', 'updatedAt': '2026-10-21T13:17:06.781Z'}, 'success': True}"
+    },
+    {
+      "name": "2a. Patient Registration Missing Fields Rejection",
+      "status": "PASS",
+      "details": "HTTP 200, error: Missing required fields"
+    },
+    {
+      "name": "2b. Patient Registration Valid Success",
+      "status": "PASS",
+      "details": "HTTP 200, success: True"
+    },
+    {
+      "name": "2c. Patient Registration Duplicate Email Rejection",
+      "status": "PASS",
+      "details": "HTTP 200, error: User already exists with this email"
+    },
+    {
+      "name": "3a. Role Lookup Empty Email Rejection",
+      "status": "PASS",
+      "details": "HTTP 400"
+    },
+    {
+      "name": "3b. Role Lookup Nonexistent Email Returns Null",
+      "status": "PASS",
+      "details": "HTTP 200, role: None"
+    },
+    {
+      "name": "3c. Role Lookup Contract Schema Conformity",
+      "status": "PASS",
+      "details": "HTTP 200, schema has 'role': True"
+    },
+    {
+      "name": "4a. Risk Status Update Unauthenticated Gating",
+      "status": "PASS",
+      "details": "HTTP 401"
+    },
+    {
+      "name": "4b. Risk Status Update Patient Role Rejection",
+      "status": "PASS",
+      "details": "HTTP 403, data: {'error': 'forbidden', 'message': 'insufficient permissions for resource'}"
+    },
+    {
+      "name": "4c. Risk Status Update Invalid Status Boundary Rejection",
+      "status": "PASS",
+      "details": "HTTP 400, data: {'error': 'Invalid payload', 'success': False}"
+    },
+    {
+      "name": "5a. Doctor Generate Prescription Unauthenticated Gating",
+      "status": "PASS",
+      "details": "HTTP 401"
+    },
+    {
+      "name": "5b. Doctor Generate Prescription Patient Role Rejection",
+      "status": "PASS",
+      "details": "HTTP 403"
+    },
+    {
+      "name": "5c. Doctor Generate Prescription Empty Tests Validation",
+      "status": "PASS",
+      "details": "HTTP 200, error: At least one diagnostic test is required to finalize the prescription."
+    },
+    {
+      "name": "5d. Doctor Create Prescription Unauthenticated Gating",
+      "status": "PASS",
+      "details": "HTTP 401"
+    },
+    {
+      "name": "6a. POST /api/auth/signout Cookie Clearance",
+      "status": "PASS",
+      "details": "HTTP 200, set-cookie: healcancer_session=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; H"
+    },
+    {
+      "name": "6b. POST /api/actions/auth/logout Success & Clearance",
+      "status": "PASS",
+      "details": "HTTP 200, data: {'redirectTo': '/staff/login', 'success': True}"
+    }
+  ]
+}

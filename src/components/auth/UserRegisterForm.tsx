@@ -7,7 +7,6 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import Link from "next/link";
-import { signIn } from "next-auth/react";
 
 const registerSchema = z.object({
   firstName: z.string().min(1, "First name is required"),
@@ -51,14 +50,26 @@ export function UserRegisterForm() {
 
       if (!response.ok) {
         setError(result.error || "Registration failed");
-      } else {
-        // Auto sign-in
-        await signIn("credentials", {
-          email: data.email,
-          password: data.password,
-          redirect: false,
-        });
+        return;
+      }
+
+      // Auto sign-in via established Go auth endpoint
+      const loginRes = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ identifier: data.email, password: data.password }),
+      });
+
+      if (loginRes.ok) {
+        const loginData = await loginRes.json();
+        if (loginData?.user?.mustChangePassword) {
+          window.location.href = "/auth/change-password";
+          return;
+        }
         window.location.href = redirectUrl;
+      } else {
+        // Fallback: registration succeeded, navigate user to sign-in page
+        router.push("/sign-in?registered=true");
       }
     } catch (err) {
       setError("An unexpected error occurred. Please try again.");

@@ -3,17 +3,14 @@ import { PrismaClient } from '@prisma/client'
 const prisma = new PrismaClient()
 
 async function main() {
-  // Find a user or create a dummy one
-  let user = await prisma.user.findFirst({ where: { role: 'SUPERADMIN' } })
-  if (!user) {
-    user = await prisma.user.findFirst()
-  }
+  // Find a user with a valid clerkId or create one
+  let user = await prisma.user.findFirst({ where: { clerkId: { not: null } } })
 
   if (!user) {
-    console.log("Creating dummy user")
+    console.log("Creating dummy user with clerkId")
     user = await prisma.user.create({
       data: {
-        email: "dummy@example.com",
+        email: "dummy.seed@example.com",
         clerkId: "dummy_clerk_id_" + Date.now(),
         firstName: "System",
         lastName: "Admin"

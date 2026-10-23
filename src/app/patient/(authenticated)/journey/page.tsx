@@ -7,6 +7,8 @@ import JourneyDashboardClient from "@/components/patient/journey/JourneyDashboar
 import { DashboardSkeleton } from "@/components/patient/dashboard/DashboardSkeleton";
 import { ShieldAlert } from "lucide-react";
 
+import { verifySessionToken } from "@/lib/session-token";
+
 export const metadata = {
   title: "Treatment Journey | Patient Portal",
   description: "Interactive timeline of your medical journey and recovery progress.",
@@ -14,26 +16,32 @@ export const metadata = {
 
 async function getJourneyData() {
   const session = await auth();
-  if (!session || session.user.role !== "PATIENT") {
-    redirect("/sign-in");
+  const cookieStore = await cookies();
+  const goSession = cookieStore.get("healcancer_session")?.value;
+
+  let role = session?.user?.role;
+  if (!role && goSession) {
+    const verified = verifySessionToken(goSession);
+    if (verified) role = verified.role;
   }
 
-  const headersList = await headers();
-  const host = headersList.get("host") || "localhost:3000";
-  const protocol = process.env.NODE_ENV === "development" ? "http" : "https";
-  const url = `${protocol}://${host}/api/patient/journey`;
+  if (!role || role !== "PATIENT") {
+    redirect("/patient/login");
+  }
+
+  const goApiUrl = process.env.NEXT_PUBLIC_GO_API_URL || "http://127.0.0.1:8080";
 
   try {
-    const res = await fetch(url, {
+    const res = await fetch(`${goApiUrl}/api/patient/journey`, {
       method: "GET",
       headers: {
-        cookie: headersList.get("cookie") || "",
+        Cookie: cookieStore.toString(),
       },
-      next: { tags: ["patient-journey"] },
+      cache: "no-store",
     });
 
     if (!res.ok) {
-      console.error(`Status ${res.status}: Failed to fetch journey data from ${url}`);
+      console.error(`Status ${res.status}: Failed to fetch journey data from Go backend`);
       return { events: [], milestones: [] };
     }
 
@@ -47,6 +55,7 @@ async function getJourneyData() {
     return { events: [], milestones: [] };
   }
 }
+
 
 async function AsyncJourneyDashboard() {
   const { events, milestones } = await getJourneyData();

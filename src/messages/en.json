@@ -112,6 +112,15 @@
   },
   "Blogs": {
     "title": "The Blog",
+    "pageHeaderTitle": "Articles - Page {page}",
+    "pageHeaderDesc": "Explore our archive of oncology insights, clinical guides, and research updates.",
+    "noMoreBlogs": "No more articles available.",
+    "categoryFallback": "Oncology",
+    "excerptFallback": "Explore detailed clinical guidance and evidence-based insights.",
+    "Metadata": {
+      "title": "Heal Cancer Blog - Medical Research & Patient Guides",
+      "description": "Explore the latest oncology research, patient guides, and clinical breakthroughs."
+    },
     "discussions": "Discussions",
     "noComments": "No discussions yet",
     "firstToShare": "Be the first to share your thoughts or clinical insights on this topic.",

@@ -1,5 +1,4 @@
 import { notFound } from 'next/navigation';
-import prisma from '@/lib/prisma';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, MapPin } from 'lucide-react';
@@ -10,10 +9,19 @@ interface Props {
 
 export default async function ReviewerInfoPage({ params }: Props) {
     const { id } = await params;
+    const goBackendUrl = process.env.NEXT_PUBLIC_GO_API_URL || process.env.GO_API_URL || "http://127.0.0.1:8080";
 
-    const reviewer = await prisma.reviewer.findUnique({
-        where: { id },
-    });
+    let reviewer: any = null;
+    try {
+        const res = await fetch(`${goBackendUrl}/api/reviewers/profile/${id}`, {
+            cache: 'no-store',
+        });
+        if (res.ok) {
+            reviewer = await res.json();
+        }
+    } catch (e) {
+        console.error('Failed to fetch reviewer profile from Go API:', e);
+    }
 
     if (!reviewer) {
         notFound();

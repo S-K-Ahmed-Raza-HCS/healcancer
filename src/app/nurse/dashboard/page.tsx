@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { 
   Heart, 
   Activity, 
@@ -17,7 +18,8 @@ import {
   RefreshCw,
   Eye,
   ArrowUpCircle,
-  X
+  X,
+  LogOut
 } from "lucide-react";
 import { 
   Card, 
@@ -42,7 +44,6 @@ import {
   TabsList, 
   TabsTrigger 
 } from "@/components/ui/tabs";
-import { updateRiskAssessmentStatus } from "@/actions/risk-actions";
 import { format } from "date-fns";
 import { menQuestions } from "@/lib/risk/menQuestions";
 import { womenQuestions } from "@/lib/risk/womenQuestions";
@@ -212,19 +213,35 @@ const getHighTriggerQuestionIdsFallback = (assessment: RiskAssessment) => {
 };
 
 export default function NurseDashboard() {
+    const router = useRouter();
     const [data, setData] = useState<RiskAssessment[]>([]);
     const [loading, setLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
     const [updatingId, setUpdatingId] = useState<string | null>(null);
     const [selectedAssessment, setSelectedAssessment] = useState<RiskAssessment | null>(null);
 
     const fetchData = async () => {
         setLoading(true);
+        setError(null);
         try {
             const res = await fetch("/api/nurse/risk-assessments");
+            if (res.status === 401) {
+                router.push("/staff/login");
+                return;
+            }
+            if (res.status === 403) {
+                setError("Unauthorized: Nurse portal requires NURSE, ADMIN, or SUPERADMIN role.");
+                setLoading(false);
+                return;
+            }
+            if (!res.ok) {
+                throw new Error(`Failed to load risk assessments (HTTP ${res.status})`);
+            }
             const assessments = await res.json();
-            setData(assessments);
-        } catch (error) {
-            console.error("Failed to fetch data", error);
+            setData(Array.isArray(assessments) ? assessments : []);
+        } catch (err: any) {
+            console.error("Failed to fetch data", err);
+            setError(err?.message || "Failed to load risk assessments");
         } finally {
             setLoading(false);
         }
@@ -234,15 +251,37 @@ export default function NurseDashboard() {
         fetchData();
     }, []);
 
+    const handleSignOut = async () => {
+        try {
+            await fetch("/api/auth/signout", { method: "POST" });
+        } catch {
+            // ignore network error on logout
+        }
+        router.push("/staff/login");
+    };
+
     const handleUpdateStatus = async (id: string, newStatus: number) => {
         setUpdatingId(id);
-        const res = await updateRiskAssessmentStatus(id, newStatus);
-        if (res.success) {
-            setData(data.map(item => item.id === id ? { ...item, status: newStatus } : item));
-        } else {
-            alert("Failed to update status");
+        try {
+            const res = await fetch("/api/nurse/update-risk-status", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ id, status: newStatus }),
+            });
+            const result = await res.json();
+            if (res.ok && (result.id || result.status !== undefined || result.success)) {
+                setData(prev => prev.map(item => item.id === id ? { ...item, status: newStatus } : item));
+                if (selectedAssessment && selectedAssessment.id === id) {
+                    setSelectedAssessment(prev => prev ? { ...prev, status: newStatus } : null);
+                }
+            } else {
+                alert(result.error || "Failed to update status");
+            }
+        } catch {
+            alert("Failed to update status due to network error");
+        } finally {
+            setUpdatingId(null);
         }
-        setUpdatingId(null);
     };
 
     const activeCases = data.filter(r => r.status === 0);
@@ -509,8 +548,12 @@ export default function NurseDashboard() {
                         </h1>
                     </div>
                     <div className="flex items-center gap-2 sm:gap-4">
-                        <Button variant="ghost" size="sm" className="text-slate-500 font-bold h-9 w-9 sm:h-10 sm:w-10 p-0 sm:p-2" onClick={fetchData}>
+                        <Button variant="ghost" size="sm" className="text-slate-500 font-bold h-9 w-9 sm:h-10 sm:w-10 p-0 sm:p-2" onClick={fetchData} title="Refresh">
                             <RefreshCw size={18} className={loading ? "animate-spin" : ""} />
+                        </Button>
+                        <Button variant="outline" size="sm" className="text-slate-600 gap-1.5 h-9" onClick={handleSignOut} title="Sign Out">
+                            <LogOut size={16} />
+                            <span className="hidden sm:inline">Sign Out</span>
                         </Button>
                         <div className="h-8 w-8 sm:h-10 sm:w-10 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500">
                             <User size={18} className="sm:w-5 sm:h-5" />
@@ -520,6 +563,12 @@ export default function NurseDashboard() {
             </header>
 
             <main className="container mx-auto px-4 sm:px-6 py-6 sm:py-10 max-w-6xl">
+                {error && (
+                    <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 flex items-center gap-3">
+                        <AlertTriangle className="h-5 w-5 shrink-0 text-red-500" />
+                        <span className="text-sm font-medium">{error}</span>
+                    </div>
+                )}
                 {/* Stats Summary */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
                     <Card className="border-none shadow-sm bg-red-50/50 border-l-4 border-l-red-500">

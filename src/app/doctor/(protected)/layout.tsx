@@ -1,5 +1,7 @@
+import { cookies } from "next/headers"
 import { auth } from "@/auth"
 import { redirect } from "next/navigation"
+import { verifySessionToken } from "@/lib/session-token"
 
 export default async function ProtectedDoctorLayout({
   children,
@@ -7,24 +9,35 @@ export default async function ProtectedDoctorLayout({
   children: React.ReactNode
 }) {
   const session = await auth()
+  const cookieStore = await cookies()
+  const goSession = cookieStore.get("healcancer_session")?.value
+
+  let role: string | null = session?.user?.role || null
+  let mustChangePassword = Boolean(session?.user?.mustChangePassword)
+
+  // Verify Go backend JWT session cookie cryptographically if NextAuth session is absent
+  if (!role && goSession) {
+    const verified = verifySessionToken(goSession)
+    if (verified) {
+      role = verified.role
+      mustChangePassword = Boolean(verified.mustChangePassword)
+    }
+  }
 
   // 1. Check Session
-  if (!session) {
+  if (!role) {
     redirect("/staff/login")
   }
 
-  // 2. Role Check
-  // @ts-ignore
-  if (session?.user?.role !== 'DOCTOR') {
-      redirect("/")
+  // 2. Role Check (DOCTOR or SUPERADMIN)
+  if (role !== 'DOCTOR' && role !== 'SUPERADMIN') {
+    redirect("/")
   }
 
   // 3. Force password change if required
-  // @ts-ignore
-  if (session?.user?.mustChangePassword) {
-      redirect("/auth/change-password")
+  if (mustChangePassword) {
+    redirect("/auth/change-password")
   }
 
   return <>{children}</>
-
 }

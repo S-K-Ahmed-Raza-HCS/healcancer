@@ -12,7 +12,7 @@ type ForgotIdValues = z.infer<typeof forgotPatientIdSchema>;
 
 export function ForgotPatientIdForm() {
   const [error, setError] = useState("");
-  const [successData, setSuccessData] = useState<{ maskedId: string; fullId: string } | null>(null);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
   
   const {
     register,
@@ -32,37 +32,36 @@ export function ForgotPatientIdForm() {
         body: JSON.stringify(data),
       });
 
-      const result = await response.json();
+      const result = await response.json().catch(() => null);
 
       if (!response.ok) {
-        setError(result.error || "Recovery failed");
+        setError(result?.error || "Recovery request failed. Please check your information and try again.");
       } else {
-        setSuccessData(result);
+        setSuccessMessage(
+          result?.message ||
+            "If an account matching those details exists, recovery instructions have been processed."
+        );
       }
-    } catch (err) {
-      setError("An unexpected error occurred. Please try again.");
+    } catch {
+      setError("Unable to connect to the recovery service. Please check your network connection and try again.");
     }
   };
 
-  if (successData) {
+  if (successMessage) {
     return (
       <div className="text-center space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
         <div className="w-16 h-16 bg-pink-100 text-pink-600 rounded-full flex items-center justify-center mx-auto mb-2 border border-pink-200">
           <KeyRound className="w-8 h-8" />
         </div>
-        <h3 className="text-lg font-black text-slate-900 leading-snug">Patient ID Recovered!</h3>
-        <p className="text-slate-600 text-sm px-4">
-          An email or SMS containing your full ID has officially been sent out. (Simulation text)
-        </p>
+        <h3 className="text-lg font-black text-slate-900 leading-snug">Recovery Request Processed</h3>
         
         <div className="bg-slate-50 p-6 rounded-xl border border-slate-200 shadow-inner my-6 relative flex flex-col items-center">
-           <p className="text-[10px] uppercase font-extrabold text-slate-400 tracking-widest mb-2">Masked ID</p>
-           <p className="text-2xl font-black text-slate-700 tracking-tight mb-4">{successData.maskedId}</p>
-           
-           <div className="border border-green-200 bg-green-50 rounded-lg p-3 inline-block">
-             <p className="text-xs uppercase font-extrabold text-green-600 tracking-widest mb-1 text-center">Your Full ID</p>
-             <p className="text-lg font-black text-green-700 tracking-tight">{successData.fullId}</p>
-           </div>
+          <p className="text-slate-700 text-sm leading-relaxed text-center">
+            {successMessage}
+          </p>
+          <p className="text-slate-500 text-xs mt-3 text-center">
+            For security reasons, your patient ID is never displayed in the browser. If a matching account is found, instructions will be delivered to your registered contact.
+          </p>
         </div>
 
         <Link 

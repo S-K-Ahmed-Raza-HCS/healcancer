@@ -2,8 +2,7 @@
 
 import { useState } from 'react';
 import { Sidebar } from './Sidebar';
-import { Menu } from 'lucide-react';
-import { UserButton } from "@clerk/nextjs";
+import { Menu, LogOut } from 'lucide-react';
 
 export function DashboardShell({ 
     children, 
@@ -13,6 +12,15 @@ export function DashboardShell({
     role: string;
 }) {
     const [sidebarOpen, setSidebarOpen] = useState(false);
+
+    const handleSignOut = async () => {
+        try {
+            await fetch('/api/auth/signout', { method: 'POST' });
+        } catch (e) {
+            console.error("Sign out error:", e);
+        }
+        window.location.href = '/staff/login';
+    };
 
     return (
         <div className="flex h-screen bg-slate-50">
@@ -38,7 +46,13 @@ export function DashboardShell({
                     
                     <div className="flex items-center space-x-4">
                         <span className="text-sm font-medium text-gray-500 capitalize hidden sm:inline-block">Role: {role}</span>
-                        <UserButton afterSignOutUrl="/" />
+                        <button 
+                            onClick={handleSignOut}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 hover:text-red-600 transition-colors cursor-pointer"
+                        >
+                            <LogOut className="w-3.5 h-3.5" />
+                            Sign Out
+                        </button>
                     </div>
                 </header>
 

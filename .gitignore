@@ -38,6 +38,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -48,3 +49,29 @@ next-env.d.ts
 
 # YoYo AI version control directory
 .yoyo/
+
+# Go build artifacts and binaries
+backend/bin/
+bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+api
+
+# Uploaded test files & patient data
+backend/uploads/
+backend/internal/server/uploads/
+uploads/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local test & audit logs
+*.log
+
+# Agent local scratch/brain
+.agent/brain/

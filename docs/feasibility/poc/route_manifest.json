@@ -1,0 +1,794 @@
+{
+  "total_routes": 55,
+  "total_actions": 6,
+  "routes": [
+    {
+      "endpoint": "/api/ai/analyze-history",
+      "file": "src/app/api/ai/analyze-history/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "has_auth": true,
+      "roles": [
+        "DOCTOR"
+      ],
+      "has_prisma": true,
+      "external_integrations": [
+        "Gemini AI"
+      ]
+    },
+    {
+      "endpoint": "/api/ai/analyze-reports",
+      "file": "src/app/api/ai/analyze-reports/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "has_auth": true,
+      "roles": [
+        "PATIENT"
+      ],
+      "has_prisma": true,
+      "external_integrations": [
+        "Gemini AI"
+      ]
+    },
+    {
+      "endpoint": "/api/auth/[...nextauth]",
+      "file": "src/app/api/auth/[...nextauth]/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "has_auth": false,
+      "roles": [],
+      "has_prisma": false,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/auth/change-password",
+      "file": "src/app/api/auth/change-password/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "has_auth": true,
+      "roles": [],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/authors",
+      "file": "src/app/api/authors/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "has_auth": true,
+      "roles": [
+        "ADMIN",
+        "SUPERADMIN"
+      ],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/authors/[id]",
+      "file": "src/app/api/authors/[id]/route.ts",
+      "methods": [
+        "DELETE",
+        "GET",
+        "PUT"
+      ],
+      "has_auth": true,
+      "roles": [
+        "ADMIN",
+        "SUPERADMIN"
+      ],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/blogs",
+      "file": "src/app/api/blogs/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "has_auth": true,
+      "roles": [
+        "ADMIN",
+        "SUPERADMIN"
+      ],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/blogs/[id]",
+      "file": "src/app/api/blogs/[id]/route.ts",
+      "methods": [
+        "DELETE",
+        "GET",
+        "PUT"
+      ],
+      "has_auth": true,
+      "roles": [
+        "SUPERADMIN"
+      ],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/blogs/[id]/approve",
+      "file": "src/app/api/blogs/[id]/approve/route.ts",
+      "methods": [
+        "PUT"
+      ],
+      "has_auth": true,
+      "roles": [
+        "SUPERADMIN"
+      ],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/blogs/[id]/feature",
+      "file": "src/app/api/blogs/[id]/feature/route.ts",
+      "methods": [
+        "PUT"
+      ],
+      "has_auth": true,
+      "roles": [
+        "SUPERADMIN"
+      ],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/blogs/[id]/reject",
+      "file": "src/app/api/blogs/[id]/reject/route.ts",
+      "methods": [
+        "PUT"
+      ],
+      "has_auth": true,
+      "roles": [
+        "SUPERADMIN"
+      ],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/blogs/[id]/submit",
+      "file": "src/app/api/blogs/[id]/submit/route.ts",
+      "methods": [
+        "PUT"
+      ],
+      "has_auth": true,
+      "roles": [],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/blogs/admin",
+      "file": "src/app/api/blogs/admin/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "has_auth": true,
+      "roles": [
+        "SUPERADMIN"
+      ],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/blogs/pending",
+      "file": "src/app/api/blogs/pending/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "has_auth": true,
+      "roles": [
+        "SUPERADMIN"
+      ],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/chatbot",
+      "file": "src/app/api/chatbot/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "has_auth": false,
+      "roles": [],
+      "has_prisma": false,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/comments",
+      "file": "src/app/api/comments/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "has_auth": true,
+      "roles": [],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/comments/like",
+      "file": "src/app/api/comments/like/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "has_auth": true,
+      "roles": [],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/dashboard-data",
+      "file": "src/app/api/dashboard-data/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "has_auth": false,
+      "roles": [],
+      "has_prisma": false,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/dashboard/doctors",
+      "file": "src/app/api/dashboard/doctors/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "has_auth": false,
+      "roles": [
+        "ADMIN",
+        "DOCTOR",
+        "SUPERADMIN"
+      ],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/dashboard/doctors/reset-password",
+      "file": "src/app/api/dashboard/doctors/reset-password/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "has_auth": false,
+      "roles": [
+        "ADMIN",
+        "SUPERADMIN"
+      ],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/dashboard/users",
+      "file": "src/app/api/dashboard/users/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "has_auth": false,
+      "roles": [
+        "ADMIN",
+        "DOCTOR",
+        "LAB_OWNER",
+        "NURSE",
+        "SUPERADMIN"
+      ],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/data",
+      "file": "src/app/api/data/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "has_auth": true,
+      "roles": [],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/doctor/change-password",
+      "file": "src/app/api/doctor/change-password/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "has_auth": true,
+      "roles": [
+        "DOCTOR"
+      ],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/doctor/prescription",
+      "file": "src/app/api/doctor/prescription/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "has_auth": true,
+      "roles": [
+        "DOCTOR"
+      ],
+      "has_prisma": true,
+      "external_integrations": [
+        "Cloudinary",
+        "Chromium PDF"
+      ]
+    },
+    {
+      "endpoint": "/api/doctor/treatment",
+      "file": "src/app/api/doctor/treatment/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "has_auth": true,
+      "roles": [
+        "DOCTOR"
+      ],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/maps/key",
+      "file": "src/app/api/maps/key/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "has_auth": true,
+      "roles": [],
+      "has_prisma": false,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/maps/nearby-places",
+      "file": "src/app/api/maps/nearby-places/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "has_auth": true,
+      "roles": [
+        "PATIENT"
+      ],
+      "has_prisma": false,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/nurse/risk-assessments",
+      "file": "src/app/api/nurse/risk-assessments/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "has_auth": true,
+      "roles": [
+        "NURSE"
+      ],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/nurse/update-risk-status",
+      "file": "src/app/api/nurse/update-risk-status/route.ts",
+      "methods": [
+        "PATCH"
+      ],
+      "has_auth": true,
+      "roles": [
+        "NURSE"
+      ],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/ocr",
+      "file": "src/app/api/ocr/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "has_auth": false,
+      "roles": [],
+      "has_prisma": false,
+      "external_integrations": [
+        "Google Cloud Vision OCR"
+      ]
+    },
+    {
+      "endpoint": "/api/patient/already-diagnosed",
+      "file": "src/app/api/patient/already-diagnosed/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "has_auth": true,
+      "roles": [],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/patient/analyze",
+      "file": "src/app/api/patient/analyze/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "has_auth": true,
+      "roles": [],
+      "has_prisma": false,
+      "external_integrations": [
+        "Gemini AI"
+      ]
+    },
+    {
+      "endpoint": "/api/patient/contact",
+      "file": "src/app/api/patient/contact/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "has_auth": true,
+      "roles": [],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/patient/dashboard",
+      "file": "src/app/api/patient/dashboard/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "has_auth": true,
+      "roles": [
+        "PATIENT"
+      ],
+      "has_prisma": false,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/patient/external-registration",
+      "file": "src/app/api/patient/external-registration/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "has_auth": false,
+      "roles": [],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/patient/history",
+      "file": "src/app/api/patient/history/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "has_auth": true,
+      "roles": [],
+      "has_prisma": true,
+      "external_integrations": [
+        "Gemini AI",
+        "Cloudinary"
+      ]
+    },
+    {
+      "endpoint": "/api/patient/journey",
+      "file": "src/app/api/patient/journey/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "has_auth": true,
+      "roles": [
+        "PATIENT"
+      ],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/patient/profile",
+      "file": "src/app/api/patient/profile/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "has_auth": true,
+      "roles": [
+        "PATIENT"
+      ],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/patient/recover-id",
+      "file": "src/app/api/patient/recover-id/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "has_auth": false,
+      "roles": [],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/patient/registration",
+      "file": "src/app/api/patient/registration/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "has_auth": false,
+      "roles": [],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/patient/reports",
+      "file": "src/app/api/patient/reports/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "has_auth": true,
+      "roles": [
+        "PATIENT"
+      ],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/patient/reports-with-analysis",
+      "file": "src/app/api/patient/reports-with-analysis/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "has_auth": true,
+      "roles": [
+        "PATIENT"
+      ],
+      "has_prisma": true,
+      "external_integrations": [
+        "Gemini AI"
+      ]
+    },
+    {
+      "endpoint": "/api/patient/upload",
+      "file": "src/app/api/patient/upload/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "has_auth": true,
+      "roles": [],
+      "has_prisma": false,
+      "external_integrations": [
+        "Cloudinary"
+      ]
+    },
+    {
+      "endpoint": "/api/patient/upload-prescription",
+      "file": "src/app/api/patient/upload-prescription/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "has_auth": true,
+      "roles": [],
+      "has_prisma": true,
+      "external_integrations": [
+        "Google Cloud Vision OCR"
+      ]
+    },
+    {
+      "endpoint": "/api/reviewers",
+      "file": "src/app/api/reviewers/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "has_auth": true,
+      "roles": [
+        "DOCTOR",
+        "SUPERADMIN"
+      ],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/reviewers/profile",
+      "file": "src/app/api/reviewers/profile/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "has_auth": true,
+      "roles": [
+        "ADMIN",
+        "SUPERADMIN"
+      ],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/reviewers/profile/[id]",
+      "file": "src/app/api/reviewers/profile/[id]/route.ts",
+      "methods": [
+        "DELETE",
+        "GET",
+        "PUT"
+      ],
+      "has_auth": true,
+      "roles": [
+        "ADMIN",
+        "SUPERADMIN"
+      ],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/risk-men",
+      "file": "src/app/api/risk-men/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "has_auth": false,
+      "roles": [],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/risk-women",
+      "file": "src/app/api/risk-women/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "has_auth": false,
+      "roles": [],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/test-route",
+      "file": "src/app/api/test-route/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "has_auth": false,
+      "roles": [],
+      "has_prisma": false,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/upload/image",
+      "file": "src/app/api/upload/image/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "has_auth": true,
+      "roles": [
+        "ADMIN",
+        "SUPERADMIN"
+      ],
+      "has_prisma": true,
+      "external_integrations": [
+        "Cloudinary"
+      ]
+    },
+    {
+      "endpoint": "/api/upload/patient-avatar",
+      "file": "src/app/api/upload/patient-avatar/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "has_auth": true,
+      "roles": [
+        "PATIENT"
+      ],
+      "has_prisma": false,
+      "external_integrations": [
+        "Cloudinary"
+      ]
+    },
+    {
+      "endpoint": "/api/user/me",
+      "file": "src/app/api/user/me/route.ts",
+      "methods": [
+        "GET"
+      ],
+      "has_auth": true,
+      "roles": [],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/user/registration",
+      "file": "src/app/api/user/registration/route.ts",
+      "methods": [
+        "POST"
+      ],
+      "has_auth": false,
+      "roles": [
+        "USER"
+      ],
+      "has_prisma": true,
+      "external_integrations": []
+    },
+    {
+      "endpoint": "/api/users",
+      "file": "src/app/api/users/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "has_auth": true,
+      "roles": [],
+      "has_prisma": true,
+      "external_integrations": []
+    }
+  ],
+  "actions": [
+    {
+      "file": "src/actions/auth.ts",
+      "exports": [
+        "logout",
+        "getUserRole"
+      ],
+      "has_auth": false,
+      "has_prisma": true,
+      "crypto": [],
+      "integrations": []
+    },
+    {
+      "file": "src/actions/contact.ts",
+      "exports": [
+        "submitContactForm"
+      ],
+      "has_auth": false,
+      "has_prisma": true,
+      "crypto": [],
+      "integrations": []
+    },
+    {
+      "file": "src/actions/doctor/create-prescription.ts",
+      "exports": [
+        "createPrescription"
+      ],
+      "has_auth": true,
+      "has_prisma": true,
+      "crypto": [],
+      "integrations": []
+    },
+    {
+      "file": "src/actions/doctor/generate-prescription.ts",
+      "exports": [
+        "generatePrescription"
+      ],
+      "has_auth": true,
+      "has_prisma": true,
+      "crypto": [],
+      "integrations": [
+        "Chromium PDF"
+      ]
+    },
+    {
+      "file": "src/actions/register.ts",
+      "exports": [
+        "registerUser"
+      ],
+      "has_auth": false,
+      "has_prisma": true,
+      "crypto": [
+        "bcrypt"
+      ],
+      "integrations": []
+    },
+    {
+      "file": "src/actions/risk-actions.ts",
+      "exports": [
+        "updateRiskAssessmentStatus"
+      ],
+      "has_auth": false,
+      "has_prisma": true,
+      "crypto": [],
+      "integrations": []
+    }
+  ]
+}

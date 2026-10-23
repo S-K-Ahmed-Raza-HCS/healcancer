@@ -1,7 +1,6 @@
 import { FeaturedBlogSection, Blog } from '@/components/blog/FeaturedBlogSection';
 import { RemainingBlogsList } from '@/components/blog/RemainingBlogsList';
 import { Pagination } from '@/components/blog/Pagination';
-import prisma from '@/lib/prisma';
 import { getTranslations } from 'next-intl/server';
 
 export const dynamic = 'force-dynamic';
@@ -26,83 +25,43 @@ export default async function BlogsPage({ params, searchParams }: PageProps) {
     const resolvedSearchParams = await searchParams;
     const page = resolvedSearchParams?.page ? Number(resolvedSearchParams.page) : 1;
 
-    const FEATURED_LIMIT = 5;
-    const REMAINING_LIMIT = 5;
-
-    // 1. Get the total count of published blogs
-    const totalBlogsCount = await prisma.blog.count({
-        where: {
-            status: 'PUBLISHED',
-        },
-    });
-
-    // 2. Fetch the appropriate slice of blogs depending on the current page
-    let dbBlogs: any[] = [];
+    const goBackendUrl = process.env.NEXT_PUBLIC_GO_API_URL || process.env.GO_API_URL || "http://127.0.0.1:8080";
+    
+    let totalBlogsCount = 0;
+    let totalPages = 1;
     let featuredBlogs: Blog[] = [];
     let remainingBlogs: Blog[] = [];
 
-    // Helper to map DB blog structure to component format
+    // Helper to map API blog structure to component format
     const mapBlog = (blog: any): Blog => {
         return {
             id: blog.id,
             title: blog.title,
-            excerpt: t('excerptFallback'),
+            excerpt: blog.directSummary || 'Read more about this clinical topic.',
             slug: blog.slug,
-            category: t('categoryFallback'),
+            category: 'Oncology',
             featuredImage: blog.featuredImage || '/placeholder-image.jpg',
-            publishedAt: blog.createdAt.toISOString(),
+            publishedAt: typeof blog.createdAt === 'string' ? blog.createdAt : new Date(blog.createdAt).toISOString(),
         };
     };
 
-    if (page === 1) {
-        // Page 1: Fetch featured layout blogs (top 5) and page 1's remaining blogs (next 5)
-        const allPage1Blogs = await prisma.blog.findMany({
-            where: {
-                status: 'PUBLISHED',
-            },
-            orderBy: [
-                { isFeatured: 'desc' },
-                { updatedAt: 'desc' },
-            ],
-            take: FEATURED_LIMIT + REMAINING_LIMIT,
-            include: {
-                author: true,
-            },
+    try {
+        const res = await fetch(`${goBackendUrl}/api/blogs/public?page=${page}`, {
+            cache: 'no-store',
         });
-
-        const mappedPage1Blogs = allPage1Blogs.map(mapBlog);
-        featuredBlogs = mappedPage1Blogs.slice(0, FEATURED_LIMIT);
-        remainingBlogs = mappedPage1Blogs.slice(FEATURED_LIMIT);
-    } else {
-        // Page 2+: Fetch only the remaining blogs for this page
-        // Skip the top 5 (featured section) + preceding remaining pages
-        const skip = FEATURED_LIMIT + (page - 1) * REMAINING_LIMIT;
-        
-        const dbRemainingBlogs = await prisma.blog.findMany({
-            where: {
-                status: 'PUBLISHED',
-            },
-            orderBy: [
-                { isFeatured: 'desc' },
-                { updatedAt: 'desc' },
-            ],
-            skip,
-            take: REMAINING_LIMIT,
-            include: {
-                author: true,
-            },
-        });
-
-        remainingBlogs = dbRemainingBlogs.map(mapBlog);
-    }
-
-    // 3. Compute total pages
-    // N <= 10 -> totalPages = 1
-    // N > 10 -> totalPages = 1 + ceil((N - 10) / 5)
-    let totalPages = 1;
-    if (totalBlogsCount > FEATURED_LIMIT + REMAINING_LIMIT) {
-        const overflow = totalBlogsCount - (FEATURED_LIMIT + REMAINING_LIMIT);
-        totalPages = 1 + Math.ceil(overflow / REMAINING_LIMIT);
+        if (res.ok) {
+            const data = await res.json();
+            totalBlogsCount = data.totalCount || 0;
+            totalPages = data.totalPages || 1;
+            if (data.featuredBlogs && Array.isArray(data.featuredBlogs)) {
+                featuredBlogs = data.featuredBlogs.map(mapBlog);
+            }
+            if (data.remainingBlogs && Array.isArray(data.remainingBlogs)) {
+                remainingBlogs = data.remainingBlogs.map(mapBlog);
+            }
+        }
+    } catch (e) {
+        console.error('Failed to fetch public blogs from Go API:', e);
     }
 
     return (

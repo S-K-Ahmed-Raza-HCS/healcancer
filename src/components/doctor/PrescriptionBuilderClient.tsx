@@ -9,7 +9,6 @@ import { AudioRecorder } from "./AudioRecorder";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Save, Loader2, FileCheck, ExternalLink, Play, Download } from "lucide-react";
 import Link from "next/link";
-import { generatePrescription } from "@/actions/doctor/generate-prescription";
 import { PatientAssessmentSidebar } from "./PatientAssessmentSidebar";
 import { Info, Printer } from "lucide-react";
 
@@ -79,7 +78,7 @@ export function PrescriptionBuilderClient({ assessment, doctor }: PrescriptionBu
         audioBase64 = await blobToBase64(audioBlob);
       }
       
-      const result = await generatePrescription({
+      const payload = {
         riskAssessmentId: assessment.id,
         tests: selectedTests.map(t => ({
           id: t.id,
@@ -89,7 +88,14 @@ export function PrescriptionBuilderClient({ assessment, doctor }: PrescriptionBu
         })),
         notes: `Clinical diagnostic plan generated for ${assessment.name}.`,
         audioBase64: audioBase64
+      };
+
+      const res = await fetch("/api/actions/doctor/generate-prescription", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
       });
+      const result = await res.json();
 
       if (result.success) {
         const pdfUrl = result.pdfUrl || "";

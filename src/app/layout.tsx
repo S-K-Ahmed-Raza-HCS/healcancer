@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
-import { ClerkProvider } from "@clerk/nextjs";
 import { SessionProvider } from "next-auth/react";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -84,8 +83,7 @@ export default function RootLayout({
   };
 
   return (
-    <ClerkProvider>
-      <html lang="en">
+    <html lang="en">
         <body className={`${inter.className} ${playfairDisplay.variable}`}>
           <script
             type="application/ld+json"
@@ -99,6 +97,5 @@ export default function RootLayout({
           </SessionProvider>
         </body>
       </html>
-    </ClerkProvider>
   );
 }

@@ -1,37 +1,43 @@
 import React from 'react';
+import { cookies } from "next/headers";
 import { auth } from "@/auth";
-import prisma from "@/lib/prisma";
 import { TodayCard } from "./TodayCard";
 import { Calendar, Pill, Activity, Bell, LucideIcon, IndianRupee, AlertTriangle, Clock } from 'lucide-react';
+import { verifySessionToken } from "@/lib/session-token";
 
 export async function TodayDashboardPanel() {
   const session = await auth();
-  if (!session || session.user.role !== "PATIENT") return null;
+  const cookieStore = await cookies();
+  const goSession = cookieStore.get("healcancer_session")?.value;
 
-  // In a real scenario, we would fetch based on session.user.id or patientId
-  // For demonstration/intelligence layer, we'll look for the latest records
-  const patient = await prisma.patient.findFirst({
-    where: { email: session.user.email as string },
-    include: {
-      history: {
-        include: {
-          treatmentPlan: {
-            orderBy: { createdAt: 'desc' },
-            take: 1
-          }
-        }
-      }
+  let role = session?.user?.role;
+  if (!role && goSession) {
+    const verified = verifySessionToken(goSession);
+    if (verified) role = verified.role;
+  }
+  if (!role || role !== "PATIENT") return null;
+
+  const goApiUrl = process.env.NEXT_PUBLIC_GO_API_URL || "http://127.0.0.1:8080";
+  let dashboardData: any = null;
+  try {
+    const res = await fetch(`${goApiUrl}/api/patient/dashboard`, {
+      headers: { Cookie: cookieStore.toString() },
+      cache: "no-store",
+    });
+    if (res.ok) {
+      dashboardData = await res.json();
     }
-  });
+  } catch {
+    // fallback
+  }
 
-  if (!patient) return null;
+  if (!dashboardData) return null;
 
-  const latestTreatment = patient.history?.treatmentPlan[0];
   
   // Mocking/Deriving logical data points for the "Today" panel
   const todayData = {
-    appointment: latestTreatment?.followUpDate 
-      ? { value: latestTreatment.followUpDate.toLocaleDateString(), priority: 'high' as const }
+    appointment: dashboardData.nextAppointment 
+      ? { value: new Date(dashboardData.nextAppointment).toLocaleDateString(), priority: 'high' as const }
       : { value: "No upcoming appointments", priority: 'normal' as const },
     
     refill: { 

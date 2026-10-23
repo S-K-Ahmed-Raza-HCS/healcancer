@@ -6,7 +6,6 @@ import { ArrowLeft, Loader2, Check } from "lucide-react";
 import Link from "next/link";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import { registerUser } from "@/actions/register";
 
 import { PatientSignupForm } from "@/components/auth/PatientSignupForm";
 import { PatientLoginForm } from "@/components/auth/PatientLoginForm";

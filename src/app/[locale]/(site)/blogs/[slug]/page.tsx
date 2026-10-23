@@ -1,13 +1,10 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import prisma from '@/lib/prisma';
-// import { RichTextEditor } from '@/components/RichTextEditor'; // Removed, usage replaced
 import { BlogContentDisplay } from '@/components/blog/BlogContentDisplay';
 import { BlogAuthorFooter } from '@/components/blog/BlogAuthorFooter';
 import { BlogReviewerFooter } from '@/components/blog/BlogReviewerFooter';
 import { CommentsSection } from '@/components/blog/CommentsSection';
-import { BlogStatus } from '@prisma/client';
 import { Metadata } from 'next';
 import { ArrowLeft, Calendar, Clock, ChevronRight } from 'lucide-react';
 import BlogSchema from '@/components/SEO/BlogSchema';
@@ -18,71 +15,61 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { slug } = await params;
-    const blog = await prisma.blog.findFirst({
-        where: { slug, status: BlogStatus.PUBLISHED },
-    });
+    const goBackendUrl = process.env.NEXT_PUBLIC_GO_API_URL || process.env.GO_API_URL || "http://127.0.0.1:8080";
 
-    if (!blog) return { title: 'Blog Not Found' };
+    try {
+        const res = await fetch(`${goBackendUrl}/api/blogs/slug/${slug}`, {
+            cache: 'no-store',
+        });
+        if (!res.ok) return { title: 'Blog Not Found' };
 
-    const title = blog.seoTitle || blog.title;
-    const description = blog.seoDescription || `Read ${blog.title} on our blog.`;
-    const keywords = blog.seoKeywords || undefined;
+        const data = await res.json();
+        const blog = data.blog;
+        if (!blog) return { title: 'Blog Not Found' };
 
-    return {
-        title,
-        description,
-        keywords,
-        openGraph: {
+        const title = blog.seoTitle || blog.title;
+        const description = blog.seoDescription || `Read ${blog.title} on our blog.`;
+        const keywords = blog.seoKeywords || undefined;
+
+        return {
             title,
             description,
-            type: 'article',
-            images: blog.featuredImage ? [blog.featuredImage] : [],
-        },
-    };
+            keywords,
+            openGraph: {
+                title,
+                description,
+                type: 'article',
+                images: blog.featuredImage ? [blog.featuredImage] : [],
+            },
+        };
+    } catch {
+        return { title: 'Blog Not Found' };
+    }
 }
 
 export default async function PublicBlogPage({ params }: Props) {
     const { slug } = await params;
+    const goBackendUrl = process.env.NEXT_PUBLIC_GO_API_URL || process.env.GO_API_URL || "http://127.0.0.1:8080";
 
-    const blog = await prisma.blog.findFirst({
-        where: { slug, status: BlogStatus.PUBLISHED },
-        include: {
-            author: {
-                select: { firstName: true, lastName: true, imageUrl: true },
-            },
-            blogAuthor: true,
-            reviewerProfile: true,
-            reviewer: {
-                select: { firstName: true, lastName: true, role: true, qualification: true }
-            }
-        },
-    });
+    let blogData: any = null;
+    try {
+        const res = await fetch(`${goBackendUrl}/api/blogs/slug/${slug}`, {
+            cache: 'no-store',
+        });
+        if (res.ok) {
+            blogData = await res.json();
+        }
+    } catch (e) {
+        console.error('Failed to fetch blog by slug from Go API:', e);
+    }
 
-    if (!blog) notFound();
+    if (!blogData || !blogData.blog) {
+        notFound();
+    }
 
-    // Fetch suggested blogs for sidebar (exclude current, take 3)
-    const suggestedBlogs = await prisma.blog.findMany({
-        where: {
-            id: { not: blog.id },
-            status: BlogStatus.PUBLISHED,
-        },
-        take: 3,
-        orderBy: { createdAt: 'desc' },
-    });
-
-    // Fetch latest blogs for bottom section (exclude current & suggested, take 3)
-    // For simplicity, just taking recent ones excluding current.
-    // If you want strict exclusion of sidebar items, we'd need to collect IDs.
-    // Given the likely small number of blogs, we allow overlap or just take next batch.
-    const moreBlogs = await prisma.blog.findMany({
-        where: {
-            id: { notIn: [blog.id, ...suggestedBlogs.map(b => b.id)] },
-            status: BlogStatus.PUBLISHED,
-        },
-        take: 3,
-        orderBy: { createdAt: 'desc' },
-    });
-
+    const blog = blogData.blog;
+    const suggestedBlogs: any[] = blogData.suggestedBlogs || [];
+    const moreBlogs: any[] = blogData.moreBlogs || [];
 
     const authorName = blog.blogAuthor ? blog.blogAuthor.name : `${blog.author?.firstName || ''} ${blog.author?.lastName || ''}`.trim() || 'Heal Cancer Contributor';
     const authorTitle = blog.blogAuthor ? (blog.blogAuthor.occupation || blog.blogAuthor.position || 'Medical Contributor') : 'Medical Contributor';
@@ -90,8 +77,8 @@ export default async function PublicBlogPage({ params }: Props) {
     const blogSchemaData = {
         title: blog.seoTitle || blog.title,
         description: blog.seoDescription || `Read ${blog.title} on our blog.`,
-        publishDate: blog.createdAt.toISOString(),
-        modifiedDate: blog.createdAt.toISOString(),
+        publishDate: new Date(blog.createdAt).toISOString(),
+        modifiedDate: new Date(blog.updatedAt || blog.createdAt).toISOString(),
         authorName,
         authorTitle,
         imageUrl: blog.featuredImage || undefined,
@@ -213,7 +200,7 @@ export default async function PublicBlogPage({ params }: Props) {
 
                         {/* Content */}
                         <div className="prose prose-lg max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-a:text-blue-600 hover:prose-a:text-blue-700 prose-img:rounded-xl">
-                            <BlogContentDisplay content={(blog.content as string) || ''} />
+                            <BlogContentDisplay content={typeof blog.content === 'string' ? blog.content : (blog.content ? JSON.stringify(blog.content) : '')} />
                         </div>
 
                         {/* Medical Disclaimer */}
@@ -232,7 +219,7 @@ export default async function PublicBlogPage({ params }: Props) {
                                     lastName: blog.author?.lastName || null,
                                     imageUrl: blog.author?.imageUrl || null
                                 }}
-                                publishedAt={blog.createdAt}
+                                publishedAt={new Date(blog.createdAt)}
                              />
                         </div>
 

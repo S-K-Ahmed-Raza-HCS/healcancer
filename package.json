@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && npx tsx seed-static-blog.ts && next build",
+    "build": "prisma generate && next build",
+    "seed:static-blog": "npx tsx seed-static-blog.ts",
     "start": "next start",
     "lint": "eslint",
     "backfill:risk-triggers": "npx tsx prisma/backfill-risk-trigger-ids.ts",
@@ -13,7 +14,6 @@
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.1",
-    "@clerk/nextjs": "^6.36.5",
     "@google-cloud/vision": "^5.3.4",
     "@google/genai": "^1.38.0",
     "@google/generative-ai": "^0.24.1",
@@ -23,7 +23,6 @@
     "@prisma/client": "^5.22.0",
     "@radix-ui/react-tabs": "^1.1.13",
     "@react-google-maps/api": "^2.20.8",
-    "@sparticuz/chromium": "^149.0.0",
     "@tiptap/extension-color": "^3.14.0",
     "@tiptap/extension-font-family": "^3.14.0",
     "@tiptap/extension-highlight": "^3.14.0",
@@ -61,7 +60,6 @@
     "next-intl": "^4.12.0",
     "openai": "^6.35.0",
     "prisma": "^5.22.0",
-    "puppeteer-core": "^24.43.1",
     "radix-ui": "^1.4.3",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

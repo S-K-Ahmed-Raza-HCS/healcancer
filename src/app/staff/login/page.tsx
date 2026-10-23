@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, Suspense } from 'react';
-import { signIn } from 'next-auth/react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Loader2, LogIn, Stethoscope, CheckCircle, Eye, EyeOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -9,7 +8,6 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { getUserRole } from '@/actions/auth';
 
 function LoginForm() {
     const router = useRouter();
@@ -30,33 +28,35 @@ function LoginForm() {
         const password = formData.get('password') as string;
 
         try {
-            const res = await signIn('credentials', {
-                email,
-                password,
-                redirect: false,
+            const res = await fetch('/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ identifier: email, password })
             });
 
-            if (res?.error) {
+            if (!res.ok) {
                 setError("Invalid email or password");
                 setLoading(false);
-            } else {
-                try {
-                    const role = await getUserRole(email);
-                    
-                    let dashboardPath = '/';
-                    if (role === 'DOCTOR') dashboardPath = '/doctor/dashboard';
-                    else if (role === 'NURSE') dashboardPath = '/nurse/dashboard';
-                    else if (role === 'LAB_OWNER') dashboardPath = '/lab/dashboard';
-
-                    // Use window.location.href for a more reliable redirect that refreshes the session/middleware
-                    setLoading(false); // Stop loading before the browser starts navigating
-                    window.location.href = dashboardPath;
-                } catch (roleError) {
-                    console.error("Role lookup failed:", roleError);
-                    // Fallback to home if role lookup fails but sign-in succeeded
-                    window.location.href = '/';
-                }
+                return;
             }
+
+            const data = await res.json();
+            const role = data?.user?.role;
+            const mustChangePassword = data?.user?.mustChangePassword;
+
+            if (mustChangePassword) {
+                window.location.href = '/auth/change-password';
+                return;
+            }
+
+            let dashboardPath = '/';
+            if (role === 'ADMIN' || role === 'SUPERADMIN') dashboardPath = '/dashboard';
+            else if (role === 'DOCTOR') dashboardPath = '/doctor/dashboard';
+            else if (role === 'NURSE') dashboardPath = '/nurse/dashboard';
+            else if (role === 'LAB_OWNER') dashboardPath = '/lab/dashboard';
+
+            setLoading(false);
+            window.location.href = dashboardPath;
         } catch (err) {
             setError("Something went wrong");
             setLoading(false);

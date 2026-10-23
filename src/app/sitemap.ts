@@ -1,6 +1,4 @@
 import { MetadataRoute } from 'next'
-import prisma from '@/lib/prisma'
-import { BlogStatus } from '@prisma/client'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const baseUrl = 'https://healcancersupport.com'
@@ -57,25 +55,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         },
     ]
 
-    // 2. Fetch all published blogs from your database dynamically
+    // 2. Fetch all published blogs dynamically from Go backend API
     let blogPages: MetadataRoute.Sitemap = []
     try {
-        const blogs = await prisma.blog.findMany({
-            where: {
-                status: BlogStatus.PUBLISHED,
-            },
-            select: {
-                slug: true,
-                updatedAt: true,
-            },
+        const goBackendUrl = process.env.NEXT_PUBLIC_GO_API_URL || process.env.GO_API_URL || 'http://127.0.0.1:8080'
+        const res = await fetch(`${goBackendUrl}/api/blogs/public?page=1&limit=1000`, {
+            cache: 'no-store',
         })
 
-        blogPages = blogs.map((blog) => ({
-            url: `${baseUrl}/blogs/${blog.slug}`,
-            lastModified: blog.updatedAt,
-            changeFrequency: 'weekly',
-            priority: 0.8,
-        }))
+        if (res.ok) {
+            const data = await res.json()
+            const allBlogs = [
+                ...(data.featuredBlogs || []),
+                ...(data.remainingBlogs || []),
+            ]
+            blogPages = allBlogs.map((blog: any) => ({
+                url: `${baseUrl}/blogs/${blog.slug}`,
+                lastModified: new Date(blog.updatedAt || blog.createdAt),
+                changeFrequency: 'weekly',
+                priority: 0.8,
+            }))
+        }
     } catch (error) {
         console.error('Error generating dynamic sitemap routes:', error)
     }

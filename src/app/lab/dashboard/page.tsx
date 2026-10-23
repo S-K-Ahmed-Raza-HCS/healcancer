@@ -1,32 +1,83 @@
-import { auth } from "@/auth";
-import prisma from "@/lib/prisma";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { User, FlaskConical, ClipboardList, Mail, Calendar } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { SignOutButton } from "../../doctor/(protected)/dashboard/SignOutButton";
+import { verifySessionToken } from "@/lib/session-token";
+
+interface UserProfile {
+    id: string;
+    firstName: string;
+    lastName: string;
+    email: string;
+    role: string;
+    mustChangePassword?: boolean;
+}
 
 export default async function LabOwnerDashboard() {
-    const session = await auth();
+    const cookieStore = await cookies();
+    const sessionCookie = cookieStore.get("healcancer_session")?.value;
 
-    if (!session || !session.user) {
+    if (!sessionCookie) {
         redirect("/staff/login");
     }
 
-    // @ts-ignore
-    const user = await prisma.user.findUnique({
-        where: { id: session.user.id }
-    });
+    const payload = verifySessionToken(sessionCookie);
+    if (!payload) {
+        redirect("/staff/login");
+    }
 
-    if (!user || user.role !== "LAB_OWNER") {
+    // Role enforcement: LAB_OWNER or SUPERADMIN
+    if (payload.role !== "LAB_OWNER" && payload.role !== "SUPERADMIN") {
         redirect("/");
     }
 
-    // @ts-ignore
-    if (user.mustChangePassword) {
+    if (payload.mustChangePassword) {
         redirect("/auth/change-password");
     }
 
-    const fullName = `${user.firstName} ${user.lastName}`;
+    const goApiUrl = process.env.NEXT_PUBLIC_GO_API_URL || process.env.GO_API_URL || "http://127.0.0.1:8080";
+    let user: UserProfile = {
+        id: payload.sub,
+        firstName: payload.name || "Lab",
+        lastName: "",
+        email: payload.email,
+        role: payload.role,
+        mustChangePassword: Boolean(payload.mustChangePassword),
+    };
+
+    try {
+        const res = await fetch(`${goApiUrl}/api/user/me`, {
+            headers: {
+                Cookie: `healcancer_session=${sessionCookie}`,
+                Authorization: `Bearer ${sessionCookie}`,
+            },
+            cache: "no-store",
+        });
+
+        if (res.ok) {
+            const data = await res.json();
+            user = {
+                id: data.id || data.userId || payload.sub,
+                firstName: data.firstName || data.name || payload.name || "Lab",
+                lastName: data.lastName || "",
+                email: data.email || payload.email,
+                role: data.role || payload.role,
+                mustChangePassword: Boolean(data.mustChangePassword),
+            };
+
+            if (user.role !== "LAB_OWNER" && user.role !== "SUPERADMIN") {
+                redirect("/");
+            }
+            if (user.mustChangePassword) {
+                redirect("/auth/change-password");
+            }
+        }
+    } catch {
+        // Fallback to verified payload
+    }
+
+    const fullName = `${user.firstName} ${user.lastName}`.trim() || user.firstName;
 
 
     return (

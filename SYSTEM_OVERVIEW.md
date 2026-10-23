@@ -42,38 +42,33 @@ Heal Cancer is a healthcare platform focused on early risk detection, patient on
 - **Recharts** (charts/graphs)
 - **Zustand + persistence middleware** (client state)
 
-### Backend (within Next.js)
-- **Next.js API Routes** (`src/app/api/**/route.ts`)
-- **Next.js Server Actions** (`src/actions/**`)
-- **Auth.js / NextAuth (Credentials + JWT)** for patient/staff authentication (`src/auth.ts`, `src/auth.config.ts`)
-- **Clerk** for Admin/Superadmin authentication and middleware (`src/middleware.ts`)
+### Backend Architecture (Go + Chi Engine)
+- **High-Performance Go Engine (`backend/`)**: Pure Go binary running `go-chi/chi/v5` handling all API routes (`/api/*`), role-based authorization, JWT session verification, audit logging, and transactional clinical workflows.
+- **Reverse Proxy / Local Dev**: Next.js App Router (`next.config.ts`) rewrites `/api/*` to Go backend (`http://127.0.0.1:8080/api/*`). In production, Caddy v2 proxies `/api/*` directly to the compiled Go binary.
+- **Legacy Pruning (Phase 4.16)**: Legacy Next.js route handlers (`src/app/api/`), obsolete server actions (`src/actions/`), and heavy Puppeteer/Chromium dependencies have been safely removed after full parity verification.
 
 ### Database & ORM
-- **PostgreSQL (Neon)** (serverless driver)
-- **Prisma ORM** with Neon driver adapter (`src/lib/prisma.ts`, `prisma/schema.prisma`)
+- **PostgreSQL 16**: High-performance local NVMe database (`healcancer_test` / production VPS), tuned for low memory footprints (`shared_buffers = 32MB`, `max_connections = 25`).
+- **Connection Engine**: High-throughput `jackc/pgx/v5` pool in Go with strict parameterization (`$1, $2`).
+- **Schema Parity**: `prisma/schema.prisma` is retained as the authoritative reference schema and for automated parity audits (`scripts/verify_schema_parity.py`).
 
-### AI / OCR
-- **Google Gemini** (multiple integration styles used in code):
-  - `@google/generative-ai` (e.g. `src/app/api/ai/analyze-history/route.ts`, `src/app/api/ai/analyze-reports/route.ts`)
-  - `@google/genai` (wrapper service `src/lib/gemini.ts`)
-- **Google Cloud Vision OCR**: `@google-cloud/vision` (`src/lib/ocr.ts`)
+### AI, OCR & Document Processing
+- **Google Gemini & Cloud Vision**: Implemented natively in Go (`backend/internal/gemini/`, `backend/internal/ocr/`).
+- **Native PDF Generation**: Go `maroto/v2` vector rendering (<15 MB RSS) replacing Chromium/Puppeteer for prescription documents.
 
 ### Storage & Media
-- **Cloudinary** for images, raw PDFs, and audio/video uploads:
-  - shared helper: `src/lib/cloudinary.ts`
-  - route-specific usage: upload endpoints for blog images and patient files
+- **Cloudinary**: Unified media storage integrated in Go (`backend/internal/storage/`) and frontend upload forms.
 
-### Key third-party integrations (implemented vs planned)
-| Integration | Purpose | Status | Primary code paths |
+### Key Architecture Components
+| Component | Engine / Tech | Status | Primary Code Paths |
 |---|---|---:|---|
-| Clerk | Admin/Superadmin auth | Implemented | `src/middleware.ts`, `src/lib/auth.ts`, admin APIs |
-| Auth.js / NextAuth | Patient/Staff auth | Implemented | `src/auth.ts`, `src/auth.config.ts`, `/api/auth/[...nextauth]` |
-| Neon Postgres | DB hosting | Implemented | `src/lib/prisma.ts`, `DATABASE_URL` |
-| Prisma | DB access | Implemented | `prisma/schema.prisma`, `src/lib/prisma.ts` |
-| Cloudinary | Media storage | Implemented | `src/lib/cloudinary.ts`, upload routes |
-| Google Vision | OCR | Implemented | `src/lib/ocr.ts`, `src/app/api/ocr/route.ts` |
-| Google Gemini | AI extraction + summaries | Implemented | `src/lib/gemini.ts`, `src/app/api/ai/*` |
-| Google Maps + Places | Hospital/lab finder | Planned | Documented in §12 |
+| Backend API | Go `chi/v5` + `pgx/v5` | Implemented (100% Parity) | `backend/internal/server/`, `backend/cmd/api/` |
+| Auth & Sessions | Go dual Argon2id/Bcrypt + JWT | Implemented | `backend/internal/auth/`, `src/lib/session-token.ts` |
+| Database | PostgreSQL 16 (Local NVMe) | Active | Port 5432, `jackc/pgx/v5` Pool |
+| PDF Generator | Pure Go `maroto/v2` | Implemented (<15MB RSS) | `backend/internal/pdf/` |
+| Reverse Proxy | Caddy v2 / Next.js rewrites | Implemented | `Caddyfile`, `next.config.ts` |
+| Media Storage | Cloudinary API | Implemented | `backend/internal/storage/` |
+| Schema History | Prisma Schema & Migrations | Retained (Read-Only) | `prisma/schema.prisma`, `docs/migration/` |
 
 ---
 

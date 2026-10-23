@@ -2,7 +2,6 @@
 
 import { useState, useMemo } from "react";
 import { Loader2, Check, Search, ChevronDown, Eye, EyeOff } from "lucide-react";
-import { registerUser } from "@/actions/register";
 import { countries } from "@/data/countries";
 
 export function PatientSignupForm() {
@@ -52,13 +51,22 @@ export function PatientSignupForm() {
     const fullPhone = `${selectedCountry.code}${phoneNumber}`;
     formData.set("phone", fullPhone);
 
-    const result = await registerUser(formData);
+    try {
+      const res = await fetch("/api/actions/register", {
+        method: "POST",
+        body: formData,
+      });
+      const result = await res.json();
 
-    if (result.error) {
-      setError(result.error);
+      if (!res.ok || result.error) {
+        setError(result.error || "Failed to create user");
+        setIsLoading(false);
+      } else {
+        setSuccess(true);
+      }
+    } catch {
+      setError("An unexpected network error occurred");
       setIsLoading(false);
-    } else {
-      setSuccess(true);
     }
   };
 

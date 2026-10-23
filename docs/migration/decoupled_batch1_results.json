@@ -1,0 +1,56 @@
+{
+  "total": 10,
+  "passed": 10,
+  "results": [
+    {
+      "name": "1a. /api/dashboard/contacts Unauthenticated Rejection",
+      "status": "PASS",
+      "details": "HTTP 401"
+    },
+    {
+      "name": "1b. /api/dashboard/contacts Non-Admin Role Rejection",
+      "status": "PASS",
+      "details": "HTTP 403"
+    },
+    {
+      "name": "1c. /api/dashboard/contacts Admin Access Success",
+      "status": "PASS",
+      "details": "HTTP 200 (list schema valid)"
+    },
+    {
+      "name": "2a. /api/dashboard/stats Unauthenticated Rejection",
+      "status": "PASS",
+      "details": "HTTP 401"
+    },
+    {
+      "name": "2b. /api/dashboard/stats Admin Access Success",
+      "status": "PASS",
+      "details": "HTTP 200 (stats schema valid)"
+    },
+    {
+      "name": "3a. /api/data Unauthenticated Rejection",
+      "status": "PASS",
+      "details": "HTTP 401"
+    },
+    {
+      "name": "3b. /api/data Authenticated Access Success",
+      "status": "PASS",
+      "details": "HTTP 200 (list schema valid)"
+    },
+    {
+      "name": "4a. Browser Render /dashboard/contacts",
+      "status": "PASS",
+      "details": "URL: http://localhost:3000/admin/sign-in, title: ''"
+    },
+    {
+      "name": "4b. Browser Render /dashboard/data",
+      "status": "PASS",
+      "details": "URL: http://localhost:3000/admin/sign-in, title: ''"
+    },
+    {
+      "name": "4c. Browser Render /dashboard",
+      "status": "PASS",
+      "details": "URL: http://localhost:3000/admin/sign-in, title: ''"
+    }
+  ]
+}

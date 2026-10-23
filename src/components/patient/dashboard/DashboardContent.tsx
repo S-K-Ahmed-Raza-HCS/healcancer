@@ -2,19 +2,34 @@ import React from 'react';
 import { PatientSummaryCard } from './PatientSummaryCard';
 import { PrimaryActionsGrid } from './PrimaryActionsGrid';
 import { InsightsStrip } from './InsightsStrip';
+import { cookies } from "next/headers";
 import { auth } from "@/auth";
 import { getPatientDashboardData } from "@/lib/data/patient-dashboard";
 import { redirect } from 'next/navigation';
+import { verifySessionToken } from "@/lib/session-token";
 
 export async function DashboardContent() {
   const session = await auth();
+  const cookieStore = await cookies();
+  const goSession = cookieStore.get("healcancer_session")?.value;
 
-  if (!session || session.user.role !== "PATIENT") {
+  let role = session?.user?.role;
+  let userId = session?.user?.id;
+
+  if (!role && goSession) {
+    const verified = verifySessionToken(goSession);
+    if (verified) {
+      role = verified.role;
+      userId = verified.sub;
+    }
+  }
+
+  if (!role || role !== "PATIENT" || !userId) {
     redirect("/patient/login");
   }
 
   try {
-    const data = await getPatientDashboardData(session.user.id);
+    const data = await getPatientDashboardData(userId, cookieStore.toString());
 
     return (
       <div className="space-y-10">
@@ -33,3 +48,4 @@ export async function DashboardContent() {
     );
   }
 }
+

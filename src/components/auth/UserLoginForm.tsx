@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { signIn } from "next-auth/react";
 import { Loader2, Eye, EyeOff } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -34,21 +33,58 @@ export function UserLoginForm() {
   const onSubmit = async (data: LoginValues) => {
     setError("");
 
-    const result = await signIn("credentials", {
-      email: data.email,
-      password: data.password,
-      redirect: false,
-    });
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ identifier: data.email, password: data.password }),
+      });
 
-    if (result?.error) {
-      setError("Invalid email or password");
-    } else {
-      window.location.href = redirectUrl;
+      if (!res.ok) {
+        let msg = "Invalid email or password";
+        try {
+          const errData = await res.json();
+          if (errData?.error) msg = errData.error;
+        } catch {}
+        setError(msg);
+        return;
+      }
+
+      const resData = await res.json();
+      const role = resData?.user?.role;
+      const mustChangePassword = resData?.user?.mustChangePassword;
+
+      if (mustChangePassword) {
+        window.location.href = "/auth/change-password";
+        return;
+      }
+
+      if (redirectUrl && redirectUrl !== "/") {
+        window.location.href = redirectUrl;
+        return;
+      }
+
+      let target = "/";
+      if (role === "ADMIN" || role === "SUPERADMIN") {
+        target = "/dashboard";
+      } else if (role === "DOCTOR") {
+        target = "/doctor/dashboard";
+      } else if (role === "NURSE") {
+        target = "/nurse/dashboard";
+      } else if (role === "LAB_OWNER") {
+        target = "/lab/dashboard";
+      } else if (role === "PATIENT") {
+        target = "/patient/reports";
+      }
+
+      window.location.href = target;
+    } catch {
+      setError("An unexpected error occurred. Please try again.");
     }
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 text-left">
+    <form onSubmit={(e) => { e.preventDefault(); handleSubmit(onSubmit)(e); }} className="space-y-4 text-left">
       {error && (
         <div className="bg-red-50 text-red-600 p-3 rounded-md text-sm text-center border border-red-200">
           {error}

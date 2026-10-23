@@ -2,7 +2,6 @@
 
 import React, { useState, useTransition, useRef, useEffect } from 'react';
 import { RefreshCw, CheckCircle2 } from 'lucide-react';
-import { submitContactForm } from '@/actions/contact';
 
 export default function ContactForm() {
   const [isPending, startTransition] = useTransition();
@@ -46,19 +45,29 @@ export default function ContactForm() {
     setIsSuccess(false);
 
     startTransition(async () => {
-      const result = await submitContactForm(formData);
-      if (result.success) {
-        setIsSuccess(true);
-        setFormData({
-          fullName: '',
-          email: '',
-          whoFor: '',
-          message: '',
-          phone: '',
-          agree: false
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(formData)
         });
-      } else {
-        setErrorMsg(result.error || "An error occurred.");
+        const result = await res.json();
+        if (result.success) {
+          setIsSuccess(true);
+          setFormData({
+            fullName: '',
+            email: '',
+            whoFor: '',
+            message: '',
+            phone: '',
+            agree: false
+          });
+        } else {
+          setErrorMsg(result.error || "An error occurred.");
+        }
+      } catch (err) {
+        console.error("Contact form error:", err);
+        setErrorMsg("Failed to submit form. Please check your connection and try again.");
       }
     });
   };

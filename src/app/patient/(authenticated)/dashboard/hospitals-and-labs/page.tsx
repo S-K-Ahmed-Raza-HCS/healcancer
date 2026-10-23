@@ -4,6 +4,9 @@ import { Suspense } from "react";
 import { MapsPageContainer } from "@/components/patient/maps/MapsPageContainer";
 import { DashboardSkeleton } from "@/components/patient/dashboard/DashboardSkeleton";
 
+import { cookies } from "next/headers";
+import { verifySessionToken } from "@/lib/session-token";
+
 export const metadata = {
   title: "Nearby Hospitals & Labs | Heal Cancer",
   description: "Find nearby hospitals and laboratories based on your location.",
@@ -11,10 +14,19 @@ export const metadata = {
 
 export default async function HospitalsAndLabsPage() {
   const session = await auth();
+  const cookieStore = await cookies();
+  const goSession = cookieStore.get("healcancer_session")?.value;
 
-  if (!session || session.user.role !== "PATIENT") {
-    redirect("/auth/cancer-access");
+  let role = session?.user?.role;
+  if (!role && goSession) {
+    const verified = verifySessionToken(goSession);
+    if (verified) role = verified.role;
   }
+
+  if (!role || role !== "PATIENT") {
+    redirect("/patient/login");
+  }
+
 
   // Prefer a browser key for the Maps JS script; fall back to server key if needed.
   // Note: server-to-server Places calls should use `GOOGLE_MAPS_SERVER_API_KEY` in the API route.

@@ -3,7 +3,23 @@
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 
-export function PasswordInput({ name, placeholder, className, required }: { name: string, placeholder?: string, className?: string, required?: boolean }) {
+export function PasswordInput({ 
+  name, 
+  placeholder, 
+  className = "", 
+  required,
+  value,
+  onChange,
+  ...props
+}: { 
+  name: string; 
+  placeholder?: string; 
+  className?: string; 
+  required?: boolean;
+  value?: string;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  [key: string]: any;
+}) {
   const [showPassword, setShowPassword] = useState(false);
 
   return (
@@ -14,6 +30,9 @@ export function PasswordInput({ name, placeholder, className, required }: { name
         placeholder={placeholder} 
         className={className + " pr-10"} 
         required={required} 
+        value={value}
+        onChange={onChange}
+        {...props}
       />
       <button
         type="button"

@@ -1,23 +1,81 @@
-import React from 'react';
-import prisma from '@/lib/prisma';
-import { Mail, Phone, Calendar } from 'lucide-react';
+"use client";
 
-export const dynamic = "force-dynamic";
+import React, { useEffect, useState } from 'react';
+import { Mail, Phone, Calendar, Loader2, AlertCircle, RefreshCw } from 'lucide-react';
 
-export default async function ContactInquiriesPage() {
-  // @ts-ignore - Prisma types might not be generated locally yet
-  const inquiries = await prisma.contactInquiry.findMany({
-    orderBy: { createdAt: 'desc' }
-  });
+interface ContactInquiry {
+  id: string;
+  fullName: string;
+  email: string;
+  phone?: string | null;
+  whoFor: string;
+  message: string;
+  agree: boolean;
+  status: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export default function ContactInquiriesPage() {
+  const [inquiries, setInquiries] = useState<ContactInquiry[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  const fetchInquiries = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await fetch('/api/dashboard/contacts');
+      if (!res.ok) {
+        throw new Error(`Failed to load inquiries (HTTP ${res.status})`);
+      }
+      const data = await res.json();
+      setInquiries(Array.isArray(data) ? data : []);
+    } catch (err: any) {
+      console.error("Error fetching contact inquiries:", err);
+      setError(err.message || "Failed to load contact inquiries.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchInquiries();
+  }, []);
 
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Contact Inquiries</h1>
+        <button
+          onClick={fetchInquiries}
+          disabled={loading}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors disabled:opacity-50"
+        >
+          <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
+          Refresh
+        </button>
       </div>
 
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-        {inquiries.length === 0 ? (
+        {loading ? (
+          <div className="p-16 text-center text-gray-500">
+            <Loader2 className="w-8 h-8 mx-auto mb-3 text-blue-600 animate-spin" />
+            <p className="text-sm font-medium">Loading contact inquiries...</p>
+          </div>
+        ) : error ? (
+          <div className="p-12 text-center text-red-600">
+            <AlertCircle className="w-10 h-10 mx-auto mb-3 text-red-500" />
+            <p className="text-base font-semibold">Unable to load inquiries</p>
+            <p className="text-sm text-red-500 mt-1 max-w-md mx-auto">{error}</p>
+            <button
+              onClick={fetchInquiries}
+              className="mt-4 px-4 py-2 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm font-medium hover:bg-red-100 transition-colors"
+            >
+              Retry
+            </button>
+          </div>
+        ) : inquiries.length === 0 ? (
           <div className="p-12 text-center text-gray-500">
             <Mail className="w-12 h-12 mx-auto mb-4 text-gray-300" />
             <p className="text-lg font-medium">No inquiries found.</p>
@@ -36,7 +94,7 @@ export default async function ContactInquiriesPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
-                {inquiries.map((inquiry: any) => (
+                {inquiries.map((inquiry) => (
                   <tr key={inquiry.id} className="hover:bg-gray-50/50 transition-colors">
                     <td className="p-4 align-top">
                       <div className="font-bold text-gray-900">{inquiry.fullName}</div>

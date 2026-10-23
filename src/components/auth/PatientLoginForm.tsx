@@ -1,36 +1,18 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
-import { signIn } from "next-auth/react";
+import { useSearchParams } from "next/navigation";
 import { Loader2, Eye, EyeOff } from "lucide-react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
-
-const loginSchema = z.object({
-  patientId: z.string().min(1, "Patient ID is required"),
-  password: z.string().min(1, "Password is required"),
-});
-
-type LoginValues = z.infer<typeof loginSchema>;
 
 export function PatientLoginForm() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const redirectUrl = searchParams.get("redirect_url") || "/patient/reports";
   const [error, setError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [isAutoLoggingIn, setIsAutoLoggingIn] = useState(false);
-  
-  const {
-    register,
-    handleSubmit,
-    setValue,
-    formState: { errors, isSubmitting },
-  } = useForm<LoginValues>({
-    resolver: zodResolver(loginSchema),
-  });
+  const [patientIdVal, setPatientIdVal] = useState("");
+  const [passwordVal, setPasswordVal] = useState("");
 
   useEffect(() => {
     const loginId = searchParams.get("phone") || searchParams.get("patientId") || searchParams.get("email");
@@ -40,45 +22,73 @@ export function PatientLoginForm() {
       const autoLogin = async () => {
         setError("");
         setIsAutoLoggingIn(true);
-        // Pre-fill the form fields for better visual feedback
-        setValue("patientId", loginId);
-        setValue("password", otp);
+        setPatientIdVal(loginId);
+        setPasswordVal(otp);
 
-        const result = await signIn("credentials", {
-          patientId: loginId,
-          password: otp,
-          redirect: false,
-        });
+        try {
+          const res = await fetch("/api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ identifier: loginId, password: otp }),
+          });
 
-        if (result?.error) {
+          if (res.ok) {
+            window.location.href = redirectUrl;
+            return;
+          }
+
           setError("Failed to automatically sign in. The link may have expired or is invalid.");
           setIsAutoLoggingIn(false);
-        } else {
-          window.location.href = redirectUrl;
+        } catch {
+          setError("Failed to automatically sign in. The link may have expired or is invalid.");
+          setIsAutoLoggingIn(false);
         }
       };
       autoLogin();
     }
-  }, [searchParams, redirectUrl, setValue]);
+  }, [searchParams, redirectUrl]);
 
-  const onSubmit = async (data: LoginValues) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
     setError("");
 
-    const result = await signIn("credentials", {
-      patientId: data.patientId,
-      password: data.password,
-      redirect: false,
-    });
+    const formData = new FormData(e.currentTarget);
+    const pid = ((formData.get("patientId") as string) || patientIdVal).trim();
+    const pwd = (formData.get("password") as string) || passwordVal;
 
-    if (result?.error) {
-      setError("Invalid Patient ID or password");
-    } else {
+    if (!pid) {
+      setError("Patient ID is required");
+      return;
+    }
+    if (!pwd) {
+      setError("Password is required");
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ identifier: pid, password: pwd }),
+      });
+
+      if (!res.ok) {
+        setError("Invalid Patient ID or password");
+        setIsSubmitting(false);
+        return;
+      }
+
       window.location.href = redirectUrl;
+    } catch {
+      setError("An unexpected error occurred. Please try again.");
+      setIsSubmitting(false);
     }
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 text-left">
+    <form onSubmit={handleSubmit} className="space-y-4 text-left">
       {error && (
         <div className="bg-red-50 text-red-600 p-3 rounded-md text-sm text-center border border-red-200">
           {error}
@@ -86,31 +96,36 @@ export function PatientLoginForm() {
       )}
       
       <div>
-        <label className="block text-xs font-medium text-[#374151] mb-1">Patient ID</label>
+        <label htmlFor="patientId" className="block text-xs font-medium text-[#374151] mb-1">Patient ID</label>
         <input 
-          {...register("patientId")}
+          id="patientId"
+          name="patientId"
           type="text" 
+          value={patientIdVal}
+          onChange={(e) => setPatientIdVal(e.target.value)}
           className="w-full px-3 py-2 text-sm rounded-lg border border-[#D1D5DB] focus:ring-1 focus:ring-[#2563EB] focus:border-[#2563EB] outline-none text-[#111827] placeholder-[#6B7280] transition-colors"
           placeholder="HCS-12345678"
+          required
         />
-        {errors.patientId && (
-          <p className="text-red-500 text-xs mt-1">{errors.patientId.message}</p>
-        )}
       </div>
 
       <div>
         <div className="flex justify-between items-center mb-1">
-          <label className="block text-xs font-medium text-[#374151]">Password</label>
+          <label htmlFor="password" className="block text-xs font-medium text-[#374151]">Password</label>
           <a href="/patient/forgot-id" className="text-[11px] font-bold text-pink-600 hover:text-pink-700 hover:underline">
             Forgot your Patient ID?
           </a>
         </div>
         <div className="relative">
           <input 
-            {...register("password")}
+            id="password"
+            name="password"
             type={showPassword ? "text" : "password"} 
+            value={passwordVal}
+            onChange={(e) => setPasswordVal(e.target.value)}
             className="w-full pl-3 pr-10 py-2 text-sm rounded-lg border border-[#D1D5DB] focus:ring-1 focus:ring-[#2563EB] focus:border-[#2563EB] outline-none text-[#111827] placeholder-[#6B7280] transition-colors"
             placeholder="••••••••"
+            required
           />
           <button
             type="button"
@@ -120,9 +135,6 @@ export function PatientLoginForm() {
             {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
           </button>
         </div>
-        {errors.password && (
-          <p className="text-red-500 text-xs mt-1">{errors.password.message}</p>
-        )}
       </div>
 
       <button 

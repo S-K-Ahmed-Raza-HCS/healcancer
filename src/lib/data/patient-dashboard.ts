@@ -1,59 +1,44 @@
-import prisma from "@/lib/prisma";
+import { cookies } from "next/headers";
 
-export async function getPatientDashboardData(userId: string) {
-  const patient = await prisma.patient.findUnique({
-    where: { id: userId },
-    include: {
-      history: {
-        include: {
-          treatmentPlan: {
-            orderBy: { createdAt: "desc" },
-            take: 1,
-          },
-        },
-      },
-    },
-  });
-
-  if (!patient) {
-    throw new Error("Patient not found");
+export async function getPatientDashboardData(userId: string, cookieHeader?: string) {
+  const goApiUrl = process.env.NEXT_PUBLIC_GO_API_URL || "http://127.0.0.1:8080";
+  let cookieVal = cookieHeader;
+  if (!cookieVal) {
+    try {
+      const cookieStore = await cookies();
+      cookieVal = cookieStore.toString();
+    } catch {
+      // not in request context
+    }
   }
 
-  // Get the latest treatment plan
-  const latestPlan = patient.history?.treatmentPlan?.[0];
-
-  // Get any high-risk alerts from RiskAssessment
-  const latestAlert = await prisma.riskAssessment.findFirst({
-    where: { 
-      name: patient.name,
-      bucket: { in: ["HIGH", "URGENT", "DANGEROUS"] }
-    },
-    orderBy: { createdAt: "desc" }
-  });
-
-  // Extract location from address JSON
-  let location = "Not set";
-  const patientData = patient as any;
-  if (patientData.address && typeof patientData.address === 'object') {
-      const addr = patientData.address;
-      if (addr.city && addr.state) {
-          location = `${addr.city}, ${addr.state}`;
-      } else if (addr.city) {
-          location = addr.city;
-      }
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  if (cookieVal) {
+    headers["Cookie"] = cookieVal;
   }
 
-  // Derive next medicine (mock logic for now based on treatment plan existence)
-  const nextMedicine = latestPlan ? "Morning Dosage (9:00 AM)" : null;
+  const res = await fetch(`${goApiUrl}/api/patient/dashboard`, {
+    headers,
+    cache: "no-store",
+  });
 
+  if (!res.ok) {
+    if (res.status === 404) {
+      throw new Error("Patient not found");
+    }
+    throw new Error(`Failed to fetch patient dashboard: ${res.status}`);
+  }
+
+  const data = await res.json();
   return {
-    name: patient.name,
-    patientId: patientData.patientId || "HCS-12345678",
-    profileImage: patientData.profileImageUrl || `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(patient.name || 'HCS')}`,
-    location: location,
-    phone: patientData.phoneNumber || "No phone linked",
-    nextAppointment: latestPlan?.followUpDate ? latestPlan.followUpDate.toISOString() : null,
-    nextMedicine: nextMedicine,
-    urgentAlert: latestAlert ? latestAlert.bucket : null,
+    name: data.name || "",
+    patientId: data.patientId || "HCS-12345678",
+    profileImage: data.profileImage || `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(data.name || 'HCS')}`,
+    location: data.location || "Not set",
+    phone: data.phone || "No phone linked",
+    nextAppointment: data.nextAppointment || null,
+    nextMedicine: data.nextMedicine || null,
+    urgentAlert: data.urgentAlert || null,
   };
 }
+

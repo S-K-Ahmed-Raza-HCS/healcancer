@@ -8,7 +8,6 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { logout } from '@/actions/auth';
 
 export default function ChangePasswordPage() {
     const router = useRouter();
@@ -16,6 +15,15 @@ export default function ChangePasswordPage() {
     const [error, setError] = useState<string | null>(null);
     const [showNewPassword, setShowNewPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+    const handleLogout = async (redirectTarget: string = '/staff/login') => {
+        try {
+            await fetch('/api/auth/signout', { method: 'POST' });
+        } catch (e) {
+            console.error("Logout error:", e);
+        }
+        window.location.href = redirectTarget;
+    };
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -40,7 +48,7 @@ export default function ChangePasswordPage() {
             });
 
             if (res.ok) {
-                 await logout('/staff/login?passwordUpdated=true');
+                 await handleLogout('/staff/login?passwordUpdated=true');
             } else {
                 const data = await res.json();
                 setError(data.error || "Failed to update password");
@@ -100,7 +108,7 @@ export default function ChangePasswordPage() {
                         </div>
                     </CardContent>
                     <CardFooter className="flex justify-between border-t bg-slate-50/50 p-6">
-                         <Button variant="ghost" type="button" onClick={() => logout()}>
+                         <Button variant="ghost" type="button" onClick={() => handleLogout()}>
                             <LogOut className="mr-2 h-4 w-4" /> Sign Out
                         </Button>
                         <Button type="submit" disabled={loading}>

@@ -1,19 +1,20 @@
-import { clerkMiddleware } from "@clerk/nextjs/server";
 import createMiddleware from "next-intl/middleware";
+import { type NextRequest, NextResponse } from "next/server";
 import { routing } from "./i18n/routing";
 
 const intlMiddleware = createMiddleware(routing);
 
-export default clerkMiddleware((auth, req) => {
-  // Exclude specific functional routes from next-intl localization
+export default function middleware(req: NextRequest) {
   const path = req.nextUrl.pathname;
+
+  // Exclude API routes and specific functional routes from next-intl localization
   if (
+    path.startsWith("/api") ||
     path.startsWith("/doctor") ||
     path.startsWith("/patient") ||
     path.startsWith("/dashboard") ||
     path.startsWith("/nurse") ||
     path.startsWith("/lab") ||
-    path.startsWith("/api") ||
     path.startsWith("/admin") ||
     path.startsWith("/staff") ||
     path.startsWith("/risk-check") ||
@@ -21,11 +22,11 @@ export default clerkMiddleware((auth, req) => {
     path === "/sitemap.xml" ||
     path === "/robots.txt"
   ) {
-    return;
+    return NextResponse.next();
   }
 
   return intlMiddleware(req);
-});
+}
 
 export const config = {
   matcher: [

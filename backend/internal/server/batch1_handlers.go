@@ -1,12 +1,15 @@
 package server
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
+	"log"
 	"net/http"
 	"os"
 	"regexp"
 	"strings"
+	"time"
 
 	"github.com/go-chi/chi/v5"
 	"healcancer/backend/internal/auth"
@@ -14,7 +17,10 @@ import (
 	"healcancer/backend/internal/repository"
 )
 
-var emailRegex = regexp.MustCompile(`^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$`)
+var (
+	emailRegex       = regexp.MustCompile(`^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$`)
+	indianPhoneRegex = regexp.MustCompile(`^(?:\+91|91)?[6789]\d{9}$`)
+)
 
 // handleTestRoute handles GET /api/test-route
 func (s *Server) handleTestRoute(w http.ResponseWriter, r *http.Request) {
@@ -71,11 +77,12 @@ func (s *Server) handleDataCreate(w http.ResponseWriter, r *http.Request) {
 func (s *Server) handleContactSubmit(w http.ResponseWriter, r *http.Request) {
 	var req struct {
 		FullName string  `json:"fullName"`
-		Email    string  `json:"email"`
-		WhoFor   string  `json:"whoFor"`
-		Message  string  `json:"message"`
+		Email    *string `json:"email"`
+		WhoFor   *string `json:"whoFor"`
+		Message  *string `json:"message"`
 		Phone    *string `json:"phone"`
 		Agree    bool    `json:"agree"`
+		BotField string  `json:"botField"` // Honeypot anti-spam field
 	}
 	r.Body = http.MaxBytesReader(w, r.Body, 64*1024)
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
@@ -83,31 +90,100 @@ func (s *Server) handleContactSubmit(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if strings.TrimSpace(req.FullName) == "" || strings.TrimSpace(req.Email) == "" || strings.TrimSpace(req.Message) == "" {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"success": false, "error": "fullName, email, and message are required"})
+	// 1. Anti-spam Honeypot validation
+	if strings.TrimSpace(req.BotField) != "" {
+		log.Printf("[Contact] Bot detected in contact form submission (honeypot: %q)", req.BotField)
+		writeJSON(w, http.StatusBadRequest, map[string]any{"success": false, "error": "Submission blocked"})
 		return
 	}
 
-	if len(req.FullName) > 100 || len(req.Email) > 100 || len(req.WhoFor) > 50 || len(req.Message) > 5000 {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"success": false, "error": "input exceeds allowed character limits"})
+	// 2. Full Name validation
+	fullName := strings.TrimSpace(req.FullName)
+	if fullName == "" {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"success": false, "error": "Name is required"})
+		return
+	}
+	if len(fullName) > 100 {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"success": false, "error": "Name exceeds allowed character limit"})
 		return
 	}
 
-	if !emailRegex.MatchString(req.Email) {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"success": false, "error": "invalid email format"})
+	// 3. Agreement validation
+	if !req.Agree {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"success": false, "error": "You must agree to the privacy policy"})
 		return
+	}
+
+	// 4. Contact validation: Phone and/or Email
+	var cleanPhone *string
+	if req.Phone != nil {
+		p := strings.ReplaceAll(strings.ReplaceAll(strings.TrimSpace(*req.Phone), " ", ""), "-", "")
+		if p != "" {
+			if len(p) > 20 || !indianPhoneRegex.MatchString(p) {
+				writeJSON(w, http.StatusBadRequest, map[string]any{"success": false, "error": "Please provide a valid Indian Phone Number."})
+				return
+			}
+			cleanPhone = &p
+		}
+	}
+
+	var cleanEmail *string
+	if req.Email != nil {
+		em := strings.TrimSpace(*req.Email)
+		if em != "" {
+			if len(em) > 100 {
+				writeJSON(w, http.StatusBadRequest, map[string]any{"success": false, "error": "email exceeds allowed character limit"})
+				return
+			}
+			if !emailRegex.MatchString(em) {
+				writeJSON(w, http.StatusBadRequest, map[string]any{"success": false, "error": "invalid email format"})
+				return
+			}
+			cleanEmail = &em
+		}
+	}
+
+	if cleanPhone == nil && cleanEmail == nil {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"success": false, "error": "A valid phone number or email is required"})
+		return
+	}
+
+	// 5. Optional metadata character limits
+	var cleanWhoFor *string
+	if req.WhoFor != nil {
+		wf := strings.TrimSpace(*req.WhoFor)
+		if wf != "" {
+			if len(wf) > 50 {
+				writeJSON(w, http.StatusBadRequest, map[string]any{"success": false, "error": "whoFor exceeds allowed character limit"})
+				return
+			}
+			cleanWhoFor = &wf
+		}
+	}
+
+	var cleanMessage *string
+	if req.Message != nil {
+		msg := strings.TrimSpace(*req.Message)
+		if msg != "" {
+			if len(msg) > 5000 {
+				writeJSON(w, http.StatusBadRequest, map[string]any{"success": false, "error": "message exceeds allowed character limit"})
+				return
+			}
+			cleanMessage = &msg
+		}
 	}
 
 	inquiry, err := s.Repo.CreateContactInquiry(r.Context(), &models.ContactInquiry{
-		FullName: req.FullName,
-		Email:    req.Email,
-		WhoFor:   req.WhoFor,
-		Message:  req.Message,
-		Phone:    req.Phone,
+		FullName: fullName,
+		Email:    cleanEmail,
+		WhoFor:   cleanWhoFor,
+		Message:  cleanMessage,
+		Phone:    cleanPhone,
 		Agree:    req.Agree,
 		Status:   "pending",
 	})
 	if err != nil {
+		log.Printf("[Contact] Error creating contact inquiry in database: %v", err)
 		writeJSON(w, http.StatusInternalServerError, map[string]any{
 			"success": false,
 			"error":   "Failed to submit form",
@@ -115,10 +191,81 @@ func (s *Server) handleContactSubmit(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// 6. Asynchronously send Discord Webhook notification
+	s.SendDiscordContactWebhook(inquiry)
+
 	writeJSON(w, http.StatusOK, map[string]any{
 		"success": true,
 		"inquiry": inquiry,
 	})
+}
+
+// SendDiscordContactWebhook dispatches a rich embed to Discord without blocking the client.
+func (s *Server) SendDiscordContactWebhook(ci *models.ContactInquiry) {
+	webhookURL := strings.TrimSpace(s.Config.DiscordWebhookURL)
+	if webhookURL == "" {
+		return
+	}
+
+	phoneStr := "Not provided"
+	if ci.Phone != nil && *ci.Phone != "" {
+		phoneStr = *ci.Phone
+	}
+
+	type discordField struct {
+		Name   string `json:"name"`
+		Value  string `json:"value"`
+		Inline bool   `json:"inline"`
+	}
+	fields := []discordField{
+		{Name: "Name", Value: ci.FullName, Inline: true},
+		{Name: "Phone", Value: phoneStr, Inline: true},
+	}
+	if ci.Email != nil && *ci.Email != "" {
+		fields = append(fields, discordField{Name: "Email", Value: *ci.Email, Inline: true})
+	}
+	if ci.WhoFor != nil && *ci.WhoFor != "" {
+		fields = append(fields, discordField{Name: "Inquiring For", Value: *ci.WhoFor, Inline: true})
+	}
+	if ci.Message != nil && *ci.Message != "" {
+		fields = append(fields, discordField{Name: "Message", Value: *ci.Message, Inline: false})
+	}
+
+	type discordEmbed struct {
+		Title     string         `json:"title"`
+		Color     int            `json:"color"`
+		Fields    []discordField `json:"fields"`
+		Timestamp string         `json:"timestamp"`
+	}
+	type discordPayload struct {
+		Embeds []discordEmbed `json:"embeds"`
+	}
+
+	payload := discordPayload{
+		Embeds: []discordEmbed{
+			{
+				Title:     "🚨 New Quick Care Inquiry",
+				Color:     3447003, // Blue
+				Fields:    fields,
+				Timestamp: time.Now().UTC().Format(time.RFC3339),
+			},
+		},
+	}
+
+	body, err := json.Marshal(payload)
+	if err != nil {
+		return
+	}
+
+	go func() {
+		client := &http.Client{Timeout: 5 * time.Second}
+		resp, postErr := client.Post(webhookURL, "application/json", bytes.NewReader(body))
+		if postErr != nil {
+			log.Printf("[Discord Webhook] Failed to dispatch inquiry notification: %v", postErr)
+			return
+		}
+		defer resp.Body.Close()
+	}()
 }
 
 // handleAuthorsList handles GET /api/authors (public)

@@ -6,10 +6,10 @@ import { Mail, Phone, Calendar, Loader2, AlertCircle, RefreshCw } from 'lucide-r
 interface ContactInquiry {
   id: string;
   fullName: string;
-  email: string;
+  email?: string | null;
   phone?: string | null;
-  whoFor: string;
-  message: string;
+  whoFor?: string | null;
+  message?: string | null;
   agree: boolean;
   status: string;
   createdAt: string;
@@ -94,44 +94,69 @@ export default function ContactInquiriesPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
-                {inquiries.map((inquiry) => (
-                  <tr key={inquiry.id} className="hover:bg-gray-50/50 transition-colors">
-                    <td className="p-4 align-top">
-                      <div className="font-bold text-gray-900">{inquiry.fullName}</div>
-                      <div className="text-sm text-gray-500 flex items-center gap-1 mt-1">
-                        <Mail size={14} /> {inquiry.email}
-                      </div>
-                      {inquiry.phone && (
-                        <div className="text-sm text-gray-500 flex items-center gap-1 mt-1">
-                          <Phone size={14} /> {inquiry.phone}
+                {inquiries.map((inquiry) => {
+                  const cleanedPhone = inquiry.phone ? inquiry.phone.replace(/[\s-]/g, '') : null;
+                  const waNumber = cleanedPhone ? (cleanedPhone.startsWith('+') ? cleanedPhone.slice(1) : cleanedPhone.startsWith('91') ? cleanedPhone : `91${cleanedPhone}`) : null;
+                  return (
+                    <tr key={inquiry.id} className="hover:bg-gray-50/50 transition-colors">
+                      <td className="p-4 align-top">
+                        <div className="font-bold text-gray-900">{inquiry.fullName}</div>
+                        {inquiry.email && (
+                          <div className="text-sm text-gray-500 flex items-center gap-1 mt-1">
+                            <Mail size={14} /> {inquiry.email}
+                          </div>
+                        )}
+                        {inquiry.phone && (
+                          <div className="text-sm text-gray-500 flex items-center gap-1 mt-1">
+                            <Phone size={14} /> {inquiry.phone}
+                          </div>
+                        )}
+                      </td>
+                      <td className="p-4 align-top text-gray-700">
+                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${inquiry.whoFor ? "bg-blue-100 text-blue-800" : "bg-emerald-100 text-emerald-800"}`}>
+                          {inquiry.whoFor || "Quick Care"}
+                        </span>
+                      </td>
+                      <td className="p-4 align-top text-gray-700 max-w-md">
+                        <p className="whitespace-pre-wrap text-sm text-slate-600">
+                          {inquiry.message || "Quick Care WhatsApp inquiry."}
+                        </p>
+                      </td>
+                      <td className="p-4 align-top text-gray-500 text-sm whitespace-nowrap">
+                        <div className="flex items-center gap-1">
+                          <Calendar size={14} />
+                          {new Date(inquiry.createdAt).toLocaleDateString()}
                         </div>
-                      )}
-                    </td>
-                    <td className="p-4 align-top text-gray-700">
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                        {inquiry.whoFor}
-                      </span>
-                    </td>
-                    <td className="p-4 align-top text-gray-700 max-w-md">
-                      <p className="whitespace-pre-wrap text-sm">{inquiry.message}</p>
-                    </td>
-                    <td className="p-4 align-top text-gray-500 text-sm whitespace-nowrap">
-                      <div className="flex items-center gap-1">
-                        <Calendar size={14} />
-                        {new Date(inquiry.createdAt).toLocaleDateString()}
-                      </div>
-                    </td>
-                    <td className="p-4 align-top text-right">
-                      <a 
-                        href={`mailto:${inquiry.email}?subject=Reply to your inquiry regarding Heal Cancer`}
-                        className="inline-flex items-center justify-center px-4 py-2 bg-blue-600 text-white rounded-lg font-medium text-sm hover:bg-blue-700 transition-colors shadow-sm"
-                      >
-                        <Mail className="w-4 h-4 mr-2" />
-                        Reply
-                      </a>
-                    </td>
-                  </tr>
-                ))}
+                      </td>
+                      <td className="p-4 align-top text-right">
+                        <div className="flex items-center justify-end gap-2">
+                          {waNumber && (
+                            <a
+                              href={`https://wa.me/${waNumber}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center justify-center px-3 py-1.5 bg-emerald-600 text-white rounded-lg font-medium text-xs hover:bg-emerald-700 transition-colors shadow-sm"
+                            >
+                              WhatsApp
+                            </a>
+                          )}
+                          {inquiry.email && (
+                            <a 
+                              href={`mailto:${inquiry.email}?subject=Reply to your inquiry regarding Heal Cancer`}
+                              className="inline-flex items-center justify-center px-3 py-1.5 bg-blue-600 text-white rounded-lg font-medium text-xs hover:bg-blue-700 transition-colors shadow-sm"
+                            >
+                              <Mail className="w-3.5 h-3.5 mr-1" />
+                              Reply
+                            </a>
+                          )}
+                          {!waNumber && !inquiry.email && (
+                            <span className="text-xs text-gray-400">No contact method</span>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

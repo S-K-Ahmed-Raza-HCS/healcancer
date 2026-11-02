@@ -321,9 +321,9 @@ type DataRecord struct {
 type ContactInquiry struct {
 	ID        string    `json:"id"`
 	FullName  string    `json:"fullName"`
-	Email     string    `json:"email"`
-	WhoFor    string    `json:"whoFor"`
-	Message   string    `json:"message"`
+	Email     *string   `json:"email,omitempty"`
+	WhoFor    *string   `json:"whoFor,omitempty"`
+	Message   *string   `json:"message,omitempty"`
 	Phone     *string   `json:"phone,omitempty"`
 	Agree     bool      `json:"agree"`
 	Status    string    `json:"status"`

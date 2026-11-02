@@ -8,8 +8,8 @@ export const routing = defineRouting({
   // Used when no locale matches
   defaultLocale: 'en',
   
-  // Always use a locale prefix in the URL
-  localePrefix: 'always'
+  // English (default) does not require /en prefix in URLs
+  localePrefix: 'as-needed'
 });
 
 // Lightweight wrappers around Next.js' navigation APIs

@@ -40,6 +40,15 @@ func main() {
 	}
 	defer db.Close()
 
+	// Apply safe additive migrations for ContactInquiry optional fields
+	if _, migErr := db.Pool.Exec(context.Background(), `
+		ALTER TABLE IF EXISTS "ContactInquiry" ALTER COLUMN "email" DROP NOT NULL;
+		ALTER TABLE IF EXISTS "ContactInquiry" ALTER COLUMN "whoFor" DROP NOT NULL;
+		ALTER TABLE IF EXISTS "ContactInquiry" ALTER COLUMN "message" DROP NOT NULL;
+	`); migErr != nil {
+		logger.Warn("Failed to execute schema relaxation migration", "error", migErr)
+	}
+
 	srv := server.New(cfg, db)
 
 	// Graceful shutdown channel

@@ -847,11 +847,14 @@ func TestDashboardContactsAndStatsEndpoints(t *testing.T) {
 
 	// Seed synthetic contact inquiry
 	testPhone := "+919876543210"
+	testEmail := fmt.Sprintf("inquiry_%s@test.local", suffix)
+	testWhoFor := "Self"
+	testMsg := "Testing admin dashboard contacts retrieval"
 	ci, err := srv.Repo.CreateContactInquiry(ctx, &models.ContactInquiry{
 		FullName: "Synthetic Admin Tester",
-		Email:    fmt.Sprintf("inquiry_%s@test.local", suffix),
-		WhoFor:   "Self",
-		Message:  "Testing admin dashboard contacts retrieval",
+		Email:    &testEmail,
+		WhoFor:   &testWhoFor,
+		Message:  &testMsg,
 		Phone:    &testPhone,
 		Agree:    true,
 		Status:   "pending",

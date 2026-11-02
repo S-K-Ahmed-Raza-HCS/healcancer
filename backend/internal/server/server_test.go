@@ -64,6 +64,11 @@ func initTestServer() {
 		db, err := database.New(ctx, cfg)
 		cancel()
 		if err == nil {
+			_, _ = db.Pool.Exec(context.Background(), `
+				ALTER TABLE IF EXISTS "ContactInquiry" ALTER COLUMN "email" DROP NOT NULL;
+				ALTER TABLE IF EXISTS "ContactInquiry" ALTER COLUMN "whoFor" DROP NOT NULL;
+				ALTER TABLE IF EXISTS "ContactInquiry" ALTER COLUMN "message" DROP NOT NULL;
+			`)
 			srv := server.New(cfg, db)
 			testServerCache = srv
 			return

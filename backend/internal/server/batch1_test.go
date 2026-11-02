@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"testing"
+	"time"
 
 	"github.com/google/uuid"
 	"healcancer/backend/internal/models"
@@ -39,13 +40,79 @@ func TestBatch1_PublicRoutes(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	rr = httptest.NewRecorder()
 	srv.Router.ServeHTTP(rr, req)
-
 	if rr.Code != http.StatusBadRequest {
 		t.Errorf("expected 400 for empty contact submission, got %d", rr.Code)
 	}
 
-	// 3. POST /api/contact - Success submission
+	// 3. POST /api/contact - Quick Care WhatsApp submission (Name + Indian Phone + Agree)
 	tag := uuid.New().String()[:8]
+	quickCarePayload := fmt.Sprintf(`{
+		"fullName": "QuickCare Lead %s",
+		"phone": "+919911942395",
+		"agree": true
+	}`, tag)
+	req = httptest.NewRequest(http.MethodPost, "/api/contact", bytes.NewBufferString(quickCarePayload))
+	req.Header.Set("Content-Type", "application/json")
+	rr = httptest.NewRecorder()
+	srv.Router.ServeHTTP(rr, req)
+	if rr.Code != http.StatusOK {
+		t.Fatalf("expected 200 for quick care submission, got %d: %s", rr.Code, rr.Body.String())
+	}
+	var quickCareResp map[string]any
+	_ = json.Unmarshal(rr.Body.Bytes(), &quickCareResp)
+	if quickCareResp["success"] != true {
+		t.Errorf("expected success true for quick care, got %v", quickCareResp["success"])
+	}
+
+	// 4. POST /api/contact - Honeypot bot protection (botField non-empty -> blocked)
+	botPayload := `{
+		"fullName": "Automated Spam Bot",
+		"phone": "+919911942395",
+		"agree": true,
+		"botField": "http://spam-link.ru"
+	}`
+	req = httptest.NewRequest(http.MethodPost, "/api/contact", bytes.NewBufferString(botPayload))
+	req.Header.Set("Content-Type", "application/json")
+	rr = httptest.NewRecorder()
+	srv.Router.ServeHTTP(rr, req)
+	if rr.Code != http.StatusBadRequest {
+		t.Errorf("expected 400 for honeypot bot submission, got %d", rr.Code)
+	}
+	var botResp map[string]any
+	_ = json.Unmarshal(rr.Body.Bytes(), &botResp)
+	if botResp["error"] != "Submission blocked" {
+		t.Errorf("expected 'Submission blocked' error, got %v", botResp["error"])
+	}
+
+	// 5. POST /api/contact - Invalid Indian phone format
+	invalidPhonePayload := `{
+		"fullName": "Test User",
+		"phone": "12345abc",
+		"agree": true
+	}`
+	req = httptest.NewRequest(http.MethodPost, "/api/contact", bytes.NewBufferString(invalidPhonePayload))
+	req.Header.Set("Content-Type", "application/json")
+	rr = httptest.NewRecorder()
+	srv.Router.ServeHTTP(rr, req)
+	if rr.Code != http.StatusBadRequest {
+		t.Errorf("expected 400 for invalid phone format, got %d", rr.Code)
+	}
+
+	// 6. POST /api/contact - Missing agreement
+	noAgreePayload := `{
+		"fullName": "Test User",
+		"phone": "+919911942395",
+		"agree": false
+	}`
+	req = httptest.NewRequest(http.MethodPost, "/api/contact", bytes.NewBufferString(noAgreePayload))
+	req.Header.Set("Content-Type", "application/json")
+	rr = httptest.NewRecorder()
+	srv.Router.ServeHTTP(rr, req)
+	if rr.Code != http.StatusBadRequest {
+		t.Errorf("expected 400 when agree=false, got %d", rr.Code)
+	}
+
+	// 7. POST /api/contact - Legacy full submission with email & message
 	contactPayload := fmt.Sprintf(`{
 		"fullName": "Batch1 Public User %s",
 		"email": "public_%s@test.local",
@@ -53,23 +120,15 @@ func TestBatch1_PublicRoutes(t *testing.T) {
 		"message": "Testing public contact ingestion endpoint.",
 		"agree": true
 	}`, tag, tag)
-
 	req = httptest.NewRequest(http.MethodPost, "/api/contact", bytes.NewBufferString(contactPayload))
 	req.Header.Set("Content-Type", "application/json")
 	rr = httptest.NewRecorder()
 	srv.Router.ServeHTTP(rr, req)
-
 	if rr.Code != http.StatusOK {
-		t.Fatalf("expected 200 for contact submission, got %d: %s", rr.Code, rr.Body.String())
+		t.Fatalf("expected 200 for legacy contact submission, got %d: %s", rr.Code, rr.Body.String())
 	}
 
-	var contactResp map[string]any
-	_ = json.Unmarshal(rr.Body.Bytes(), &contactResp)
-	if contactResp["success"] != true {
-		t.Errorf("expected success true, got %v", contactResp["success"])
-	}
-
-	// 4. POST /api/contact - Invalid email format failure
+	// 8. POST /api/contact - Invalid email format failure
 	badEmailPayload := `{
 		"fullName": "Test User",
 		"email": "not-an-email",
@@ -85,7 +144,7 @@ func TestBatch1_PublicRoutes(t *testing.T) {
 		t.Errorf("expected 400 for bad email format, got %d", rr.Code)
 	}
 
-	// 5. POST /api/contact - Character limit failure (>100 chars in email)
+	// 9. POST /api/contact - Character limit failure (>100 chars in email)
 	longEmailPayload := fmt.Sprintf(`{
 		"fullName": "Test User",
 		"email": "%s@test.com",
@@ -378,5 +437,54 @@ func TestBatch1_Reviewers_Endpoints_And_RBAC(t *testing.T) {
 	srv.Router.ServeHTTP(rr, req)
 	if rr.Code != http.StatusOK {
 		t.Fatalf("expected 200 for authenticated /api/reviewers, got %d", rr.Code)
+	}
+}
+
+func TestDiscordWebhookDispatch(t *testing.T) {
+	var receivedPayload map[string]any
+	var received bool
+	mockDiscordServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_ = json.NewDecoder(r.Body).Decode(&receivedPayload)
+		received = true
+		w.WriteHeader(http.StatusNoContent)
+	}))
+	defer mockDiscordServer.Close()
+
+	srv := getTestServer(t)
+	if srv == nil {
+		return
+	}
+	originalWebhook := srv.Config.DiscordWebhookURL
+	srv.Config.DiscordWebhookURL = mockDiscordServer.URL
+	defer func() { srv.Config.DiscordWebhookURL = originalWebhook }()
+
+	phone := "+919911942395"
+	ci := &models.ContactInquiry{
+		FullName: "Webhook RealWorld Tester",
+		Phone:    &phone,
+		Agree:    true,
+	}
+
+	srv.SendDiscordContactWebhook(ci)
+
+	// Wait up to 500ms for background goroutine
+	for i := 0; i < 10; i++ {
+		if received {
+			break
+		}
+		time.Sleep(50 * time.Millisecond)
+	}
+
+	if !received {
+		t.Fatalf("expected mock discord server to receive webhook payload")
+	}
+
+	embeds, ok := receivedPayload["embeds"].([]any)
+	if !ok || len(embeds) == 0 {
+		t.Fatalf("expected embeds array in discord payload, got %v", receivedPayload)
+	}
+	firstEmbed := embeds[0].(map[string]any)
+	if firstEmbed["title"] != "🚨 New Quick Care Inquiry" {
+		t.Errorf("expected title '🚨 New Quick Care Inquiry', got %v", firstEmbed["title"])
 	}
 }

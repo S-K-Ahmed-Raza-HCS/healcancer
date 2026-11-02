@@ -38,12 +38,15 @@ type Config struct {
 	OpenAIAPIKey           string
 	OpenAIModel            string
 	VisionAPIKey           string
+	DiscordWebhookURL      string
 }
 
 // Load reads configuration from environment variables with safe defaults.
 func Load() (*Config, error) {
+	loadDotEnv()
+
 	port := getEnv("PORT", "8080")
-	dbURL := getEnv("DATABASE_URL", "postgres://healcancer_user:local_dev_password@localhost:5432/healcancer_test?sslmode=disable")
+	dbURL := getEnv("DATABASE_URL", "postgres://postgres:postgres@127.0.0.1:5432/healcancer_test?sslmode=disable")
 	jwtSecret := getEnv("JWT_SECRET", "dev_jwt_secret_healcancer_2026_local_test_key_only")
 	env := getEnv("ENVIRONMENT", getEnv("APP_ENV", "development"))
 	partnerSecret := getEnv("PATIENT_REGISTRATION_PARTNER_SECRET", "")
@@ -88,6 +91,7 @@ func Load() (*Config, error) {
 		OpenAIAPIKey:           getEnv("OPENAI_API_KEY", ""),
 		OpenAIModel:            getEnv("OPENAI_MODEL", "gpt-4o-mini"),
 		VisionAPIKey:           visionKey,
+		DiscordWebhookURL:      getEnv("DISCORD_WEBHOOK_URL", ""),
 	}
 
 	if err := cfg.Validate(); err != nil {
@@ -123,4 +127,31 @@ func getEnv(key, defaultVal string) string {
 		return val
 	}
 	return defaultVal
+}
+
+// loadDotEnv safely populates environment variables from root or local .env files if unset.
+func loadDotEnv() {
+	paths := []string{".env", "../.env", "../../.env", ".env.local", "../.env.local"}
+	for _, p := range paths {
+		data, err := os.ReadFile(p)
+		if err != nil {
+			continue
+		}
+		lines := strings.Split(string(data), "\n")
+		for _, line := range lines {
+			line = strings.TrimSpace(line)
+			if line == "" || strings.HasPrefix(line, "#") {
+				continue
+			}
+			parts := strings.SplitN(line, "=", 2)
+			if len(parts) == 2 {
+				k := strings.TrimSpace(parts[0])
+				v := strings.TrimSpace(parts[1])
+				v = strings.Trim(v, `"'`)
+				if _, exists := os.LookupEnv(k); !exists {
+					_ = os.Setenv(k, v)
+				}
+			}
+		}
+	}
 }

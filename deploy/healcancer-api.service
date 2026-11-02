@@ -1,0 +1,34 @@
+[Unit]
+Description=HealCancer Go Backend API
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=healcancer
+Group=healcancer
+WorkingDirectory=/opt/healcancer/current
+ExecStart=/opt/healcancer/current/bin/server
+Restart=always
+RestartSec=5s
+
+# Load production environment variables
+EnvironmentFile=/opt/healcancer/shared/env
+
+# Calibrated Cgroup Resource Limits for 1 GB RAM VPS
+MemoryHigh=70M
+MemoryMax=80M
+CPUQuota=70%
+
+# Sandboxing Security Hardening
+ProtectSystem=strict
+ProtectHome=true
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ReadWritePaths=/opt/healcancer/shared/logs
+
+[Install]
+WantedBy=multi-user.target

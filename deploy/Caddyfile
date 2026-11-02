@@ -1,0 +1,50 @@
+# HealCancer Production Caddy Configuration
+# Auto-SSL (Let's Encrypt / ZeroSSL), HTTP/3, Zstandard & Gzip compression
+
+{$DOMAIN:healcancersupport.com}, {$WWW_DOMAIN:www.healcancersupport.com} {
+    # Document root for Next.js static frontend
+    root * /opt/healcancer/current/public_html
+
+    # Compression
+    encode zstd gzip
+
+    # Security Headers
+    header {
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+        -Server
+    }
+
+    # Static Asset Caching (Immutable hashed chunks)
+    @staticAssets {
+        path /_next/static/* /images/* /fonts/* /favicon.ico
+    }
+    header @staticAssets Cache-Control "public, max-age=31536000, immutable"
+
+    # Reverse proxy Go API backend
+    handle /api/* {
+        reverse_proxy 127.0.0.1:8080 {
+            header_up X-Real-IP {remote_host}
+            header_up X-Forwarded-For {remote_host}
+            header_up X-Forwarded-Proto {scheme}
+            header_up Host {host}
+        }
+    }
+
+    # Serve static frontend with SPA fallback
+    handle {
+        try_files {path} {path}.html {path}/ /index.html
+        file_server
+    }
+
+    # Logging
+    log {
+        output file /opt/healcancer/shared/logs/caddy-access.log {
+            roll_size 10mb
+            roll_keep 3
+        }
+    }
+}

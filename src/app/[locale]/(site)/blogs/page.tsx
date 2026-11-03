@@ -11,6 +11,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     return {
         title: t('title'),
         description: t('description'),
+        alternates: {
+            canonical: `/${locale}/blogs`,
+            languages: {
+                'en': `/en/blogs`,
+                'hi': `/hi/blogs`,
+                'or': `/or/blogs`,
+            }
+        },
     };
 }
 
@@ -41,6 +49,7 @@ export default async function BlogsPage({ params, searchParams }: PageProps) {
             slug: blog.slug,
             category: 'Oncology',
             featuredImage: blog.featuredImage || '/placeholder-image.jpg',
+            featuredImageAlt: blog.featuredImageAlt || null,
             publishedAt: typeof blog.createdAt === 'string' ? blog.createdAt : new Date(blog.createdAt).toISOString(),
         };
     };
@@ -74,38 +83,39 @@ export default async function BlogsPage({ params, searchParams }: PageProps) {
 
                 {/* If page > 1, show a simple elegant page header */}
                 {page > 1 && (
-                    <div className="max-w-[1200px] mx-auto px-6 py-12">
-                        <h2 className="text-4xl font-bold text-gray-900 tracking-tight leading-tight mb-2">
-                            {t('pageHeaderTitle', { page })}
-                        </h2>
-                        <p className="text-lg text-gray-500 max-w-[640px] leading-relaxed">
-                            {t('pageHeaderDesc')}
-                        </p>
+                    <div className="max-w-[1200px] mx-auto px-6 pt-12 pb-6 border-b border-gray-100 mb-8">
+                        <h1 className="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
+                            Articles – Page {page}
+                        </h1>
                     </div>
                 )}
 
-                {/* Show the remaining list of blogs for the page */}
+                {/* Remaining / Regular Blogs List */}
                 {remainingBlogs.length > 0 ? (
                     <RemainingBlogsList blogs={remainingBlogs} />
                 ) : (
                     page > 1 && (
-                        <div className="flex items-center justify-center h-[30vh] text-gray-500">
-                            {t('noMoreBlogs')}
+                        <div className="max-w-[1200px] mx-auto px-6 py-12 text-center text-gray-500">
+                            No articles found on this page.
                         </div>
                     )
                 )}
 
-                {/* Fallback when absolutely no blogs are published */}
-                {totalBlogsCount === 0 && (
-                    <div className="flex items-center justify-center h-[50vh] text-gray-500">
-                        {t('noBlogsFound')}
+                {/* If no blogs at all */}
+                {featuredBlogs.length === 0 && remainingBlogs.length === 0 && (
+                    <div className="max-w-[1200px] mx-auto px-6 py-20 text-center">
+                        <h2 className="text-2xl font-semibold text-gray-900 mb-2">No articles published yet</h2>
+                        <p className="text-gray-500">Check back soon for latest insights and updates.</p>
                     </div>
                 )}
 
-                {/* Pagination (visible when there are multiple pages) */}
-                <Pagination currentPage={page} totalPages={totalPages} />
+                {/* Pagination Controls */}
+                {totalPages > 1 && (
+                    <div className="mt-8">
+                        <Pagination currentPage={page} totalPages={totalPages} />
+                    </div>
+                )}
             </div>
         </main>
     );
 }
-

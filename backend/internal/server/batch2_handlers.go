@@ -58,6 +58,7 @@ func (s *Server) handleBlogsList(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleBlogCreate handles POST /api/blogs (ADMIN or SUPERADMIN).
+// handleBlogCreate handles POST /api/blogs (ADMIN or SUPERADMIN).
 func (s *Server) handleBlogCreate(w http.ResponseWriter, r *http.Request) {
 	claims := auth.GetUserFromContext(r.Context())
 	if claims == nil {
@@ -71,16 +72,19 @@ func (s *Server) handleBlogCreate(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var req struct {
-		Title          string          `json:"title"`
-		Content        json.RawMessage `json:"content"`
-		FeaturedImage  *string         `json:"featuredImage"`
-		BlogAuthorID   *string         `json:"blogAuthorId"`
-		ReviewerID     *string         `json:"reviewerId"`
-		SEOTitle       *string         `json:"seoTitle"`
-		SEODescription *string         `json:"seoDescription"`
-		SEOKeywords    *string         `json:"seoKeywords"`
-		DirectSummary  *string         `json:"directSummary"`
-		ApprovedBy     *string         `json:"approvedBy"`
+		Title            string          `json:"title"`
+		Slug             *string         `json:"slug"`
+		Content          json.RawMessage `json:"content"`
+		FeaturedImage    *string         `json:"featuredImage"`
+		FeaturedImageAlt *string         `json:"featuredImageAlt"`
+		BlogAuthorID     *string         `json:"blogAuthorId"`
+		ReviewerID       *string         `json:"reviewerId"`
+		SEOTitle         *string         `json:"seoTitle"`
+		SEODescription   *string         `json:"seoDescription"`
+		SEOKeywords      *string         `json:"seoKeywords"`
+		DirectSummary    *string         `json:"directSummary"`
+		StructuredData   *string         `json:"structuredData"`
+		ApprovedBy       *string         `json:"approvedBy"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		writeError(w, http.StatusBadRequest, "invalid request body")
@@ -92,8 +96,13 @@ func (s *Server) handleBlogCreate(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	slug := slugify(req.Title)
-	// Check slug conflict
+	slug := ""
+	if req.Slug != nil && strings.TrimSpace(*req.Slug) != "" {
+		slug = slugify(*req.Slug)
+	} else {
+		slug = slugify(req.Title)
+	}
+
 	hasConflict, err := s.Repo.CheckSlugConflict(r.Context(), slug, "")
 	if err == nil && hasConflict {
 		slug = fmt.Sprintf("%s-%d", slug, time.Now().UnixMilli())
@@ -105,21 +114,23 @@ func (s *Server) handleBlogCreate(w http.ResponseWriter, r *http.Request) {
 	}
 
 	blog := &models.Blog{
-		ID:             uuid.New().String(),
-		Title:          req.Title,
-		Slug:           slug,
-		Content:        content,
-		Status:         models.BlogDraft,
-		IsFeatured:     false,
-		AuthorID:       getActorID(claims),
-		FeaturedImage:  req.FeaturedImage,
-		BlogAuthorID:   req.BlogAuthorID,
-		ReviewerID:     req.ReviewerID,
-		SEOTitle:       req.SEOTitle,
-		SEODescription: req.SEODescription,
-		SEOKeywords:    req.SEOKeywords,
-		DirectSummary:  req.DirectSummary,
-		ApprovedBy:     req.ApprovedBy,
+		ID:               uuid.New().String(),
+		Title:            req.Title,
+		Slug:             slug,
+		Content:          content,
+		Status:           models.BlogDraft,
+		IsFeatured:       false,
+		AuthorID:         getActorID(claims),
+		FeaturedImage:    req.FeaturedImage,
+		FeaturedImageAlt: req.FeaturedImageAlt,
+		BlogAuthorID:     req.BlogAuthorID,
+		ReviewerID:       req.ReviewerID,
+		SEOTitle:         req.SEOTitle,
+		SEODescription:   req.SEODescription,
+		SEOKeywords:      req.SEOKeywords,
+		DirectSummary:    req.DirectSummary,
+		StructuredData:   req.StructuredData,
+		ApprovedBy:       req.ApprovedBy,
 	}
 
 	created, err := s.Repo.CreateBlog(r.Context(), blog)
@@ -315,6 +326,7 @@ func (s *Server) handlePublicBlogBySlug(w http.ResponseWriter, r *http.Request) 
 }
 
 // handleBlogUpdate handles PUT /api/blogs/{id} (Author or Superadmin).
+// handleBlogUpdate handles PUT /api/blogs/{id} (Author or Superadmin).
 func (s *Server) handleBlogUpdate(w http.ResponseWriter, r *http.Request) {
 	claims := auth.GetUserFromContext(r.Context())
 	if claims == nil {
@@ -346,30 +358,74 @@ func (s *Server) handleBlogUpdate(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if !isSuperAdmin && (existing.Status != models.BlogDraft && existing.Status != models.BlogRejected) {
-		writeError(w, http.StatusBadRequest, "Cannot edit blog unless it is Draft or Rejected")
-		return
-	}
-
 	var req struct {
-		Title          string          `json:"title"`
-		Content        json.RawMessage `json:"content"`
-		FeaturedImage  *string         `json:"featuredImage"`
-		BlogAuthorID   *string         `json:"blogAuthorId"`
-		ReviewerID     *string         `json:"reviewerId"`
-		SEOTitle       *string         `json:"seoTitle"`
-		SEODescription *string         `json:"seoDescription"`
-		SEOKeywords    *string         `json:"seoKeywords"`
-		DirectSummary  *string         `json:"directSummary"`
-		ApprovedBy     *string         `json:"approvedBy"`
+		Title            string          `json:"title"`
+		Slug             *string         `json:"slug"`
+		Content          json.RawMessage `json:"content"`
+		FeaturedImage    *string         `json:"featuredImage"`
+		FeaturedImageAlt *string         `json:"featuredImageAlt"`
+		BlogAuthorID     *string         `json:"blogAuthorId"`
+		ReviewerID       *string         `json:"reviewerId"`
+		SEOTitle         *string         `json:"seoTitle"`
+		SEODescription   *string         `json:"seoDescription"`
+		SEOKeywords      *string         `json:"seoKeywords"`
+		DirectSummary    *string         `json:"directSummary"`
+		StructuredData   *string         `json:"structuredData"`
+		ApprovedBy       *string         `json:"approvedBy"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		writeError(w, http.StatusBadRequest, "invalid request body")
 		return
 	}
 
+	// If non-superadmin tries to edit a published blog, create a pending approval revision!
+	if !isSuperAdmin && existing.Status == models.BlogPublished {
+		revSlug := fmt.Sprintf("%s-rev-%d", existing.Slug, time.Now().Unix())
+		content := req.Content
+		if len(content) == 0 {
+			content = existing.Content
+		}
+		title := req.Title
+		if title == "" {
+			title = existing.Title
+		}
+		revision := &models.Blog{
+			ID:               uuid.New().String(),
+			Title:            title,
+			Slug:             revSlug,
+			Content:          content,
+			Status:           models.BlogPendingApproval,
+			IsFeatured:       false,
+			AuthorID:         actorID,
+			FeaturedImage:    req.FeaturedImage,
+			FeaturedImageAlt: req.FeaturedImageAlt,
+			BlogAuthorID:     req.BlogAuthorID,
+			ReviewerID:       req.ReviewerID,
+			SEOTitle:         req.SEOTitle,
+			SEODescription:   req.SEODescription,
+			SEOKeywords:      req.SEOKeywords,
+			DirectSummary:    req.DirectSummary,
+			StructuredData:   req.StructuredData,
+			OriginalBlogID:   &existing.ID,
+		}
+		createdRev, err := s.Repo.CreateBlog(r.Context(), revision)
+		if err != nil {
+			writeError(w, http.StatusInternalServerError, "Internal Error")
+			return
+		}
+		writeJSON(w, http.StatusOK, createdRev)
+		return
+	}
+
+	if !isSuperAdmin && (existing.Status != models.BlogDraft && existing.Status != models.BlogRejected) {
+		writeError(w, http.StatusBadRequest, "Cannot edit blog unless it is Draft or Rejected")
+		return
+	}
+
 	slug := existing.Slug
-	if req.Title != "" && req.Title != existing.Title {
+	if req.Slug != nil && strings.TrimSpace(*req.Slug) != "" {
+		slug = slugify(*req.Slug)
+	} else if req.Title != "" && req.Title != existing.Title {
 		slug = slugify(req.Title)
 		hasConflict, err := s.Repo.CheckSlugConflict(r.Context(), slug, existing.ID)
 		if err == nil && hasConflict {
@@ -393,19 +449,21 @@ func (s *Server) handleBlogUpdate(w http.ResponseWriter, r *http.Request) {
 	}
 
 	blogToUpdate := &models.Blog{
-		ID:             existing.ID,
-		Title:          title,
-		Slug:           slug,
-		Content:        content,
-		Status:         newStatus,
-		FeaturedImage:  req.FeaturedImage,
-		BlogAuthorID:   req.BlogAuthorID,
-		ReviewerID:     req.ReviewerID,
-		SEOTitle:       req.SEOTitle,
-		SEODescription: req.SEODescription,
-		SEOKeywords:    req.SEOKeywords,
-		DirectSummary:  req.DirectSummary,
-		ApprovedBy:     req.ApprovedBy,
+		ID:               existing.ID,
+		Title:            title,
+		Slug:             slug,
+		Content:          content,
+		Status:           newStatus,
+		FeaturedImage:    req.FeaturedImage,
+		FeaturedImageAlt: req.FeaturedImageAlt,
+		BlogAuthorID:     req.BlogAuthorID,
+		ReviewerID:       req.ReviewerID,
+		SEOTitle:         req.SEOTitle,
+		SEODescription:   req.SEODescription,
+		SEOKeywords:      req.SEOKeywords,
+		DirectSummary:    req.DirectSummary,
+		StructuredData:   req.StructuredData,
+		ApprovedBy:       req.ApprovedBy,
 	}
 
 	updated, err := s.Repo.UpdateBlog(r.Context(), blogToUpdate)
@@ -462,6 +520,7 @@ func (s *Server) handleBlogDelete(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleBlogApprove handles PUT/POST /api/blogs/{id}/approve (SUPERADMIN only).
+// handleBlogApprove handles PUT/POST /api/blogs/{id}/approve (SUPERADMIN or ADMIN).
 func (s *Server) handleBlogApprove(w http.ResponseWriter, r *http.Request) {
 	claims := auth.GetUserFromContext(r.Context())
 	if claims == nil {
@@ -469,7 +528,7 @@ func (s *Server) handleBlogApprove(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if claims.Role != models.RoleSuperAdmin {
+	if claims.Role != models.RoleSuperAdmin && claims.Role != models.RoleAdmin {
 		writeError(w, http.StatusForbidden, "Forbidden")
 		return
 	}
@@ -490,7 +549,7 @@ func (s *Server) handleBlogApprove(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if existing.Status != models.BlogPendingApproval {
+	if existing.Status != models.BlogPendingApproval && existing.Status != models.BlogDraft {
 		writeError(w, http.StatusBadRequest, "Blog is not pending approval")
 		return
 	}

@@ -163,6 +163,7 @@ model Blog {
   reviewer        User?      @relation("SuperAdminReviews", fields: [approvedBy], references: [clerkId])
   rejectionReason String?
   featuredImage   String?
+  featuredImageAlt String?
   comments        Comment[]
   createdAt       DateTime   @default(now())
   updatedAt       DateTime   @updatedAt
@@ -176,6 +177,12 @@ model Blog {
   seoDescription  String?
   seoKeywords     String?
   directSummary   String?
+  structuredData  String?
+
+  // Revision System
+  originalBlogId  String?
+  originalBlog    Blog?      @relation("BlogRevisions", fields: [originalBlogId], references: [id])
+  revisions       Blog[]     @relation("BlogRevisions")
 }
 
 model Author {

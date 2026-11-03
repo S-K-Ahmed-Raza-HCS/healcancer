@@ -16,8 +16,10 @@ export default function EditBlogPage({ params }: { params: Promise<{ id: string 
     const router = useRouter();
     const { id } = use(params);
     const [title, setTitle] = useState('');
+    const [slug, setSlug] = useState('');
     const [content, setContent] = useState('');
     const [coverImage, setCoverImage] = useState('');
+    const [featuredImageAlt, setFeaturedImageAlt] = useState('');
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState('');
@@ -27,6 +29,7 @@ export default function EditBlogPage({ params }: { params: Promise<{ id: string 
     const [seoDescription, setSeoDescription] = useState('');
     const [seoKeywords, setSeoKeywords] = useState('');
     const [directSummary, setDirectSummary] = useState('');
+    const [structuredData, setStructuredData] = useState('');
     const [reviewers, setReviewers] = useState<any[]>([]);
     const [selectedReviewerId, setSelectedReviewerId] = useState('');
     const [reviewerProfiles, setReviewerProfiles] = useState<any[]>([]);
@@ -75,14 +78,17 @@ export default function EditBlogPage({ params }: { params: Promise<{ id: string 
                 if (!res.ok) throw new Error('Failed to fetch blog');
                 const data = await res.json();
                 setTitle(data.title);
+                setSlug(data.slug || '');
                 setContent(data.content);
                 setCoverImage(data.featuredImage || '');
+                setFeaturedImageAlt(data.featuredImageAlt || '');
                 setSelectedAuthorId(data.blogAuthorId || '');
                 setSelectedReviewerProfileId(data.reviewerId || '');
                 setSeoTitle(data.seoTitle || '');
                 setSeoDescription(data.seoDescription || '');
                 setSeoKeywords(data.seoKeywords || '');
                 setDirectSummary(data.directSummary || '');
+                setStructuredData(data.structuredData || '');
                 setSelectedReviewerId(data.approvedBy || '');
             } catch (err: any) {
                 setError(err.message);
@@ -110,14 +116,17 @@ export default function EditBlogPage({ params }: { params: Promise<{ id: string 
                 },
                 body: JSON.stringify({
                     title,
+                    slug: slug || undefined,
                     content,
                     featuredImage: coverImage,
+                    featuredImageAlt,
                     blogAuthorId: selectedAuthorId || null,
                     reviewerId: selectedReviewerProfileId || null,
                     seoTitle: seoTitle || null,
                     seoDescription: seoDescription || null,
                     seoKeywords: seoKeywords || null,
                     directSummary: directSummary || null,
+                    structuredData: structuredData || null,
                     approvedBy: selectedReviewerId || null,
                 }),
             });
@@ -163,18 +172,41 @@ export default function EditBlogPage({ params }: { params: Promise<{ id: string 
                         <div className="space-y-2">
                              <Label className="text-base font-semibold text-slate-900">Featured Image</Label>
                              <CoverImageUpload value={coverImage} onChange={setCoverImage} />
+                             <div className="space-y-2 mt-4">
+                                 <Label htmlFor="featuredImageAlt" className="text-sm font-semibold text-slate-700">Cover Image Alt Text (SEO)</Label>
+                                 <Input
+                                     id="featuredImageAlt"
+                                     value={featuredImageAlt}
+                                     onChange={(e) => setFeaturedImageAlt(e.target.value)}
+                                     className="h-10 border-slate-200 focus-visible:ring-blue-600"
+                                     placeholder="Describe the cover image for screen readers and SEO"
+                                 />
+                             </div>
                         </div>
 
-                        <div className="space-y-2">
-                            <Label htmlFor="title" className="text-base font-semibold text-slate-900">Title</Label>
-                            <Input
-                                id="title"
-                                value={title}
-                                onChange={(e) => setTitle(e.target.value)}
-                                required
-                                className="h-12 text-lg border-slate-200 focus-visible:ring-blue-600 text-slate-900 placeholder:text-slate-400"
-                                placeholder="Enter blog title"
-                            />
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div className="space-y-2">
+                                <Label htmlFor="title" className="text-base font-semibold text-slate-900">Title</Label>
+                                <Input
+                                    id="title"
+                                    value={title}
+                                    onChange={(e) => setTitle(e.target.value)}
+                                    required
+                                    className="h-12 text-lg border-slate-200 focus-visible:ring-blue-600 text-slate-900 placeholder:text-slate-400"
+                                    placeholder="Enter blog title"
+                                />
+                            </div>
+                            <div className="space-y-2">
+                                <Label htmlFor="slug" className="text-base font-semibold text-slate-900">Custom URL Slug (Optional)</Label>
+                                <Input
+                                    id="slug"
+                                    value={slug}
+                                    onChange={(e) => setSlug(e.target.value)}
+                                    className="h-12 text-lg border-slate-200 focus-visible:ring-blue-600 text-slate-900 placeholder:text-slate-400"
+                                    placeholder="e.g. my-awesome-blog-post"
+                                />
+                                <p className="text-xs text-slate-500">Leave blank to auto-generate from the title.</p>
+                            </div>
                         </div>
 
                         <div className="space-y-2">
@@ -347,6 +379,19 @@ export default function EditBlogPage({ params }: { params: Promise<{ id: string 
                                         className="h-10 border-slate-200 focus:border-blue-500 focus:ring-blue-500 text-sm text-slate-900 placeholder:text-gray-400"
                                     />
                                     <p className="text-[10px] text-gray-400">Comma-separated keywords representing this article.</p>
+                                </div>
+
+                                <div className="space-y-1.5 pt-4 border-t border-slate-100 mt-4">
+                                    <Label htmlFor="structuredData" className="text-xs font-semibold text-slate-700">Structured Data (JSON-LD)</Label>
+                                    <textarea
+                                        id="structuredData"
+                                        rows={5}
+                                        placeholder={`{\n  "@context": "https://schema.org",\n  "@type": "BlogPosting"\n}`}
+                                        value={structuredData}
+                                        onChange={(e) => setStructuredData(e.target.value)}
+                                        className="w-full p-3 border border-slate-200 rounded-md text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 font-mono"
+                                    />
+                                    <p className="text-[10px] text-slate-400">Add custom Schema.org JSON-LD to enhance rich snippets in search results.</p>
                                 </div>
                             </div>
                         </div>

@@ -226,9 +226,10 @@ func (r *Repository) CreateBlog(ctx context.Context, b *models.Blog) (*models.Bl
 			"id", "title", "slug", "content", "status", "isFeatured", "authorId", 
 			"approvedBy", "rejectionReason", "featuredImage", "blogAuthorId", 
 			"reviewerId", "seoTitle", "seoDescription", "seoKeywords", "directSummary", 
+			"featuredImageAlt", "structuredData", "originalBlogId", 
 			"createdAt", "updatedAt"
 		) VALUES (
-			$1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18
+			$1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21
 		)
 		RETURNING "id", "createdAt", "updatedAt";
 	`
@@ -236,7 +237,7 @@ func (r *Repository) CreateBlog(ctx context.Context, b *models.Blog) (*models.Bl
 		b.ID, b.Title, b.Slug, b.Content, b.Status, b.IsFeatured, b.AuthorID,
 		b.ApprovedBy, b.RejectionReason, b.FeaturedImage, b.BlogAuthorID,
 		b.ReviewerID, b.SEOTitle, b.SEODescription, b.SEOKeywords, b.DirectSummary,
-		b.CreatedAt, b.UpdatedAt,
+		b.FeaturedImageAlt, b.StructuredData, b.OriginalBlogID, b.CreatedAt, b.UpdatedAt,
 	).Scan(&b.ID, &b.CreatedAt, &b.UpdatedAt)
 	if err != nil {
 		return nil, fmt.Errorf("inserting blog: %w", err)
@@ -250,7 +251,8 @@ func (r *Repository) GetBlogBySlug(ctx context.Context, slug string) (*models.Bl
 		SELECT "id", "title", "slug", "content", "status", "isFeatured", "authorId", 
 		       "approvedBy", "rejectionReason", "featuredImage", "blogAuthorId", 
 		       "reviewerId", "seoTitle", "seoDescription", "seoKeywords", "directSummary", 
-		       "createdAt", "updatedAt"
+		       "featuredImageAlt", "structuredData", "originalBlogId", 
+			"createdAt", "updatedAt"
 		FROM "Blog" WHERE "slug" = $1;
 	`
 	var b models.Blog
@@ -258,7 +260,7 @@ func (r *Repository) GetBlogBySlug(ctx context.Context, slug string) (*models.Bl
 		&b.ID, &b.Title, &b.Slug, &b.Content, &b.Status, &b.IsFeatured, &b.AuthorID,
 		&b.ApprovedBy, &b.RejectionReason, &b.FeaturedImage, &b.BlogAuthorID,
 		&b.ReviewerID, &b.SEOTitle, &b.SEODescription, &b.SEOKeywords, &b.DirectSummary,
-		&b.CreatedAt, &b.UpdatedAt,
+		&b.FeaturedImageAlt, &b.StructuredData, &b.OriginalBlogID, &b.CreatedAt, &b.UpdatedAt,
 	)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
@@ -275,7 +277,8 @@ func (r *Repository) GetBlogByID(ctx context.Context, id string) (*models.Blog, 
 		SELECT "id", "title", "slug", "content", "status", "isFeatured", "authorId", 
 		       "approvedBy", "rejectionReason", "featuredImage", "blogAuthorId", 
 		       "reviewerId", "seoTitle", "seoDescription", "seoKeywords", "directSummary", 
-		       "createdAt", "updatedAt"
+		       "featuredImageAlt", "structuredData", "originalBlogId", 
+			"createdAt", "updatedAt"
 		FROM "Blog" WHERE "id" = $1;
 	`
 	var b models.Blog
@@ -283,7 +286,7 @@ func (r *Repository) GetBlogByID(ctx context.Context, id string) (*models.Blog, 
 		&b.ID, &b.Title, &b.Slug, &b.Content, &b.Status, &b.IsFeatured, &b.AuthorID,
 		&b.ApprovedBy, &b.RejectionReason, &b.FeaturedImage, &b.BlogAuthorID,
 		&b.ReviewerID, &b.SEOTitle, &b.SEODescription, &b.SEOKeywords, &b.DirectSummary,
-		&b.CreatedAt, &b.UpdatedAt,
+		&b.FeaturedImageAlt, &b.StructuredData, &b.OriginalBlogID, &b.CreatedAt, &b.UpdatedAt,
 	)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
@@ -350,7 +353,8 @@ func (r *Repository) ListBlogsByAuthor(ctx context.Context, authorClerkID string
 		SELECT "id", "title", "slug", "content", "status", "isFeatured", "authorId", 
 		       "approvedBy", "rejectionReason", "featuredImage", "blogAuthorId", 
 		       "reviewerId", "seoTitle", "seoDescription", "seoKeywords", "directSummary", 
-		       "createdAt", "updatedAt"
+		       "featuredImageAlt", "structuredData", "originalBlogId", 
+			"createdAt", "updatedAt"
 		FROM "Blog"
 		WHERE "authorId" = $1
 		ORDER BY "updatedAt" DESC;
@@ -368,7 +372,7 @@ func (r *Repository) ListBlogsByAuthor(ctx context.Context, authorClerkID string
 			&b.ID, &b.Title, &b.Slug, &b.Content, &b.Status, &b.IsFeatured, &b.AuthorID,
 			&b.ApprovedBy, &b.RejectionReason, &b.FeaturedImage, &b.BlogAuthorID,
 			&b.ReviewerID, &b.SEOTitle, &b.SEODescription, &b.SEOKeywords, &b.DirectSummary,
-			&b.CreatedAt, &b.UpdatedAt,
+		&b.FeaturedImageAlt, &b.StructuredData, &b.OriginalBlogID, &b.CreatedAt, &b.UpdatedAt,
 		); err != nil {
 			return nil, fmt.Errorf("scanning blog: %w", err)
 		}
@@ -386,6 +390,7 @@ func (r *Repository) ListBlogsAdmin(ctx context.Context, statuses []models.BlogS
 		SELECT b."id", b."title", b."slug", b."content", b."status", b."isFeatured", b."authorId", 
 		       b."approvedBy", b."rejectionReason", b."featuredImage", b."blogAuthorId", 
 		       b."reviewerId", b."seoTitle", b."seoDescription", b."seoKeywords", b."directSummary", 
+		       b."featuredImageAlt", b."structuredData", b."originalBlogId", 
 		       b."createdAt", b."updatedAt",
 		       u."id", u."clerkId", u."firstName", u."lastName", u."email", u."imageUrl"
 		FROM "Blog" b
@@ -418,7 +423,7 @@ func (r *Repository) ListBlogsAdmin(ctx context.Context, statuses []models.BlogS
 			&b.ID, &b.Title, &b.Slug, &b.Content, &b.Status, &b.IsFeatured, &b.AuthorID,
 			&b.ApprovedBy, &b.RejectionReason, &b.FeaturedImage, &b.BlogAuthorID,
 			&b.ReviewerID, &b.SEOTitle, &b.SEODescription, &b.SEOKeywords, &b.DirectSummary,
-			&b.CreatedAt, &b.UpdatedAt,
+		&b.FeaturedImageAlt, &b.StructuredData, &b.OriginalBlogID, &b.CreatedAt, &b.UpdatedAt,
 			&uID, &uClerkID, &uFirstName, &uLastName, &uEmail, &uImageURL,
 		); err != nil {
 			return nil, fmt.Errorf("scanning admin blog: %w", err)
@@ -446,6 +451,7 @@ func (r *Repository) ListBlogsPending(ctx context.Context) ([]models.BlogWithAut
 		SELECT b."id", b."title", b."slug", b."content", b."status", b."isFeatured", b."authorId", 
 		       b."approvedBy", b."rejectionReason", b."featuredImage", b."blogAuthorId", 
 		       b."reviewerId", b."seoTitle", b."seoDescription", b."seoKeywords", b."directSummary", 
+		       b."featuredImageAlt", b."structuredData", b."originalBlogId", 
 		       b."createdAt", b."updatedAt",
 		       u."id", u."clerkId", u."firstName", u."lastName", u."email", u."imageUrl"
 		FROM "Blog" b
@@ -468,7 +474,7 @@ func (r *Repository) ListBlogsPending(ctx context.Context) ([]models.BlogWithAut
 			&b.ID, &b.Title, &b.Slug, &b.Content, &b.Status, &b.IsFeatured, &b.AuthorID,
 			&b.ApprovedBy, &b.RejectionReason, &b.FeaturedImage, &b.BlogAuthorID,
 			&b.ReviewerID, &b.SEOTitle, &b.SEODescription, &b.SEOKeywords, &b.DirectSummary,
-			&b.CreatedAt, &b.UpdatedAt,
+		&b.FeaturedImageAlt, &b.StructuredData, &b.OriginalBlogID, &b.CreatedAt, &b.UpdatedAt,
 			&uID, &uClerkID, &uFirstName, &uLastName, &uEmail, &uImageURL,
 		); err != nil {
 			return nil, fmt.Errorf("scanning pending blog: %w", err)
@@ -496,6 +502,7 @@ func (r *Repository) GetBlogDetailByID(ctx context.Context, id string) (*models.
 		SELECT b."id", b."title", b."slug", b."content", b."status", b."isFeatured", b."authorId", 
 		       b."approvedBy", b."rejectionReason", b."featuredImage", b."blogAuthorId", 
 		       b."reviewerId", b."seoTitle", b."seoDescription", b."seoKeywords", b."directSummary", 
+		       b."featuredImageAlt", b."structuredData", b."originalBlogId", 
 		       b."createdAt", b."updatedAt",
 		       u."id", u."clerkId", u."firstName", u."lastName", u."email", u."imageUrl",
 		       a."id", a."name", a."image", a."description", a."occupation", a."position", a."createdAt", a."updatedAt",
@@ -521,7 +528,7 @@ func (r *Repository) GetBlogDetailByID(ctx context.Context, id string) (*models.
 		&b.ID, &b.Title, &b.Slug, &b.Content, &b.Status, &b.IsFeatured, &b.AuthorID,
 		&b.ApprovedBy, &b.RejectionReason, &b.FeaturedImage, &b.BlogAuthorID,
 		&b.ReviewerID, &b.SEOTitle, &b.SEODescription, &b.SEOKeywords, &b.DirectSummary,
-		&b.CreatedAt, &b.UpdatedAt,
+		&b.FeaturedImageAlt, &b.StructuredData, &b.OriginalBlogID, &b.CreatedAt, &b.UpdatedAt,
 		&uID, &uClerkID, &uFirstName, &uLastName, &uEmail, &uImageURL,
 		&aID, &aName, &aImage, &aDescription, &aOccupation, &aPosition, &aCreatedAt, &aUpdatedAt,
 		&revID, &revName, &revImage, &revDescription, &revOccupation, &revSignatureQuote, &revCareer, &revOfficeLoc, &revCreatedAt, &revUpdatedAt,
@@ -586,17 +593,17 @@ func (r *Repository) GetBlogDetailByID(ctx context.Context, id string) (*models.
 func (r *Repository) UpdateBlog(ctx context.Context, b *models.Blog) (*models.Blog, error) {
 	query := `
 		UPDATE "Blog"
-		SET "title" = $1, "content" = $2, "featuredImage" = $3, "slug" = $4,
-		    "blogAuthorId" = $5, "reviewerId" = $6, "seoTitle" = $7, "seoDescription" = $8,
-		    "seoKeywords" = $9, "directSummary" = $10, "approvedBy" = $11, "status" = $12,
+		SET "title" = $1, "content" = $2, "featuredImage" = $3, "featuredImageAlt" = $4, "slug" = $5,
+		    "blogAuthorId" = $6, "reviewerId" = $7, "seoTitle" = $8, "seoDescription" = $9,
+		    "seoKeywords" = $10, "directSummary" = $11, "structuredData" = $12, "approvedBy" = $13, "status" = $14,
 		    "updatedAt" = NOW()
-		WHERE "id" = $13
+		WHERE "id" = $15
 		RETURNING "updatedAt";
 	`
 	err := r.pool.QueryRow(ctx, query,
-		b.Title, b.Content, b.FeaturedImage, b.Slug,
+		b.Title, b.Content, b.FeaturedImage, b.FeaturedImageAlt, b.Slug,
 		b.BlogAuthorID, b.ReviewerID, b.SEOTitle, b.SEODescription,
-		b.SEOKeywords, b.DirectSummary, b.ApprovedBy, b.Status,
+		b.SEOKeywords, b.DirectSummary, b.StructuredData, b.ApprovedBy, b.Status,
 		b.ID,
 	).Scan(&b.UpdatedAt)
 	if err != nil {
@@ -630,14 +637,15 @@ func (r *Repository) ToggleBlogFeatured(ctx context.Context, id string, isFeatur
 		RETURNING "id", "title", "slug", "content", "status", "isFeatured", "authorId", 
 		          "approvedBy", "rejectionReason", "featuredImage", "blogAuthorId", 
 		          "reviewerId", "seoTitle", "seoDescription", "seoKeywords", "directSummary", 
-		          "createdAt", "updatedAt";
+		          "featuredImageAlt", "structuredData", "originalBlogId", 
+			"createdAt", "updatedAt";
 	`
 	var b models.Blog
 	err := r.pool.QueryRow(ctx, query, isFeatured, id).Scan(
 		&b.ID, &b.Title, &b.Slug, &b.Content, &b.Status, &b.IsFeatured, &b.AuthorID,
 		&b.ApprovedBy, &b.RejectionReason, &b.FeaturedImage, &b.BlogAuthorID,
 		&b.ReviewerID, &b.SEOTitle, &b.SEODescription, &b.SEOKeywords, &b.DirectSummary,
-		&b.CreatedAt, &b.UpdatedAt,
+		&b.FeaturedImageAlt, &b.StructuredData, &b.OriginalBlogID, &b.CreatedAt, &b.UpdatedAt,
 	)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
@@ -657,14 +665,15 @@ func (r *Repository) SubmitBlog(ctx context.Context, id string) (*models.Blog, e
 		RETURNING "id", "title", "slug", "content", "status", "isFeatured", "authorId", 
 		          "approvedBy", "rejectionReason", "featuredImage", "blogAuthorId", 
 		          "reviewerId", "seoTitle", "seoDescription", "seoKeywords", "directSummary", 
-		          "createdAt", "updatedAt";
+		          "featuredImageAlt", "structuredData", "originalBlogId", 
+			"createdAt", "updatedAt";
 	`
 	var b models.Blog
 	err := r.pool.QueryRow(ctx, query, id).Scan(
 		&b.ID, &b.Title, &b.Slug, &b.Content, &b.Status, &b.IsFeatured, &b.AuthorID,
 		&b.ApprovedBy, &b.RejectionReason, &b.FeaturedImage, &b.BlogAuthorID,
 		&b.ReviewerID, &b.SEOTitle, &b.SEODescription, &b.SEOKeywords, &b.DirectSummary,
-		&b.CreatedAt, &b.UpdatedAt,
+		&b.FeaturedImageAlt, &b.StructuredData, &b.OriginalBlogID, &b.CreatedAt, &b.UpdatedAt,
 	)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
@@ -676,7 +685,52 @@ func (r *Repository) SubmitBlog(ctx context.Context, id string) (*models.Blog, e
 }
 
 // ApproveBlog marks a pending blog as PUBLISHED and records the approving user.
+// ApproveBlog marks a pending blog as PUBLISHED (or merges a revision into the original published blog).
 func (r *Repository) ApproveBlog(ctx context.Context, id string, approvedBy string) (*models.Blog, error) {
+	current, err := r.GetBlogByID(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+
+	if current.OriginalBlogID != nil && *current.OriginalBlogID != "" {
+		originalID := *current.OriginalBlogID
+		updateQuery := `
+			UPDATE "Blog"
+			SET "title" = $1, "content" = $2, "featuredImage" = $3, "featuredImageAlt" = $4,
+			    "blogAuthorId" = $5, "reviewerId" = $6, "seoTitle" = $7, "seoDescription" = $8,
+			    "seoKeywords" = $9, "directSummary" = $10, "structuredData" = $11,
+			    "approvedBy" = $12, "rejectionReason" = NULL, "updatedAt" = NOW()
+			WHERE "id" = $13
+			RETURNING "id", "title", "slug", "content", "status", "isFeatured", "authorId", 
+			          "approvedBy", "rejectionReason", "featuredImage", "blogAuthorId", 
+			          "reviewerId", "seoTitle", "seoDescription", "seoKeywords", "directSummary", 
+			          "featuredImageAlt", "structuredData", "originalBlogId", 
+			          "createdAt", "updatedAt";
+		`
+		var updatedOriginal models.Blog
+		err = r.pool.QueryRow(ctx, updateQuery,
+			current.Title, current.Content, current.FeaturedImage, current.FeaturedImageAlt,
+			current.BlogAuthorID, current.ReviewerID, current.SEOTitle, current.SEODescription,
+			current.SEOKeywords, current.DirectSummary, current.StructuredData,
+			approvedBy, originalID,
+		).Scan(
+			&updatedOriginal.ID, &updatedOriginal.Title, &updatedOriginal.Slug, &updatedOriginal.Content,
+			&updatedOriginal.Status, &updatedOriginal.IsFeatured, &updatedOriginal.AuthorID,
+			&updatedOriginal.ApprovedBy, &updatedOriginal.RejectionReason, &updatedOriginal.FeaturedImage,
+			&updatedOriginal.BlogAuthorID, &updatedOriginal.ReviewerID, &updatedOriginal.SEOTitle,
+			&updatedOriginal.SEODescription, &updatedOriginal.SEOKeywords, &updatedOriginal.DirectSummary,
+			&updatedOriginal.FeaturedImageAlt, &updatedOriginal.StructuredData, &updatedOriginal.OriginalBlogID,
+			&updatedOriginal.CreatedAt, &updatedOriginal.UpdatedAt,
+		)
+		if err != nil {
+			return nil, fmt.Errorf("merging blog revision: %w", err)
+		}
+
+		_, _ = r.pool.Exec(ctx, `DELETE FROM "Blog" WHERE "id" = $1;`, current.ID)
+
+		return &updatedOriginal, nil
+	}
+
 	query := `
 		UPDATE "Blog"
 		SET "status" = 'PUBLISHED', "approvedBy" = $1, "rejectionReason" = NULL, "updatedAt" = NOW()
@@ -684,14 +738,15 @@ func (r *Repository) ApproveBlog(ctx context.Context, id string, approvedBy stri
 		RETURNING "id", "title", "slug", "content", "status", "isFeatured", "authorId", 
 		          "approvedBy", "rejectionReason", "featuredImage", "blogAuthorId", 
 		          "reviewerId", "seoTitle", "seoDescription", "seoKeywords", "directSummary", 
+		          "featuredImageAlt", "structuredData", "originalBlogId", 
 		          "createdAt", "updatedAt";
 	`
 	var b models.Blog
-	err := r.pool.QueryRow(ctx, query, approvedBy, id).Scan(
+	err = r.pool.QueryRow(ctx, query, approvedBy, id).Scan(
 		&b.ID, &b.Title, &b.Slug, &b.Content, &b.Status, &b.IsFeatured, &b.AuthorID,
 		&b.ApprovedBy, &b.RejectionReason, &b.FeaturedImage, &b.BlogAuthorID,
 		&b.ReviewerID, &b.SEOTitle, &b.SEODescription, &b.SEOKeywords, &b.DirectSummary,
-		&b.CreatedAt, &b.UpdatedAt,
+		&b.FeaturedImageAlt, &b.StructuredData, &b.OriginalBlogID, &b.CreatedAt, &b.UpdatedAt,
 	)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
@@ -711,14 +766,15 @@ func (r *Repository) RejectBlog(ctx context.Context, id string, reason string, a
 		RETURNING "id", "title", "slug", "content", "status", "isFeatured", "authorId", 
 		          "approvedBy", "rejectionReason", "featuredImage", "blogAuthorId", 
 		          "reviewerId", "seoTitle", "seoDescription", "seoKeywords", "directSummary", 
-		          "createdAt", "updatedAt";
+		          "featuredImageAlt", "structuredData", "originalBlogId", 
+			"createdAt", "updatedAt";
 	`
 	var b models.Blog
 	err := r.pool.QueryRow(ctx, query, reason, approvedBy, id).Scan(
 		&b.ID, &b.Title, &b.Slug, &b.Content, &b.Status, &b.IsFeatured, &b.AuthorID,
 		&b.ApprovedBy, &b.RejectionReason, &b.FeaturedImage, &b.BlogAuthorID,
 		&b.ReviewerID, &b.SEOTitle, &b.SEODescription, &b.SEOKeywords, &b.DirectSummary,
-		&b.CreatedAt, &b.UpdatedAt,
+		&b.FeaturedImageAlt, &b.StructuredData, &b.OriginalBlogID, &b.CreatedAt, &b.UpdatedAt,
 	)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
@@ -755,6 +811,7 @@ func (r *Repository) ListPublishedBlogs(ctx context.Context, limit, offset int) 
 		SELECT b."id", b."title", b."slug", b."content", b."status", b."isFeatured", b."authorId", 
 		       b."approvedBy", b."rejectionReason", b."featuredImage", b."blogAuthorId", 
 		       b."reviewerId", b."seoTitle", b."seoDescription", b."seoKeywords", b."directSummary", 
+		       b."featuredImageAlt", b."structuredData", b."originalBlogId", 
 		       b."createdAt", b."updatedAt",
 		       u."id", u."clerkId", u."firstName", u."lastName", u."email", u."imageUrl"
 		FROM "Blog" b
@@ -778,7 +835,7 @@ func (r *Repository) ListPublishedBlogs(ctx context.Context, limit, offset int) 
 			&b.ID, &b.Title, &b.Slug, &b.Content, &b.Status, &b.IsFeatured, &b.AuthorID,
 			&b.ApprovedBy, &b.RejectionReason, &b.FeaturedImage, &b.BlogAuthorID,
 			&b.ReviewerID, &b.SEOTitle, &b.SEODescription, &b.SEOKeywords, &b.DirectSummary,
-			&b.CreatedAt, &b.UpdatedAt,
+		&b.FeaturedImageAlt, &b.StructuredData, &b.OriginalBlogID, &b.CreatedAt, &b.UpdatedAt,
 			&uID, &uClerkID, &uFirstName, &uLastName, &uEmail, &uImageURL,
 		); err != nil {
 			return nil, fmt.Errorf("scanning published blog: %w", err)
@@ -806,6 +863,7 @@ func (r *Repository) GetPublishedBlogBySlug(ctx context.Context, slug string) (*
 		SELECT b."id", b."title", b."slug", b."content", b."status", b."isFeatured", b."authorId", 
 		       b."approvedBy", b."rejectionReason", b."featuredImage", b."blogAuthorId", 
 		       b."reviewerId", b."seoTitle", b."seoDescription", b."seoKeywords", b."directSummary", 
+		       b."featuredImageAlt", b."structuredData", b."originalBlogId", 
 		       b."createdAt", b."updatedAt",
 		       u."id", u."clerkId", u."firstName", u."lastName", u."email", u."imageUrl",
 		       a."id", a."name", a."image", a."description", a."occupation", a."position", a."createdAt", a."updatedAt",
@@ -831,7 +889,7 @@ func (r *Repository) GetPublishedBlogBySlug(ctx context.Context, slug string) (*
 		&b.ID, &b.Title, &b.Slug, &b.Content, &b.Status, &b.IsFeatured, &b.AuthorID,
 		&b.ApprovedBy, &b.RejectionReason, &b.FeaturedImage, &b.BlogAuthorID,
 		&b.ReviewerID, &b.SEOTitle, &b.SEODescription, &b.SEOKeywords, &b.DirectSummary,
-		&b.CreatedAt, &b.UpdatedAt,
+		&b.FeaturedImageAlt, &b.StructuredData, &b.OriginalBlogID, &b.CreatedAt, &b.UpdatedAt,
 		&uID, &uClerkID, &uFirstName, &uLastName, &uEmail, &uImageURL,
 		&aID, &aName, &aImage, &aDescription, &aOccupation, &aPosition, &aCreatedAt, &aUpdatedAt,
 		&revID, &revName, &revImage, &revDescription, &revOccupation, &revSignatureQuote, &revCareer, &revOfficeLoc, &revCreatedAt, &revUpdatedAt,
@@ -898,6 +956,7 @@ func (r *Repository) GetSuggestedPublishedBlogs(ctx context.Context, excludeID s
 		SELECT b."id", b."title", b."slug", b."content", b."status", b."isFeatured", b."authorId", 
 		       b."approvedBy", b."rejectionReason", b."featuredImage", b."blogAuthorId", 
 		       b."reviewerId", b."seoTitle", b."seoDescription", b."seoKeywords", b."directSummary", 
+		       b."featuredImageAlt", b."structuredData", b."originalBlogId", 
 		       b."createdAt", b."updatedAt",
 		       u."id", u."clerkId", u."firstName", u."lastName", u."email", u."imageUrl"
 		FROM "Blog" b
@@ -921,7 +980,7 @@ func (r *Repository) GetSuggestedPublishedBlogs(ctx context.Context, excludeID s
 			&b.ID, &b.Title, &b.Slug, &b.Content, &b.Status, &b.IsFeatured, &b.AuthorID,
 			&b.ApprovedBy, &b.RejectionReason, &b.FeaturedImage, &b.BlogAuthorID,
 			&b.ReviewerID, &b.SEOTitle, &b.SEODescription, &b.SEOKeywords, &b.DirectSummary,
-			&b.CreatedAt, &b.UpdatedAt,
+		&b.FeaturedImageAlt, &b.StructuredData, &b.OriginalBlogID, &b.CreatedAt, &b.UpdatedAt,
 			&uID, &uClerkID, &uFirstName, &uLastName, &uEmail, &uImageURL,
 		); err != nil {
 			return nil, fmt.Errorf("scanning suggested published blog: %w", err)
@@ -949,6 +1008,7 @@ func (r *Repository) GetMorePublishedBlogs(ctx context.Context, excludeIDs []str
 		SELECT b."id", b."title", b."slug", b."content", b."status", b."isFeatured", b."authorId", 
 		       b."approvedBy", b."rejectionReason", b."featuredImage", b."blogAuthorId", 
 		       b."reviewerId", b."seoTitle", b."seoDescription", b."seoKeywords", b."directSummary", 
+		       b."featuredImageAlt", b."structuredData", b."originalBlogId", 
 		       b."createdAt", b."updatedAt",
 		       u."id", u."clerkId", u."firstName", u."lastName", u."email", u."imageUrl"
 		FROM "Blog" b
@@ -972,7 +1032,7 @@ func (r *Repository) GetMorePublishedBlogs(ctx context.Context, excludeIDs []str
 			&b.ID, &b.Title, &b.Slug, &b.Content, &b.Status, &b.IsFeatured, &b.AuthorID,
 			&b.ApprovedBy, &b.RejectionReason, &b.FeaturedImage, &b.BlogAuthorID,
 			&b.ReviewerID, &b.SEOTitle, &b.SEODescription, &b.SEOKeywords, &b.DirectSummary,
-			&b.CreatedAt, &b.UpdatedAt,
+		&b.FeaturedImageAlt, &b.StructuredData, &b.OriginalBlogID, &b.CreatedAt, &b.UpdatedAt,
 			&uID, &uClerkID, &uFirstName, &uLastName, &uEmail, &uImageURL,
 		); err != nil {
 			return nil, fmt.Errorf("scanning more published blog: %w", err)

@@ -12,6 +12,19 @@ import (
 )
 
 func (s *Server) setupRoutes() {
+	// Root service info probe
+	s.Router.Get("/", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusOK)
+		json.NewEncoder(w).Encode(map[string]interface{}{
+			"service":  "Heal-Cancer Go API Backend",
+			"status":   "running",
+			"version":  "1.2.0-phase2",
+			"health":   "/api/health",
+			"frontend": "http://localhost:3000",
+		})
+	})
+
 	// Liveness & Readiness probe
 	s.Router.Get("/api/health", s.handleHealthCheck)
 	s.Router.Get("/api/v1/health", s.handleHealthCheck)
@@ -28,6 +41,14 @@ func (s *Server) setupRoutes() {
 		r.Get("/blogs/public", s.handlePublicBlogsList)
 		r.Get("/blogs/slug/{slug}", s.handlePublicBlogBySlug)
 		r.Get("/blogs/{id}", s.handleBlogGet)
+
+		// CSV Export & Import Endpoints
+		r.Get("/blogs/export", s.handleBlogsExport)
+		r.Post("/blogs/import", s.handleBlogsImport)
+		r.Get("/authors/export", s.handleAuthorsExport)
+		r.Post("/authors/import", s.handleAuthorsImport)
+		r.Get("/reviewers/export", s.handleReviewersExport)
+		r.Post("/reviewers/import", s.handleReviewersImport)
 		r.Get("/comments", s.handleCommentsList)
 		r.Post("/risk-men", s.handleRiskMenSubmit)
 		r.Post("/risk-women", s.handleRiskWomenSubmit)
@@ -122,6 +143,8 @@ func (s *Server) setupRoutes() {
 				ar.Delete("/reviewers/profile/{id}", s.handleReviewerProfileDelete)
 
 				ar.Post("/blogs", s.handleBlogCreate)
+				ar.Put("/blogs/{id}/approve", s.handleBlogApprove)
+				ar.Post("/blogs/{id}/approve", s.handleBlogApprove)
 
 				// Administration & Staff Rostering (Batch 5)
 				ar.Get("/dashboard/doctors", s.handleDashboardDoctorsGet)
@@ -328,7 +351,11 @@ func (s *Server) handleLogin(w http.ResponseWriter, r *http.Request) {
 			if user.FirstName != nil {
 				userName = *user.FirstName
 			}
-			token, tErr := s.TokenManager.GenerateTokenWithMustChange(user.ID, user.ClerkID, user.Email, userName, user.Role, nil, user.MustChangePassword)
+			clerkID := user.ClerkID
+			if clerkID == nil || *clerkID == "" {
+				clerkID = &user.ID
+			}
+			token, tErr := s.TokenManager.GenerateTokenWithMustChange(user.ID, clerkID, user.Email, userName, user.Role, nil, user.MustChangePassword)
 			if tErr != nil {
 				writeError(w, http.StatusInternalServerError, "failed to generate session token")
 				return

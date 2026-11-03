@@ -119,13 +119,16 @@ export function RichTextEditor({ content, onChange, editable = true }: RichTextE
         editor.chain().focus().extendMarkRange('link').setLink({ href: url }).run();
     }, [editor]);
 
+    const [isImageModalOpen, setIsImageModalOpen] = useState(false);
+    const [imageFile, setImageFile] = useState<File | null>(null);
+    const [imageAlt, setImageAlt] = useState('');
+    const [isUploading, setIsUploading] = useState(false);
+
     const addImage = useCallback(() => {
-        if (!editor) return;
-        const url = window.prompt('Image URL');
-        if (url) {
-            editor.chain().focus().setImage({ src: url }).run();
-        }
-    }, [editor]);
+        setIsImageModalOpen(true);
+        setImageFile(null);
+        setImageAlt('');
+    }, []);
 
     const addYoutube = useCallback(() => {
         if (!editor) return;
@@ -144,9 +147,9 @@ export function RichTextEditor({ content, onChange, editable = true }: RichTextE
     }
 
     return (
-        <div className="flex flex-col rounded-lg border border-gray-200 overflow-hidden bg-white shadow-sm">
+        <div className="flex flex-col rounded-lg border border-gray-200 bg-white shadow-sm">
             {/* Toolbar */}
-            <div className="flex flex-col bg-gray-50 border-b border-gray-200">
+            <div className="flex flex-col bg-gray-50 border-b border-gray-200 sticky top-0 z-10 rounded-t-lg">
                 
                 {/* Top Row - Basic Formatting */}
                 <div className="flex flex-wrap items-center gap-1 p-2 border-b border-gray-100">
@@ -254,6 +257,69 @@ export function RichTextEditor({ content, onChange, editable = true }: RichTextE
 
             {/* Editor Area */}
             <div className="tiptap-editor-container min-h-[500px] relative">
+                {isImageModalOpen && (
+                    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+                        <div className="bg-white rounded-xl shadow-2xl w-full max-w-md overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+                            <div className="p-4 border-b border-gray-100 flex justify-between items-center">
+                                <h3 className="font-semibold text-gray-900">Upload Image</h3>
+                                <button onClick={() => setIsImageModalOpen(false)} className="text-gray-500 hover:text-gray-700">✕</button>
+                            </div>
+                            <div className="p-4 space-y-4">
+                                <div className="space-y-2">
+                                    <label className="text-sm font-medium text-gray-700">Image File</label>
+                                    <input 
+                                        type="file" 
+                                        accept="image/*" 
+                                        onChange={(e) => e.target.files && setImageFile(e.target.files[0])} 
+                                        className="w-full border border-gray-300 rounded-md p-2 text-sm" 
+                                    />
+                                </div>
+                                <div className="space-y-2">
+                                    <label className="text-sm font-medium text-gray-700">Alt Text (SEO)</label>
+                                    <input 
+                                        type="text" 
+                                        value={imageAlt} 
+                                        onChange={(e) => setImageAlt(e.target.value)} 
+                                        placeholder="Describe the image..." 
+                                        className="w-full border border-gray-300 rounded-md p-2 text-sm" 
+                                    />
+                                </div>
+                            </div>
+                            <div className="p-4 border-t border-gray-100 bg-gray-50 flex justify-end gap-2">
+                                <button 
+                                    onClick={() => setIsImageModalOpen(false)} 
+                                    className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50"
+                                >
+                                    Cancel
+                                </button>
+                                <button 
+                                    disabled={!imageFile || isUploading}
+                                    onClick={async () => {
+                                        if (!imageFile || !editor) return;
+                                        setIsUploading(true);
+                                        const formData = new FormData();
+                                        formData.append('file', imageFile);
+                                        try {
+                                            const res = await fetch('/api/upload/image', { method: 'POST', body: formData });
+                                            if (!res.ok) throw new Error('Upload failed');
+                                            const data = await res.json();
+                                            editor.chain().focus().setImage({ src: data.secure_url, alt: imageAlt }).run();
+                                            setIsImageModalOpen(false);
+                                        } catch (err: any) {
+                                            alert(err.message);
+                                        } finally {
+                                            setIsUploading(false);
+                                        }
+                                    }}
+                                    className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 disabled:opacity-50"
+                                >
+                                    {isUploading ? 'Uploading...' : 'Insert Image'}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                )}
+
                 {editor && (
                     <BubbleMenu editor={editor} className="flex items-center gap-1 p-1 bg-white border border-gray-200 shadow-lg rounded-lg overflow-hidden z-50">
                         <MenuButton onClick={() => editor.chain().focus().toggleBold().run()} isActive={editor.isActive('bold')} title="Bold">

@@ -10,7 +10,9 @@
     "lint": "eslint",
     "backfill:risk-triggers": "npx tsx prisma/backfill-risk-trigger-ids.ts",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "export:csv": "npx tsx scripts/export-blogs-contributors.ts",
+    "import:csv": "npx tsx scripts/import-blogs-contributors.ts"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.1",

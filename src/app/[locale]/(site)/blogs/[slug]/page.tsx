@@ -6,15 +6,15 @@ import { BlogAuthorFooter } from '@/components/blog/BlogAuthorFooter';
 import { BlogReviewerFooter } from '@/components/blog/BlogReviewerFooter';
 import { CommentsSection } from '@/components/blog/CommentsSection';
 import { Metadata } from 'next';
-import { ArrowLeft, Calendar, Clock, ChevronRight } from 'lucide-react';
+import { ArrowLeft, Calendar, Clock, ChevronRight, ShieldCheck } from 'lucide-react';
 import BlogSchema from '@/components/SEO/BlogSchema';
 
 interface Props {
-    params: Promise<{ slug: string }>;
+    params: Promise<{ slug: string; locale: string }>;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-    const { slug } = await params;
+    const { slug, locale } = await params;
     const goBackendUrl = process.env.NEXT_PUBLIC_GO_API_URL || process.env.GO_API_URL || "http://127.0.0.1:8080";
 
     try {
@@ -35,6 +35,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
             title,
             description,
             keywords,
+            alternates: {
+                canonical: `/${locale}/blogs/${slug}`,
+                languages: {
+                    'en': `/en/blogs/${slug}`,
+                    'hi': `/hi/blogs/${slug}`,
+                    'or': `/or/blogs/${slug}`,
+                }
+            },
             openGraph: {
                 title,
                 description,
@@ -88,6 +96,12 @@ export default async function PublicBlogPage({ params }: Props) {
     return (
         <main className="min-h-screen bg-white font-sans text-gray-900">
             <BlogSchema blog={blogSchemaData} />
+            {blog.structuredData && (
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: blog.structuredData }}
+                />
+            )}
             
             <div className="pt-28 pb-16 px-6 lg:px-8 max-w-[1280px] mx-auto">
                 {/* Breadcrumb / Back */}
@@ -111,58 +125,75 @@ export default async function PublicBlogPage({ params }: Props) {
                                 {blog.title}
                             </h1>
                             
-                            <div className="flex items-center gap-4 pt-2 border-t border-gray-100 mt-6">
-                                {blog.blogAuthor ? (
-                                    blog.blogAuthor.image ? (
-                                        <img 
-                                            src={blog.blogAuthor.image} 
-                                            alt={blog.blogAuthor.name} 
-                                            className="h-10 w-10 rounded-full object-cover"
-                                        />
-                                    ) : (
-                                        <div className="h-10 w-10 rounded-full bg-blue-50 text-blue-600 font-bold flex items-center justify-center text-xs border border-blue-100">
-                                            {blog.blogAuthor.name.charAt(0)}
+                            <div className="flex flex-col gap-6 pt-6 border-t border-gray-100 mt-6">
+                                {/* Reviewer Section (Top) */}
+                                {((blog.reviewerProfile && blog.reviewerProfile.name) || (blog.reviewer && blog.reviewer.firstName)) && (
+                                    <div className="flex items-start sm:items-center gap-4">
+                                        <div className="relative w-12 h-12 flex-shrink-0 rounded-full overflow-hidden shadow-sm bg-slate-50 border border-emerald-100">
+                                            {blog.reviewerProfile?.image ? (
+                                                <img src={blog.reviewerProfile.image} alt={blog.reviewerProfile.name} className="w-full h-full object-cover" />
+                                            ) : (
+                                                <div className="w-full h-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg font-bold">
+                                                    {blog.reviewerProfile?.name?.charAt(0) || blog.reviewer?.firstName?.charAt(0) || '🩺'}
+                                                </div>
+                                            )}
                                         </div>
-                                    )
-                                ) : blog.author?.imageUrl ? (
-                                    <img 
-                                        src={blog.author.imageUrl} 
-                                        alt={`${blog.author.firstName || ''}`} 
-                                        className="h-10 w-10 rounded-full object-cover"
-                                    />
-                                ) : (
-                                    <div className="h-10 w-10 rounded-full bg-gray-200" />
-                                )}
-                                <div>
-                                    <p className="font-semibold text-sm text-gray-900">
-                                        {blog.blogAuthor ? blog.blogAuthor.name : `${blog.author?.firstName || ''} ${blog.author?.lastName || ''}`}
-                                        {blog.blogAuthor && (
-                                            <span className="ml-2 text-xs font-normal text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full inline-block">
-                                                {blog.blogAuthor.occupation || blog.blogAuthor.position || 'Author'}
-                                            </span>
-                                        )}
-                                    </p>
-                                    <div className="flex items-center text-xs text-gray-500 gap-3">
-                                        <span className="flex items-center">
-                                            <Calendar className="w-3 h-3 mr-1" />
-                                            {new Date(blog.createdAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
-                                        </span>
-                                        <span className="flex items-center">
-                                            <Clock className="w-3 h-3 mr-1" />
-                                            5 min read
-                                        </span>
+                                        <div className="flex flex-col">
+                                            <p className="text-[11px] font-bold text-emerald-600 uppercase tracking-wider flex items-center gap-1 mb-0.5">
+                                                <ShieldCheck className="w-3.5 h-3.5" />
+                                                Medically Reviewed By
+                                            </p>
+                                            <p className="font-semibold text-sm text-gray-900 flex items-center flex-wrap gap-1.5">
+                                                {blog.reviewerProfile ? blog.reviewerProfile.name : `Dr. ${blog.reviewer?.firstName} ${blog.reviewer?.lastName}`}
+                                                {(blog.reviewerProfile?.occupation || blog.reviewer?.qualification) && (
+                                                    <span className="text-[13px] font-normal text-gray-500">
+                                                        • {blog.reviewerProfile?.occupation || blog.reviewer?.qualification}
+                                                    </span>
+                                                )}
+                                            </p>
+                                            <div className="flex items-center text-xs text-gray-500 mt-1">
+                                                Verified: {new Date(blog.updatedAt || blog.createdAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+                                            </div>
+                                        </div>
                                     </div>
-                                    {(blog.reviewerProfile && blog.reviewerProfile.name) ? (
-                                        <div className="mt-4 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-md px-3 py-2 inline-flex items-center gap-2">
-                                            <span className="text-sm">🩺</span>
-                                            Medically Reviewed by: {blog.reviewerProfile.name} | Verified Date: {new Date(blog.updatedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+                                )}
+
+                                {/* Author Section (Bottom) */}
+                                <div className="flex items-start sm:items-center gap-4 pb-2">
+                                    <div className="relative w-12 h-12 flex-shrink-0 rounded-full overflow-hidden shadow-sm bg-slate-50 border border-gray-100">
+                                        {blog.blogAuthor?.image ? (
+                                            <img src={blog.blogAuthor.image} alt={blog.blogAuthor.name} className="w-full h-full object-cover" />
+                                        ) : blog.author?.imageUrl ? (
+                                            <img src={blog.author.imageUrl} alt={blog.author.firstName || 'Author'} className="w-full h-full object-cover" />
+                                        ) : (
+                                            <div className="w-full h-full bg-blue-50 text-blue-600 flex items-center justify-center text-lg font-bold">
+                                                {blog.blogAuthor?.name?.charAt(0) || blog.author?.firstName?.charAt(0) || 'A'}
+                                            </div>
+                                        )}
+                                    </div>
+                                    <div className="flex flex-col">
+                                        <p className="text-[11px] font-bold text-blue-600 uppercase tracking-wider mb-0.5">
+                                            Written By
+                                        </p>
+                                        <p className="font-semibold text-sm text-gray-900 flex items-center flex-wrap gap-1.5">
+                                            {blog.blogAuthor ? blog.blogAuthor.name : `${blog.author?.firstName || ''} ${blog.author?.lastName || ''}`}
+                                            {(blog.blogAuthor?.occupation || blog.blogAuthor?.position) && (
+                                                <span className="text-[13px] font-normal text-gray-500">
+                                                    • {blog.blogAuthor.occupation || blog.blogAuthor.position}
+                                                </span>
+                                            )}
+                                        </p>
+                                        <div className="flex flex-wrap items-center text-xs text-gray-500 gap-3 mt-1">
+                                            <span className="flex items-center">
+                                                <Calendar className="w-3.5 h-3.5 mr-1" />
+                                                {new Date(blog.createdAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+                                            </span>
+                                            <span className="flex items-center">
+                                                <Clock className="w-3.5 h-3.5 mr-1" />
+                                                5 min read
+                                            </span>
                                         </div>
-                                    ) : (blog.reviewer && blog.reviewer.firstName) ? (
-                                        <div className="mt-4 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-md px-3 py-2 inline-flex items-center gap-2">
-                                            <span className="text-sm">🩺</span>
-                                            Medically Reviewed by: Dr. {blog.reviewer.firstName} {blog.reviewer.lastName} {blog.reviewer.qualification ? `(${blog.reviewer.qualification})` : ''} | Verified Date: {new Date(blog.updatedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
-                                        </div>
-                                    ) : null}
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -187,7 +218,7 @@ export default async function PublicBlogPage({ params }: Props) {
                             <div className="w-full overflow-hidden rounded-2xl mb-10 shadow-sm border border-gray-100">
                                 <Image 
                                     src={blog.featuredImage} 
-                                    alt={blog.title} 
+                                    alt={blog.featuredImageAlt || blog.title} 
                                     width={0}
                                     height={0}
                                     sizes="100vw"
@@ -200,7 +231,7 @@ export default async function PublicBlogPage({ params }: Props) {
 
                         {/* Content */}
                         <div className="prose prose-lg max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-a:text-blue-600 hover:prose-a:text-blue-700 prose-img:rounded-xl">
-                            <BlogContentDisplay content={typeof blog.content === 'string' ? blog.content : (blog.content ? JSON.stringify(blog.content) : '')} />
+                            <BlogContentDisplay content={(blog.content as string) || ''} />
                         </div>
 
                         {/* Medical Disclaimer */}
@@ -210,8 +241,17 @@ export default async function PublicBlogPage({ params }: Props) {
                             </p>
                         </div>
 
+                        {/* Reviewer Footer */}
+                        {blog.reviewerProfile && (
+                            <div className="mt-8">
+                                <BlogReviewerFooter 
+                                    reviewerProfile={blog.reviewerProfile}
+                                />
+                            </div>
+                        )}
+
                         {/* Author Footer */}
-                        <div className="mt-8">
+                        <div className="mt-6">
                              <BlogAuthorFooter 
                                 blogAuthor={blog.blogAuthor}
                                 author={{
@@ -219,114 +259,77 @@ export default async function PublicBlogPage({ params }: Props) {
                                     lastName: blog.author?.lastName || null,
                                     imageUrl: blog.author?.imageUrl || null
                                 }}
-                                publishedAt={new Date(blog.createdAt)}
+                                publishedAt={blog.createdAt}
                              />
                         </div>
-
-                        {/* Reviewer Footer */}
-                        {blog.reviewerProfile && (
-                            <div className="mt-6">
-                                <BlogReviewerFooter 
-                                    reviewerProfile={blog.reviewerProfile}
-                                />
-                            </div>
-                        )}
 
                         {/* Comments Section */}
                         <CommentsSection blogId={blog.id} />
                     </article>
 
-
                     {/* RIGHT COLUMN: Sidebar */}
                     <aside className="hidden lg:block space-y-10 sticky top-32 h-fit">
-                        {/* Search / Newsletter Box could go here */}
-                        
                         {/* Suggested Blogs */}
-                        <div>
-                            <h3 className="text-xl font-bold text-gray-900 mb-6">Suggested for you</h3>
-                            <div className="flex flex-col gap-6">
-                                {suggestedBlogs.map(sidebarBlog => (
-                                    <Link key={sidebarBlog.id} href={`/blogs/${sidebarBlog.slug}`} className="group flex gap-4 items-start">
-                                        <div className="relative w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden bg-gray-100">
-                                            <Image 
-                                                src={sidebarBlog.featuredImage || '/placeholder-image.jpg'} 
-                                                alt={sidebarBlog.title} 
-                                                fill 
-                                                className="object-cover transition-transform duration-300 group-hover:scale-105"
-                                            />
-                                        </div>
-                                        <div className="flex-1">
-                                            <h4 className="text-sm font-bold text-gray-900 leading-snug group-hover:text-blue-600 transition-colors line-clamp-2 mb-1" style={{ fontFamily: 'var(--font-playfair-display)' }}>
-                                                {sidebarBlog.title}
-                                            </h4>
-                                            <span className="text-xs text-gray-500">
-                                                {new Date(sidebarBlog.createdAt).toLocaleDateString()}
-                                            </span>
-                                        </div>
-                                    </Link>
-                                ))}
-                                {suggestedBlogs.length === 0 && (
-                                    <p className="text-sm text-gray-500">No other blogs available yet.</p>
-                                )}
+                        {suggestedBlogs.length > 0 && (
+                            <div>
+                                <h3 className="text-xl font-bold text-gray-900 mb-6">Suggested for you</h3>
+                                <div className="flex flex-col gap-6">
+                                    {suggestedBlogs.map(sidebarBlog => (
+                                        <Link key={sidebarBlog.id} href={`/blogs/${sidebarBlog.slug}`} className="group flex gap-4 items-start">
+                                            <div className="relative w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden bg-gray-100">
+                                                <Image 
+                                                    src={sidebarBlog.featuredImage || '/placeholder-image.jpg'} 
+                                                    alt={sidebarBlog.featuredImageAlt || sidebarBlog.title} 
+                                                    fill 
+                                                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                                                />
+                                            </div>
+                                            <div className="flex-1 min-w-0">
+                                                <h4 className="text-sm font-semibold text-gray-900 group-hover:text-blue-600 transition-colors line-clamp-2 leading-snug mb-1">
+                                                    {sidebarBlog.title}
+                                                </h4>
+                                                <span className="text-xs text-gray-400">
+                                                    {new Date(sidebarBlog.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                                                </span>
+                                            </div>
+                                        </Link>
+                                    ))}
+                                </div>
                             </div>
-                        </div>
+                        )}
 
-                        {/* Banner / Ad / CTA */}
-                        <div className="bg-gray-50 rounded-2xl p-6 border border-gray-100">
-                            <h4 className="font-bold text-gray-900 mb-2">Need a better solution?</h4>
-                            <p className="text-sm text-gray-600 mb-4">
-                                Discover how our platform can help you manage your workflow efficiently.
-                            </p>
-                            <Link href="/contact" className="block w-full text-center bg-black text-white py-2.5 rounded-lg text-sm font-medium hover:bg-gray-800 transition-colors">
-                                Get Started
-                            </Link>
-                        </div>
+                        {/* More Blogs */}
+                        {moreBlogs.length > 0 && (
+                            <div className="pt-6 border-t border-gray-100">
+                                <h3 className="text-xl font-bold text-gray-900 mb-6">More Articles</h3>
+                                <div className="flex flex-col gap-6">
+                                    {moreBlogs.map(bottomBlog => (
+                                        <Link key={bottomBlog.id} href={`/blogs/${bottomBlog.slug}`} className="group flex gap-4 items-start">
+                                            <div className="relative w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden bg-gray-100">
+                                                <Image 
+                                                    src={bottomBlog.featuredImage || '/placeholder-image.jpg'} 
+                                                    alt={bottomBlog.featuredImageAlt || bottomBlog.title} 
+                                                    fill 
+                                                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                                                />
+                                            </div>
+                                            <div className="flex-1 min-w-0">
+                                                <h4 className="text-sm font-semibold text-gray-900 group-hover:text-blue-600 transition-colors line-clamp-2 leading-snug mb-1">
+                                                    {bottomBlog.title}
+                                                </h4>
+                                                <span className="text-xs text-gray-400">
+                                                    {new Date(bottomBlog.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                                                </span>
+                                            </div>
+                                        </Link>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
                     </aside>
 
                 </div>
-
-                {/* BOTTOM SECTION: Stay tuned / More */}
-                <div className="mt-20 pt-16 border-t border-gray-100">
-                    <div className="flex justify-between items-end mb-10">
-                        <div>
-                            <h2 className="text-3xl font-bold text-gray-900 mb-2">Stay tuned</h2>
-                            <p className="text-gray-600">Explore more articles from our team.</p>
-                        </div>
-                        <Link href="/blogs" className="hidden md:flex items-center text-sm font-semibold text-blue-600 hover:text-blue-700">
-                            View all articles <ChevronRight className="w-4 h-4 ml-1" />
-                        </Link>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                        {moreBlogs.map(bottomBlog => (
-                            <Link key={bottomBlog.id} href={`/blogs/${bottomBlog.slug}`} className="group block">
-                                <div className="relative aspect-[3/2] w-full overflow-hidden rounded-xl bg-gray-100 mb-4">
-                                    <Image 
-                                        src={bottomBlog.featuredImage || '/placeholder-image.jpg'} 
-                                        alt={bottomBlog.title} 
-                                        fill 
-                                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                                    />
-                                </div>
-                                <span className="inline-block text-xs font-semibold text-blue-600 mb-2">
-                                    Article
-                                </span>
-                                <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors line-clamp-2" style={{ fontFamily: 'var(--font-playfair-display)' }}>
-                                    {bottomBlog.title}
-                                </h3>
-                                <p className="text-sm text-gray-600 line-clamp-2">
-                                    Read more about this topic in our detailed guide...
-                                </p>
-                            </Link>
-                        ))}
-                         {moreBlogs.length === 0 && (
-                            <p className="text-sm text-gray-500 col-span-3">More articles coming soon!</p>
-                        )}
-                    </div>
-                </div>
-
             </div>
-            
         </main>
     );
 }

@@ -9,6 +9,7 @@ import { AlertCircle, CheckCircle, XCircle, ArrowLeft, Loader2, Edit, Globe } fr
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Label } from '@/components/ui/label';
 import { RichTextEditor } from '@/components/RichTextEditor'; // Used for ready-only view
+import EditBlogPage from '../edit/page';
 
 export default function PreviewBlogPage({ params }: { params: Promise<{ id: string }> }) {
     const router = useRouter();
@@ -19,6 +20,7 @@ export default function PreviewBlogPage({ params }: { params: Promise<{ id: stri
     const [error, setError] = useState('');
     const [rejectionReason, setRejectionReason] = useState('');
     const [showRejectInput, setShowRejectInput] = useState(false);
+    const [isEditing, setIsEditing] = useState(false);
 
     const [userRole, setUserRole] = useState<string | null>(null);
 
@@ -111,9 +113,19 @@ export default function PreviewBlogPage({ params }: { params: Promise<{ id: stri
                 </Alert>
             )}
 
-            <div className="grid gap-8 grid-cols-1 lg:grid-cols-3">
-                {/* Main Content */}
-                <div className="lg:col-span-2 space-y-6">
+            {isEditing ? (
+                <div className="w-full">
+                    <div className="flex justify-between items-center mb-6">
+                        <Button variant="outline" onClick={() => setIsEditing(false)}>
+                            <ArrowLeft className="w-4 h-4 mr-2" /> Back to Preview
+                        </Button>
+                    </div>
+                    <EditBlogPage params={params} />
+                </div>
+            ) : (
+                <div className="grid gap-8 grid-cols-1 lg:grid-cols-3">
+                    {/* Main Content */}
+                    <div className="lg:col-span-2 space-y-6">
                     <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
                         {/* Featured Image */}
                          {blog.featuredImage ? (
@@ -171,7 +183,7 @@ export default function PreviewBlogPage({ params }: { params: Promise<{ id: stri
 
                              {/* Blog Content */}
                              <div className="prose max-w-none prose-headings:text-[#171717] prose-p:text-[#625f5f] prose-li:text-[#625f5f] prose-strong:text-[#171717]">
-                                <RichTextEditor content={blog.content} onChange={() => {}} editable={false} />
+                                <RichTextEditor content={typeof blog.content === 'object' && blog.content !== null && 'text' in blog.content ? blog.content.text : (typeof blog.content === 'string' ? blog.content : (blog.content ? JSON.stringify(blog.content) : ''))} onChange={() => {}} editable={false} />
                              </div>
                         </div>
                     </div>
@@ -185,7 +197,7 @@ export default function PreviewBlogPage({ params }: { params: Promise<{ id: stri
                         <div className="space-y-3">
                             {blog.status === 'PENDING_APPROVAL' ? (
                                 <>
-                                    {userRole === 'SUPERADMIN' ? (
+                                    {userRole === 'SUPERADMIN' || userRole === 'ADMIN' ? (
                                         <>
                                             <Button 
                                                 onClick={handleApprove} 
@@ -234,20 +246,30 @@ export default function PreviewBlogPage({ params }: { params: Promise<{ id: stri
                                                     </div>
                                                 </div>
                                             )}
-                                        </>
-                                    ) : (
-                                        // Non-superadmin view (Admin)
+                                        {/* Superadmin can also edit */}
                                         <Button 
-                                            onClick={() => router.push(`/dashboard/blogs/${id}/edit`)} 
-                                            className="w-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-medium h-10 rounded-md shadow-sm transition-all"
+                                            onClick={() => setIsEditing(true)} 
+                                            className="w-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-medium h-10 rounded-md shadow-sm transition-all mt-4"
                                             disabled={processing}
                                         >
                                             <Edit className="mr-2 h-4 w-4" />
                                             Edit Blog
                                         </Button>
-                                    )}
-                                </>
-                            ) : (
+                                    </>
+                                ) : (
+                                    // Non-superadmin view (Admin)
+                                    <Button 
+                                        onClick={() => setIsEditing(true)} 
+                                        className="w-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-medium h-10 rounded-md shadow-sm transition-all"
+                                        disabled={processing}
+                                    >
+                                        <Edit className="mr-2 h-4 w-4" />
+                                        Edit Blog
+                                    </Button>
+                                )}
+                            </>
+                        ) : (
+                            <>
                                 <div className="p-4 bg-gray-50 rounded-lg border border-gray-100 text-center">
                                     <p className="text-sm text-[#625f5f]">
                                         Current Status: <span className="font-medium text-[#171717]">{blog.status}</span>
@@ -256,7 +278,16 @@ export default function PreviewBlogPage({ params }: { params: Promise<{ id: stri
                                         <p className="text-xs text-[#22c55e] mt-1 font-medium">Live on site</p>
                                     )}
                                 </div>
-                            )}
+                                <Button 
+                                    onClick={() => setIsEditing(true)} 
+                                    className="w-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-medium h-10 rounded-md shadow-sm transition-all mt-4"
+                                    disabled={processing}
+                                >
+                                    <Edit className="mr-2 h-4 w-4" />
+                                    Edit Blog
+                                </Button>
+                            </>
+                        )}
                         </div>
                     </div>
 
@@ -287,8 +318,9 @@ export default function PreviewBlogPage({ params }: { params: Promise<{ id: stri
                             </div>
                         </div>
                     </div>
+                    </div>
                 </div>
-            </div>
+            )}
         </div>
     );
 }

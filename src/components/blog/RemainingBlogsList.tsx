@@ -35,7 +35,7 @@ export function RemainingBlogsList({ blogs }: RemainingBlogsListProps) {
                             <div className="relative aspect-video md:aspect-auto md:h-[180px] w-full overflow-hidden rounded-xl bg-gray-50">
                                 <Image
                                     src={blog.featuredImage}
-                                    alt={blog.title}
+                                    alt={blog.featuredImageAlt || blog.title}
                                     fill
                                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                                     sizes="(max-width: 768px) 100vw, 280px"

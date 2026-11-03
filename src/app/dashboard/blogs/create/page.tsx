@@ -14,8 +14,10 @@ import { CoverImageUpload } from '@/components/CoverImageUpload';
 export default function CreateBlogPage() {
     const router = useRouter();
     const [title, setTitle] = useState('');
+    const [slug, setSlug] = useState('');
     const [content, setContent] = useState('');
     const [coverImage, setCoverImage] = useState('');
+    const [featuredImageAlt, setFeaturedImageAlt] = useState('');
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
     const [authors, setAuthors] = useState<any[]>([]);
@@ -24,6 +26,7 @@ export default function CreateBlogPage() {
     const [seoDescription, setSeoDescription] = useState('');
     const [seoKeywords, setSeoKeywords] = useState('');
     const [directSummary, setDirectSummary] = useState('');
+    const [structuredData, setStructuredData] = useState('');
     const [reviewers, setReviewers] = useState<any[]>([]);
     const [selectedReviewerId, setSelectedReviewerId] = useState('');
     const [reviewerProfiles, setReviewerProfiles] = useState<any[]>([]);
@@ -100,14 +103,17 @@ export default function CreateBlogPage() {
                 },
                 body: JSON.stringify({
                     title,
+                    slug: slug || undefined,
                     content,
                     featuredImage: coverImage,
+                    featuredImageAlt,
                     blogAuthorId: selectedAuthorId || null,
                     reviewerId: selectedReviewerProfileId || null,
                     seoTitle: seoTitle || null,
                     seoDescription: seoDescription || null,
                     seoKeywords: seoKeywords || null,
                     directSummary: directSummary || null,
+                    structuredData: structuredData || null,
                     approvedBy: selectedReviewerId || null,
                 }),
             });
@@ -174,19 +180,42 @@ export default function CreateBlogPage() {
                     {/* Cover Image */}
                     <div className="space-y-3">
                          <CoverImageUpload value={coverImage} onChange={setCoverImage} />
+                         <div className="space-y-2 mt-4">
+                             <Label htmlFor="featuredImageAlt" className="text-sm font-semibold text-gray-700">Cover Image Alt Text (SEO)</Label>
+                             <Input
+                                 id="featuredImageAlt"
+                                 value={featuredImageAlt}
+                                 onChange={(e) => setFeaturedImageAlt(e.target.value)}
+                                 className="h-10 border-gray-200 focus-visible:ring-blue-600"
+                                 placeholder="Describe the cover image for screen readers and SEO"
+                             />
+                         </div>
                     </div>
 
-                    {/* Title */}
-                    <div className="space-y-2">
-                        <Label htmlFor="title" className="text-sm font-semibold text-gray-700">Title</Label>
-                        <Input
-                            id="title"
-                            placeholder="Enter an eye-catching headline..."
-                            value={title}
-                            onChange={(e) => setTitle(e.target.value)}
-                            className="h-11 border-gray-200 focus:border-blue-500 focus:ring-blue-500"
-                            required
-                        />
+                    {/* Title & Slug */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="space-y-2">
+                            <Label htmlFor="title" className="text-sm font-semibold text-gray-700">Title</Label>
+                            <Input
+                                id="title"
+                                placeholder="Enter an eye-catching headline..."
+                                value={title}
+                                onChange={(e) => setTitle(e.target.value)}
+                                className="h-11 border-gray-200 focus:border-blue-500 focus:ring-blue-500"
+                                required
+                            />
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="slug" className="text-sm font-semibold text-gray-700">Custom URL Slug (Optional)</Label>
+                            <Input
+                                id="slug"
+                                placeholder="e.g. my-awesome-blog-post"
+                                value={slug}
+                                onChange={(e) => setSlug(e.target.value)}
+                                className="h-11 border-gray-200 focus:border-blue-500 focus:ring-blue-500"
+                            />
+                            <p className="text-xs text-gray-500">Leave blank to auto-generate from the title.</p>
+                        </div>
                     </div>
 
                     {/* Content */}
@@ -358,6 +387,19 @@ export default function CreateBlogPage() {
                                     className="h-10 border-gray-200 focus:border-blue-500 focus:ring-blue-500 text-sm text-gray-900 placeholder:text-gray-400"
                                 />
                                 <p className="text-[10px] text-gray-400">Comma-separated keywords representing this article.</p>
+                            </div>
+
+                            <div className="space-y-1.5 pt-4 border-t border-gray-100 mt-4">
+                                <Label htmlFor="structuredData" className="text-xs font-semibold text-gray-700">Structured Data (JSON-LD)</Label>
+                                <textarea
+                                    id="structuredData"
+                                    rows={5}
+                                    placeholder={`{\n  "@context": "https://schema.org",\n  "@type": "BlogPosting"\n}`}
+                                    value={structuredData}
+                                    onChange={(e) => setStructuredData(e.target.value)}
+                                    className="w-full p-3 border border-gray-200 rounded-md text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 font-mono"
+                                />
+                                <p className="text-[10px] text-gray-400">Add custom Schema.org JSON-LD to enhance rich snippets in search results.</p>
                             </div>
                         </div>
                     </div>

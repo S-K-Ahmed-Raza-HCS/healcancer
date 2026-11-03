@@ -207,12 +207,15 @@ type Blog struct {
 	ApprovedBy      *string         `json:"approvedBy,omitempty"`
 	RejectionReason *string         `json:"rejectionReason,omitempty"`
 	FeaturedImage   *string         `json:"featuredImage,omitempty"`
+	FeaturedImageAlt *string        `json:"featuredImageAlt,omitempty"`
 	BlogAuthorID    *string         `json:"blogAuthorId,omitempty"`
 	ReviewerID      *string         `json:"reviewerId,omitempty"`
 	SEOTitle        *string         `json:"seoTitle,omitempty"`
 	SEODescription  *string         `json:"seoDescription,omitempty"`
 	SEOKeywords     *string         `json:"seoKeywords,omitempty"`
 	DirectSummary   *string         `json:"directSummary,omitempty"`
+	StructuredData  *string         `json:"structuredData,omitempty"`
+	OriginalBlogID  *string         `json:"originalBlogId,omitempty"`
 	CreatedAt       time.Time       `json:"createdAt"`
 	UpdatedAt       time.Time       `json:"updatedAt"`
 }

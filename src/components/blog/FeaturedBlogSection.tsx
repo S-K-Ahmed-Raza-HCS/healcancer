@@ -10,6 +10,7 @@ export interface Blog {
     slug: string;
     category: string;
     featuredImage: string;
+    featuredImageAlt?: string | null;
     publishedAt: string;
 }
 
@@ -47,7 +48,7 @@ export function FeaturedBlogSection({ blogs }: FeaturedBlogSectionProps) {
                             <div className="relative aspect-video w-full overflow-hidden rounded-[20px]">
                                 <Image
                                     src={featuredBlog.featuredImage}
-                                    alt={featuredBlog.title}
+                                    alt={featuredBlog.featuredImageAlt || featuredBlog.title}
                                     fill
                                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                                     sizes="(max-width: 768px) 100vw, 66vw"
@@ -78,7 +79,7 @@ export function FeaturedBlogSection({ blogs }: FeaturedBlogSectionProps) {
                                 <div className="relative w-[80px] h-[80px] flex-shrink-0 overflow-hidden rounded-xl bg-gray-100">
                                     <Image
                                         src={blog.featuredImage}
-                                        alt={blog.title}
+                                        alt={blog.featuredImageAlt || blog.title}
                                         fill
                                         className="object-cover transition-transform duration-300 group-hover:scale-105"
                                         sizes="80px"

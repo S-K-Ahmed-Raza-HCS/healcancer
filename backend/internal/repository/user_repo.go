@@ -17,6 +17,11 @@ func (r *Repository) CreateUser(ctx context.Context, u *models.User) (*models.Us
 	if u.ID == "" {
 		u.ID = uuid.New().String()
 	}
+	if u.ClerkID == nil || *u.ClerkID == "" {
+		u.ClerkID = &u.ID
+	}
+
+
 	now := time.Now()
 	u.CreatedAt = now
 	u.UpdatedAt = now

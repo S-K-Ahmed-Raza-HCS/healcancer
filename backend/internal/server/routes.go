@@ -81,6 +81,8 @@ func (s *Server) setupRoutes() {
 			pr.Get("/auth/me", s.handleMe)
 			pr.Get("/user/me", s.handleMe)
 			pr.Post("/auth/change-password", s.handleAuthChangePassword)
+			pr.Patch("/auth/profile", s.handleAuthUpdateProfile)
+			pr.Put("/auth/profile", s.handleAuthUpdateProfile)
 			pr.Get("/maps/key", s.handleMapsKey)
 			pr.Get("/data", s.handleDataList)
 			pr.Post("/data", s.handleDataCreate)
@@ -129,6 +131,24 @@ func (s *Server) setupRoutes() {
 				nr.Post("/nurse/update-risk-status", s.handleNurseUpdateRiskStatus)
 				nr.Post("/actions/risk/update-status", s.handleRiskActionStatusUpdate)
 			})
+		// Regional Coordinator & Foreign Admin Workflow
+		r.Get("/regional/risk-assessments", s.handleRegionalRiskAssessmentsList)
+		r.Get("/regional/risk-assessments/{id}", s.handleRegionalRiskAssessmentByID)
+		r.Patch("/regional/risk-assessments/{id}/status", s.handleRegionalUpdateStatus)
+		r.Get("/regional/stats", s.handleRegionalStats)
+
+		// Regional Partners & Facilities Directory (Public & Coordinator)
+		r.Get("/regional/partners", s.handleRegionalPartnersList)
+		r.Post("/regional/partners", s.handleRegionalPartnerCreate)
+		r.Patch("/regional/partners/{id}", s.handleRegionalPartnerUpdate)
+		r.Put("/regional/partners/{id}", s.handleRegionalPartnerUpdate)
+		r.Delete("/regional/partners/{id}", s.handleRegionalPartnerDelete)
+
+		// Regional Consultation Booking & Lead Inquiries
+		r.Post("/regional/consultations", s.handleConsultationInquiryCreate)
+		r.Get("/regional/consultations", s.handleConsultationInquiriesList)
+		r.Patch("/regional/consultations/{id}/status", s.handleConsultationInquiryStatusUpdate)
+
 
 			// Admin & SuperAdmin Endpoints
 			pr.Group(func(ar chi.Router) {
@@ -226,6 +246,8 @@ func (s *Server) setupRoutes() {
 				pr.Use(s.Authenticator.RequireAuth)
 				pr.Get("/auth/me", s.handleMe)
 				pr.Post("/auth/change-password", s.handleAuthChangePassword)
+				pr.Patch("/auth/profile", s.handleAuthUpdateProfile)
+				pr.Put("/auth/profile", s.handleAuthUpdateProfile)
 				pr.Get("/data", s.handleDataList)
 				pr.Post("/data", s.handleDataCreate)
 				pr.Get("/dashboard/contacts", s.handleDashboardContactsGet)
@@ -255,6 +277,12 @@ func (s *Server) setupRoutes() {
 					v1nr.Post("/nurse/update-risk-status", s.handleNurseUpdateRiskStatus)
 					v1nr.Post("/actions/risk/update-status", s.handleRiskActionStatusUpdate)
 				})
+				// v1 Regional Coordinator Workflow
+				v1.Get("/regional/risk-assessments", s.handleRegionalRiskAssessmentsList)
+				v1.Get("/regional/risk-assessments/{id}", s.handleRegionalRiskAssessmentByID)
+				v1.Patch("/regional/risk-assessments/{id}/status", s.handleRegionalUpdateStatus)
+				v1.Get("/regional/stats", s.handleRegionalStats)
+
 
 				pr.Get("/doctor/dashboard", s.handleDoctorDashboardGet)
 				pr.Get("/doctor/prescription/{riskId}", s.handleDoctorPrescriptionContextGet)
@@ -284,6 +312,16 @@ func (s *Server) setupRoutes() {
 				pr.Post("/patient/upload", s.handlePatientUpload)
 				pr.Post("/patient/upload-prescription", s.handlePatientUploadPrescription)
 				pr.Post("/patient/analyze", s.handlePatientAnalyze)
+
+				// Regional Partner & Consultation Endpoints
+				pr.Get("/regional/partners", s.handleRegionalPartnersList)
+				pr.Post("/regional/partners", s.handleRegionalPartnerCreate)
+				pr.Patch("/regional/partners/{id}", s.handleRegionalPartnerUpdate)
+				pr.Put("/regional/partners/{id}", s.handleRegionalPartnerUpdate)
+				pr.Delete("/regional/partners/{id}", s.handleRegionalPartnerDelete)
+				pr.Post("/regional/consultations", s.handleConsultationInquiryCreate)
+				pr.Get("/regional/consultations", s.handleConsultationInquiriesList)
+				pr.Patch("/regional/consultations/{id}/status", s.handleConsultationInquiryStatusUpdate)
 			})
 
 		})
@@ -326,6 +364,7 @@ type UserSummary struct {
 	Email              string      `json:"email"`
 	Name               string      `json:"name"`
 	Role               models.Role `json:"role"`
+	Country            *string     `json:"country,omitempty"`
 	MustChangePassword bool        `json:"mustChangePassword"`
 }
 
@@ -355,7 +394,7 @@ func (s *Server) handleLogin(w http.ResponseWriter, r *http.Request) {
 			if clerkID == nil || *clerkID == "" {
 				clerkID = &user.ID
 			}
-			token, tErr := s.TokenManager.GenerateTokenWithMustChange(user.ID, clerkID, user.Email, userName, user.Role, nil, user.MustChangePassword)
+			token, tErr := s.TokenManager.GenerateTokenWithCountry(user.ID, clerkID, user.Email, userName, user.Role, nil, user.MustChangePassword, user.Country)
 			if tErr != nil {
 				writeError(w, http.StatusInternalServerError, "failed to generate session token")
 				return
@@ -370,6 +409,7 @@ func (s *Server) handleLogin(w http.ResponseWriter, r *http.Request) {
 					Email:              user.Email,
 					Name:               userName,
 					Role:               user.Role,
+					Country:            user.Country,
 					MustChangePassword: user.MustChangePassword,
 				},
 			})
@@ -486,6 +526,18 @@ func (s *Server) handleMe(w http.ResponseWriter, r *http.Request) {
 			}
 			if u.LastName != nil {
 				res["lastName"] = *u.LastName
+			}
+			if u.Country != nil {
+				res["country"] = *u.Country
+			}
+			if u.ImageURL != nil {
+				res["imageUrl"] = *u.ImageURL
+			}
+			if u.Qualification != nil {
+				res["qualification"] = *u.Qualification
+			}
+			if u.Experience != nil {
+				res["experience"] = *u.Experience
 			}
 			res["mustChangePassword"] = u.MustChangePassword
 		}

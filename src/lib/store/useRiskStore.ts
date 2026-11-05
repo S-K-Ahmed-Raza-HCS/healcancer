@@ -17,6 +17,7 @@ export interface RiskResult {
 
 interface RiskState {
     gender: "MEN" | "WOMEN" | null;
+    country: string | null;
     profile: UserProfile | null;
     answers: Record<string, any>;
     result: RiskResult | null;
@@ -24,6 +25,7 @@ interface RiskState {
 
     // Actions
     setGender: (gender: "MEN" | "WOMEN") => void;
+    setCountry: (country: string) => void;
     setProfile: (profile: UserProfile) => void;
     setAnswer: (questionId: string, answer: any) => void;
     setResult: (result: RiskResult) => void;
@@ -35,12 +37,14 @@ export const useRiskStore = create<RiskState>()(
     persist(
         (set) => ({
             gender: null,
+            country: null,
             profile: null,
             answers: {},
             result: null,
             currentStep: 0,
 
             setGender: (gender) => set({ gender }),
+            setCountry: (country) => set({ country }),
             setProfile: (profile) => set({ profile }),
             setAnswer: (questionId, answer) =>
                 set((state) => ({
@@ -51,6 +55,7 @@ export const useRiskStore = create<RiskState>()(
             reset: () =>
                 set({
                     gender: null,
+                    country: null,
                     profile: null,
                     answers: {},
                     result: null,

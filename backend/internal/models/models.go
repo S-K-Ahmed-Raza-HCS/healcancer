@@ -9,7 +9,8 @@ import (
 type Role string
 
 const (
-	RoleSuperAdmin Role = "SUPERADMIN"
+	RoleSuperAdmin   Role = "SUPERADMIN"
+	RoleForeignAdmin Role = "FOREIGN_ADMIN"
 	RoleAdmin      Role = "ADMIN"
 	RoleDoctor     Role = "DOCTOR"
 	RoleNurse      Role = "NURSE"
@@ -55,6 +56,7 @@ type User struct {
 	LastName           *string   `json:"lastName,omitempty"`
 	ImageURL           *string   `json:"imageUrl,omitempty"`
 	Role               Role      `json:"role"`
+	Country            *string   `json:"country,omitempty"`
 	Qualification      *string   `json:"qualification,omitempty"`
 	Experience         *int      `json:"experience,omitempty"`
 	MustChangePassword bool      `json:"mustChangePassword"`
@@ -178,6 +180,9 @@ type RiskAssessment struct {
 	Reasons            json.RawMessage `json:"reasons"`
 	RecommendedAction  string          `json:"recommendedAction"`
 	Email              *string         `json:"email,omitempty"`
+	Country            *string         `json:"country,omitempty"`
+	ContactNotes       *string         `json:"contactNotes,omitempty"`
+	LastContactedAt    *time.Time      `json:"lastContactedAt,omitempty"`
 	Status             int             `json:"status"` // 0: Not Contacted, 1: Contacted, 2: Escalated
 	CreatedAt          time.Time       `json:"createdAt"`
 	UpdatedAt          time.Time       `json:"updatedAt"`

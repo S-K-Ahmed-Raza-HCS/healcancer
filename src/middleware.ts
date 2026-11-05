@@ -18,6 +18,7 @@ export default function middleware(req: NextRequest) {
     path.startsWith("/admin") ||
     path.startsWith("/staff") ||
     path.startsWith("/risk-check") ||
+    path.startsWith("/regional") ||
     path.startsWith("/sakhi-care") ||
     path === "/sitemap.xml" ||
     path === "/robots.txt"

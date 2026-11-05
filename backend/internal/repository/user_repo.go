@@ -52,7 +52,7 @@ func (r *Repository) CreateUser(ctx context.Context, u *models.User) (*models.Us
 func (r *Repository) GetUserByID(ctx context.Context, id string) (*models.User, error) {
 	query := `
 		SELECT "id", "clerkId", "email", "password", "firstName", "lastName", 
-		       "imageUrl", "role", "qualification", "experience", "mustChangePassword", 
+		       "imageUrl", "role", "country", "qualification", "experience", "mustChangePassword", 
 		       "createdAt", "updatedAt"
 		FROM "User"
 		WHERE "id" = $1;
@@ -61,7 +61,7 @@ func (r *Repository) GetUserByID(ctx context.Context, id string) (*models.User, 
 	var u models.User
 	err := r.pool.QueryRow(ctx, query, id).Scan(
 		&u.ID, &u.ClerkID, &u.Email, &u.Password, &u.FirstName, &u.LastName,
-		&u.ImageURL, &u.Role, &u.Qualification, &u.Experience, &u.MustChangePassword,
+		&u.ImageURL, &u.Role, &u.Country, &u.Qualification, &u.Experience, &u.MustChangePassword,
 		&u.CreatedAt, &u.UpdatedAt,
 	)
 
@@ -79,7 +79,7 @@ func (r *Repository) GetUserByID(ctx context.Context, id string) (*models.User, 
 func (r *Repository) GetUserByEmail(ctx context.Context, email string) (*models.User, error) {
 	query := `
 		SELECT "id", "clerkId", "email", "password", "firstName", "lastName", 
-		       "imageUrl", "role", "qualification", "experience", "mustChangePassword", 
+		       "imageUrl", "role", "country", "qualification", "experience", "mustChangePassword", 
 		       "createdAt", "updatedAt"
 		FROM "User"
 		WHERE "email" = $1;
@@ -88,7 +88,7 @@ func (r *Repository) GetUserByEmail(ctx context.Context, email string) (*models.
 	var u models.User
 	err := r.pool.QueryRow(ctx, query, email).Scan(
 		&u.ID, &u.ClerkID, &u.Email, &u.Password, &u.FirstName, &u.LastName,
-		&u.ImageURL, &u.Role, &u.Qualification, &u.Experience, &u.MustChangePassword,
+		&u.ImageURL, &u.Role, &u.Country, &u.Qualification, &u.Experience, &u.MustChangePassword,
 		&u.CreatedAt, &u.UpdatedAt,
 	)
 
@@ -106,7 +106,7 @@ func (r *Repository) GetUserByEmail(ctx context.Context, email string) (*models.
 func (r *Repository) GetUserByClerkID(ctx context.Context, clerkID string) (*models.User, error) {
 	query := `
 		SELECT "id", "clerkId", "email", "password", "firstName", "lastName", 
-		       "imageUrl", "role", "qualification", "experience", "mustChangePassword", 
+		       "imageUrl", "role", "country", "qualification", "experience", "mustChangePassword", 
 		       "createdAt", "updatedAt"
 		FROM "User"
 		WHERE "clerkId" = $1;
@@ -115,7 +115,7 @@ func (r *Repository) GetUserByClerkID(ctx context.Context, clerkID string) (*mod
 	var u models.User
 	err := r.pool.QueryRow(ctx, query, clerkID).Scan(
 		&u.ID, &u.ClerkID, &u.Email, &u.Password, &u.FirstName, &u.LastName,
-		&u.ImageURL, &u.Role, &u.Qualification, &u.Experience, &u.MustChangePassword,
+		&u.ImageURL, &u.Role, &u.Country, &u.Qualification, &u.Experience, &u.MustChangePassword,
 		&u.CreatedAt, &u.UpdatedAt,
 	)
 
@@ -146,6 +146,27 @@ func (r *Repository) UpdatePassword(ctx context.Context, id, newPasswordHash str
 		return ErrNotFound
 	}
 
+	return nil
+}
+
+// UpdateUserProfile updates allowed basic profile fields for the authenticated user.
+// Critical fields like Name, Email, Role, and Country cannot be updated here.
+func (r *Repository) UpdateUserProfile(ctx context.Context, id string, imageURL *string, qualification *string, experience *int) error {
+	query := `
+		UPDATE "User"
+		SET "imageUrl" = COALESCE($1, "imageUrl"),
+		    "qualification" = COALESCE($2, "qualification"),
+		    "experience" = COALESCE($3, "experience"),
+		    "updatedAt" = NOW()
+		WHERE "id" = $4;
+	`
+	cmd, err := r.pool.Exec(ctx, query, imageURL, qualification, experience, id)
+	if err != nil {
+		return fmt.Errorf("updating user profile: %w", err)
+	}
+	if cmd.RowsAffected() == 0 {
+		return ErrNotFound
+	}
 	return nil
 }
 
@@ -185,7 +206,7 @@ func (r *Repository) ListMedicalReviewers(ctx context.Context) ([]models.User, e
 func (r *Repository) ListAllUsers(ctx context.Context) ([]models.User, error) {
 	query := `
 		SELECT "id", "clerkId", "email", "firstName", "lastName", "imageUrl", 
-		       "role", "qualification", "experience", "mustChangePassword", 
+		       "role", "country", "qualification", "experience", "mustChangePassword", 
 		       "createdAt", "updatedAt"
 		FROM "User"
 		ORDER BY "createdAt" DESC;
@@ -201,7 +222,7 @@ func (r *Repository) ListAllUsers(ctx context.Context) ([]models.User, error) {
 		var u models.User
 		if err := rows.Scan(
 			&u.ID, &u.ClerkID, &u.Email, &u.FirstName, &u.LastName, &u.ImageURL,
-			&u.Role, &u.Qualification, &u.Experience, &u.MustChangePassword,
+			&u.Role, &u.Country, &u.Qualification, &u.Experience, &u.MustChangePassword,
 			&u.CreatedAt, &u.UpdatedAt,
 		); err != nil {
 			return nil, fmt.Errorf("scanning user: %w", err)
@@ -229,13 +250,13 @@ func (r *Repository) CreateStaffUser(ctx context.Context, u *models.User) (*mode
 		userQuery := `
 			INSERT INTO "User" (
 				"id", "clerkId", "email", "password", "firstName", "lastName", 
-				"imageUrl", "role", "qualification", "experience", "mustChangePassword", 
+				"imageUrl", "role", "country", "qualification", "experience", "mustChangePassword", 
 				"createdAt", "updatedAt"
-			) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13);
+			) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14);
 		`
 		_, err := tx.Exec(ctx, userQuery,
 			u.ID, u.ClerkID, u.Email, u.Password, u.FirstName, u.LastName,
-			u.ImageURL, u.Role, u.Qualification, u.Experience, u.MustChangePassword,
+			u.ImageURL, u.Role, u.Country, u.Qualification, u.Experience, u.MustChangePassword,
 			u.CreatedAt, u.UpdatedAt,
 		)
 		if err != nil {
@@ -372,9 +393,13 @@ func (r *Repository) GetUserRoleByEmail(ctx context.Context, email string) (stri
 // - Cannot assign the SUPERADMIN role via this API.
 // - Synchronizes with the Doctor table if the user has a linked Doctor record.
 func (r *Repository) UpdateUserRole(ctx context.Context, userID string, newRole models.Role) (*models.User, error) {
+	return r.UpdateUserRoleAndCountry(ctx, userID, newRole, nil)
+}
+
+func (r *Repository) UpdateUserRoleAndCountry(ctx context.Context, userID string, newRole models.Role, country *string) (*models.User, error) {
 	// Validate newRole is an acceptable role
 	switch newRole {
-	case models.RoleAdmin, models.RoleDoctor, models.RoleNurse, models.RoleLabOwner, models.RolePending, models.RoleUser:
+	case models.RoleAdmin, models.RoleForeignAdmin, models.RoleDoctor, models.RoleNurse, models.RoleLabOwner, models.RolePending, models.RoleUser:
 		// allowed
 	case models.RoleSuperAdmin:
 		return nil, errors.New("cannot assign superadmin role")
@@ -404,16 +429,16 @@ func (r *Repository) UpdateUserRole(ctx context.Context, userID string, newRole 
 		// 2. Update User table
 		updateQuery := `
 			UPDATE "User"
-			SET "role" = $1, "updatedAt" = $2
-			WHERE "id" = $3
+			SET "role" = $1, "country" = COALESCE($2, "country"), "updatedAt" = $3
+			WHERE "id" = $4
 			RETURNING "id", "clerkId", "email", "firstName", "lastName", "imageUrl", 
-			          "role", "qualification", "experience", "mustChangePassword", 
+			          "role", "country", "qualification", "experience", "mustChangePassword", 
 			          "createdAt", "updatedAt";
 		`
 		var u models.User
-		err = tx.QueryRow(ctx, updateQuery, newRole, now, userID).Scan(
+		err = tx.QueryRow(ctx, updateQuery, newRole, country, now, userID).Scan(
 			&u.ID, &u.ClerkID, &u.Email, &u.FirstName, &u.LastName, &u.ImageURL,
-			&u.Role, &u.Qualification, &u.Experience, &u.MustChangePassword,
+			&u.Role, &u.Country, &u.Qualification, &u.Experience, &u.MustChangePassword,
 			&u.CreatedAt, &u.UpdatedAt,
 		)
 		if err != nil {

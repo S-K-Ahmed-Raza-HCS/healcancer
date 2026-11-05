@@ -33,6 +33,7 @@ func (s *Server) processRiskAssessment(w http.ResponseWriter, r *http.Request, g
 		Age     int            `json:"age"`
 		Phone   string         `json:"phone"`
 		Email   *string        `json:"email"`
+		Country *string        `json:"country,omitempty"`
 		Answers map[string]any `json:"answers"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
@@ -62,6 +63,7 @@ func (s *Server) processRiskAssessment(w http.ResponseWriter, r *http.Request, g
 		Age:                req.Age,
 		Phone:              req.Phone,
 		Gender:             gender,
+		Country:            req.Country,
 		Answers:            answersJSON,
 		TriggerQuestionIDs: triggerIDsJSON,
 		Bucket:             string(result.Bucket),

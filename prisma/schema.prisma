@@ -11,6 +11,7 @@ datasource db {
 
 enum Role {
   SUPERADMIN
+  FOREIGN_ADMIN
   ADMIN
   DOCTOR
   NURSE
@@ -29,6 +30,7 @@ model User {
   lastName  String?
   imageUrl  String?
   role      Role     @default(PENDING)
+  country   String?
   
   // Medical Staff Specific
   qualification String?
@@ -42,6 +44,7 @@ model User {
   prescriptions PrescriptionRecord[]
   comments  Comment[] @relation("UserComments")
   commentLikes CommentLike[] @relation("UserCommentLikes")
+  createdPartners RegionalPartner[]
 }
 
 model Patient {
@@ -265,6 +268,7 @@ model RiskAssessment {
   reasons           Json     // string[]
   recommendedAction String
   email             String?
+  country           String?
   status            Int      @default(0) // 0: Not Contacted, 1: Contacted, 2: Escalated
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
@@ -322,3 +326,51 @@ model ContactInquiry {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
+model RegionalPartner {
+  id             String                @id @default(uuid())
+  name           String
+  type           String                // 'HOSPITAL' | 'SOCIETY' | 'CLINIC'
+  country        String                // 'Nigeria' | 'India'
+  city           String
+  state          String?
+  address        String
+  phone          String
+  whatsapp       String?
+  email          String?
+  website        String?
+  services       Json                  @default("[]")
+  description    String?
+  operatingHours String?
+  isVerified     Boolean               @default(true)
+  isActive       Boolean               @default(true)
+  createdBy      String?
+  creator        User?                 @relation(fields: [createdBy], references: [id], onDelete: SetNull)
+  createdAt      DateTime              @default(now())
+  updatedAt      DateTime              @updatedAt
+  inquiries      ConsultationInquiry[]
+
+  @@index([country, type, isActive])
+}
+
+model ConsultationInquiry {
+  id               String           @id @default(uuid())
+  riskAssessmentId String?
+  partnerId        String
+  partner          RegionalPartner  @relation(fields: [partnerId], references: [id], onDelete: Cascade)
+  patientName      String
+  patientPhone     String
+  patientEmail     String?
+  country          String
+  channel          String           // 'PHONE' | 'WHATSAPP' | 'CALLBACK_REQUEST'
+  status           Int              @default(0) // 0: Pending, 1: Contacted, 2: Confirmed, 3: Completed, 4: Cancelled
+  preferredDate    String?
+  patientNotes     String?
+  coordinatorNotes String?
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  @@index([country, status, createdAt(sort: Desc)])
+  @@index([partnerId])
+}
+

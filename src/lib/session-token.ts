@@ -5,6 +5,7 @@ export interface SessionTokenPayload {
   email: string;
   role: string;
   name?: string;
+  country?: string;
   mustChangePassword?: boolean;
   patientId?: string;
   exp: number;

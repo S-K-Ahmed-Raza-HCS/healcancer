@@ -23,6 +23,7 @@ type UserClaims struct {
 	Name               string      `json:"name"`
 	PatientID          *string     `json:"patientId,omitempty"`
 	MustChangePassword bool        `json:"mustChangePassword,omitempty"`
+	Country            *string     `json:"country,omitempty"`
 	jwt.RegisteredClaims
 }
 
@@ -52,6 +53,11 @@ func (tm *TokenManager) GenerateTokenWithClerkID(userID string, clerkID *string,
 
 // GenerateTokenWithMustChange generates a signed JWT string including the mustChangePassword flag.
 func (tm *TokenManager) GenerateTokenWithMustChange(userID string, clerkID *string, email, name string, role models.Role, patientID *string, mustChangePassword bool) (string, error) {
+	return tm.GenerateTokenWithCountry(userID, clerkID, email, name, role, patientID, mustChangePassword, nil)
+}
+
+// GenerateTokenWithCountry generates a signed JWT string including country and mustChangePassword flag.
+func (tm *TokenManager) GenerateTokenWithCountry(userID string, clerkID *string, email, name string, role models.Role, patientID *string, mustChangePassword bool, country *string) (string, error) {
 	now := time.Now()
 	claims := UserClaims{
 		UserID:             userID,
@@ -61,6 +67,7 @@ func (tm *TokenManager) GenerateTokenWithMustChange(userID string, clerkID *stri
 		Name:               name,
 		PatientID:          patientID,
 		MustChangePassword: mustChangePassword,
+		Country:            country,
 		RegisteredClaims: jwt.RegisteredClaims{
 			Subject:   userID,
 			IssuedAt:  jwt.NewNumericDate(now),

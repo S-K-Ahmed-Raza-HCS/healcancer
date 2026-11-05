@@ -54,6 +54,7 @@ function LoginForm() {
             else if (role === 'DOCTOR') dashboardPath = '/doctor/dashboard';
             else if (role === 'NURSE') dashboardPath = '/nurse/dashboard';
             else if (role === 'LAB_OWNER') dashboardPath = '/lab/dashboard';
+            else if (role === 'FOREIGN_ADMIN') dashboardPath = '/regional/dashboard';
 
             setLoading(false);
             window.location.href = dashboardPath;

@@ -19,6 +19,7 @@ import NavigationGuard from "@/components/guards/NavigationGuard";
 import { mapAnswersToPoints } from "@/lib/risk/scoringMapper";
 import { menQuestions } from "@/lib/risk/menQuestions";
 import { womenQuestions } from "@/lib/risk/womenQuestions";
+import { ConsultationBookingModal } from "@/components/regional/ConsultationBookingModal";
 
 interface QuestionNode {
     id: string;
@@ -88,8 +89,9 @@ const bucketConfig = {
 
 export default function ResultPage() {
   const router = useRouter();
-  const { profile, result, answers, gender, reset } = useRiskStore();
+  const { profile, result, answers, gender, country, reset } = useRiskStore();
   const [mounted, setMounted] = useState(false);
+  const [bookingModalOpen, setBookingModalOpen] = useState(false);
 
   useEffect(() => {
     setMounted(true);
@@ -196,8 +198,8 @@ export default function ResultPage() {
             </Button>
             <Button
               variant="outline"
-              className="h-14 rounded-2xl border-2 border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-lg font-bold"
-              onClick={() => alert("Consultation booking system integration coming soon.")}
+              className="h-14 rounded-2xl border-2 border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-lg font-bold shadow-sm"
+              onClick={() => setBookingModalOpen(true)}
             >
               <Calendar className="mr-2" size={20} />
               Book Consultation
@@ -228,6 +230,15 @@ export default function ResultPage() {
           </Button>
         </div>
       </motion.div>
+
+      {/* Verified Oncology Consultation & Directory Modal */}
+      <ConsultationBookingModal
+        isOpen={bookingModalOpen}
+        onClose={() => setBookingModalOpen(false)}
+        defaultCountry={country || "Nigeria"}
+        patientProfile={profile}
+        riskBucket={result.bucket}
+      />
     </div>
   );
 }

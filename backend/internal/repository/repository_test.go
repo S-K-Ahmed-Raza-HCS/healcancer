@@ -66,6 +66,8 @@ func initTestDB() {
 				ALTER TABLE IF EXISTS "ContactInquiry" ALTER COLUMN "email" DROP NOT NULL;
 				ALTER TABLE IF EXISTS "ContactInquiry" ALTER COLUMN "whoFor" DROP NOT NULL;
 				ALTER TABLE IF EXISTS "ContactInquiry" ALTER COLUMN "message" DROP NOT NULL;
+				ALTER TABLE IF EXISTS "RiskAssessment" ADD COLUMN IF NOT EXISTS "country" TEXT;
+				ALTER TABLE IF EXISTS "Blog" ADD COLUMN IF NOT EXISTS "featuredImageAlt" TEXT;
 			`)
 			testDBCache = instance
 			return

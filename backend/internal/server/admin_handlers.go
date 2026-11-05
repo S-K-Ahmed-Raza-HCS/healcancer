@@ -210,8 +210,9 @@ type createStaffUserRequest struct {
 	LastName      string `json:"lastName"`
 	Email         string `json:"email"`
 	Password      string `json:"password"`
-	Role          string `json:"role"`
-	Qualification string `json:"qualification,omitempty"`
+	Role          string  `json:"role"`
+	Country       *string `json:"country,omitempty"`
+	Qualification string  `json:"qualification,omitempty"`
 	Experience    *int   `json:"experience,omitempty"`
 }
 
@@ -251,7 +252,7 @@ func (s *Server) handleDashboardUsersCreate(w http.ResponseWriter, r *http.Reque
 
 	validRole := false
 	switch models.Role(req.Role) {
-	case models.RoleDoctor, models.RoleNurse, models.RoleLabOwner, models.RoleAdmin:
+	case models.RoleDoctor, models.RoleNurse, models.RoleLabOwner, models.RoleAdmin, models.RoleForeignAdmin:
 		validRole = true
 	}
 	if !validRole {
@@ -259,10 +260,23 @@ func (s *Server) handleDashboardUsersCreate(w http.ResponseWriter, r *http.Reque
 		return
 	}
 
+	if models.Role(req.Role) == models.RoleForeignAdmin {
+		if req.Country == nil || strings.TrimSpace(*req.Country) == "" {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "Assigned region (country) is required for Regional Coordinator accounts"})
+			return
+		}
+	}
+
 	hashedPassword, err := s.Verifier.HashPassword(req.Password)
 	if err != nil {
 		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "Failed to hash credentials"})
 		return
+	}
+
+	var countryPtr *string
+	if req.Country != nil && strings.TrimSpace(*req.Country) != "" {
+		cleaned := strings.TrimSpace(*req.Country)
+		countryPtr = &cleaned
 	}
 
 	qual := strings.TrimSpace(req.Qualification)
@@ -272,6 +286,7 @@ func (s *Server) handleDashboardUsersCreate(w http.ResponseWriter, r *http.Reque
 		Email:              req.Email,
 		Password:           &hashedPassword,
 		Role:               models.Role(req.Role),
+		Country:            countryPtr,
 		Qualification:      &qual,
 		Experience:         req.Experience,
 		MustChangePassword: true,
@@ -286,9 +301,10 @@ func (s *Server) handleDashboardUsersCreate(w http.ResponseWriter, r *http.Reque
 	writeJSON(w, http.StatusOK, map[string]any{
 		"message": "Staff user created successfully",
 		"user": map[string]any{
-			"id":    created.ID,
-			"email": created.Email,
-			"role":  created.Role,
+			"id":      created.ID,
+			"email":   created.Email,
+			"role":    created.Role,
+			"country": created.Country,
 		},
 	})
 }
@@ -298,8 +314,9 @@ func (s *Server) handleDashboardUsersCreate(w http.ResponseWriter, r *http.Reque
 // ============================================================================
 
 type updateUserRoleRequest struct {
-	UserID string `json:"userId"`
-	Role   string `json:"role"`
+	UserID  string  `json:"userId"`
+	Role    string  `json:"role"`
+	Country *string `json:"country,omitempty"`
 }
 
 func (s *Server) handleDashboardUserRoleUpdate(w http.ResponseWriter, r *http.Request) {
@@ -326,7 +343,13 @@ func (s *Server) handleDashboardUserRoleUpdate(w http.ResponseWriter, r *http.Re
 		return
 	}
 
-	updated, err := s.Repo.UpdateUserRole(ctx, req.UserID, models.Role(req.Role))
+	var countryPtr *string
+	if req.Country != nil && strings.TrimSpace(*req.Country) != "" {
+		cleaned := strings.TrimSpace(*req.Country)
+		countryPtr = &cleaned
+	}
+
+	updated, err := s.Repo.UpdateUserRoleAndCountry(ctx, req.UserID, models.Role(req.Role), countryPtr)
 	if err != nil {
 		if errors.Is(err, repository.ErrNotFound) {
 			writeJSON(w, http.StatusNotFound, map[string]string{"error": "User not found"})
@@ -348,6 +371,7 @@ func (s *Server) handleDashboardUserRoleUpdate(w http.ResponseWriter, r *http.Re
 			"id":        updated.ID,
 			"email":     updated.Email,
 			"role":      updated.Role,
+			"country":   updated.Country,
 			"updatedAt": updated.UpdatedAt,
 		},
 	})
@@ -532,6 +556,46 @@ func (s *Server) handleAuthChangePassword(w http.ResponseWriter, r *http.Request
 
 	writeJSON(w, http.StatusOK, map[string]string{
 		"message": "Password updated successfully",
+	})
+}
+
+type updateProfileRequest struct {
+	ImageURL      *string `json:"imageUrl"`
+	Qualification *string `json:"qualification"`
+	Experience    *int    `json:"experience"`
+}
+
+func (s *Server) handleAuthUpdateProfile(w http.ResponseWriter, r *http.Request) {
+	claims := auth.GetUserFromContext(r.Context())
+	if claims == nil || claims.UserID == "" {
+		writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "Unauthorized"})
+		return
+	}
+
+	var req updateProfileRequest
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "Invalid payload format"})
+		return
+	}
+
+	ctx, cancel := contextWithTimeout(r.Context(), 5*time.Second)
+	defer cancel()
+
+	err := s.Repo.UpdateUserProfile(ctx, claims.UserID, req.ImageURL, req.Qualification, req.Experience)
+	if err != nil {
+		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "Failed to update profile"})
+		return
+	}
+
+	u, err := s.Repo.GetUserByID(ctx, claims.UserID)
+	if err != nil {
+		writeJSON(w, http.StatusOK, map[string]any{"message": "Profile updated successfully"})
+		return
+	}
+
+	writeJSON(w, http.StatusOK, map[string]any{
+		"message": "Profile updated successfully",
+		"user":    u,
 	})
 }
 

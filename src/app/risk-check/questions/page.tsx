@@ -12,7 +12,7 @@ import NavigationGuard from "@/components/guards/NavigationGuard";
 
 export default function QuestionsPage() {
   const router = useRouter();
-  const { gender, profile, answers, setAnswer, setResult, currentStep, setCurrentStep } = useRiskStore();
+  const { gender, country, profile, answers, setAnswer, setResult, currentStep, setCurrentStep } = useRiskStore();
   const [loading, setLoading] = useState(false);
   const [currentSubStep, setCurrentSubStep] = useState<number>(-1);
 

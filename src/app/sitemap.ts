@@ -30,6 +30,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             priority: 0.8,
         },
         {
+            url: `${baseUrl}/about-us/our-team/rita-shah`,
+            lastModified: new Date(),
+            changeFrequency: 'monthly',
+            priority: 0.8,
+        },
+        {
             url: `${baseUrl}/contact`,
             lastModified: new Date(),
             changeFrequency: 'monthly',
@@ -42,16 +48,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             priority: 0.8,
         },
         {
-            url: `${baseUrl}/healthcare-providers`,
+            url: `${baseUrl}/privacy-policy`,
             lastModified: new Date(),
             changeFrequency: 'monthly',
-            priority: 0.7,
-        },
-        {
-            url: `${baseUrl}/for-individuals`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.7,
+            priority: 0.5,
         },
     ]
 

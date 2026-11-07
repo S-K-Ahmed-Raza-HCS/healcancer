@@ -10,10 +10,16 @@ export const metadata: Metadata = {
     title: "Rita Shah, Onco-Psychology Counsellor | Heal Cancer Support",
     description: "Rita Shah — Onco-Psychology Counsellor & Cancer Survivor. 5,000+ patients counselled across Nair and KEM hospitals, Mumbai. Emotional, psychological and survivorship support for cancer patients and caregivers.",
     type: "website",
-    url: "https://www.healcancersupport.com/en/about-us/our-team/rita-shah"
+    url: "https://healcancersupport.com/about-us/our-team/rita-shah"
   },
   alternates: {
-    canonical: "https://www.healcancersupport.com/en/about-us/our-team/rita-shah"
+    canonical: "/about-us/our-team/rita-shah",
+    languages: {
+      'en': "/about-us/our-team/rita-shah",
+      'hi': "/hi/about-us/our-team/rita-shah",
+      'or': "/or/about-us/our-team/rita-shah",
+      'x-default': "/about-us/our-team/rita-shah",
+    }
   }
 };
 

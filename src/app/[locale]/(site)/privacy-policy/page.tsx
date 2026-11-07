@@ -4,6 +4,15 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Privacy Policy | Heal Cancer Support',
   description: 'Privacy Policy for Heal Cancer Support platform.',
+  alternates: {
+    canonical: '/privacy-policy',
+    languages: {
+      'en': '/privacy-policy',
+      'hi': '/hi/privacy-policy',
+      'or': '/or/privacy-policy',
+      'x-default': '/privacy-policy',
+    },
+  },
 };
 
 export default function PrivacyPolicyPage() {

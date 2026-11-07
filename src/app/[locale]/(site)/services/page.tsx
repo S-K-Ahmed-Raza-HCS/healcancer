@@ -1,6 +1,28 @@
+import type { Metadata } from 'next';
 import ServiceHero from '@/components/ServiceHero';
 import ServiceContent from '@/components/ServiceContent';
 import FAQSchema, { FAQItem } from '@/components/SEO/FAQSchema';
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const path = '/services';
+  const isDefault = locale === 'en';
+  const canonicalPath = isDefault ? path : `/${locale}${path}`;
+
+  return {
+    title: "Comprehensive Cancer Care Services | Heal Cancer Support",
+    description: "Explore our expert oncology services: AI pre-diagnosis, global expert second opinions, tumor boards, and dedicated 24/7 care navigation.",
+    alternates: {
+      canonical: canonicalPath,
+      languages: {
+        'en': path,
+        'hi': `/hi${path}`,
+        'or': `/or${path}`,
+        'x-default': path,
+      },
+    },
+  };
+}
 
 const servicesFaqs: FAQItem[] = [
   {

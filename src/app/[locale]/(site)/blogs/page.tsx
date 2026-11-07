@@ -8,15 +8,17 @@ export const dynamic = 'force-dynamic';
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
     const { locale } = await params;
     const t = await getTranslations({ locale, namespace: 'Blogs.Metadata' });
+    const isDefault = locale === 'en';
     return {
         title: t('title'),
         description: t('description'),
         alternates: {
-            canonical: `/${locale}/blogs`,
+            canonical: isDefault ? '/blogs' : `/${locale}/blogs`,
             languages: {
-                'en': `/en/blogs`,
-                'hi': `/hi/blogs`,
-                'or': `/or/blogs`,
+                'en': '/blogs',
+                'hi': '/hi/blogs',
+                'or': '/or/blogs',
+                'x-default': '/blogs',
             }
         },
     };

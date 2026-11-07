@@ -7,8 +7,9 @@ import Image from 'next/image';
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'OurTeam.Metadata' });
-  const baseUrl = "https://www.healcancersupport.com";
-  const canonicalUrl = `${baseUrl}/${locale}/about-us/our-team`;
+  const path = '/about-us/our-team';
+  const isDefault = locale === 'en';
+  const canonicalPath = isDefault ? path : `/${locale}${path}`;
   
   return {
     title: t('title'),
@@ -18,10 +19,16 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       title: t('ogTitle'),
       description: t('ogDescription'),
       type: "website",
-      url: canonicalUrl
+      url: `https://healcancersupport.com${canonicalPath}`
     },
     alternates: {
-      canonical: canonicalUrl
+      canonical: canonicalPath,
+      languages: {
+        'en': path,
+        'hi': `/hi${path}`,
+        'or': `/or${path}`,
+        'x-default': path,
+      }
     }
   };
 }

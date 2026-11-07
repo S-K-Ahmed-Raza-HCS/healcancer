@@ -15,9 +15,6 @@ const playfairDisplay = Playfair_Display({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://healcancersupport.com"),
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     url: "https://healcancersupport.com",
     siteName: "Heal Cancer",

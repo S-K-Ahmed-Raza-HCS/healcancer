@@ -1,5 +1,20 @@
 import './sugar-blog.css';
 import Link from 'next/link';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: '"Sugar Feeds Cancer" — What Science Actually Says | Heal Cancer Support',
+  description: 'A research-backed guide on sugar, glucose, and cancer nutrition during treatment.',
+  alternates: {
+    canonical: '/blogs/does-sugar-feed-cancer',
+    languages: {
+      'en': '/blogs/does-sugar-feed-cancer',
+      'hi': '/hi/blogs/does-sugar-feed-cancer',
+      'or': '/or/blogs/does-sugar-feed-cancer',
+      'x-default': '/blogs/does-sugar-feed-cancer',
+    },
+  },
+};
 
 export default function DoesSugarFeedCancerBlog() {
   return (

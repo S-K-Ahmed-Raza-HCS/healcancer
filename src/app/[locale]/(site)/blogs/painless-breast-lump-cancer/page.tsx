@@ -1,5 +1,20 @@
 import './lump-blog.css';
 import Link from 'next/link';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Is a Painless Breast Lump Cancerous? | Heal Cancer Support',
+  description: 'A comprehensive clinical guide on breast lumps, pain, and when to seek medical evaluation.',
+  alternates: {
+    canonical: '/blogs/painless-breast-lump-cancer',
+    languages: {
+      'en': '/blogs/painless-breast-lump-cancer',
+      'hi': '/hi/blogs/painless-breast-lump-cancer',
+      'or': '/or/blogs/painless-breast-lump-cancer',
+      'x-default': '/blogs/painless-breast-lump-cancer',
+    },
+  },
+};
 
 export default function PainlessLumpBlog() {
   return (

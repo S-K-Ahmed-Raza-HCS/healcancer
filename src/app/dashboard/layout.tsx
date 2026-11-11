@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { auth } from "@/auth";
 import { redirect } from "next/navigation";
@@ -5,6 +6,12 @@ import { verifySessionToken } from "@/lib/session-token";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import { Lock } from "lucide-react";
 import Link from "next/link";
+import { NOINDEX_ROBOTS } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  title: "Admin Dashboard | Heal Cancer Support",
+  robots: NOINDEX_ROBOTS,
+};
 
 export default async function DashboardLayout({
   children,

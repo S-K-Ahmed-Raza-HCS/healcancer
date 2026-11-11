@@ -1,5 +1,10 @@
 import type { Metadata } from 'next';
 
+export const NOINDEX_ROBOTS: NonNullable<Metadata['robots']> = {
+    index: false,
+    follow: false,
+};
+
 /**
  * Builds canonical and hreflang alternates for localized routes where English is served at root `/`.
  */

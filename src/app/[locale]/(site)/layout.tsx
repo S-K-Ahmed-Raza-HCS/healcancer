@@ -2,8 +2,6 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FeedbackButton from "@/components/FeedbackButton";
 import { ChevronRight } from "lucide-react";
-import { SessionProvider } from "next-auth/react";
-import { auth } from "@/auth";
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
@@ -45,13 +43,11 @@ export default async function SiteLayout({
   // Enable static rendering
   setRequestLocale(locale);
 
-  const messages = await getMessages();
-  const session = await auth();
-  const t = await getTranslations('Common');
+  const messages = await getMessages({ locale });
+  const t = await getTranslations({ locale, namespace: 'Common' });
 
   return (
-    <NextIntlClientProvider messages={messages}>
-      <SessionProvider session={session}>
+    <NextIntlClientProvider locale={locale} messages={messages}>
         <Navbar />
         {children}
         {/* Bottom Right Widget - Request a Call (Positioned above Chatbot) */}
@@ -61,9 +57,8 @@ export default async function SiteLayout({
             <ChevronRight className="h-5 w-5 ml-2 group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
-        <Footer />
+        <Footer locale={locale} />
         <FeedbackButton />
-      </SessionProvider>
     </NextIntlClientProvider>
   );
 }

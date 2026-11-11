@@ -3,8 +3,8 @@ import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 import TextType from './TextType';
 
-export default async function Hero() {
-  const t = await getTranslations('Hero');
+export default async function Hero({ locale = 'en' }: { locale?: string }) {
+  const t = await getTranslations({ locale, namespace: 'Hero' });
 
   return (
     <section id="hero" className="relative min-h-[calc(100vh-80px)] flex flex-col justify-center items-center overflow-hidden px-4 sm:px-6 lg:px-8 py-20">

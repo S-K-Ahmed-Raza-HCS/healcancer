@@ -1,4 +1,11 @@
+import type { Metadata } from 'next';
 import PillNav from '@/components/ui/PillNav';
+import { NOINDEX_ROBOTS } from '@/lib/seo';
+
+export const metadata: Metadata = {
+  title: 'Sakhi AI Assistant | Heal Cancer Support',
+  robots: NOINDEX_ROBOTS,
+};
 
 export default function SakhiCarePage() {
   return (

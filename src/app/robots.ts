@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
         rules: {
             userAgent: '*',
             allow: '/',
-            disallow: ['/dashboard/', '/api/'],
+            disallow: ['/dashboard/', '/api/', '/doctor/', '/nurse/', '/lab/', '/staff/', '/auth/'],
         },
         sitemap: 'https://healcancersupport.com/sitemap.xml',
     }

@@ -1,8 +1,8 @@
 import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 
-export default async function Team() {
-  const t = await getTranslations('Team');
+export default async function Team({ locale = 'en' }: { locale?: string }) {
+  const t = await getTranslations({ locale, namespace: 'Team' });
 
   const members = [
     {

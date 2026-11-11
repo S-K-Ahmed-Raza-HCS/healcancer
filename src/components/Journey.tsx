@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 
-export default async function Journey() {
-  const t = await getTranslations('Journey');
+export default async function Journey({ locale = 'en' }: { locale?: string }) {
+  const t = await getTranslations({ locale, namespace: 'Journey' });
 
   return (
     <section id="journey" className="pt-20 pb-10 lg:pt-28 lg:pb-10 bg-white">

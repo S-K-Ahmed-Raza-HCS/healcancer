@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { Timeline } from '@/components/ui/timeline';
 
-export default async function Services() {
-  const t = await getTranslations('Services');
+export default async function Services({ locale = 'en' }: { locale?: string }) {
+  const t = await getTranslations({ locale, namespace: 'Services' });
 
   const services = [
     {

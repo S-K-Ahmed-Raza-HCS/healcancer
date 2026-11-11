@@ -2,8 +2,8 @@ import { Facebook, Instagram, Linkedin, Youtube, Mail, Phone, MapPin } from 'luc
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 
-export default async function Footer() {
-  const t = await getTranslations('Footer');
+export default async function Footer({ locale = 'en' }: { locale?: string }) {
+  const t = await getTranslations({ locale, namespace: 'Footer' });
 
   return (
     <footer id="footer" className="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 text-xs">

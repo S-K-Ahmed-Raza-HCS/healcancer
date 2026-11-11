@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 
-export default async function Stats() {
-  const t = await getTranslations('Stats');
+export default async function Stats({ locale = 'en' }: { locale?: string }) {
+  const t = await getTranslations({ locale, namespace: 'Stats' });
 
   return (
     <section id="stats" className="py-16 bg-white ">

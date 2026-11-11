@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { verifySessionToken } from "@/lib/session-token";
+import { NOINDEX_ROBOTS } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  title: "Lab Portal | Heal Cancer Support",
+  robots: NOINDEX_ROBOTS,
+};
 
 export default async function LabLayout({
   children,

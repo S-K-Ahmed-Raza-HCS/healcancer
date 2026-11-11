@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
 import Hero from "@/components/Hero";
 import Stats from "@/components/Stats";
 import Services from "@/components/Services";
@@ -31,20 +32,23 @@ const SectionDivider = () => (
   </div>
 );
 
-export default function Home() {
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+
   return (
     <main className="min-h-screen bg-white">
-      <Hero />
+      <Hero locale={locale} />
       <SectionDivider />
-      <Stats />
+      <Stats locale={locale} />
       <SectionDivider />
-      <Services />
+      <Services locale={locale} />
       <SectionDivider />
-      <Journey />
+      <Journey locale={locale} />
       <SectionDivider />
-      <Team />
+      <Team locale={locale} />
       <SectionDivider />
-      <Features />
+      <Features locale={locale} />
       <SectionDivider />
       <FaqSection />
     </main>

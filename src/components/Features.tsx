@@ -1,8 +1,8 @@
 import { TrendingUp, Pill, LineChart, CheckCircle2, Clock, Circle } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
-export default async function Features() {
-  const t = await getTranslations('Features');
+export default async function Features({ locale = 'en' }: { locale?: string }) {
+  const t = await getTranslations({ locale, namespace: 'Features' });
 
   return (
     <section id="features" className="pt-10 pb-20 lg:pt-10 bg-white">

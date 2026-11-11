@@ -31,11 +31,11 @@ export function FeaturedBlogSection({ blogs }: FeaturedBlogSectionProps) {
             <div className="max-w-[1200px] mx-auto">
                 {/* Header */}
                 <div className="mb-12 md:mb-16">
-                    <h2 className="text-4xl md:text-[56px] font-bold text-gray-900 tracking-tight leading-tight mb-4">
-                        The Blog
-                    </h2>
+                    <h1 className="text-4xl md:text-[56px] font-bold text-gray-900 tracking-tight leading-tight mb-4">
+                        Heal Cancer Blog
+                    </h1>
                     <p className="text-lg text-gray-600 max-w-[640px] leading-relaxed">
-                        Insights and ideas to help teams grow, automate workflows, and make better product and business decisions.
+                        Evidence-based cancer care guides, second opinion insights, and practical resources reviewed by oncology specialists for patients and families.
                     </p>
                 </div>
 

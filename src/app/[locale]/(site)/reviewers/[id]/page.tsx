@@ -1,10 +1,41 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, MapPin } from 'lucide-react';
+import { buildLocaleAlternates } from '@/lib/seo';
 
 interface Props {
-    params: Promise<{ id: string }>;
+    params: Promise<{ id: string; locale: string }>;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+    const { id, locale } = await params;
+    const goBackendUrl = process.env.NEXT_PUBLIC_GO_API_URL || process.env.GO_API_URL || "http://127.0.0.1:8080";
+
+    try {
+        const res = await fetch(`${goBackendUrl}/api/reviewers/profile/${id}`, {
+            cache: 'no-store',
+        });
+        if (!res.ok) {
+            return { title: 'Medical Reviewer | Heal Cancer Support' };
+        }
+        const reviewer = await res.json();
+        const title = reviewer?.name
+            ? `${reviewer.name} — Medical Reviewer | Heal Cancer Support`
+            : 'Medical Reviewer | Heal Cancer Support';
+        const description = reviewer?.occupation
+            ? `${reviewer.name}, ${reviewer.occupation}. Verified oncology content reviewer at Heal Cancer Support.`
+            : 'Verified oncology medical reviewer at Heal Cancer Support.';
+
+        return {
+            title,
+            description,
+            alternates: buildLocaleAlternates(locale, `/reviewers/${id}`),
+        };
+    } catch {
+        return { title: 'Medical Reviewer | Heal Cancer Support' };
+    }
 }
 
 export default async function ReviewerInfoPage({ params }: Props) {

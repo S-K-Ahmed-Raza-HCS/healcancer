@@ -1,5 +1,16 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Check, Heart, Shield, Navigation, PlayCircle } from 'lucide-react';
+import { buildLocaleAlternates } from '@/lib/seo';
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    title: 'Cancer Care Navigation & Guided Support | Heal Cancer Support',
+    description: 'Structured cancer navigation to help patients and families clarify diagnoses, coordinate treatment steps, and access dedicated care guidance.',
+    alternates: buildLocaleAlternates(locale, '/services/cancer-navigation'),
+  };
+}
 
 export default function CancerNavigationPage() {
   return (

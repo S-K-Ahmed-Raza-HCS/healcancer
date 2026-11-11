@@ -5,11 +5,16 @@ import BrandCard from "@/components/medicine/BrandCard";
 import ScrollableSection from "@/components/medicine/ScrollableSection";
 import { MoveRight } from "lucide-react";
 import { Metadata } from "next";
+import { buildLocaleAlternates } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Buy Medicines Online | Health Products - Heal Cancer",
-  description: "Search and explore medicines, health checkups, and healthcare products for complete care.",
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    title: "Buy Medicines Online | Health Products - Heal Cancer",
+    description: "Search and explore medicines, health checkups, and healthcare products for complete care.",
+    alternates: buildLocaleAlternates(locale, '/medicines'),
+  };
+}
 
 const CATEGORIES = [
   { title: "Diabetes", imageUrl: "/images/diabetes.webp"},

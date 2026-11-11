@@ -1,6 +1,17 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import './onco-nutrition.css';
+import { buildLocaleAlternates } from '@/lib/seo';
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    title: 'Onco-Nutrition Support (Sanjeevani Plan) | Heal Cancer Support',
+    description: 'Personalized cancer nutrition guidance built for Indian kitchens to manage nausea, appetite loss, and strength through every chemotherapy cycle.',
+    alternates: buildLocaleAlternates(locale, '/onco-nutrition'),
+  };
+}
 
 export default function OncoNutritionPage() {
   return (

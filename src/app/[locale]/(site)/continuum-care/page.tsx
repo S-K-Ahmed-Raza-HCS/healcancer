@@ -4,6 +4,7 @@ import styles from './continuum.module.css';
 import FAQSchema from '@/components/SEO/FAQSchema';
 import { getTranslations } from 'next-intl/server';
 import { useTranslations } from 'next-intl';
+import { buildLocaleAlternates } from '@/lib/seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
     const { locale } = await params;
@@ -11,6 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     return {
         title: t('title'),
         description: t('description'),
+        alternates: buildLocaleAlternates(locale, '/continuum-care'),
     };
 }
 

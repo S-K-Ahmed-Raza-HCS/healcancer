@@ -8,6 +8,7 @@ import { CommentsSection } from '@/components/blog/CommentsSection';
 import { Metadata } from 'next';
 import { ArrowLeft, Calendar, Clock, ChevronRight, ShieldCheck } from 'lucide-react';
 import BlogSchema from '@/components/SEO/BlogSchema';
+import { parseStructuredDataBlocks } from '@/lib/seo';
 
 interface Props {
     params: Promise<{ slug: string; locale: string }>;
@@ -94,15 +95,20 @@ export default async function PublicBlogPage({ params }: Props) {
         url: `https://healcancersupport.com/blogs/${blog.slug}`,
     };
 
+    const customStructuredDataBlocks = typeof blog.structuredData === 'string'
+        ? parseStructuredDataBlocks(blog.structuredData)
+        : [];
+
     return (
         <main className="min-h-screen bg-white font-sans text-gray-900">
             <BlogSchema blog={blogSchemaData} />
-            {blog.structuredData && (
+            {customStructuredDataBlocks.map((schemaObj, idx) => (
                 <script
+                    key={idx}
                     type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: blog.structuredData }}
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaObj) }}
                 />
-            )}
+            ))}
             
             <div className="pt-28 pb-16 px-6 lg:px-8 max-w-[1280px] mx-auto">
                 {/* Breadcrumb / Back */}

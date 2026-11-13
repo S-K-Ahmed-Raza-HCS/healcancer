@@ -53,11 +53,13 @@ next-env.d.ts
 # Go build artifacts and binaries
 backend/bin/
 bin/
+dist/
 *.exe
 *.exe~
 *.dll
 *.so
 *.dylib
+*.tar.gz
 /backend/bin/api
 /bin/api
 

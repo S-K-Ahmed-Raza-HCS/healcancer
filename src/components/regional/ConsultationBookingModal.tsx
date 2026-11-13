@@ -219,7 +219,7 @@ export function ConsultationBookingModal({
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 md:p-6 overflow-y-auto">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 md:p-6 overflow-y-auto scrollbar-hide modal-no-scrollbar" role="dialog" aria-modal="true">
         {/* Backdrop */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -343,7 +343,7 @@ export function ConsultationBookingModal({
           </div>
 
           {/* Directory Body */}
-          <div className="flex-1 overflow-y-auto p-5 md:p-6 space-y-4">
+          <div className="flex-1 overflow-y-auto p-5 md:p-6 space-y-4 scrollbar-hide modal-no-scrollbar">
             {loading ? (
               <div className="py-20 flex flex-col items-center justify-center text-slate-400 gap-3">
                 <div className="w-8 h-8 border-3 border-slate-900 border-t-transparent rounded-full animate-spin" />

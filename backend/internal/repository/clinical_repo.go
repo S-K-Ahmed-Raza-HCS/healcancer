@@ -254,16 +254,16 @@ func (r *Repository) CreateRiskAssessment(ctx context.Context, ra *models.RiskAs
 	query := `
 		INSERT INTO "RiskAssessment" (
 			"id", "name", "age", "phone", "gender", "answers", "triggerQuestionIds", 
-			"bucket", "score", "reasons", "recommendedAction", "email", "country", "status", 
-			"createdAt", "updatedAt"
-		) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)
+			"bucket", "score", "reasons", "recommendedAction", "email", "country", 
+			"state", "lga", "program", "status", "createdAt", "updatedAt"
+		) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19)
 		RETURNING "id", "createdAt", "updatedAt";
 	`
 
 	err := r.pool.QueryRow(ctx, query,
 		ra.ID, ra.Name, ra.Age, ra.Phone, ra.Gender, ra.Answers, ra.TriggerQuestionIDs,
-		ra.Bucket, ra.Score, ra.Reasons, ra.RecommendedAction, ra.Email, ra.Country, ra.Status,
-		ra.CreatedAt, ra.UpdatedAt,
+		ra.Bucket, ra.Score, ra.Reasons, ra.RecommendedAction, ra.Email, ra.Country,
+		ra.State, ra.LGA, ra.Program, ra.Status, ra.CreatedAt, ra.UpdatedAt,
 	).Scan(&ra.ID, &ra.CreatedAt, &ra.UpdatedAt)
 
 	if err != nil {
@@ -277,8 +277,8 @@ func (r *Repository) CreateRiskAssessment(ctx context.Context, ra *models.RiskAs
 func (r *Repository) GetRiskAssessmentByID(ctx context.Context, id string) (*models.RiskAssessment, error) {
 	query := `
 		SELECT "id", "name", "age", "phone", "gender", "answers", "triggerQuestionIds", 
-		       "bucket", "score", "reasons", "recommendedAction", "email", "country", "status", 
-		       "createdAt", "updatedAt"
+		       "bucket", "score", "reasons", "recommendedAction", "email", "country", 
+		       "state", "lga", "program", "status", "createdAt", "updatedAt"
 		FROM "RiskAssessment"
 		WHERE "id" = $1;
 	`
@@ -286,8 +286,8 @@ func (r *Repository) GetRiskAssessmentByID(ctx context.Context, id string) (*mod
 	var ra models.RiskAssessment
 	err := r.pool.QueryRow(ctx, query, id).Scan(
 		&ra.ID, &ra.Name, &ra.Age, &ra.Phone, &ra.Gender, &ra.Answers, &ra.TriggerQuestionIDs,
-		&ra.Bucket, &ra.Score, &ra.Reasons, &ra.RecommendedAction, &ra.Email, &ra.Country, &ra.Status,
-		&ra.CreatedAt, &ra.UpdatedAt,
+		&ra.Bucket, &ra.Score, &ra.Reasons, &ra.RecommendedAction, &ra.Email, &ra.Country,
+		&ra.State, &ra.LGA, &ra.Program, &ra.Status, &ra.CreatedAt, &ra.UpdatedAt,
 	)
 
 	if err != nil {
@@ -330,8 +330,8 @@ func (r *Repository) CreatePrescriptionRecord(ctx context.Context, pr *models.Pr
 func (r *Repository) ListRiskAssessmentsSorted(ctx context.Context) ([]models.RiskAssessment, error) {
 	query := `
 		SELECT "id", "name", "age", "phone", "gender", "answers", "triggerQuestionIds", 
-		       "bucket", "score", "reasons", "recommendedAction", "email", "country", "status", 
-		       "createdAt", "updatedAt"
+		       "bucket", "score", "reasons", "recommendedAction", "email", "country", 
+		       "state", "lga", "program", "status", "createdAt", "updatedAt"
 		FROM "RiskAssessment"
 		ORDER BY 
 			CASE 
@@ -353,8 +353,8 @@ func (r *Repository) ListRiskAssessmentsSorted(ctx context.Context) ([]models.Ri
 		var ra models.RiskAssessment
 		if err := rows.Scan(
 			&ra.ID, &ra.Name, &ra.Age, &ra.Phone, &ra.Gender, &ra.Answers, &ra.TriggerQuestionIDs,
-			&ra.Bucket, &ra.Score, &ra.Reasons, &ra.RecommendedAction, &ra.Email, &ra.Country, &ra.Status,
-			&ra.CreatedAt, &ra.UpdatedAt,
+			&ra.Bucket, &ra.Score, &ra.Reasons, &ra.RecommendedAction, &ra.Email, &ra.Country,
+			&ra.State, &ra.LGA, &ra.Program, &ra.Status, &ra.CreatedAt, &ra.UpdatedAt,
 		); err != nil {
 			return nil, fmt.Errorf("scanning risk assessment: %w", err)
 		}
@@ -373,14 +373,14 @@ func (r *Repository) UpdateRiskAssessmentStatus(ctx context.Context, id string, 
 		SET "status" = $1, "updatedAt" = NOW()
 		WHERE "id" = $2
 		RETURNING "id", "name", "age", "phone", "gender", "answers", "triggerQuestionIds", 
-		          "bucket", "score", "reasons", "recommendedAction", "email", "country", "status", 
-		          "createdAt", "updatedAt";
+		          "bucket", "score", "reasons", "recommendedAction", "email", "country", 
+		          "state", "lga", "program", "status", "createdAt", "updatedAt";
 	`
 	var ra models.RiskAssessment
 	err := r.pool.QueryRow(ctx, query, status, id).Scan(
 		&ra.ID, &ra.Name, &ra.Age, &ra.Phone, &ra.Gender, &ra.Answers, &ra.TriggerQuestionIDs,
-		&ra.Bucket, &ra.Score, &ra.Reasons, &ra.RecommendedAction, &ra.Email, &ra.Country, &ra.Status,
-		&ra.CreatedAt, &ra.UpdatedAt,
+		&ra.Bucket, &ra.Score, &ra.Reasons, &ra.RecommendedAction, &ra.Email, &ra.Country,
+		&ra.State, &ra.LGA, &ra.Program, &ra.Status, &ra.CreatedAt, &ra.UpdatedAt,
 	)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
@@ -519,8 +519,8 @@ func (r *Repository) ListPatientHistories(ctx context.Context, patientID string)
 func (r *Repository) ListRiskAssessmentsByEmail(ctx context.Context, email string) ([]models.RiskAssessment, error) {
 	query := `
 		SELECT "id", "name", "age", "phone", "gender", "answers", "triggerQuestionIds", 
-		       "bucket", "score", "reasons", "recommendedAction", "email", "country", "status", 
-		       "createdAt", "updatedAt"
+		       "bucket", "score", "reasons", "recommendedAction", "email", "country", 
+		       "state", "lga", "program", "status", "createdAt", "updatedAt"
 		FROM "RiskAssessment"
 		WHERE "email" = $1
 		ORDER BY "createdAt" DESC;
@@ -536,8 +536,8 @@ func (r *Repository) ListRiskAssessmentsByEmail(ctx context.Context, email strin
 		var ra models.RiskAssessment
 		if err := rows.Scan(
 			&ra.ID, &ra.Name, &ra.Age, &ra.Phone, &ra.Gender, &ra.Answers, &ra.TriggerQuestionIDs,
-			&ra.Bucket, &ra.Score, &ra.Reasons, &ra.RecommendedAction, &ra.Email, &ra.Country, &ra.Status,
-			&ra.CreatedAt, &ra.UpdatedAt,
+			&ra.Bucket, &ra.Score, &ra.Reasons, &ra.RecommendedAction, &ra.Email, &ra.Country,
+			&ra.State, &ra.LGA, &ra.Program, &ra.Status, &ra.CreatedAt, &ra.UpdatedAt,
 		); err != nil {
 			return nil, fmt.Errorf("scanning risk assessment: %w", err)
 		}
@@ -553,8 +553,8 @@ func (r *Repository) ListRiskAssessmentsByEmail(ctx context.Context, email strin
 func (r *Repository) GetFirstRiskAssessmentByEmail(ctx context.Context, email string) (*models.RiskAssessment, error) {
 	query := `
 		SELECT "id", "name", "age", "phone", "gender", "answers", "triggerQuestionIds", 
-		       "bucket", "score", "reasons", "recommendedAction", "email", "country", "status", 
-		       "createdAt", "updatedAt"
+		       "bucket", "score", "reasons", "recommendedAction", "email", "country", 
+		       "state", "lga", "program", "status", "createdAt", "updatedAt"
 		FROM "RiskAssessment"
 		WHERE "email" = $1
 		ORDER BY "createdAt" ASC
@@ -563,8 +563,8 @@ func (r *Repository) GetFirstRiskAssessmentByEmail(ctx context.Context, email st
 	var ra models.RiskAssessment
 	err := r.pool.QueryRow(ctx, query, email).Scan(
 		&ra.ID, &ra.Name, &ra.Age, &ra.Phone, &ra.Gender, &ra.Answers, &ra.TriggerQuestionIDs,
-		&ra.Bucket, &ra.Score, &ra.Reasons, &ra.RecommendedAction, &ra.Email, &ra.Country, &ra.Status,
-		&ra.CreatedAt, &ra.UpdatedAt,
+		&ra.Bucket, &ra.Score, &ra.Reasons, &ra.RecommendedAction, &ra.Email, &ra.Country,
+		&ra.State, &ra.LGA, &ra.Program, &ra.Status, &ra.CreatedAt, &ra.UpdatedAt,
 	)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
@@ -869,7 +869,8 @@ func (r *Repository) ListRecentPatientHistories(ctx context.Context, limit int, 
 func (r *Repository) ListRiskAssessmentsByStatuses(ctx context.Context, statuses []int) ([]models.RiskAssessment, error) {
 	query := `
 		SELECT "id", "name", "age", "phone", "gender", "answers", "triggerQuestionIds",
-		       "bucket", "score", "reasons", "recommendedAction", "email", "country", "status", "createdAt", "updatedAt"
+		       "bucket", "score", "reasons", "recommendedAction", "email", "country",
+		       "state", "lga", "program", "status", "createdAt", "updatedAt"
 		FROM "RiskAssessment"
 		WHERE "status" = ANY($1)
 		ORDER BY "createdAt" DESC;
@@ -885,8 +886,8 @@ func (r *Repository) ListRiskAssessmentsByStatuses(ctx context.Context, statuses
 		var ra models.RiskAssessment
 		if err := rows.Scan(
 			&ra.ID, &ra.Name, &ra.Age, &ra.Phone, &ra.Gender, &ra.Answers, &ra.TriggerQuestionIDs,
-			&ra.Bucket, &ra.Score, &ra.Reasons, &ra.RecommendedAction, &ra.Email, &ra.Country, &ra.Status,
-			&ra.CreatedAt, &ra.UpdatedAt,
+			&ra.Bucket, &ra.Score, &ra.Reasons, &ra.RecommendedAction, &ra.Email, &ra.Country,
+			&ra.State, &ra.LGA, &ra.Program, &ra.Status, &ra.CreatedAt, &ra.UpdatedAt,
 		); err != nil {
 			return nil, fmt.Errorf("scanning risk assessment: %w", err)
 		}

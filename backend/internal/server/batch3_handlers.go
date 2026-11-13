@@ -8,6 +8,7 @@ import (
 
 	"github.com/google/uuid"
 	"healcancer/backend/internal/auth"
+	"healcancer/backend/internal/locations"
 	"healcancer/backend/internal/models"
 	"healcancer/backend/internal/repository"
 	"healcancer/backend/internal/risk"
@@ -34,6 +35,9 @@ func (s *Server) processRiskAssessment(w http.ResponseWriter, r *http.Request, g
 		Phone   string         `json:"phone"`
 		Email   *string        `json:"email"`
 		Country *string        `json:"country,omitempty"`
+		State   *string        `json:"state,omitempty"`
+		LGA     *string        `json:"lga,omitempty"`
+		Program *string        `json:"program,omitempty"`
 		Answers map[string]any `json:"answers"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
@@ -44,6 +48,54 @@ func (s *Server) processRiskAssessment(w http.ResponseWriter, r *http.Request, g
 	if strings.TrimSpace(req.Name) == "" || req.Age <= 0 || strings.TrimSpace(req.Phone) == "" || len(req.Answers) == 0 {
 		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "Missing required fields"})
 		return
+	}
+
+	var countryPtr, statePtr, lgaPtr, programPtr *string
+	if req.Country != nil && strings.TrimSpace(*req.Country) != "" {
+		cTrim := strings.TrimSpace(*req.Country)
+		if strings.EqualFold(cTrim, "Nigeria") {
+			cTrim = "Nigeria"
+		} else if strings.EqualFold(cTrim, "India") {
+			cTrim = "India"
+		}
+		countryPtr = &cTrim
+	}
+
+	if countryPtr != nil && *countryPtr == "Nigeria" {
+		rawState := ""
+		if req.State != nil {
+			rawState = *req.State
+		}
+		rawLGA := ""
+		if req.LGA != nil {
+			rawLGA = *req.LGA
+		}
+		canonState, canonLGA, locErr := locations.ValidateNigeriaLocation(rawState, rawLGA)
+		if locErr != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]string{
+				"error": "Please select a valid Nigerian State and Local Government Area (LGA)",
+			})
+			return
+		}
+		statePtr = &canonState
+		lgaPtr = &canonLGA
+	} else {
+		if req.State != nil && strings.TrimSpace(*req.State) != "" {
+			sTrim := strings.TrimSpace(*req.State)
+			statePtr = &sTrim
+		}
+		if req.LGA != nil && strings.TrimSpace(*req.LGA) != "" {
+			lTrim := strings.TrimSpace(*req.LGA)
+			lgaPtr = &lTrim
+		}
+	}
+
+	if req.Program != nil && strings.TrimSpace(*req.Program) != "" {
+		pTrim := strings.TrimSpace(*req.Program)
+		if len(pTrim) > 120 {
+			pTrim = pTrim[:120]
+		}
+		programPtr = &pTrim
 	}
 
 	points := risk.MapAnswersToPoints(req.Answers)
@@ -63,7 +115,10 @@ func (s *Server) processRiskAssessment(w http.ResponseWriter, r *http.Request, g
 		Age:                req.Age,
 		Phone:              req.Phone,
 		Gender:             gender,
-		Country:            req.Country,
+		Country:            countryPtr,
+		State:              statePtr,
+		LGA:                lgaPtr,
+		Program:            programPtr,
 		Answers:            answersJSON,
 		TriggerQuestionIDs: triggerIDsJSON,
 		Bucket:             string(result.Bucket),

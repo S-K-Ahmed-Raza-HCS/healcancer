@@ -100,6 +100,63 @@ func TestBatch3_RiskScreening_PublicEndpoints(t *testing.T) {
 	if womenResp.RecommendedAction != "Refer to oncology / specialist within 48-72 hours" {
 		t.Errorf("unexpected action: %s", womenResp.RecommendedAction)
 	}
+
+	// 4. POST /api/risk-women with Nigeria country missing state/LGA -> 400 Bad Request
+	ngMissingLocPayload := `{
+		"name": "Nigeria Missing Location",
+		"age": 42,
+		"phone": "+2348012345678",
+		"country": "Nigeria",
+		"answers": {"q2": "no"}
+	}`
+	req = httptest.NewRequest(http.MethodPost, "/api/risk-women", bytes.NewBufferString(ngMissingLocPayload))
+	req.Header.Set("Content-Type", "application/json")
+	rr = httptest.NewRecorder()
+	srv.Router.ServeHTTP(rr, req)
+	if rr.Code != http.StatusBadRequest {
+		t.Errorf("expected 400 for Nigeria assessment without state/LGA, got %d: %s", rr.Code, rr.Body.String())
+	}
+
+	// 5. POST /api/risk-women with Nigeria invalid LGA for State -> 400 Bad Request
+	ngBadLgaPayload := `{
+		"name": "Nigeria Mismatched LGA",
+		"age": 42,
+		"phone": "+2348012345678",
+		"country": "Nigeria",
+		"state": "Lagos",
+		"lga": "Nsukka",
+		"answers": {"q2": "no"}
+	}`
+	req = httptest.NewRequest(http.MethodPost, "/api/risk-women", bytes.NewBufferString(ngBadLgaPayload))
+	req.Header.Set("Content-Type", "application/json")
+	rr = httptest.NewRecorder()
+	srv.Router.ServeHTTP(rr, req)
+	if rr.Code != http.StatusBadRequest {
+		t.Errorf("expected 400 for mismatched Nigeria LGA, got %d: %s", rr.Code, rr.Body.String())
+	}
+
+	// 6. POST /api/risk-women with valid Nigeria State + LGA + Program -> 200 OK
+	ngValidPayload := fmt.Sprintf(`{
+		"name": "Nigeria Valid %s",
+		"age": 42,
+		"phone": "+2348012345678",
+		"country": "Nigeria",
+		"state": "Enugu",
+		"lga": "Nsukka",
+		"program": "Enugu-Pink-Outreach",
+		"answers": {"q2": "no"}
+	}`, tag)
+	req = httptest.NewRequest(http.MethodPost, "/api/risk-women", bytes.NewBufferString(ngValidPayload))
+	req.Header.Set("Content-Type", "application/json")
+	rr = httptest.NewRecorder()
+	srv.Router.ServeHTTP(rr, req)
+	if rr.Code != http.StatusOK {
+		t.Errorf("expected 200 for valid Nigeria assessment with state & LGA, got %d: %s", rr.Code, rr.Body.String())
+	}
+	t.Cleanup(func() {
+		_, _ = srv.DB.Pool.Exec(context.Background(), `DELETE FROM "RiskAssessment" WHERE "email" IN ($1, $2) OR "name" = $3`,
+			fmt.Sprintf("men_%s@test.local", tag), fmt.Sprintf("women_%s@test.local", tag), fmt.Sprintf("Nigeria Valid %s", tag))
+	})
 }
 
 func TestBatch3_NurseWorkflow_And_PrioritySorting(t *testing.T) {

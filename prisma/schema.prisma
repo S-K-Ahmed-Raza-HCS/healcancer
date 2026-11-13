@@ -270,10 +270,17 @@ model RiskAssessment {
   recommendedAction String
   email             String?
   country           String?
+  state             String?
+  lga               String?
+  program           String?
+  contactNotes      String?
+  lastContactedAt   DateTime?
   status            Int      @default(0) // 0: Not Contacted, 1: Contacted, 2: Escalated
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
   prescriptions    PrescriptionRecord[]
+
+  @@index([country, state, lga])
 }
 
 model PrescriptionRecord {

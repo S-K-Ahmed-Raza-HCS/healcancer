@@ -1,10 +1,14 @@
 package server
 
 import (
+	"bytes"
+	"encoding/csv"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/go-chi/chi/v5"
 	"healcancer/backend/internal/auth"
@@ -20,46 +24,44 @@ func canAccessRegional(role models.Role) bool {
 		role == models.RoleNurse
 }
 
-// handleRegionalRiskAssessmentsList handles GET /api/regional/risk-assessments.
-func (s *Server) handleRegionalRiskAssessmentsList(w http.ResponseWriter, r *http.Request) {
+func (s *Server) resolveRegionalClaims(w http.ResponseWriter, r *http.Request) (*auth.UserClaims, bool) {
 	claims := auth.GetUserFromContext(r.Context())
 	if claims == nil {
 		if s.Config.Environment == "development" {
 			claims = &auth.UserClaims{
 				UserID: "dev_regional_admin",
-				Role: models.RoleForeignAdmin,
+				Role:   models.RoleForeignAdmin,
 			}
 		} else {
 			writeError(w, http.StatusUnauthorized, "Unauthorized")
-			return
+			return nil, false
 		}
 	}
 	if !canAccessRegional(claims.Role) {
 		writeError(w, http.StatusForbidden, "Forbidden: Regional Coordinator access required")
-		return
+		return nil, false
 	}
+	return claims, true
+}
 
-	query := r.URL.Query()
-	country := strings.TrimSpace(query.Get("country"))
-
-	// Strict Region Isolation for Foreign Admins:
-	// A Regional Coordinator can only view records for their assigned region.
+func (s *Server) enforceRegionalCountryScope(r *http.Request, claims *auth.UserClaims, requestedCountry string) string {
+	country := strings.TrimSpace(requestedCountry)
 	if claims.Role == models.RoleForeignAdmin {
 		var userCountry string
 		if claims.Country != nil && *claims.Country != "" {
 			userCountry = *claims.Country
-		} else {
-			if u, err := s.Repo.GetUserByID(r.Context(), claims.UserID); err == nil && u != nil && u.Country != nil {
-				userCountry = *u.Country
-			}
+		} else if u, err := s.Repo.GetUserByID(r.Context(), claims.UserID); err == nil && u != nil && u.Country != nil {
+			userCountry = *u.Country
 		}
 		if userCountry != "" {
-			country = userCountry
+			return userCountry
 		}
 	}
-	bucket := strings.TrimSpace(query.Get("bucket"))
-	search := strings.TrimSpace(query.Get("search"))
+	return country
+}
 
+func parseRegionalFilterFromRequest(r *http.Request, country string) repository.RegionalAssessmentsFilter {
+	query := r.URL.Query()
 	var statusPtr *int
 	if statusStr := query.Get("status"); statusStr != "" && statusStr != "ALL" {
 		if st, err := strconv.Atoi(statusStr); err == nil {
@@ -77,16 +79,29 @@ func (s *Server) handleRegionalRiskAssessmentsList(w http.ResponseWriter, r *htt
 		limit = l
 	}
 
-	offset := (page - 1) * limit
-
-	filter := repository.RegionalAssessmentsFilter{
+	return repository.RegionalAssessmentsFilter{
 		Country: country,
+		State:   strings.TrimSpace(query.Get("state")),
+		LGA:     strings.TrimSpace(query.Get("lga")),
+		Program: strings.TrimSpace(query.Get("program")),
 		Status:  statusPtr,
-		Bucket:  bucket,
-		Search:  search,
+		Bucket:  strings.TrimSpace(query.Get("bucket")),
+		Search:  strings.TrimSpace(query.Get("search")),
 		Limit:   limit,
-		Offset:  offset,
+		Offset:  (page - 1) * limit,
 	}
+}
+
+// handleRegionalRiskAssessmentsList handles GET /api/regional/risk-assessments.
+func (s *Server) handleRegionalRiskAssessmentsList(w http.ResponseWriter, r *http.Request) {
+	claims, ok := s.resolveRegionalClaims(w, r)
+	if !ok {
+		return
+	}
+
+	country := s.enforceRegionalCountryScope(r, claims, r.URL.Query().Get("country"))
+	filter := parseRegionalFilterFromRequest(r, country)
+	page := (filter.Offset / filter.Limit) + 1
 
 	assessments, total, err := s.Repo.ListRegionalRiskAssessments(r.Context(), filter)
 	if err != nil {
@@ -98,7 +113,7 @@ func (s *Server) handleRegionalRiskAssessmentsList(w http.ResponseWriter, r *htt
 		"data":  assessments,
 		"total": total,
 		"page":  page,
-		"limit": limit,
+		"limit": filter.Limit,
 	})
 }
 
@@ -194,40 +209,12 @@ func (s *Server) handleRegionalUpdateStatus(w http.ResponseWriter, r *http.Reque
 
 // handleRegionalStats handles GET /api/regional/stats.
 func (s *Server) handleRegionalStats(w http.ResponseWriter, r *http.Request) {
-	claims := auth.GetUserFromContext(r.Context())
-	if claims == nil {
-		if s.Config.Environment == "development" {
-			claims = &auth.UserClaims{
-				UserID: "dev_regional_admin",
-				Role: models.RoleForeignAdmin,
-			}
-		} else {
-			writeError(w, http.StatusUnauthorized, "Unauthorized")
-			return
-		}
-	}
-	if !canAccessRegional(claims.Role) {
-		writeError(w, http.StatusForbidden, "Forbidden: Regional Coordinator access required")
+	claims, ok := s.resolveRegionalClaims(w, r)
+	if !ok {
 		return
 	}
 
-	countryScope := strings.TrimSpace(r.URL.Query().Get("country"))
-
-	// Strict Region Isolation for Foreign Admins:
-	// A Regional Coordinator only receives stats for their assigned region.
-	if claims.Role == models.RoleForeignAdmin {
-		var userCountry string
-		if claims.Country != nil && *claims.Country != "" {
-			userCountry = *claims.Country
-		} else {
-			if u, err := s.Repo.GetUserByID(r.Context(), claims.UserID); err == nil && u != nil && u.Country != nil {
-				userCountry = *u.Country
-			}
-		}
-		if userCountry != "" {
-			countryScope = userCountry
-		}
-	}
+	countryScope := s.enforceRegionalCountryScope(r, claims, r.URL.Query().Get("country"))
 	stats, err := s.Repo.GetRegionalDashboardStats(r.Context(), countryScope)
 	if err != nil {
 		writeError(w, http.StatusInternalServerError, "Failed to fetch dashboard stats")
@@ -235,4 +222,124 @@ func (s *Server) handleRegionalStats(w http.ResponseWriter, r *http.Request) {
 	}
 
 	writeJSON(w, http.StatusOK, stats)
+}
+
+// handleRegionalLocationBreakdown handles GET /api/regional/location-breakdown.
+func (s *Server) handleRegionalLocationBreakdown(w http.ResponseWriter, r *http.Request) {
+	claims, ok := s.resolveRegionalClaims(w, r)
+	if !ok {
+		return
+	}
+
+	query := r.URL.Query()
+	countryScope := s.enforceRegionalCountryScope(r, claims, query.Get("country"))
+	stateFilter := strings.TrimSpace(query.Get("state"))
+	programFilter := strings.TrimSpace(query.Get("program"))
+
+	breakdown, err := s.Repo.GetRegionalLocationBreakdown(r.Context(), countryScope, stateFilter, programFilter)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "Failed to compute regional location breakdown")
+		return
+	}
+
+	writeJSON(w, http.StatusOK, breakdown)
+}
+
+func csvSafeCell(val string) string {
+	trimmed := strings.TrimSpace(val)
+	if trimmed == "" {
+		return ""
+	}
+	if strings.HasPrefix(trimmed, "=") || strings.HasPrefix(trimmed, "+") ||
+		strings.HasPrefix(trimmed, "-") || strings.HasPrefix(trimmed, "@") {
+		return "'" + trimmed
+	}
+	return trimmed
+}
+
+func formatStatusLabel(status int) string {
+	switch status {
+	case 0:
+		return "Not Contacted"
+	case 1:
+		return "Contacted"
+	case 2:
+		return "Escalated"
+	case 3:
+		return "Completed"
+	default:
+		return fmt.Sprintf("Status %d", status)
+	}
+}
+
+// handleRegionalExportCSV handles GET /api/regional/export returning filtered risk assessments as CSV.
+func (s *Server) handleRegionalExportCSV(w http.ResponseWriter, r *http.Request) {
+	claims, ok := s.resolveRegionalClaims(w, r)
+	if !ok {
+		return
+	}
+
+	country := s.enforceRegionalCountryScope(r, claims, r.URL.Query().Get("country"))
+	filter := parseRegionalFilterFromRequest(r, country)
+	filter.Limit = 5000
+	filter.Offset = 0
+
+	assessments, _, err := s.Repo.ListRegionalRiskAssessments(r.Context(), filter)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "Failed to export regional assessments")
+		return
+	}
+
+	var buf bytes.Buffer
+	writer := csv.NewWriter(&buf)
+	_ = writer.Write([]string{
+		"ID", "Patient Name", "Age", "Gender", "Phone", "Email",
+		"Country", "State", "LGA", "Outreach Program",
+		"Risk Bucket", "Risk Score", "Triage Status", "Recommended Action", "Screened At",
+	})
+
+	for _, ra := range assessments {
+		scoreStr := ""
+		if ra.Score != nil {
+			scoreStr = strconv.Itoa(*ra.Score)
+		}
+		deref := func(p *string) string {
+			if p == nil {
+				return ""
+			}
+			return *p
+		}
+		_ = writer.Write([]string{
+			ra.ID,
+			csvSafeCell(ra.Name),
+			strconv.Itoa(ra.Age),
+			ra.Gender,
+			csvSafeCell(ra.Phone),
+			csvSafeCell(deref(ra.Email)),
+			csvSafeCell(deref(ra.Country)),
+			csvSafeCell(deref(ra.State)),
+			csvSafeCell(deref(ra.LGA)),
+			csvSafeCell(deref(ra.Program)),
+			ra.Bucket,
+			scoreStr,
+			formatStatusLabel(ra.Status),
+			csvSafeCell(ra.RecommendedAction),
+			ra.CreatedAt.UTC().Format(time.RFC3339),
+		})
+	}
+	writer.Flush()
+
+	scopePart := strings.ToLower(country)
+	if scopePart == "" || scopePart == "all" {
+		scopePart = "global"
+	}
+	if filter.State != "" && !strings.EqualFold(filter.State, "ALL") {
+		scopePart += "-" + strings.ToLower(strings.ReplaceAll(filter.State, " ", "_"))
+	}
+	filename := fmt.Sprintf("healcancer-screenings-%s-%s.csv", scopePart, time.Now().UTC().Format("2006-01-02"))
+
+	w.Header().Set("Content-Type", "text/csv; charset=utf-8")
+	w.Header().Set("Content-Disposition", fmt.Sprintf(`attachment; filename="%s"`, filename))
+	w.WriteHeader(http.StatusOK)
+	_, _ = w.Write(buf.Bytes())
 }

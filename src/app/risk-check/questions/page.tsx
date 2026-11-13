@@ -12,7 +12,7 @@ import NavigationGuard from "@/components/guards/NavigationGuard";
 
 export default function QuestionsPage() {
   const router = useRouter();
-  const { gender, country, profile, answers, setAnswer, setResult, currentStep, setCurrentStep } = useRiskStore();
+  const { gender, country, program, profile, answers, setAnswer, setResult, currentStep, setCurrentStep } = useRiskStore();
   const [loading, setLoading] = useState(false);
   const [currentSubStep, setCurrentSubStep] = useState<number>(-1);
 
@@ -67,6 +67,10 @@ export default function QuestionsPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...profile,
+          country: country || undefined,
+          state: profile?.state || undefined,
+          lga: profile?.lga || undefined,
+          program: profile?.program || program || undefined,
           answers: finalAnswers,
         }),
       });

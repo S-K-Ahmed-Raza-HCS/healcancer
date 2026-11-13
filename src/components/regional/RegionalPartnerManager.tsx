@@ -21,6 +21,7 @@ import {
   Tag,
   ExternalLink,
 } from "lucide-react";
+import { NigeriaFlag, IndiaFlag } from "@/components/ui/CountryFlags";
 
 export interface FacilityItem {
   id: string;
@@ -266,17 +267,19 @@ export function RegionalPartnerManager({
   return (
     <div className="w-full flex flex-col h-full">
       {/* Top Header Card */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-100">
-        <div>
-          <div className="flex items-center gap-2">
-            <h2 className="text-xl md:text-2xl font-black text-slate-900 tracking-tight">
-              {userCountry} Oncology Care & Support Directory
-            </h2>
-            <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-900 text-white">
-              {userCountry} Desk
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-100">
+        <div className="min-w-0">
+          <div className="flex items-center gap-2 mb-1.5">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/80 whitespace-nowrap">
+              {userCountry === "India" ? <IndiaFlag className="w-3.5 h-2.5" /> : <NigeriaFlag className="w-3.5 h-2.5" />}
+              {userCountry} Oncology Directory
             </span>
+            <span className="text-[11px] font-semibold text-slate-400">• Verified Facilities</span>
           </div>
-          <p className="text-xs text-slate-500 font-medium mt-1">
+          <h2 className="text-xl md:text-2xl font-black text-slate-900 tracking-tight">
+            Cancer Care & Support Network
+          </h2>
+          <p className="text-xs text-slate-500 font-medium mt-1 max-w-2xl">
             Maintain verified cancer hospitals, radiotherapy centers, and non-profit patient societies for your jurisdiction.
           </p>
         </div>
@@ -284,7 +287,7 @@ export function RegionalPartnerManager({
         {/* Action Button: Add Facility */}
         <button
           onClick={handleOpenCreate}
-          className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl bg-[#121526] hover:bg-slate-800 text-white text-xs font-black shadow-md shadow-slate-300/40 transition-all active:scale-95 shrink-0"
+          className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl bg-[#121526] hover:bg-slate-800 text-white text-xs font-black shadow-md shadow-slate-300/40 transition-all active:scale-95 shrink-0 self-start sm:self-center"
         >
           <Plus size={16} />
           Add Verified Partner Facility
@@ -363,7 +366,7 @@ export function RegionalPartnerManager({
       </div>
 
       {/* Facilities Grid */}
-      <div className="flex-1 overflow-y-auto space-y-4 pr-1">
+      <div className="flex-1 overflow-y-auto space-y-4 pr-1 scrollbar-hide">
         {loading ? (
           <div className="py-20 flex flex-col items-center justify-center text-slate-400 gap-3">
             <div className="w-8 h-8 border-3 border-slate-900 border-t-transparent rounded-full animate-spin" />
@@ -512,7 +515,7 @@ export function RegionalPartnerManager({
       {/* Create / Edit Facility Modal */}
       <AnimatePresence>
         {isModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto scrollbar-hide modal-no-scrollbar" role="dialog" aria-modal="true">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -525,7 +528,7 @@ export function RegionalPartnerManager({
               initial={{ opacity: 0, scale: 0.95, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 16 }}
-              className="relative w-full max-w-2xl bg-white rounded-[32px] border border-slate-200 shadow-2xl p-6 md:p-8 z-10 max-h-[90vh] overflow-y-auto"
+              className="relative w-full max-w-2xl bg-white rounded-[32px] border border-slate-200 shadow-2xl p-6 md:p-8 z-10 max-h-[90vh] overflow-y-auto scrollbar-hide modal-no-scrollbar"
             >
               {/* Modal Header */}
               <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-5">
@@ -703,7 +706,7 @@ export function RegionalPartnerManager({
                   <label className="block text-[11px] font-bold text-slate-600 mb-1.5 flex items-center gap-1">
                     <Tag size={12} /> Specialties & Services Offered
                   </label>
-                  <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-2 bg-slate-50 rounded-xl border border-slate-200">
+                  <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-2 bg-slate-50 rounded-xl border border-slate-200 scrollbar-hide">
                     {COMMON_SERVICES.map((svc) => {
                       const isSel = selectedServices.includes(svc);
                       return (

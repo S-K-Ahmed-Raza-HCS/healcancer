@@ -1,22 +1,80 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { useRouter } from "next/navigation";
+import { useState, useEffect, Suspense } from "react";
+import { motion } from "framer-motion";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useRiskStore } from "@/lib/store/useRiskStore";
-import { Mars, Venus, Info, Check, Globe, Lock } from "lucide-react";
+import { Mars, Venus, Info, Check, Globe, Lock, MapPin, Tag, X } from "lucide-react";
 import { IndiaFlag, NigeriaFlag } from "@/components/ui/CountryFlags";
+import { normalizeNigeriaState, normalizeNigeriaLga } from "@/lib/locations/nigeria";
+import { normalizeIndiaState } from "@/lib/locations/india";
 
 type CountryOption = "India" | "Nigeria";
 
-
-export default function GenderSelectionPage() {
+function RiskCheckContent() {
   const router = useRouter();
-  const { setGender, setCountry, reset } = useRiskStore();
+  const searchParams = useSearchParams();
+  const { setGender, setCountry, setProgram, setCampLocation, clearCampLocation, campLocation, program, reset } = useRiskStore();
   const [selectedCountry, setSelectedCountry] = useState<CountryOption | null>(null);
+
+  useEffect(() => {
+    const qCountry = searchParams.get("country");
+    const qState = searchParams.get("state");
+    const qLga = searchParams.get("lga");
+    const qProgram = searchParams.get("program")?.trim() || undefined;
+
+    let resolvedCountry: CountryOption | null = null;
+    if (qCountry?.toLowerCase() === "nigeria") resolvedCountry = "Nigeria";
+    else if (qCountry?.toLowerCase() === "india") resolvedCountry = "India";
+    else if (qState && normalizeNigeriaState(qState)) resolvedCountry = "Nigeria";
+
+    if (resolvedCountry === "Nigeria") {
+      setSelectedCountry("Nigeria");
+      setCountry("Nigeria");
+      const normState = normalizeNigeriaState(qState);
+      const normLga = normState ? normalizeNigeriaLga(normState, qLga) : null;
+      if (normState) {
+        setCampLocation({
+          country: "Nigeria",
+          state: normState,
+          lga: normLga || undefined,
+          program: qProgram,
+        });
+      }
+      if (qProgram) setProgram(qProgram);
+      return;
+    }
+
+    if (resolvedCountry === "India") {
+      setSelectedCountry("India");
+      setCountry("India");
+      const normState = normalizeIndiaState(qState);
+      if (normState) {
+        setCampLocation({
+          country: "India",
+          state: normState,
+          lga: qLga?.trim() || undefined,
+          program: qProgram,
+        });
+      }
+      if (qProgram) setProgram(qProgram);
+      return;
+    }
+
+    if (qProgram) {
+      setProgram(qProgram);
+    }
+
+    if (!selectedCountry && campLocation?.country) {
+      setSelectedCountry(campLocation.country);
+    }
+  }, [searchParams, campLocation?.country, setCampLocation, setCountry, setProgram]);
 
   const handleCountrySelect = (country: CountryOption) => {
     setSelectedCountry(country);
+    if (campLocation && campLocation.country !== country) {
+      clearCampLocation();
+    }
   };
 
   const handleGenderSelect = (gender: "MEN" | "WOMEN") => {
@@ -26,6 +84,8 @@ export default function GenderSelectionPage() {
     setGender(gender);
     router.push("/risk-check/consent");
   };
+
+  const activeCamp = campLocation && (!selectedCountry || campLocation.country === selectedCountry) ? campLocation : null;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50/50 to-blue-100 flex flex-col items-center justify-center p-4 py-8">
@@ -43,6 +103,35 @@ export default function GenderSelectionPage() {
           </div>
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Free Cancer Risk Check</h1>
           <p className="text-gray-600 text-sm">Early detection saves lives</p>
+
+          {(activeCamp || program) && (
+            <div className="mt-3 inline-flex flex-wrap items-center justify-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium">
+              {activeCamp && (
+                <span className="inline-flex items-center gap-1">
+                  <MapPin size={12} className="text-emerald-600 shrink-0" />
+                  <span>
+                    {activeCamp.state}
+                    {activeCamp.lga ? ` • ${activeCamp.lga}` : ""}
+                  </span>
+                </span>
+              )}
+              {(activeCamp?.program || program) && (
+                <span className="inline-flex items-center gap-1 text-emerald-700 font-semibold">
+                  {activeCamp && <span>•</span>}
+                  <Tag size={11} />
+                  <span>{activeCamp?.program || program}</span>
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={clearCampLocation}
+                className="ml-1 text-emerald-600 hover:text-emerald-900 p-0.5 rounded-full"
+                title="Clear saved camp location"
+              >
+                <X size={12} />
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Step 1: Country Selection */}
@@ -200,5 +289,13 @@ export default function GenderSelectionPage() {
         </div>
       </motion.div>
     </div>
+  );
+}
+
+export default function GenderSelectionPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50/50 to-blue-100" />}>
+      <RiskCheckContent />
+    </Suspense>
   );
 }

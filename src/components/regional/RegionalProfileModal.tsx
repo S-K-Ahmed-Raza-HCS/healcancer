@@ -173,7 +173,7 @@ export function RegionalProfileModal({
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 md:p-6 overflow-y-auto">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 md:p-6 overflow-y-auto scrollbar-hide modal-no-scrollbar" role="dialog" aria-modal="true">
         {/* Backdrop */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -244,7 +244,7 @@ export function RegionalProfileModal({
           </div>
 
           {/* Modal Content */}
-          <div className="flex-1 overflow-y-auto p-6 space-y-5">
+          <div className="flex-1 overflow-y-auto p-6 space-y-5 scrollbar-hide modal-no-scrollbar">
             {activeTab === "profile" ? (
               <form onSubmit={handleSaveProfile} className="space-y-5">
                 {/* 1. Avatar Picker Section */}

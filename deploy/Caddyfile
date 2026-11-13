@@ -1,7 +1,13 @@
 # HealCancer Production Caddy Configuration
 # Auto-SSL (Let's Encrypt / ZeroSSL), HTTP/3, Zstandard & Gzip compression
 
-{$DOMAIN:healcancersupport.com}, {$WWW_DOMAIN:www.healcancersupport.com} {
+# 1. Permanent 301 Canonical Redirect: www to apex domain
+{$WWW_DOMAIN:www.healcancersupport.com} {
+    redir https://{$DOMAIN:healcancersupport.com}{uri} permanent
+}
+
+# 2. Main Production Site
+{$DOMAIN:healcancersupport.com} {
     # Document root for Next.js static frontend
     root * /opt/healcancer/current/public_html
 

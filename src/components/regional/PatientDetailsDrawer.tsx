@@ -15,10 +15,13 @@ import {
   FileText,
   User,
   ShieldCheck,
-  Calendar
+  Calendar,
+  MapPin,
+  Tag
 } from "lucide-react";
 import { NigeriaFlag, IndiaFlag } from "@/components/ui/CountryFlags";
 import { RiskAssessmentItem } from "./PatientRiskFeed";
+import { getFormattedResponses } from "@/lib/risk/questionLookup";
 
 interface PatientDetailsDrawerProps {
   assessment: RiskAssessmentItem | null;
@@ -40,6 +43,9 @@ export function PatientDetailsDrawer({
   const isNigeria = assessment.country === "Nigeria";
   const isHigh = assessment.bucket === "HIGH" || assessment.bucket === "URGENT" || assessment.bucket === "DANGEROUS";
   const isMedium = assessment.bucket === "MEDIUM";
+
+  const formattedResponses = getFormattedResponses(assessment.answers, assessment.gender);
+  const abnormalCount = formattedResponses.filter((r) => r.isAbnormal).length;
 
   const handleSave = async () => {
     setSaving(true);
@@ -90,6 +96,22 @@ export function PatientDetailsDrawer({
                   )}
                 </div>
                 <p className="text-xs text-slate-500 font-mono mt-0.5">{assessment.phone} {assessment.email ? `• ${assessment.email}` : ''}</p>
+                {(assessment.state || assessment.lga || assessment.program) && (
+                  <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
+                    {(assessment.state || assessment.lga) && (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-200/70">
+                        <MapPin size={11} className="shrink-0" />
+                        {[assessment.state, assessment.lga].filter(Boolean).join(" • ")}
+                      </span>
+                    )}
+                    {assessment.program && (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-md bg-purple-50 text-purple-800 border border-purple-200/70">
+                        <Tag size={11} className="shrink-0" />
+                        {assessment.program}
+                      </span>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
 
@@ -103,7 +125,7 @@ export function PatientDetailsDrawer({
           </div>
 
           {/* Scrollable Content */}
-          <div className="flex-1 overflow-y-auto p-6 space-y-6">
+          <div className="flex-1 overflow-y-auto p-6 space-y-6 scrollbar-hide modal-no-scrollbar">
             {/* Risk Assessment Banner */}
             <div
               className={`rounded-2xl p-4 border transition-colors ${
@@ -218,36 +240,108 @@ export function PatientDetailsDrawer({
             </div>
 
             {/* Clinical Answers Breakdown */}
-            <div className="border border-slate-100 rounded-2xl p-5 bg-white shadow-xs">
-              <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3 flex items-center gap-1.5">
-                <FileText size={15} className="text-slate-500" />
-                Submitted Screening Answers
-              </h4>
+            <div className="border border-slate-200/80 rounded-2xl p-5 bg-white shadow-xs">
+              <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+                <div>
+                  <h4 className="text-xs font-black text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
+                    <FileText size={15} className="text-slate-700" />
+                    Clinical Screening Responses
+                  </h4>
+                  <p className="text-[11px] text-slate-500 mt-0.5">
+                    Full question summary mapped with patient answers & clinical findings.
+                  </p>
+                </div>
+                {formattedResponses.length > 0 && (
+                  <span
+                    className={`text-[11px] font-bold px-2.5 py-1 rounded-full border ${
+                      abnormalCount > 0
+                        ? "bg-rose-50 text-rose-800 border-rose-200"
+                        : "bg-emerald-50 text-emerald-800 border-emerald-200"
+                    }`}
+                  >
+                    {abnormalCount > 0 ? `${abnormalCount} Symptoms Flagged` : "All Normal"}
+                  </span>
+                )}
+              </div>
 
-              {assessment.answers && Object.keys(assessment.answers).length > 0 ? (
-                <div className="space-y-2.5">
-                  {Object.entries(assessment.answers).map(([key, val]) => (
+              {formattedResponses.length > 0 ? (
+                <div className="space-y-3">
+                  {formattedResponses.map((item) => (
                     <div
-                      key={key}
-                      className="p-3 bg-slate-50/70 border border-slate-100 rounded-xl flex items-center justify-between text-xs"
+                      key={item.questionId}
+                      className={`p-3.5 rounded-xl border transition-all ${
+                        item.severity === "HIGH"
+                          ? "bg-rose-50/70 border-rose-200"
+                          : item.severity === "MEDIUM"
+                          ? "bg-amber-50/70 border-amber-200"
+                          : item.severity === "LOW"
+                          ? "bg-blue-50/50 border-blue-200"
+                          : "bg-slate-50/60 border-slate-200/70"
+                      }`}
                     >
-                      <span className="font-medium text-slate-700 capitalize">
-                        {key.replace(/_/g, " ")}
-                      </span>
-                      <span className={`font-semibold px-2 py-0.5 rounded text-[11px] ${
-                        val === true || val === "yes" 
-                          ? "bg-rose-100 text-rose-800" 
-                          : val === false || val === "no" 
-                          ? "bg-slate-200 text-slate-700" 
-                          : "bg-blue-100 text-blue-800"
-                      }`}>
-                        {String(val)}
-                      </span>
+                      {/* Question Header & Category */}
+                      <div className="flex items-start justify-between gap-2 mb-1.5">
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <span
+                            className={`text-[10px] font-black px-1.5 py-0.5 rounded tracking-wide ${
+                              item.severity === "HIGH"
+                                ? "bg-rose-600 text-white"
+                                : item.severity === "MEDIUM"
+                                ? "bg-amber-600 text-white"
+                                : "bg-slate-800 text-white"
+                            }`}
+                          >
+                            {item.questionNumber}
+                          </span>
+                          <span className="text-[11px] font-bold text-slate-500 truncate">
+                            {item.categoryLabel}
+                          </span>
+                        </div>
+
+                        {item.score > 0 && (
+                          <span
+                            className={`text-[10px] font-black px-2 py-0.5 rounded-full shrink-0 ${
+                              item.severity === "HIGH"
+                                ? "bg-rose-100 text-rose-800 border border-rose-200"
+                                : "bg-amber-100 text-amber-800 border border-amber-200"
+                            }`}
+                          >
+                            +{item.score} pts
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Question Text */}
+                      <p className="text-xs font-bold text-slate-900 leading-snug mb-2">
+                        {item.questionText}
+                      </p>
+
+                      {/* Output / Selected Answer */}
+                      <div className="flex items-center justify-between pt-2 border-t border-slate-200/50 text-xs gap-3">
+                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider shrink-0">
+                          Selected Answer:
+                        </span>
+                        <span
+                          className={`font-bold px-2.5 py-1 rounded-lg text-xs text-right break-words ${
+                            item.severity === "HIGH"
+                              ? "bg-rose-100 text-rose-950 border border-rose-200/80 shadow-2xs"
+                              : item.severity === "MEDIUM"
+                              ? "bg-amber-100 text-amber-950 border border-amber-200/80 shadow-2xs"
+                              : item.severity === "LOW"
+                              ? "bg-blue-100 text-blue-950 border border-blue-200/80 shadow-2xs"
+                              : "bg-white text-slate-700 border border-slate-200/80"
+                          }`}
+                        >
+                          {item.answerLabel}
+                        </span>
+                      </div>
                     </div>
                   ))}
                 </div>
               ) : (
-                <p className="text-xs text-slate-400">No raw answers available for this record.</p>
+                <p className="text-xs text-slate-400 py-4 text-center">
+                  No screening responses available for this record.
+                </p>
               )}
             </div>
           </div>

@@ -21,6 +21,7 @@ import {
   CalendarDays,
   Activity,
 } from "lucide-react";
+import { NigeriaFlag, IndiaFlag } from "@/components/ui/CountryFlags";
 
 export interface ConsultationInquiryItem {
   id: string;
@@ -192,28 +193,30 @@ export function ConsultationLeadsFeed({
   return (
     <div className="w-full flex flex-col h-full">
       {/* Top Header Card */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-100">
-        <div>
-          <div className="flex items-center gap-2">
-            <h2 className="text-xl md:text-2xl font-black text-slate-900 tracking-tight">
-              Patient Consultation & Action Leads
-            </h2>
-            <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-900 text-white">
-              {userCountry} Desk
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-100">
+        <div className="min-w-0">
+          <div className="flex items-center gap-2 mb-1.5">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-800 border border-purple-200/80 whitespace-nowrap">
+              {userCountry === "India" ? <IndiaFlag className="w-3.5 h-2.5" /> : <NigeriaFlag className="w-3.5 h-2.5" />}
+              {userCountry} Lead Queue
             </span>
+            <span className="text-[11px] font-semibold text-slate-400">• Priority Triage</span>
           </div>
-          <p className="text-xs text-slate-500 font-medium mt-1">
+          <h2 className="text-xl md:text-2xl font-black text-slate-900 tracking-tight">
+            Patient Consultation & Action Leads
+          </h2>
+          <p className="text-xs text-slate-500 font-medium mt-1 max-w-2xl">
             Every patient interaction across Phone, WhatsApp, and Consultation Callback forms is recorded separately for prioritized triage.
           </p>
         </div>
 
         {/* Status Counter Chips */}
-        <div className="flex items-center gap-2">
-          <span className="px-3.5 py-1.5 rounded-2xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold flex items-center gap-1.5">
+        <div className="flex items-center gap-2 shrink-0 self-start sm:self-center">
+          <span className="px-3.5 py-1.5 rounded-2xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold flex items-center gap-1.5 whitespace-nowrap">
             <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
             {pendingCount} Pending Follow-up
           </span>
-          <span className="px-3.5 py-1.5 rounded-2xl bg-purple-50 text-purple-800 border border-purple-200 text-xs font-bold">
+          <span className="px-3.5 py-1.5 rounded-2xl bg-purple-50 text-purple-800 border border-purple-200 text-xs font-bold whitespace-nowrap">
             {confirmedCount} Confirmed
           </span>
         </div>
@@ -361,7 +364,7 @@ export function ConsultationLeadsFeed({
       </div>
 
       {/* Leads Feed Stream */}
-      <div className="flex-1 overflow-y-auto space-y-3.5 pr-1">
+      <div className="flex-1 overflow-y-auto space-y-3.5 pr-1 scrollbar-hide">
         {loading ? (
           <div className="py-20 flex flex-col items-center justify-center text-slate-400 gap-3">
             <div className="w-8 h-8 border-3 border-slate-900 border-t-transparent rounded-full animate-spin" />

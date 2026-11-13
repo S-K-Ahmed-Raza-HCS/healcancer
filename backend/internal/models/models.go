@@ -181,6 +181,9 @@ type RiskAssessment struct {
 	RecommendedAction  string          `json:"recommendedAction"`
 	Email              *string         `json:"email,omitempty"`
 	Country            *string         `json:"country,omitempty"`
+	State              *string         `json:"state,omitempty"`
+	LGA                *string         `json:"lga,omitempty"`
+	Program            *string         `json:"program,omitempty"`
 	ContactNotes       *string         `json:"contactNotes,omitempty"`
 	LastContactedAt    *time.Time      `json:"lastContactedAt,omitempty"`
 	Status             int             `json:"status"` // 0: Not Contacted, 1: Contacted, 2: Escalated

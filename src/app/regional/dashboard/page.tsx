@@ -10,6 +10,10 @@ import { PatientDetailsDrawer } from "@/components/regional/PatientDetailsDrawer
 import { RegionalPartnerManager } from "@/components/regional/RegionalPartnerManager";
 import { ConsultationLeadsFeed } from "@/components/regional/ConsultationLeadsFeed";
 import { RegionalMetricsView } from "@/components/regional/RegionalMetricsView";
+import { OutreachLinkBuilderModal } from "@/components/regional/OutreachLinkBuilderModal";
+import { NIGERIA_STATES, getNigeriaLgasForState } from "@/lib/locations/nigeria";
+import { INDIA_STATES_AND_UTS } from "@/lib/locations/india";
+import { Download, Link2, MapPin, Tag, X } from "lucide-react";
 
 interface StatsData {
   totalAssessments: number;
@@ -25,6 +29,10 @@ export default function RegionalDashboardPage() {
   const [activeNavTab, setActiveNavTab] = useState<string>("dashboard");
   const [selectedRequirement, setSelectedRequirement] = useState<string>("Nigeria");
   const [searchTerm, setSearchTerm] = useState<string>("");
+  const [stateFilter, setStateFilter] = useState<string>("");
+  const [lgaFilter, setLgaFilter] = useState<string>("");
+  const [programFilter, setProgramFilter] = useState<string>("");
+  const [showLinkBuilder, setShowLinkBuilder] = useState<boolean>(false);
   const [assessments, setAssessments] = useState<RiskAssessmentItem[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [selectedAssessment, setSelectedAssessment] = useState<RiskAssessmentItem | null>(null);
@@ -102,35 +110,45 @@ export default function RegionalDashboardPage() {
     }
   }, [currentUser.country]);
 
+  const buildActiveFilterParams = useCallback(() => {
+    let countryParam = currentUser.country || "";
+    if (!countryParam) {
+      if (selectedRequirement === "Nigeria") {
+        countryParam = "Nigeria";
+      } else if (selectedRequirement === "India") {
+        countryParam = "India";
+      } else if (selectedRequirement === "ALL") {
+        countryParam = "ALL";
+      }
+    }
+
+    let statusParam = "";
+    let bucketParam = "";
+
+    if (selectedRequirement === "HIGH") {
+      bucketParam = "HIGH";
+    } else if (selectedRequirement === "PENDING") {
+      statusParam = "0";
+    } else if (selectedRequirement === "COMPLETED") {
+      statusParam = "3";
+    }
+
+    const params = new URLSearchParams();
+    if (countryParam) params.set("country", countryParam);
+    if (stateFilter) params.set("state", stateFilter);
+    if (lgaFilter) params.set("lga", lgaFilter);
+    if (programFilter.trim()) params.set("program", programFilter.trim());
+    if (statusParam) params.set("status", statusParam);
+    if (bucketParam) params.set("bucket", bucketParam);
+    if (searchTerm) params.set("search", searchTerm);
+    return params;
+  }, [selectedRequirement, searchTerm, stateFilter, lgaFilter, programFilter, currentUser.country]);
+
   // Fetch Assessments based on selected filter and search
   const fetchAssessments = useCallback(async () => {
     setLoading(true);
     try {
-      let countryParam = currentUser.country || "";
-      let statusParam = "";
-      let bucketParam = "";
-
-      if (!currentUser.country) {
-        if (selectedRequirement === "Nigeria") {
-          countryParam = "Nigeria";
-        } else if (selectedRequirement === "India") {
-          countryParam = "India";
-        } else if (selectedRequirement === "ALL") {
-          countryParam = "ALL";
-        }
-      } else if (selectedRequirement === "HIGH") {
-        bucketParam = "HIGH";
-      } else if (selectedRequirement === "PENDING") {
-        statusParam = "0";
-      } else if (selectedRequirement === "COMPLETED") {
-        statusParam = "3";
-      }
-
-      const params = new URLSearchParams();
-      if (countryParam) params.set("country", countryParam);
-      if (statusParam) params.set("status", statusParam);
-      if (bucketParam) params.set("bucket", bucketParam);
-      if (searchTerm) params.set("search", searchTerm);
+      const params = buildActiveFilterParams();
       params.set("limit", "50");
 
       const res = await fetch(`/api/regional/risk-assessments?${params.toString()}`);
@@ -143,7 +161,17 @@ export default function RegionalDashboardPage() {
     } finally {
       setLoading(false);
     }
-  }, [selectedRequirement, searchTerm, currentUser.country]);
+  }, [buildActiveFilterParams]);
+
+  const handleExportCsv = () => {
+    const params = buildActiveFilterParams();
+    window.open(`/api/regional/export?${params.toString()}`, "_blank");
+  };
+
+  const activeDeskCountry = currentUser.country || (selectedRequirement === "India" ? "India" : "Nigeria");
+  const isNigeriaDesk = activeDeskCountry !== "India";
+  const availableStateOptions = isNigeriaDesk ? NIGERIA_STATES : INDIA_STATES_AND_UTS;
+  const availableLgaOptions = isNigeriaDesk && stateFilter ? getNigeriaLgasForState(stateFilter) : [];
 
   useEffect(() => {
     fetchStats();
@@ -238,10 +266,20 @@ export default function RegionalDashboardPage() {
           selectedId={selectedRequirement}
           onSelect={(id) => {
             setSelectedRequirement(id);
-            if (id === "HOSPITALS") setActiveNavTab("partners");
-            else if (id === "INQUIRIES") setActiveNavTab("consultations");
-            else if (id === "ANALYTICS") setActiveNavTab("analytics");
-            else if (id === "ALL" || id === "Nigeria" || id === "India") setActiveNavTab("dashboard");
+            if (id === "HOSPITALS") {
+              setActiveNavTab("partners");
+            } else if (id === "INQUIRIES") {
+              setActiveNavTab("consultations");
+            } else if (id === "ANALYTICS") {
+              setActiveNavTab("analytics");
+            } else if (id === "PENDING") {
+              setActiveNavTab("calendar");
+            } else if (id === "HIGH") {
+              setActiveNavTab("notifications");
+            } else {
+              // "COMPLETED" (Care Done), "Nigeria", "India", "ALL", "DOCTORS"
+              setActiveNavTab("dashboard");
+            }
           }}
           searchTerm={searchTerm}
           onSearchChange={(val) => setSearchTerm(val)}
@@ -252,19 +290,19 @@ export default function RegionalDashboardPage() {
         />
 
         {/* Column 2: Workspace & Dynamic View (Screening Feed | Partner Manager | Consultation Leads | Regional Metrics) */}
-        <main className="flex-1 h-full overflow-y-auto p-6 md:p-8 bg-white flex flex-col justify-between">
+        <main className="flex-1 h-full overflow-y-auto p-6 md:p-8 bg-white flex flex-col justify-between scrollbar-hide">
           <div>
-            {selectedRequirement === "HOSPITALS" || activeNavTab === "partners" ? (
+            {activeNavTab === "partners" ? (
               <RegionalPartnerManager
                 userCountry={currentUser.country || "Nigeria"}
                 userName={currentUser.name}
               />
-            ) : selectedRequirement === "INQUIRIES" || activeNavTab === "consultations" ? (
+            ) : activeNavTab === "consultations" ? (
               <ConsultationLeadsFeed
                 userCountry={currentUser.country || "Nigeria"}
                 userName={currentUser.name}
               />
-            ) : selectedRequirement === "ANALYTICS" || activeNavTab === "analytics" ? (
+            ) : activeNavTab === "analytics" ? (
               <RegionalMetricsView
                 userCountry={currentUser.country || "Nigeria"}
               />
@@ -286,9 +324,109 @@ export default function RegionalDashboardPage() {
                   }
                   userImageUrl={currentUser.imageUrl}
                   userQualification={currentUser.qualification}
-                  onFilterCountry={(c) => setSelectedRequirement(c)}
-                  onFilterBucket={(b) => setSelectedRequirement(b)}
+                  onFilterCountry={(c) => {
+                    setSelectedRequirement(c);
+                    setActiveNavTab("dashboard");
+                  }}
+                  onFilterBucket={(b) => {
+                    setSelectedRequirement(b);
+                    setActiveNavTab("dashboard");
+                  }}
                 />
+
+                {/* State / LGA / Program Filter & Export Toolbar */}
+                <div className="mb-5 bg-slate-50/90 border border-slate-200/80 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-2.5 flex-1 min-w-0">
+                    {/* State Filter */}
+                    <div className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl px-2.5 h-9">
+                      <MapPin size={13} className="text-indigo-500 shrink-0" />
+                      <select
+                        value={stateFilter}
+                        onChange={(e) => {
+                          setStateFilter(e.target.value);
+                          setLgaFilter("");
+                        }}
+                        aria-label="Filter by State"
+                        className="bg-transparent text-xs font-semibold text-slate-800 focus:outline-none pr-1"
+                      >
+                        <option value="">All States ({availableStateOptions.length})</option>
+                        {availableStateOptions.map((st) => (
+                          <option key={st} value={st}>
+                            {st}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    {/* Cascading LGA Filter */}
+                    {isNigeriaDesk && (
+                      <div className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl px-2.5 h-9">
+                        <select
+                          value={lgaFilter}
+                          disabled={!stateFilter}
+                          onChange={(e) => setLgaFilter(e.target.value)}
+                          aria-label="Filter by LGA"
+                          className="bg-transparent text-xs font-semibold text-slate-800 focus:outline-none pr-1 disabled:text-slate-400"
+                        >
+                          <option value="">
+                            {stateFilter ? `All LGAs (${availableLgaOptions.length})` : "Select State for LGA"}
+                          </option>
+                          {availableLgaOptions.map((lga) => (
+                            <option key={lga} value={lga}>
+                              {lga}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    )}
+
+                    {/* Outreach Program Filter */}
+                    <div className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl px-2.5 h-9">
+                      <Tag size={13} className="text-purple-500 shrink-0" />
+                      <input
+                        type="text"
+                        value={programFilter}
+                        onChange={(e) => setProgramFilter(e.target.value)}
+                        placeholder="Filter by Program..."
+                        className="bg-transparent text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none w-32 sm:w-40"
+                      />
+                    </div>
+
+                    {(stateFilter || lgaFilter || programFilter) && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setStateFilter("");
+                          setLgaFilter("");
+                          setProgramFilter("");
+                        }}
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-600 hover:text-slate-900 px-2 py-1 rounded-lg hover:bg-slate-200/60"
+                      >
+                        <X size={12} />
+                        Clear
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setShowLinkBuilder(true)}
+                      className="h-9 px-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-800 text-xs font-bold inline-flex items-center gap-1.5 transition-colors shadow-2xs"
+                    >
+                      <Link2 size={13} className="text-blue-600" />
+                      <span>Camp Link</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleExportCsv}
+                      className="h-9 px-3 rounded-xl bg-[#161928] hover:bg-[#2B314C] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors shadow-2xs"
+                    >
+                      <Download size={13} />
+                      <span>Export CSV</span>
+                    </button>
+                  </div>
+                </div>
 
                 {/* Bottom Patient Screening Feed */}
                 <PatientRiskFeed
@@ -308,6 +446,13 @@ export default function RegionalDashboardPage() {
         assessment={selectedAssessment}
         onClose={() => setSelectedAssessment(null)}
         onUpdateStatus={handleUpdateStatus}
+      />
+
+      {/* 4. Outreach Camp Link / Program Generator Modal */}
+      <OutreachLinkBuilderModal
+        open={showLinkBuilder}
+        onClose={() => setShowLinkBuilder(false)}
+        defaultCountry={activeDeskCountry}
       />
     </div>
   );

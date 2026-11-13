@@ -34,6 +34,7 @@ func (s *Server) setupRoutes() {
 		r.Get("/test-route", s.handleTestRoute)
 		r.Post("/contact", s.handleContactSubmit)
 		r.Post("/auth/login", s.handleLogin)
+		r.Get("/auth/session", s.handleSession)
 		r.Get("/authors", s.handleAuthorsList)
 		r.Get("/authors/{id}", s.handleAuthorGet)
 		r.Get("/reviewers/profile", s.handleReviewersProfileList)
@@ -136,6 +137,8 @@ func (s *Server) setupRoutes() {
 		r.Get("/regional/risk-assessments/{id}", s.handleRegionalRiskAssessmentByID)
 		r.Patch("/regional/risk-assessments/{id}/status", s.handleRegionalUpdateStatus)
 		r.Get("/regional/stats", s.handleRegionalStats)
+		r.Get("/regional/location-breakdown", s.handleRegionalLocationBreakdown)
+		r.Get("/regional/export", s.handleRegionalExportCSV)
 
 		// Regional Partners & Facilities Directory (Public & Coordinator)
 		r.Get("/regional/partners", s.handleRegionalPartnersList)
@@ -282,6 +285,8 @@ func (s *Server) setupRoutes() {
 				v1.Get("/regional/risk-assessments/{id}", s.handleRegionalRiskAssessmentByID)
 				v1.Patch("/regional/risk-assessments/{id}/status", s.handleRegionalUpdateStatus)
 				v1.Get("/regional/stats", s.handleRegionalStats)
+				v1.Get("/regional/location-breakdown", s.handleRegionalLocationBreakdown)
+				v1.Get("/regional/export", s.handleRegionalExportCSV)
 
 
 				pr.Get("/doctor/dashboard", s.handleDoctorDashboardGet)
@@ -543,6 +548,27 @@ func (s *Server) handleMe(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
+	writeJSON(w, http.StatusOK, res)
+}
+
+func (s *Server) handleSession(w http.ResponseWriter, r *http.Request) {
+	claims := auth.GetUserFromContext(r.Context())
+	if claims == nil {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write([]byte(`{}`))
+		return
+	}
+	res := map[string]any{
+		"user": map[string]any{
+			"id":      claims.UserID,
+			"email":   claims.Email,
+			"name":    claims.Name,
+			"role":    claims.Role,
+			"country": claims.Country,
+		},
+		"expires": time.Now().Add(s.Config.JWTExpiry).Format(time.RFC3339),
+	}
 	writeJSON(w, http.StatusOK, res)
 }
 

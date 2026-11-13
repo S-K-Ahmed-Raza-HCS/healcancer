@@ -14,7 +14,9 @@ import {
   Activity,
   Mars,
   Venus,
-  ShieldAlert
+  ShieldAlert,
+  MapPin,
+  Tag
 } from "lucide-react";
 import { NigeriaFlag, IndiaFlag } from "@/components/ui/CountryFlags";
 
@@ -25,6 +27,9 @@ export interface RiskAssessmentItem {
   phone: string;
   gender: string;
   country?: string | null;
+  state?: string | null;
+  lga?: string | null;
+  program?: string | null;
   bucket: string;
   score?: number | null;
   status: number; // 0: Not Contacted, 1: Contacted, 2: Escalated, 3: Completed
@@ -202,6 +207,26 @@ export function PatientRiskFeed({
                     </span>
                   </div>
                 </div>
+
+                {/* Location (State / LGA) & Program Pills */}
+                {(ra.state || ra.lga || ra.program) && (
+                  <div className="flex flex-wrap items-center gap-1.5 mb-3">
+                    {(ra.state || ra.lga) && (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50/80 border border-indigo-100 text-[11px] font-semibold text-indigo-800 max-w-full truncate">
+                        <MapPin size={11} className="shrink-0 text-indigo-600" />
+                        <span className="truncate">
+                          {[ra.state, ra.lga].filter(Boolean).join(" • ")}
+                        </span>
+                      </span>
+                    )}
+                    {ra.program && (
+                      <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-purple-50 border border-purple-100 text-[10px] font-bold text-purple-700 max-w-full truncate">
+                        <Tag size={10} className="shrink-0" />
+                        <span className="truncate">{ra.program}</span>
+                      </span>
+                    )}
+                  </div>
+                )}
               </div>
 
               {/* Bottom Communication Bar (Dark Pills matching reference image) */}

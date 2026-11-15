@@ -36,22 +36,26 @@ npm run build
 
 # 3. Create Release Directory on VPS
 echo "--> [3/6] Creating release directory on VPS..."
-ssh "$VPS_TARGET" "mkdir -p /opt/healcancer/releases/${RELEASE_TAG}/bin /opt/healcancer/releases/${RELEASE_TAG}/public_html /opt/healcancer/releases/${RELEASE_TAG}/migrations"
+ssh "$VPS_TARGET" "mkdir -p /opt/healcancer/releases/${RELEASE_TAG}/bin /opt/healcancer/releases/${RELEASE_TAG}/public_html /opt/healcancer/releases/${RELEASE_TAG}/portal_html /opt/healcancer/releases/${RELEASE_TAG}/migrations"
 
 # 4. Transfer Artifacts
 echo "--> [4/6] Transferring binaries and assets to VPS..."
 rsync -avz "${ROOT_DIR}/dist/bin/server" "${VPS_TARGET}:/opt/healcancer/releases/${RELEASE_TAG}/bin/server"
 rsync -avz "${ROOT_DIR}/backend/migrations/" "${VPS_TARGET}:/opt/healcancer/releases/${RELEASE_TAG}/migrations/"
 
-# If static export directory exists (.next or out), sync it
+# Synchronize frontend static assets to both public_html and portal_html document roots
 if [[ -d "${ROOT_DIR}/out" ]]; then
     rsync -avz "${ROOT_DIR}/out/" "${VPS_TARGET}:/opt/healcancer/releases/${RELEASE_TAG}/public_html/"
+    rsync -avz "${ROOT_DIR}/out/" "${VPS_TARGET}:/opt/healcancer/releases/${RELEASE_TAG}/portal_html/"
 elif [[ -d "${ROOT_DIR}/.next/standalone/public" ]]; then
     rsync -avz "${ROOT_DIR}/public/" "${VPS_TARGET}:/opt/healcancer/releases/${RELEASE_TAG}/public_html/"
     rsync -avz "${ROOT_DIR}/.next/static/" "${VPS_TARGET}:/opt/healcancer/releases/${RELEASE_TAG}/public_html/_next/static/"
+    rsync -avz "${ROOT_DIR}/public/" "${VPS_TARGET}:/opt/healcancer/releases/${RELEASE_TAG}/portal_html/"
+    rsync -avz "${ROOT_DIR}/.next/static/" "${VPS_TARGET}:/opt/healcancer/releases/${RELEASE_TAG}/portal_html/_next/static/"
 else
     # Sync public static assets
     rsync -avz "${ROOT_DIR}/public/" "${VPS_TARGET}:/opt/healcancer/releases/${RELEASE_TAG}/public_html/"
+    rsync -avz "${ROOT_DIR}/public/" "${VPS_TARGET}:/opt/healcancer/releases/${RELEASE_TAG}/portal_html/"
 fi
 
 # Transfer rollback script and migrations to shared

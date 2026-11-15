@@ -5,6 +5,7 @@ import (
 	"encoding/csv"
 	"encoding/json"
 	"fmt"
+	"log"
 	"net/http"
 	"strconv"
 	"strings"
@@ -238,6 +239,7 @@ func (s *Server) handleRegionalLocationBreakdown(w http.ResponseWriter, r *http.
 
 	breakdown, err := s.Repo.GetRegionalLocationBreakdown(r.Context(), countryScope, stateFilter, programFilter)
 	if err != nil {
+		log.Printf("[REGIONAL] Failed to compute regional location breakdown: %v", err)
 		writeError(w, http.StatusInternalServerError, "Failed to compute regional location breakdown")
 		return
 	}

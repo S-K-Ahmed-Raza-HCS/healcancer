@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "next dev --webpack",
     "build": "prisma generate && next build",
+    "build:public": "prisma generate && next build",
+    "build:portal": "prisma generate && next build",
     "seed:static-blog": "npx tsx seed-static-blog.ts",
     "start": "next start",
     "lint": "eslint",

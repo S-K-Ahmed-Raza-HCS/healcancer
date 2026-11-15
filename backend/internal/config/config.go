@@ -57,7 +57,8 @@ func Load() (*Config, error) {
 		expiryHours = 336
 	}
 
-	originsStr := getEnv("ALLOWED_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000")
+	defaultOrigins := "http://localhost:3000,http://127.0.0.1:3000,http://portal.localhost:3000,https://healcancersupport.com,https://www.healcancersupport.com,https://portal.healcancersupport.com"
+	originsStr := getEnv("ALLOWED_ORIGINS", defaultOrigins)
 	var origins []string
 	for _, o := range strings.Split(originsStr, ",") {
 		if trimmed := strings.TrimSpace(o); trimmed != "" {

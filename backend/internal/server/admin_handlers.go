@@ -633,7 +633,7 @@ func (s *Server) clearSessionCookie(w http.ResponseWriter) {
 		"__Secure-next-auth.session-token",
 	}
 	for _, name := range cookies {
-		http.SetCookie(w, &http.Cookie{
+		cookie := &http.Cookie{
 			Name:     name,
 			Value:    "",
 			Path:     "/",
@@ -642,7 +642,11 @@ func (s *Server) clearSessionCookie(w http.ResponseWriter) {
 			HttpOnly: true,
 			Secure:   s.Config.Environment == "production",
 			SameSite: http.SameSiteLaxMode,
-		})
+		}
+		if s.Config.Environment == "production" {
+			cookie.Domain = ".healcancersupport.com"
+		}
+		http.SetCookie(w, cookie)
 	}
 }
 

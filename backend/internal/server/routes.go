@@ -573,7 +573,7 @@ func (s *Server) handleSession(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) setSessionCookie(w http.ResponseWriter, token string) {
-	http.SetCookie(w, &http.Cookie{
+	cookie := &http.Cookie{
 		Name:     "healcancer_session",
 		Value:    token,
 		Path:     "/",
@@ -581,7 +581,11 @@ func (s *Server) setSessionCookie(w http.ResponseWriter, token string) {
 		HttpOnly: true,
 		Secure:   s.Config.Environment == "production",
 		SameSite: http.SameSiteLaxMode,
-	})
+	}
+	if s.Config.Environment == "production" {
+		cookie.Domain = ".healcancersupport.com"
+	}
+	http.SetCookie(w, cookie)
 }
 
 func writeJSON(w http.ResponseWriter, status int, data any) {

@@ -1,56 +1,131 @@
 # HealCancer Production Caddy Configuration
 # Auto-SSL (Let's Encrypt / ZeroSSL), HTTP/3, Zstandard & Gzip compression
 
+# ==============================================================================
 # 1. Permanent 301 Canonical Redirect: www to apex domain
+# ==============================================================================
 {$WWW_DOMAIN:www.healcancersupport.com} {
-    redir https://{$DOMAIN:healcancersupport.com}{uri} permanent
+	redir https://{$DOMAIN:healcancersupport.com}{uri} permanent
 }
 
-# 2. Main Production Site
+# ==============================================================================
+# 2. Main Public Production Website (SEO & Marketing)
+# ==============================================================================
 {$DOMAIN:healcancersupport.com} {
-    # Document root for Next.js static frontend
-    root * /opt/healcancer/current/public_html
+	# Document root for Next.js static marketing frontend
+	root * /opt/healcancer/current/public_html
 
-    # Compression
-    encode zstd gzip
+	# Compression
+	encode zstd gzip
 
-    # Security Headers
-    header {
-        X-Content-Type-Options "nosniff"
-        X-Frame-Options "DENY"
-        Referrer-Policy "strict-origin-when-cross-origin"
-        Permissions-Policy "camera=(), microphone=(), geolocation=()"
-        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
-        -Server
-    }
+	# Security Headers
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		-Server
+	}
 
-    # Static Asset Caching (Immutable hashed chunks)
-    @staticAssets {
-        path /_next/static/* /images/* /fonts/* /favicon.ico
-    }
-    header @staticAssets Cache-Control "public, max-age=31536000, immutable"
+	# Static Asset Caching (Immutable hashed chunks)
+	@staticAssets {
+		path /_next/static/* /images/* /fonts/* /favicon.ico
+	}
+	header @staticAssets Cache-Control "public, max-age=31536000, immutable"
 
-    # Reverse proxy Go API backend
-    handle /api/* {
-        reverse_proxy 127.0.0.1:8080 {
-            header_up X-Real-IP {remote_host}
-            header_up X-Forwarded-For {remote_host}
-            header_up X-Forwarded-Proto {scheme}
-            header_up Host {host}
-        }
-    }
+	# Reverse proxy Go API backend
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8080 {
+			header_up X-Real-IP {remote_host}
+			header_up Host {host}
+		}
+	}
 
-    # Serve static frontend with SPA fallback
-    handle {
-        try_files {path} {path}.html {path}/ /index.html
-        file_server
-    }
+	# Permanent 301 redirection of portal and dashboard paths to portal subdomain
+	redir /doctor* https://{$PORTAL_DOMAIN:portal.healcancersupport.com}{uri} permanent
+	redir /regional* https://{$PORTAL_DOMAIN:portal.healcancersupport.com}{uri} permanent
+	redir /patient* https://{$PORTAL_DOMAIN:portal.healcancersupport.com}{uri} permanent
+	redir /patient-centric* https://{$PORTAL_DOMAIN:portal.healcancersupport.com}{uri} permanent
+	redir /dashboard* https://{$PORTAL_DOMAIN:portal.healcancersupport.com}{uri} permanent
+	redir /nurse* https://{$PORTAL_DOMAIN:portal.healcancersupport.com}{uri} permanent
+	redir /lab* https://{$PORTAL_DOMAIN:portal.healcancersupport.com}{uri} permanent
+	redir /staff* https://{$PORTAL_DOMAIN:portal.healcancersupport.com}{uri} permanent
 
-    # Logging
-    log {
-        output file /opt/healcancer/shared/logs/caddy-access.log {
-            roll_size 10mb
-            roll_keep 3
-        }
-    }
+	# Serve static frontend with SPA fallback
+	handle {
+		try_files {path} {path}.html {path}/ /index.html
+		file_server
+	}
+
+	# Logging
+	log {
+		output file /opt/healcancer/shared/logs/caddy-access.log {
+			roll_size 10mb
+			roll_keep 3
+		}
+	}
+}
+
+# ==============================================================================
+# 3. Authenticated Clinical & Admin Portals Subdomain
+# ==============================================================================
+{$PORTAL_DOMAIN:portal.healcancersupport.com} {
+	# Document root for portal client SPA
+	root * /opt/healcancer/current/portal_html
+
+	# Compression
+	encode zstd gzip
+
+	# Strict search engine exclusion headers
+	header {
+		X-Robots-Tag "noindex, nofollow, noarchive"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		-Server
+	}
+
+	# Static Asset Caching
+	@portalAssets {
+		path /_next/static/* /images/* /fonts/* /favicon.ico
+	}
+	header @portalAssets Cache-Control "public, max-age=31536000, immutable"
+
+	# Redirect root to unified portal login gateway
+	redir / /login temporary
+
+	# Redirect public marketing routes back to canonical apex domain
+	redir /about* https://{$DOMAIN:healcancersupport.com}{uri} permanent
+	redir /blogs* https://{$DOMAIN:healcancersupport.com}{uri} permanent
+	redir /cancer-types* https://{$DOMAIN:healcancersupport.com}{uri} permanent
+	redir /contact* https://{$DOMAIN:healcancersupport.com}{uri} permanent
+	redir /services* https://{$DOMAIN:healcancersupport.com}{uri} permanent
+	redir /privacy-policy* https://{$DOMAIN:healcancersupport.com}{uri} permanent
+	redir /terms-of-service* https://{$DOMAIN:healcancersupport.com}{uri} permanent
+	redir /faqs* https://{$DOMAIN:healcancersupport.com}{uri} permanent
+
+	# Reverse proxy Go API backend
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8080 {
+			header_up X-Real-IP {remote_host}
+			header_up Host {host}
+		}
+	}
+
+	# Serve portal SPA with client router fallback
+	handle {
+		try_files {path} {path}.html {path}/ /index.html
+		file_server
+	}
+
+	# Logging
+	log {
+		output file /opt/healcancer/shared/logs/caddy-portal-access.log {
+			roll_size 10mb
+			roll_keep 3
+		}
+	}
 }

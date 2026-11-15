@@ -6,10 +6,43 @@ const intlMiddleware = createMiddleware(routing);
 
 export default function middleware(req: NextRequest) {
   const path = req.nextUrl.pathname;
+  const host = req.headers.get("host") || "";
+  const isPortalDomain = host.startsWith("portal.") || req.nextUrl.searchParams.has("__portal");
 
-  // Exclude API routes and specific functional routes from next-intl localization
+  // 1. If visiting the portal domain root (/), redirect to unified portal login gateway
+  if (isPortalDomain && path === "/") {
+    const url = req.nextUrl.clone();
+    url.pathname = "/login";
+    const res = NextResponse.redirect(url);
+    res.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+    return res;
+  }
+
+  // 2. On portal domain, strictly enforce X-Robots-Tag header on all responses
+  if (isPortalDomain) {
+    if (
+      path.startsWith("/api") ||
+      path.startsWith("/login") ||
+      path.startsWith("/doctor") ||
+      path.startsWith("/patient") ||
+      path.startsWith("/dashboard") ||
+      path.startsWith("/nurse") ||
+      path.startsWith("/lab") ||
+      path.startsWith("/admin") ||
+      path.startsWith("/staff") ||
+      path.startsWith("/regional") ||
+      path.startsWith("/risk-check")
+    ) {
+      const res = NextResponse.next();
+      res.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+      return res;
+    }
+  }
+
+  // 3. Exclude API routes, login gateway, and specific functional routes from next-intl localization
   if (
     path.startsWith("/api") ||
+    path.startsWith("/login") ||
     path.startsWith("/doctor") ||
     path.startsWith("/patient") ||
     path.startsWith("/dashboard") ||

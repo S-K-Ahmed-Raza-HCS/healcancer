@@ -53,6 +53,50 @@ func main() {
 		ALTER TABLE IF EXISTS "RiskAssessment" ADD COLUMN IF NOT EXISTS "lastContactedAt" TIMESTAMP WITH TIME ZONE;
 		CREATE INDEX IF NOT EXISTS idx_risk_assessment_country_state_lga ON "RiskAssessment" ("country", "state", "lga");
 		CREATE INDEX IF NOT EXISTS idx_risk_assessment_program ON "RiskAssessment" ("program");
+
+		ALTER TABLE IF EXISTS "Blog" ADD COLUMN IF NOT EXISTS "featuredImageAlt" TEXT;
+		ALTER TABLE IF EXISTS "Blog" ADD COLUMN IF NOT EXISTS "structuredData" JSONB;
+		ALTER TABLE IF EXISTS "Blog" ADD COLUMN IF NOT EXISTS "originalBlogId" TEXT;
+
+		CREATE TABLE IF NOT EXISTS "RegionalPartner" (
+			"id" TEXT PRIMARY KEY,
+			"name" TEXT NOT NULL,
+			"type" TEXT NOT NULL,
+			"country" TEXT NOT NULL,
+			"city" TEXT NOT NULL,
+			"state" TEXT,
+			"address" TEXT NOT NULL,
+			"phone" TEXT NOT NULL,
+			"whatsapp" TEXT,
+			"email" TEXT,
+			"website" TEXT,
+			"services" JSONB NOT NULL DEFAULT '[]'::jsonb,
+			"description" TEXT,
+			"operatingHours" TEXT,
+			"isVerified" BOOLEAN NOT NULL DEFAULT true,
+			"isActive" BOOLEAN NOT NULL DEFAULT true,
+			"createdBy" TEXT,
+			"createdAt" TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL,
+			"updatedAt" TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL
+		);
+
+		CREATE TABLE IF NOT EXISTS "ConsultationInquiry" (
+			"id" TEXT PRIMARY KEY,
+			"riskAssessmentId" TEXT,
+			"partnerId" TEXT NOT NULL,
+			"patientName" TEXT NOT NULL,
+			"patientPhone" TEXT NOT NULL,
+			"patientEmail" TEXT,
+			"country" TEXT NOT NULL,
+			"channel" TEXT NOT NULL,
+			"status" INTEGER NOT NULL DEFAULT 0,
+			"preferredDate" TEXT,
+			"patientNotes" TEXT,
+			"coordinatorNotes" TEXT,
+			"completedAt" TIMESTAMP WITH TIME ZONE,
+			"createdAt" TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL,
+			"updatedAt" TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL
+		);
 	`); migErr != nil {
 		logger.Warn("Failed to execute schema relaxation migration", "error", migErr)
 	}

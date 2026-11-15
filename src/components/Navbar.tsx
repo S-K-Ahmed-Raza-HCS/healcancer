@@ -226,13 +226,12 @@ export default function Navbar() {
                ) : (
                   <div className="flex items-center gap-3">
                     <LanguageTranslator textColor={textColor} />
-                    {/* <NextLink
-                      href="/patient/login"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="bg-slate-800 text-white px-6 py-2 rounded-md font-bold hover:bg-slate-700 transition-colors"
+                    <a
+                      href="/login"
+                      className="hidden sm:inline-flex items-center gap-1.5 bg-slate-900 text-white px-4 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 transition-all shadow-sm"
                     >
-                      {t('login')}
-                    </NextLink> */}
+                      Portal Sign In
+                    </a>
                   </div>
                )}
                <PostLoginHandler />
@@ -389,6 +388,19 @@ export default function Navbar() {
                 <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-slate-400" />
               </Link>
             </div>
+
+            {/* Portal Link */}
+            {status !== "authenticated" && (
+              <div className="border-t border-slate-50 pt-4 mt-2 px-4">
+                <a 
+                  href="/login"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-slate-900 text-white font-bold text-sm shadow-md"
+                >
+                  Clinical & Patient Portal
+                </a>
+              </div>
+            )}
 
             {/* Profile Dropdown if logged in */}
             {status === "authenticated" && (

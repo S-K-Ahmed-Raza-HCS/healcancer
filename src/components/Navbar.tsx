@@ -2,19 +2,14 @@
 
 import { ChevronDown, Menu, X, ChevronRight } from 'lucide-react';
 import { useState, useEffect } from 'react';
-import { useSession } from "next-auth/react";
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import NextLink from 'next/link';
 import Image from 'next/image';
-import PostLoginHandler from "./auth/PostLoginHandler";
-import { CartButton } from "./medicine/CartButton";
-import { ProfileDropdown } from "./medicine/ProfileDropdown";
 import { LanguageTranslator } from "./LanguageTranslator";
 
 export default function Navbar() {
   const t = useTranslations('Navbar');
-  const { status } = useSession();
   const [bgColor, setBgColor] = useState('bg-brand-pink');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -215,26 +210,17 @@ export default function Navbar() {
               </Link>
             </div>
 
-            {/* Right Side Actions */}
+            {/* Right Side Actions - Strict Public Separation */}
             <div className="flex items-center space-x-3 xl:space-x-4">
-               {status === "authenticated" ? (
-                 <div className="flex items-center gap-4">
-                   <LanguageTranslator textColor={textColor} />
-                   {/* <CartButton textColor={textColor} /> */}
-                   <ProfileDropdown textColor={textColor} />
-                 </div>
-               ) : (
-                  <div className="flex items-center gap-3">
-                    <LanguageTranslator textColor={textColor} />
-                    <a
-                      href="/login"
-                      className="hidden sm:inline-flex items-center gap-1.5 bg-slate-900 text-white px-4 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 transition-all shadow-sm"
-                    >
-                      Portal Sign In
-                    </a>
-                  </div>
-               )}
-               <PostLoginHandler />
+              <div className="flex items-center gap-3">
+                <LanguageTranslator textColor={textColor} />
+                <a
+                  href="https://portal.healcancersupport.com/login"
+                  className="hidden sm:inline-flex items-center gap-1.5 bg-slate-900 text-white px-4 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 transition-all shadow-sm"
+                >
+                  Portal Sign In
+                </a>
+              </div>
             </div>
           </div>
 
@@ -389,31 +375,16 @@ export default function Navbar() {
               </Link>
             </div>
 
-            {/* Portal Link */}
-            {status !== "authenticated" && (
-              <div className="border-t border-slate-50 pt-4 mt-2 px-4">
-                <a 
-                  href="/login"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-slate-900 text-white font-bold text-sm shadow-md"
-                >
-                  Clinical & Patient Portal
-                </a>
-              </div>
-            )}
-
-            {/* Profile Dropdown if logged in */}
-            {status === "authenticated" && (
-              <div className="border-t border-slate-100 pt-6 mt-6">
-                <div className="flex items-center gap-4 px-4 py-3 bg-slate-50 rounded-2xl border border-slate-100">
-                  <ProfileDropdown textColor="text-slate-900" />
-                  <div className="flex flex-col">
-                    <span className="text-sm font-bold text-slate-800">Account Profile</span>
-                    <span className="text-xs text-slate-400">View details</span>
-                  </div>
-                </div>
-              </div>
-            )}
+            {/* Portal Link - Strict Public Separation */}
+            <div className="border-t border-slate-50 pt-4 mt-2 px-4">
+              <a 
+                href="https://portal.healcancersupport.com/login"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-slate-900 text-white font-bold text-sm shadow-md"
+              >
+                Clinical & Patient Portal
+              </a>
+            </div>
           </div>
         </div>
       </div>

@@ -12,10 +12,6 @@
 # 2. Main Public Production Website (SEO & Marketing)
 # ==============================================================================
 {$DOMAIN:healcancersupport.com} {
-	# Document root for Next.js static marketing frontend
-	root * /opt/healcancer/current/public_html
-
-	# Compression
 	encode zstd gzip
 
 	# Security Headers
@@ -28,20 +24,6 @@
 		-Server
 	}
 
-	# Static Asset Caching (Immutable hashed chunks)
-	@staticAssets {
-		path /_next/static/* /images/* /fonts/* /favicon.ico
-	}
-	header @staticAssets Cache-Control "public, max-age=31536000, immutable"
-
-	# Reverse proxy Go API backend
-	handle /api/* {
-		reverse_proxy 127.0.0.1:8080 {
-			header_up X-Real-IP {remote_host}
-			header_up Host {host}
-		}
-	}
-
 	# Permanent 301 redirection of portal and dashboard paths to portal subdomain
 	redir /doctor* https://{$PORTAL_DOMAIN:portal.healcancersupport.com}{uri} permanent
 	redir /regional* https://{$PORTAL_DOMAIN:portal.healcancersupport.com}{uri} permanent
@@ -51,16 +33,27 @@
 	redir /nurse* https://{$PORTAL_DOMAIN:portal.healcancersupport.com}{uri} permanent
 	redir /lab* https://{$PORTAL_DOMAIN:portal.healcancersupport.com}{uri} permanent
 	redir /staff* https://{$PORTAL_DOMAIN:portal.healcancersupport.com}{uri} permanent
+	redir /login* https://{$PORTAL_DOMAIN:portal.healcancersupport.com}/login permanent
 
-	# Serve static frontend with SPA fallback
+	# Reverse proxy Go API backend
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8080 {
+			header_up X-Real-IP {remote_host}
+			header_up Host {host}
+		}
+	}
+
+	# Reverse proxy Next.js frontend
 	handle {
-		try_files {path} {path}.html {path}/ /index.html
-		file_server
+		reverse_proxy 127.0.0.1:3000 {
+			header_up Host {host}
+			header_up X-Real-IP {remote_host}
+		}
 	}
 
 	# Logging
 	log {
-		output file /opt/healcancer/shared/logs/caddy-access.log {
+		output file /var/log/caddy/access.log {
 			roll_size 10mb
 			roll_keep 3
 		}
@@ -71,10 +64,6 @@
 # 3. Authenticated Clinical & Admin Portals Subdomain
 # ==============================================================================
 {$PORTAL_DOMAIN:portal.healcancersupport.com} {
-	# Document root for portal client SPA
-	root * /opt/healcancer/current/portal_html
-
-	# Compression
 	encode zstd gzip
 
 	# Strict search engine exclusion headers
@@ -87,12 +76,6 @@
 		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
 		-Server
 	}
-
-	# Static Asset Caching
-	@portalAssets {
-		path /_next/static/* /images/* /fonts/* /favicon.ico
-	}
-	header @portalAssets Cache-Control "public, max-age=31536000, immutable"
 
 	# Redirect root to unified portal login gateway
 	redir / /login temporary
@@ -115,15 +98,17 @@
 		}
 	}
 
-	# Serve portal SPA with client router fallback
+	# Reverse proxy Next.js frontend
 	handle {
-		try_files {path} {path}.html {path}/ /index.html
-		file_server
+		reverse_proxy 127.0.0.1:3000 {
+			header_up Host {host}
+			header_up X-Real-IP {remote_host}
+		}
 	}
 
 	# Logging
 	log {
-		output file /opt/healcancer/shared/logs/caddy-portal-access.log {
+		output file /var/log/caddy/portal-access.log {
 			roll_size 10mb
 			roll_keep 3
 		}

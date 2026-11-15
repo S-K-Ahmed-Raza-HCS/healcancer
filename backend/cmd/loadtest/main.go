@@ -2,9 +2,11 @@ package main
 
 import (
 	"crypto/tls"
+	"flag"
 	"fmt"
 	"net/http"
 	"sort"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -18,15 +20,31 @@ type Result struct {
 }
 
 func main() {
-	baseURL := "http://127.0.0.1:8080"
-	endpoints := []string{
-		"/api/health",
-		"/api/blogs/public",
-		"/api/regional/location-breakdown",
+	targetFlag := flag.String("url", "http://127.0.0.1:8080", "Target base URL")
+	concurrencyFlag := flag.Int("c", 10, "Concurrency level")
+	countFlag := flag.Int("n", 30, "Requests per endpoint")
+	flag.Parse()
+
+	baseURL := *targetFlag
+	var endpoints []string
+	if strings.Contains(baseURL, "portal.") {
+		endpoints = []string{
+			"/api/health",
+			"/api/blogs/public",
+			"/api/regional/partners",
+			"/login",
+		}
+	} else {
+		endpoints = []string{
+			"/",
+			"/blogs",
+			"/services",
+			"/api/health",
+		}
 	}
 
-	concurrency := 15
-	requestsPerEndpoint := 100
+	concurrency := *concurrencyFlag
+	requestsPerEndpoint := *countFlag
 	totalRequests := len(endpoints) * requestsPerEndpoint
 
 	fmt.Println("==========================================================")
@@ -121,6 +139,17 @@ func main() {
 	fmt.Printf("P99 Latency     : %.1f ms\n", p99)
 	fmt.Printf("Avg Latency     : %.1f ms\n", avg)
 	fmt.Println("==========================================================")
+
+	statusCounts := make(map[string]map[int]int)
+	for _, r := range results {
+		if statusCounts[r.Endpoint] == nil {
+			statusCounts[r.Endpoint] = make(map[int]int)
+		}
+		statusCounts[r.Endpoint][r.StatusCode]++
+	}
+	for ep, sc := range statusCounts {
+		fmt.Printf("  %s: %v\n", ep, sc)
+	}
 
 	if failCount > 0 {
 		fmt.Println("❌ Benchmark failed: Errors detected.")

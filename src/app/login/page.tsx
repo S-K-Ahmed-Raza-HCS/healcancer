@@ -7,7 +7,8 @@ import { Stethoscope, User, Globe, Lock, LogIn, Eye, EyeOff, Loader2, ArrowLeft 
 
 function PortalLoginContent() {
   const searchParams = useSearchParams();
-  const [activeTab, setActiveTab] = useState<'clinical' | 'patient' | 'regional'>('clinical');
+  const initialTab = searchParams.get('tab') === 'patient' ? 'patient' : searchParams.get('tab') === 'regional' ? 'regional' : 'clinical';
+  const [activeTab, setActiveTab] = useState<'clinical' | 'patient' | 'regional'>(initialTab);
 
   // Form states
   const [identifier, setIdentifier] = useState('');
@@ -207,7 +208,7 @@ function PortalLoginContent() {
           {activeTab === 'patient' && (
             <div className="flex items-center gap-3">
               <Link href="/patient/register" className="text-pink-600 font-bold hover:underline">
-                Create Patient Account
+                Register as New Patient
               </Link>
               <span>•</span>
               <Link href="/patient/forgot-id" className="text-slate-600 hover:underline">

@@ -1,20 +1,35 @@
-import AuthLayout from "@/components/auth/AuthLayout";
-import { ForgotPatientIdForm } from "@/components/auth/ForgotPatientIdForm";
+import React from 'react';
+import { KeyRound } from 'lucide-react';
+import { ForgotPatientIdForm } from '@/components/auth/ForgotPatientIdForm';
 
 export default function ForgotPatientIdPage() {
   return (
-    <AuthLayout 
-      title="ID Recovery" 
-      subtitle="Safely recover your unique Patient ID using your registered email or phone number."
-    >
-      <div className="space-y-6">
-        <div className="text-center mb-8">
-          <h2 className="text-2xl font-bold text-gray-900">Forgot ID?</h2>
-          <p className="text-sm text-gray-600">Enter your recovery details below</p>
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 flex flex-col justify-center items-center p-4 selection:bg-teal-500 selection:text-white">
+      {/* Top Brand Indicator */}
+      <div className="text-center mb-6">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-500/10 border border-teal-500/30 text-teal-300 text-xs font-semibold tracking-wider uppercase mb-3">
+          <KeyRound className="w-3.5 h-3.5" />
+          Patient ID Recovery
         </div>
-        
+        <h1 className="text-3xl font-extrabold text-white tracking-tight">
+          Heal-Cancer <span className="text-teal-400">Portal</span>
+        </h1>
+        <p className="text-slate-400 text-sm mt-1">
+          Confidential access for clinicians, patient care, and regional desks
+        </p>
+      </div>
+
+      {/* Main Card */}
+      <div className="w-full max-w-md bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/20 p-6 md:p-8">
+        <div className="mb-5 text-center">
+          <h2 className="text-lg font-bold text-slate-900">Recover Patient ID</h2>
+          <p className="text-xs text-slate-500 mt-0.5">
+            Enter your registered email or phone to retrieve your ID
+          </p>
+        </div>
+
         <ForgotPatientIdForm />
       </div>
-    </AuthLayout>
+    </div>
   );
 }

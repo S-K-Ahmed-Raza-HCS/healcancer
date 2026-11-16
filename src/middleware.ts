@@ -23,6 +23,7 @@ export default function middleware(req: NextRequest) {
     if (
       path.startsWith("/api") ||
       path.startsWith("/login") ||
+      path.startsWith("/auth") ||
       path.startsWith("/doctor") ||
       path.startsWith("/patient") ||
       path.startsWith("/dashboard") ||
@@ -43,6 +44,7 @@ export default function middleware(req: NextRequest) {
   if (
     path.startsWith("/api") ||
     path.startsWith("/login") ||
+    path.startsWith("/auth") ||
     path.startsWith("/doctor") ||
     path.startsWith("/patient") ||
     path.startsWith("/dashboard") ||

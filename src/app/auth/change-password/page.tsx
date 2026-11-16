@@ -53,11 +53,13 @@ export default function ChangePasswordPage() {
 
         // 2. Determine redirect destination based on role
         const role = (session?.user as any)?.role;
-        let destination = "/auth/cancer-access";
+        let destination = "/dashboard";
         
         if (role === "DOCTOR") destination = "/doctor/dashboard";
         else if (role === "NURSE") destination = "/nurse/dashboard";
         else if (role === "LAB_OWNER") destination = "/lab/dashboard";
+        else if (role === "FOREIGN_ADMIN") destination = "/regional/dashboard";
+        else if (role === "PATIENT") destination = "/patient/dashboard";
 
         // We use window.location for a final authoritative redirect to ensure server state is clean
         window.location.href = destination;

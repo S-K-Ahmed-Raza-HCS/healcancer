@@ -184,9 +184,6 @@ export default function Navbar() {
                 {t('pricing')}
               </Link>
 
-              {/* <Link href="/medicines" className={`${textColor} ${hoverColor} font-bold`}>
-                Medicines
-              </Link> */}
               <Link href="/blogs" className={`${textColor} ${hoverColor} font-bold`}>
                 {t('blogs')}
               </Link>
@@ -322,14 +319,6 @@ export default function Navbar() {
                 {t('pricing')}
                 <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-slate-400" />
               </Link>
-              {/* <Link 
-                href="/medicines" 
-                className="group flex items-center justify-between w-full py-3 px-4 rounded-xl text-base font-bold text-slate-800 hover:bg-brand-pink/15 hover:text-slate-950 transition-all"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                Medicines
-                <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-slate-400" />
-              </Link> */}
               <Link 
                 href="/blogs" 
                 className="group flex items-center justify-between w-full py-3 px-4 rounded-xl text-base font-bold text-slate-800 hover:bg-brand-pink/15 hover:text-slate-950 transition-all"

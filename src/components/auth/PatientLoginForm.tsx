@@ -90,30 +90,34 @@ export function PatientLoginForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-4 text-left">
       {error && (
-        <div className="bg-red-50 text-red-600 p-3 rounded-md text-sm text-center border border-red-200">
-          {error}
+        <div className="p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-xl flex items-start gap-2">
+          <span className="font-bold">Error:</span> {error}
         </div>
       )}
       
       <div>
-        <label htmlFor="patientId" className="block text-xs font-medium text-[#374151] mb-1">Patient ID</label>
+        <label htmlFor="patientId" className="block text-xs font-bold text-slate-700 mb-1.5">
+          Patient ID / Registered Phone
+        </label>
         <input 
           id="patientId"
           name="patientId"
           type="text" 
           value={patientIdVal}
           onChange={(e) => setPatientIdVal(e.target.value)}
-          className="w-full px-3 py-2 text-sm rounded-lg border border-[#D1D5DB] focus:ring-1 focus:ring-[#2563EB] focus:border-[#2563EB] outline-none text-[#111827] placeholder-[#6B7280] transition-colors"
-          placeholder="HCS-12345678"
+          className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:bg-white transition-all"
+          placeholder="e.g. PAT-9281 or +919876543210"
           required
         />
       </div>
 
       <div>
-        <div className="flex justify-between items-center mb-1">
-          <label htmlFor="password" className="block text-xs font-medium text-[#374151]">Password</label>
-          <a href="/patient/forgot-id" className="text-[11px] font-bold text-pink-600 hover:text-pink-700 hover:underline">
-            Forgot your Patient ID?
+        <div className="flex justify-between items-center mb-1.5">
+          <label htmlFor="password" className="block text-xs font-bold text-slate-700">
+            Password
+          </label>
+          <a href="/patient/forgot-id" className="text-xs text-slate-500 hover:text-slate-700 hover:underline">
+            Forgot Patient ID?
           </a>
         </div>
         <div className="relative">
@@ -123,13 +127,13 @@ export function PatientLoginForm() {
             type={showPassword ? "text" : "password"} 
             value={passwordVal}
             onChange={(e) => setPasswordVal(e.target.value)}
-            className="w-full pl-3 pr-10 py-2 text-sm rounded-lg border border-[#D1D5DB] focus:ring-1 focus:ring-[#2563EB] focus:border-[#2563EB] outline-none text-[#111827] placeholder-[#6B7280] transition-colors"
-            placeholder="••••••••"
+            className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:bg-white pr-10 transition-all"
+            placeholder="Enter your confidential password"
             required
           />
           <button
             type="button"
-            className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-gray-700"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs"
             onClick={() => setShowPassword(!showPassword)}
           >
             {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -140,15 +144,15 @@ export function PatientLoginForm() {
       <button 
         type="submit" 
         disabled={isSubmitting || isAutoLoggingIn}
-        className="w-full bg-[#111827] text-white font-bold py-3 rounded-lg hover:bg-gray-800 transition-colors shadow-lg disabled:opacity-70 flex justify-center items-center"
+        className="w-full py-3 px-4 bg-teal-600 hover:bg-teal-700 active:scale-[0.99] text-white font-bold rounded-xl text-sm shadow-lg shadow-teal-600/30 flex items-center justify-center gap-2 transition-all disabled:opacity-50"
       >
         {isSubmitting || isAutoLoggingIn ? (
           <>
-            <Loader2 className="animate-spin w-5 h-5 mr-2" />
+            <Loader2 className="animate-spin w-4 h-4 mr-2" />
             {isAutoLoggingIn ? "Verifying your link..." : "Signing In..."}
           </>
         ) : (
-          "Sign In"
+          "Enter Secure Portal"
         )}
       </button>
     </form>

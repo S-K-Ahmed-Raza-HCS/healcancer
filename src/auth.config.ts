@@ -53,7 +53,7 @@ export const authConfig = {
             const isLoggedIn = !!user;
             
             // Allow public access to certain pages if needed, but here we handle post-login redirects
-            if (isLoggedIn && nextUrl.pathname === '/auth/cancer-access') {
+            if (isLoggedIn && (nextUrl.pathname === '/login' || nextUrl.pathname === '/auth/cancer-access')) {
                 // @ts-ignore
                 const role = user.role as string;
                 switch (role) {
@@ -67,7 +67,7 @@ export const authConfig = {
         },
     },
     pages: {
-        signIn: '/auth/cancer-access',
+        signIn: '/login',
     },
     providers: [], // Configured in auth.ts
 } satisfies NextAuthConfig

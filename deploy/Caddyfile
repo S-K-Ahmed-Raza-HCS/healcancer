@@ -35,6 +35,14 @@
 	redir /staff* https://{$PORTAL_DOMAIN:portal.healcancersupport.com}{uri} permanent
 	redir /login* https://{$PORTAL_DOMAIN:portal.healcancersupport.com}/login permanent
 
+	# Permanent 301 canonical redirects for pruned public routes
+	redir /sign-in https://{$PORTAL_DOMAIN:portal.healcancersupport.com}/login permanent
+	redir /sign-up https://{$PORTAL_DOMAIN:portal.healcancersupport.com}/patient/register permanent
+	redir /auth/cancer-access https://{$PORTAL_DOMAIN:portal.healcancersupport.com}/patient/login permanent
+	redir /profile https://{$PORTAL_DOMAIN:portal.healcancersupport.com}/ permanent
+	redir /medicines* / permanent
+	redir /cart / permanent
+
 	# Reverse proxy Go API backend
 	handle /api/* {
 		reverse_proxy 127.0.0.1:8080 {

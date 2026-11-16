@@ -41,7 +41,7 @@ export function CommentInput({ blogId, parentId, onCommentAdded, placeholder }: 
 
   const handleInputClick = () => {
     if (isLoaded && !isSignedIn) {
-      router.push(`/sign-in?redirect_url=${encodeURIComponent(pathname)}`);
+      window.location.href = "https://portal.healcancersupport.com/login";
     }
   };
 

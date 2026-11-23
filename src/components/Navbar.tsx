@@ -180,9 +180,9 @@ export default function Navbar() {
               {/* <Link href="/patient-journey" className={`${textColor} ${hoverColor} font-bold`}>
                 {t('patientJourney')}
               </Link> */}
-              <Link href="/pricing" className={`${textColor} ${hoverColor} font-bold`}>
+              {/* <Link href="/pricing" className={`${textColor} ${hoverColor} font-bold`}>
                 {t('pricing')}
-              </Link>
+              </Link> */}
 
               <Link href="/blogs" className={`${textColor} ${hoverColor} font-bold`}>
                 {t('blogs')}
@@ -311,14 +311,14 @@ export default function Navbar() {
                 {t('patientJourney')}
                 <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-slate-400" />
               </Link> */}
-              <Link 
+              {/* <Link 
                 href="/pricing" 
                 className="group flex items-center justify-between w-full py-3 px-4 rounded-xl text-base font-bold text-slate-800 hover:bg-brand-pink/15 hover:text-slate-950 transition-all"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 {t('pricing')}
                 <ChevronRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-slate-400" />
-              </Link>
+              </Link> */}
               <Link 
                 href="/blogs" 
                 className="group flex items-center justify-between w-full py-3 px-4 rounded-xl text-base font-bold text-slate-800 hover:bg-brand-pink/15 hover:text-slate-950 transition-all"

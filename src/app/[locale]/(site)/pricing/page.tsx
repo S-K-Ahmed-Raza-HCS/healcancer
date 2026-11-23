@@ -1,4 +1,5 @@
 import React from 'react';
+import { notFound } from 'next/navigation';
 import styles from './pricing.module.css';
 import PricingHeader from '@/components/pricing/PricingHeader';
 import PricingCard from '@/components/pricing/PricingCard';
@@ -7,7 +8,14 @@ import { getTranslations } from 'next-intl/server';
 import { useTranslations } from 'next-intl';
 import { buildLocaleAlternates } from '@/lib/seo';
 
+// Set to true when ready to launch the pricing page in the future
+const IS_PRICING_ACTIVE = false;
+
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  if (!IS_PRICING_ACTIVE) {
+    notFound();
+  }
+
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'Pricing.Metadata' });
   return {
@@ -18,6 +26,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 export default function PricingPage() {
+  if (!IS_PRICING_ACTIVE) {
+    notFound();
+  }
+
   const t = useTranslations('Pricing');
 
   const plans = [

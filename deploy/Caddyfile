@@ -42,6 +42,7 @@
 	redir /profile https://{$PORTAL_DOMAIN:portal.healcancersupport.com}/ permanent
 	redir /medicines* / permanent
 	redir /cart / permanent
+	redir /pricing* / temporary
 
 	# Reverse proxy Go API backend
 	handle /api/* {

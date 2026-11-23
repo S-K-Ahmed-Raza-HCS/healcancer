@@ -13,6 +13,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
+// Set to true when ready to launch the pricing plans in the future
+const SHOW_PRICING_PLANS = false;
+
 export default function OncoNutritionPage() {
   return (
     <div className="onco-wrapper">
@@ -168,52 +171,54 @@ export default function OncoNutritionPage() {
           </div>
         </section>
 
-        {/* PLANS */}
-        <section id="plans">
-          <div className="wrap">
-            <div className="section-head">
-              <span className="eyebrow"><span className="dot"></span>Care plans</span>
-              <h2 className="section-title">Support matched to where your patient is in treatment</h2>
-              <p>Nutrition needs change across the treatment journey — from preparing the body before treatment starts, to staying strong through active chemo, to rebuilding afterwards. Choose the plan that matches where your family is right now.</p>
+        {/* PLANS (Preserved for future use) */}
+        {SHOW_PRICING_PLANS && (
+          <section id="plans">
+            <div className="wrap">
+              <div className="section-head">
+                <span className="eyebrow"><span className="dot"></span>Care plans</span>
+                <h2 className="section-title">Support matched to where your patient is in treatment</h2>
+                <p>Nutrition needs change across the treatment journey — from preparing the body before treatment starts, to staying strong through active chemo, to rebuilding afterwards. Choose the plan that matches where your family is right now.</p>
+              </div>
+              <div className="plans-grid">
+                <div className="plan-card">
+                  <span className="plan-stage">Stage 1 · Before treatment begins</span>
+                  <h3>Aarambh</h3>
+                  <p className="plan-sub">Treatment-prep plan, from diagnosis to the first chemo or surgery session (usually 15–30 days).</p>
+                  <div className="plan-price">₹1,499 <span>one-time, first month</span></div>
+                  <div className="plan-goal">
+                    <b>Goal</b>
+                    Build body weight, ease anxiety around eating, and prepare the gut before treatment starts.
+                  </div>
+                  <Link href="#contact" className="btn btn-ghost">Start with Aarambh</Link>
+                </div>
+                <div className="plan-card featured">
+                  <span className="plan-tag">Most families choose this</span>
+                  <span className="plan-stage">Stage 2 · During active treatment</span>
+                  <h3>Sanjeevani</h3>
+                  <p className="plan-sub">Active chemo support, from the first cycle through to the last (typically 3–6 months).</p>
+                  <div className="plan-price">₹1,999 <span>/ month</span></div>
+                  <div className="plan-goal">
+                    <b>Goal</b>
+                    Manage side effects week by week so treatment isn't delayed by weakness or low blood counts.
+                  </div>
+                  <Link href="#contact" className="btn btn-primary">Start with Sanjeevani</Link>
+                </div>
+                <div className="plan-card">
+                  <span className="plan-stage">Stage 3 · After treatment ends</span>
+                  <h3>Raksha</h3>
+                  <p className="plan-sub">Recovery &amp; strength plan for the 2–3 months after active treatment ends.</p>
+                  <div className="plan-price">₹1,199 <span>/ month</span></div>
+                  <div className="plan-goal">
+                    <b>Goal</b>
+                    Rebuild muscle, heal the mouth and gut lining, and restore immunity for the long term.
+                  </div>
+                  <Link href="#contact" className="btn btn-ghost">Start with Raksha</Link>
+                </div>
+              </div>
             </div>
-            <div className="plans-grid">
-              <div className="plan-card">
-                <span className="plan-stage">Stage 1 · Before treatment begins</span>
-                <h3>Aarambh</h3>
-                <p className="plan-sub">Treatment-prep plan, from diagnosis to the first chemo or surgery session (usually 15–30 days).</p>
-                <div className="plan-price">₹1,499 <span>one-time, first month</span></div>
-                <div className="plan-goal">
-                  <b>Goal</b>
-                  Build body weight, ease anxiety around eating, and prepare the gut before treatment starts.
-                </div>
-                <Link href="#contact" className="btn btn-ghost">Start with Aarambh</Link>
-              </div>
-              <div className="plan-card featured">
-                <span className="plan-tag">Most families choose this</span>
-                <span className="plan-stage">Stage 2 · During active treatment</span>
-                <h3>Sanjeevani</h3>
-                <p className="plan-sub">Active chemo support, from the first cycle through to the last (typically 3–6 months).</p>
-                <div className="plan-price">₹1,999 <span>/ month</span></div>
-                <div className="plan-goal">
-                  <b>Goal</b>
-                  Manage side effects week by week so treatment isn't delayed by weakness or low blood counts.
-                </div>
-                <Link href="#contact" className="btn btn-primary">Start with Sanjeevani</Link>
-              </div>
-              <div className="plan-card">
-                <span className="plan-stage">Stage 3 · After treatment ends</span>
-                <h3>Raksha</h3>
-                <p className="plan-sub">Recovery &amp; strength plan for the 2–3 months after active treatment ends.</p>
-                <div className="plan-price">₹1,199 <span>/ month</span></div>
-                <div className="plan-goal">
-                  <b>Goal</b>
-                  Rebuild muscle, heal the mouth and gut lining, and restore immunity for the long term.
-                </div>
-                <Link href="#contact" className="btn btn-ghost">Start with Raksha</Link>
-              </div>
-            </div>
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* TRUST */}
         <section id="trust">
@@ -232,8 +237,8 @@ export default function OncoNutritionPage() {
                 <p>Your nutritionist's plans are reviewed alongside our clinical team, so nothing goes unchecked.</p>
               </div>
               <div className="trust-tile">
-                <h4>Transparent pricing</h4>
-                <p>One flat monthly fee, shown upfront — no per-call or per-question charges.</p>
+                <h4>Dedicated daily support</h4>
+                <p>Ongoing nutritional guidance tailored to daily symptoms — directly via WhatsApp.</p>
               </div>
               <div className="trust-tile">
                 <h4>Made for Tier 2, 3 &amp; rural India</h4>

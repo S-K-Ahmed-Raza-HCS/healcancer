@@ -29,22 +29,38 @@ export default function PatientLoginPage() {
           </p>
         </div>
 
+        {/* Notice for New Patients */}
+        <div className="mb-4 p-3 bg-teal-50 border border-teal-200/80 rounded-xl flex items-center justify-between gap-3 text-xs">
+          <div>
+            <p className="font-bold text-teal-900">New Patient?</p>
+            <p className="text-teal-700 text-[11px]">Register once to get your Patient ID</p>
+          </div>
+          <Link
+            href="/patient/register"
+            className="px-3 py-1.5 bg-teal-600 hover:bg-teal-700 text-white font-bold rounded-lg text-xs shadow-sm transition-all whitespace-nowrap active:scale-95"
+          >
+            Register Here
+          </Link>
+        </div>
+
         <PatientLoginForm />
 
         {/* Footer Navigation */}
-        <div className="mt-6 pt-4 border-t border-slate-100 flex flex-col items-center gap-2 text-xs text-slate-500">
-          <div className="flex items-center gap-3">
-            <Link href="/patient/register" className="text-pink-600 font-bold hover:underline">
-              Register as New Patient
-            </Link>
-            <span>•</span>
-            <Link href="/patient/forgot-id" className="text-slate-600 hover:underline">
+        <div className="mt-6 pt-4 border-t border-slate-100 flex flex-col items-center gap-2.5 text-xs text-slate-500">
+          <div className="flex flex-col items-center gap-1.5 w-full">
+            <div className="text-slate-600">
+              Don&apos;t have a Patient ID?{' '}
+              <Link href="/patient/register" className="text-teal-600 font-bold hover:underline">
+                Register as New Patient
+              </Link>
+            </div>
+            <Link href="/patient/forgot-id" className="text-slate-500 hover:text-slate-700 hover:underline text-[11px]">
               Forgot Patient ID?
             </Link>
           </div>
           <a
             href="https://healcancersupport.com"
-            className="inline-flex items-center gap-1.5 text-slate-400 hover:text-slate-600 transition-colors mt-1"
+            className="inline-flex items-center gap-1.5 text-slate-400 hover:text-slate-600 transition-colors mt-0.5"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Back to Public Website

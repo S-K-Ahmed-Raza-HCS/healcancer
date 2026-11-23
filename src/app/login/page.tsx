@@ -133,6 +133,22 @@ function PortalLoginContent() {
           </p>
         </div>
 
+        {/* Notice for New Patients on Patient Tab */}
+        {activeTab === 'patient' && (
+          <div className="mb-4 p-3 bg-teal-50 border border-teal-200/80 rounded-xl flex items-center justify-between gap-3 text-xs">
+            <div>
+              <p className="font-bold text-teal-900">New Patient?</p>
+              <p className="text-teal-700 text-[11px]">Register once to get your Patient ID</p>
+            </div>
+            <Link
+              href="/patient/register"
+              className="px-3 py-1.5 bg-teal-600 hover:bg-teal-700 text-white font-bold rounded-lg text-xs shadow-sm transition-all whitespace-nowrap active:scale-95"
+            >
+              Register Here
+            </Link>
+          </div>
+        )}
+
         {error && (
           <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-xl flex items-start gap-2">
             <span className="font-bold">Error:</span> {error}
@@ -204,21 +220,23 @@ function PortalLoginContent() {
         </form>
 
         {/* Footer Navigation */}
-        <div className="mt-6 pt-4 border-t border-slate-100 flex flex-col items-center gap-2 text-xs text-slate-500">
+        <div className="mt-6 pt-4 border-t border-slate-100 flex flex-col items-center gap-2.5 text-xs text-slate-500">
           {activeTab === 'patient' && (
-            <div className="flex items-center gap-3">
-              <Link href="/patient/register" className="text-pink-600 font-bold hover:underline">
-                Register as New Patient
-              </Link>
-              <span>•</span>
-              <Link href="/patient/forgot-id" className="text-slate-600 hover:underline">
+            <div className="flex flex-col items-center gap-1.5 w-full">
+              <div className="text-slate-600">
+                Don&apos;t have a Patient ID?{' '}
+                <Link href="/patient/register" className="text-teal-600 font-bold hover:underline">
+                  Register as New Patient
+                </Link>
+              </div>
+              <Link href="/patient/forgot-id" className="text-slate-500 hover:text-slate-700 hover:underline text-[11px]">
                 Forgot Patient ID?
               </Link>
             </div>
           )}
           <a
             href="https://healcancersupport.com"
-            className="inline-flex items-center gap-1.5 text-slate-400 hover:text-slate-600 transition-colors mt-1"
+            className="inline-flex items-center gap-1.5 text-slate-400 hover:text-slate-600 transition-colors mt-0.5"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Back to Public Website
